@@ -2,9 +2,9 @@
 
 ## 当前结构
 
-`app/server.py` 使用 Python 标准库，提供 `app/` 静态文件和同源 `GET /api/progress`、`POST /api/progress`；后端以临时文件加 `os.replace` 原子替换 `app/data/progress.json`。缺少进度文件时返回初始状态。错误的 JSON/结构或超限请求被拒绝。静态 GET/HEAD 被禁止直接读取 `app/data`；但 API 本身**无认证**、没有 CSRF 保护或用户隔离，因此本功能不是公开安全系统。
+`app/server.py` 使用 Python 标准库，提供 `app/` 静态文件和同源 `GET /api/progress`、条件式 `PATCH /api/progress`，新安装时可用初次 `POST` 创建。GET 返回 ETag；PATCH 要求 `If-Match`，仅应用 `set` 字段和 `append` 历史列表，并以临时文件、fsync 和 `os.replace` 保存。最近一次相同修订与请求摘要可原样重试而不重复追加；旧修订返回冲突，客户端须人工处理而不覆盖。读取兼容现有 v1 数据。锁只在单进程内生效；服务器仍以整份 JSON 读写，不是数据库，也不支持多进程对同一文件并发写。静态 GET/HEAD 被禁止直接读取 `app/data`；但 API 本身**无认证**、没有 CSRF 保护或用户隔离，因此本功能不是公开安全系统。
 
-`app/app.js` 提供 hash 路由、侧栏树、共同基础及保存队列；`module-bank.js` 为诊断题；`languages.js`、`batch.js`、`coda.js`、`english-audio.js` 提供试点课程和练习。`curriculum-ui.js` 展示课程框架，`curriculum-data.js` 由工具生成。原有脚本全局共享运行上下文，加载顺序见 `app/index.html`；修改后应更新缓存版本并回归所有入口。
+`app/app.js` 提供 hash 路由、导航、首页、完成标记与共享进度；`app/progress.js` 管理带修订的客户端队列、延迟读取禁写、冲突和重试状态；`app/listening.js` 提供隐藏原生时长的盲听播放控件；`app/rising.js` 是既有粤语页中的 fu→si 2/5 听辨状态机；`app/mandarin.js`、`app/japanese-mora.js`、`app/english-vowels.js` 分别为普通话、日语、英语既有页中的可续学听辨闭环；状态字段 `mandarinPractice`、`japanesePractice`、`englishVowelPractice` 均走同一条件增量 API。课程解释、来源限制和声音有效范围均保留在页面；固定素材的工程解码/用户对普通话样本的实际试听不等于独立专家认证。`module-bank.js` 为诊断题；`languages.js`、`batch.js`、`coda.js`、`english-audio.js` 提供既有试点课程和练习。`curriculum-ui.js` 展示课程框架，`curriculum-data.js` 由工具生成。脚本全局共享运行上下文，加载顺序见 `app/index.html`；修改后应更新缓存版本并回归所有入口。
 
 ## 数据真源与生成关系
 
