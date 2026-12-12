@@ -1,0 +1,534 @@
+"""Optional Chromium smoke tests. No actual progress file is read or written."""
+import json, os, shutil, socket, subprocess, sys, tempfile, time, unittest
+from pathlib import Path
+from urllib.request import urlopen
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
+ROOT=Path(__file__).resolve().parents[1]
+
+@unittest.skipUnless(sync_playwright, 'optional: install playwright and Chromium to run browser smoke tests')
+class BrowserChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp=tempfile.TemporaryDirectory()
+        app=Path(cls.temp.name)/'app'
+        shutil.copytree(ROOT/'app',app,ignore=shutil.ignore_patterns('data','__pycache__'))
+        (app/'data').mkdir()
+        sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close()
+        cls.url=f'http://127.0.0.1:{port}'
+        cls.proc=subprocess.Popen([sys.executable,'-u',str(app/'server.py')],env={**os.environ,'PORT':str(port)},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        for _ in range(60):
+            try:
+                with urlopen(cls.url+'/',timeout=1):break
+            except OSError:time.sleep(.1)
+        else:
+            cls.proc.terminate();cls.temp.cleanup();raise RuntimeError('browser test server did not start')
+        cls.playwright=sync_playwright().start()
+        try:
+            launch_options={'args':['--autoplay-policy=no-user-gesture-required']}
+            executable=os.environ.get('IPA_CHROMIUM_EXECUTABLE')
+            if executable:
+                launch_options['executable_path']=executable
+            cls.browser=cls.playwright.chromium.launch(**launch_options)
+        except Exception as e:
+            cls.playwright.stop();cls.proc.terminate();cls.proc.wait(timeout=5);cls.temp.cleanup()
+            raise unittest.SkipTest('Chromium is not installed: '+str(e).splitlines()[0])
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close();cls.playwright.stop();cls.proc.terminate();cls.proc.wait(timeout=5);cls.temp.cleanup()
+
+    def setUp(self):
+        self.data = Path(self.temp.name)/'app'/'data'/'progress.json'
+        self.data.unlink(missing_ok=True)  # Only our temporary copy.
+        self.errors = []
+        self.context = self.browser.new_context(viewport={'width':390, 'height':844},
+                                                is_mobile=True, has_touch=True)
+        self.addCleanup(self.context.close)
+        self.context.route('https://**/*', lambda r: r.abort())
+        self.context.set_default_timeout(3500)
+        self.context.on('weberror', lambda e: self.errors.append(str(e.error)))
+
+    def tearDown(self):
+        self.assertFalse(self.errors, self.errors)
+
+    def open(self, route='', intercept=None, wait=True):
+        page = self.context.new_page()
+        if intercept:
+            page.route('**/api/progress', intercept)
+        page.goto(self.url + '/#' + route, wait_until='domcontentloaded')
+        if wait:
+            page.get_by_text('进度已载入').wait_for()
+        return page
+
+    def saved(self, page):
+        page.get_by_text('已保存到项目').wait_for()
+        return json.loads(self.data.read_text(encoding='utf-8'))
+
+    def test_browsing_then_stale_edit_cannot_overwrite_another_tab(self):
+        a = self.open('mandarin')
+        writes = []
+        def observe(route):
+            if route.request.method != 'GET':
+                writes.append(route.request.method)
+            route.continue_()
+        b = self.open('', observe)
+        a.locator('#qzh1 .opt').first.tap()
+        a.get_by_text('标记本节完成', exact=True).tap()
+        original = self.saved(a)
+        self.assertTrue(original['completed']['mandarin'])
+        self.assertIn('qzh1', original['answers'])
+        b.evaluate("go('directory'); go('about'); go('mandarin')")
+        b.locator('#qzh2 .opt').first.tap()
+        self.assertEqual(len(writes), 1)
+        b.get_by_text('进度冲突 · 未保存').wait_for()
+        self.assertTrue(b.locator('#qzh2 .feedback').is_visible())
+        self.assertEqual(b.get_by_text('重试',exact=True).count(), 0)
+        with b.expect_download() as event:
+            b.get_by_text('下载草稿', exact=True).tap()
+        draft = json.loads(event.value.path().read_text(encoding='utf-8'))
+        self.assertIn('qzh2',draft['answers'])
+        self.assertEqual(self.saved(a), original)
+        b.once('dialog', lambda d: d.accept())
+        b.get_by_text('读取新版',exact=True).tap()
+        b.get_by_text('进度已载入').wait_for()
+        self.assertTrue(b.locator('#qzh1 .feedback').is_visible())
+        self.assertEqual(len(writes), 1)
+
+    def test_slow_and_failed_read_allow_browsing_but_not_edits(self):
+        pending = []
+        def delay(route):
+            if not pending:
+                pending.append(route)
+            else:
+                route.continue_()
+        p = self.open('mandarin', delay, wait=False)
+        p.locator('#qzh1').wait_for()
+        self.assertTrue(p.locator('#qzh1 .opt').first.is_disabled())
+        self.assertTrue(p.get_by_text('标记本节完成', exact=True).is_disabled())
+        p.evaluate("go('directory'); go('diagnostic')")
+        self.assertTrue(p.locator('input').first.is_disabled())
+        pending[0].fulfill(status=500, json={'error':'unavailable'})
+        p.get_by_text('读取失败 · 仅可查阅').wait_for()
+        p.evaluate("go('mandarin')")
+        self.assertTrue(p.locator('#qzh1 .opt').first.is_disabled())
+        self.assertFalse(self.data.exists())
+        p.get_by_text('重试', exact=True).tap()
+        p.get_by_text('进度已载入').wait_for()
+        p.locator('#qzh1 .opt').first.tap()
+        self.assertIn('qzh1', self.saved(p)['answers'])
+
+    def test_pending_save_and_network_retry(self):
+        pending = []
+        def hold(route):
+            if route.request.method == 'GET':
+                route.continue_()
+            else:
+                pending.append(route)
+        p = self.open('mandarin', hold)
+        p.locator('#qzh1 .opt').first.tap()
+        p.locator('#qzh2 .opt').first.tap()
+        with p.expect_request('**/api/progress'):
+            pending[0].continue_()
+        self.assertNotIn('已保存', p.locator('#saveStatus').inner_text())
+        pending[1].abort('internetdisconnected')
+        retry = p.get_by_text('重试', exact=True)
+        retry.wait_for()
+        self.assertTrue(0 <= retry.bounding_box()['y'] < 805)
+        self.assertIn('未保存', p.locator('#saveStatus').inner_text())
+        with p.expect_request('**/api/progress'):
+            retry.tap()
+        self.assertEqual(pending[1].request.post_data, pending[2].request.post_data)
+        pending[2].continue_()
+        self.assertEqual(set(self.saved(p)['answers']), {'qzh1','qzh2'})
+
+    def test_long_history_is_not_retransmitted(self):
+        rows = [{'kind':'old-example', 'target':i} for i in range(10000)]
+        initial = {'version':1, 'answers':{}, 'completed':{}, 'listeningAttempts':rows}
+        self.data.write_text(json.dumps(initial), encoding='utf-8')
+        p = self.open('intro')
+        p.get_by_text('进度较大，请备份').wait_for()
+        with p.expect_request('**/api/progress') as event:
+            p.locator('#q1 .opt').first.tap()
+        self.assertLess(len(event.value.post_data_buffer), 1000)
+        self.assertEqual(self.saved(p)['listeningAttempts'], rows)
+
+    def test_home_tracks_completion_and_resume(self):
+        pairs = {'zh': ('mandarin','zh-finals'), 'ja': ('japanese','ja-rhythm'),
+                 'en': ('vowels','en-stress'), 'yue': ('yue','coda')}
+        self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':{},
+                                         'foundation':{'status':'skipped'}}), encoding='utf-8')
+        p = self.open()
+        home = p.locator('#shortLessons')
+        self.assertEqual(home.locator('a.lesson-link').count(), 8)
+        for track, (first, second) in pairs.items():
+            for route, target in [(first, second), (second, 'track-'+track)]:
+                home.locator(f'a[href="#{route}"]').tap()
+                p.wait_for_function('route => page === route', arg=route)
+                p.get_by_text('标记本节完成',exact=True).tap()
+                self.assertEqual(self.saved(p)['last'], route)
+                p.locator('.next-unit').tap()
+                p.wait_for_function('route => page === route', arg=target)
+                p.evaluate("go('welcome')")
+                p.locator('#resume').tap()
+                p.wait_for_function('route => page === route', arg=route)
+                p.evaluate("go('welcome')")
+        for route in ['intro','consonants','contrast']:
+            p.evaluate('r=>go(r)', route)
+            p.get_by_text('标记本节完成',exact=True).tap()
+            self.saved(p)
+        p.locator('#menuBtn').tap()
+        p.locator('#nav').get_by_text('课程概览').tap()
+        p.reload()
+        p.get_by_text('进度已载入').wait_for()
+        self.assertIn('11 / 11',p.locator('#completionCount').inner_text())
+        p.locator('#resume').tap()
+        self.assertTrue(p.url.endswith('#contrast'))
+
+    def test_deep_link_skip_reload_and_history(self):
+        for route in ['vowels','consonants']:
+            self.data.unlink(missing_ok=True)
+            p = self.context.new_page()
+            p.goto(self.url+'/')
+            p.get_by_text('进度已载入').wait_for()
+            p.evaluate('r=>go(r)', route)
+            self.assertTrue(p.url.endswith('#'+route))
+            p.reload()
+            p.get_by_text('进度已载入').wait_for()
+            if route == 'vowels':
+                p.get_by_text('直接进入诊断',exact=False).tap()
+                p.reload()
+                p.get_by_text('进度已载入').wait_for()
+                p.get_by_text('自主跳过前置',exact=True).tap()
+            else:
+                p.get_by_text('我已熟悉，跳过前置').tap()
+            self.assertEqual(self.saved(p)['foundation']['status'],'skipped')
+            self.assertEqual(p.evaluate('page'), route)
+            p.reload()
+            p.get_by_text('进度已载入').wait_for()
+            self.assertEqual(p.evaluate('page'), route)
+            for _ in range(3 if route=='vowels' else 1):
+                p.go_back()
+            p.wait_for_function("page === 'welcome'")
+            self.assertTrue(p.url.endswith('/'))
+            p.go_forward()
+            p.wait_for_function('r => page === r', arg=route)
+            p.close()
+
+    def test_mobile_drawer_keyboard_and_question_focus(self):
+        p = self.open()
+        p.keyboard.press('Tab')
+        self.assertEqual(p.evaluate('document.activeElement.id'),'menuBtn')
+        toggle = p.locator('#menuBtn')
+        p.keyboard.press('Enter')
+        self.assertEqual(toggle.get_attribute('aria-expanded'), 'true')
+        self.assertTrue(p.evaluate("document.activeElement.closest('.sidebar') !== null"))
+        p.keyboard.press('Escape')
+        self.assertEqual(toggle.get_attribute('aria-expanded'), 'false')
+        self.assertEqual(p.evaluate('document.activeElement.id'), 'menuBtn')
+        toggle.tap()
+        p.touchscreen.tap(375,200)
+        self.assertEqual(toggle.get_attribute('aria-expanded'), 'false')
+        toggle.tap()
+        p.locator('#closeMenu').tap()
+        self.assertFalse(p.locator('.sidebar').is_visible())
+        p.evaluate("go('mandarin')")
+        p.locator('#qzh1 .opt').first.focus()
+        p.keyboard.press('Enter')
+        self.saved(p)
+        self.assertTrue(p.evaluate("!!document.activeElement.closest('#qzh1')"))
+
+    def test_rising_tones_resume_redo_new_syllable_and_note(self):
+        for w,h in [(1280,800),(390,844)]:
+            with self.subTest(width=w):
+                self.data.unlink(missing_ok=True)
+                p = self.open()
+                p.set_viewport_size({'width':w, 'height':h})
+                p.locator('#recommended').click()
+                panel = p.locator('#rising')
+                player = panel.locator('.play-clip')
+                self.assertTrue(0 < player.bounding_box()['y'] < h - 40)
+                self.assertEqual(panel.locator('audio[controls]').count(), 0)
+                self.assertNotRegex(panel.inner_text(), r'fu[25]|\d+:\d\d')
+                self.assertTrue(panel.locator('[data-tone]').first.is_disabled())
+                self.assertFalse(self.data.exists())
+                clip = panel.locator('audio').get_attribute('src')
+                target = 2 if 'fu2' in clip else 5
+                self.assertTrue(clip.endswith(f'fu{target}.opus'))
+                player.click()  # The second action from home starts the recording.
+                p.wait_for_function("document.querySelector('#rising audio').ended")
+                self.assertNotIn('listeningAttempts', self.saved(p))
+                wrong = panel.locator(f'[data-tone="{7-target}"]')
+                wrong.evaluate('button => {button.click(); button.click()}')
+                state = self.saved(p)
+                first = state['listeningAttempts'][0]
+                self.assertEqual((first['attempt'],first['correct'],first['target']), ('first',False,target))
+                self.assertEqual(len(state['listeningAttempts']), 1)
+                self.assertEqual(state['completed'], {})
+                p.reload()
+                p.get_by_text('进度已载入').wait_for()
+                self.assertIn('后半段', panel.inner_text())
+                self.assertIn('IPA', panel.inner_text())
+                self.assertEqual(panel.locator('audio').count(), 2)
+                for i in range(2):
+                    player.nth(i).click()
+                    p.wait_for_function('i=>document.querySelectorAll("#rising audio")[i].ended', arg=i)
+                panel.get_by_text('原题重做',exact=True).click()
+                self.assertTrue(panel.locator('[data-tone]').first.is_disabled())
+                self.assertEqual(panel.locator('audio').get_attribute('src'), clip)
+                player.click()
+                panel.locator(f'[data-tone="{target}"]').click()
+                again = self.saved(p)['listeningAttempts']
+                self.assertEqual(again[0], first)
+                self.assertEqual((again[1]['attempt'],again[1]['correct']), ('retry', True))
+                panel.get_by_text('换个音节',exact=False).click()
+                self.assertIn('si',panel.locator('audio').get_attribute('src'))
+                self.saved(p)
+                p.evaluate("go('directory'); go('welcome')")
+                p.reload()
+                p.get_by_text('进度已载入').wait_for()
+                self.assertIn('si',p.locator('.study-prompt').inner_text())
+                p.locator('#resume').click()
+                self.assertIn('si',panel.locator('audio').get_attribute('src'))
+                player.click()
+                panel.get_by_text('不确定',exact=True).click()
+                attempts = self.saved(p)['listeningAttempts']
+                self.assertEqual(len(attempts), 3)
+                self.assertEqual(attempts[-1]['syllable'],'si')
+                self.assertIsNone(attempts[-1]['correct'])
+                panel.get_by_text('记一行',exact=True).last.click()
+                note = '两个都升，后半段 <更高> & "升幅"'
+                panel.locator('input').fill(note)
+                self.saved(p)
+                p.reload()
+                p.get_by_text('进度已载入').wait_for()
+                self.assertEqual(panel.locator('input').input_value(), note)
+                panel.get_by_text('留下这一行',exact=True).click()
+                self.assertEqual(self.saved(p)['completed'], {})
+                panel.get_by_text('编辑这一行',exact=True).click()
+                panel.locator('input').fill(note+'！')
+                panel.get_by_text('留下这一行',exact=True).click()
+                panel.get_by_text('标记本节完成',exact=True).click()
+                saved = self.saved(p)
+                self.assertEqual(saved['risingPractice']['note'], note+'！')
+                self.assertEqual(saved['listeningAttempts'],attempts)
+                self.assertEqual(saved['completed'],{'yue':True})
+                p.reload()
+                p.get_by_text('进度已载入').wait_for()
+                self.assertIn(note+'！', panel.inner_text())
+                self.assertIn('已标记完成', panel.inner_text())
+                p.close()
+
+    def test_rising_audio_failure_skip_and_reference(self):
+        p = self.open('yue')
+        p.route('**/audio/collections/jyutnet-kt/yue-*.opus', lambda r:r.abort())
+        panel = p.locator('#rising')
+        panel.locator('.play-clip').tap()
+        panel.get_by_text('播放失败',exact=False).first.wait_for()
+        self.assertTrue(panel.locator('[data-tone]').first.is_disabled())
+        panel.get_by_text('跳过本题',exact=True).tap()
+        panel.get_by_text('直接听对照',exact=True).tap()
+        self.assertIn('si2',panel.inner_text())
+        self.assertIn('si5',panel.inner_text())
+        panel.get_by_text('记一行',exact=True).last.tap()
+        panel.get_by_text('略过',exact=True).tap()
+        data = self.saved(p)
+        self.assertFalse(data.get('listeningAttempts'))
+        self.assertFalse(data['risingPractice'].get('note'))
+        self.assertNotIn('foundation',data)
+        self.assertEqual(data['completed'],{})
+
+    def test_blind_coda_has_no_visible_timer(self):
+        p = self.open('coda')
+        quiz = p.locator('#coda-quiz')
+        self.assertFalse(quiz.locator('audio').first.is_visible())
+        quiz.locator('.play-clip').tap()
+        p.wait_for_function("document.querySelector('#coda-quiz audio').ended")
+        self.assertNotRegex(quiz.inner_text(),r'0:0[01]|sa[mnpkt]')
+        quiz.locator('.opt').first.tap()
+        self.assertEqual(len(self.saved(p)['listeningAttempts']),1)
+        self.assertTrue(quiz.locator('.feedback audio[controls]').first.is_visible())
+
+    def test_mandarin_tone_candidates_decode_and_keep_first_answer(self):
+        p = self.open('mandarin')
+        q = p.locator('#mandarinTone')
+        for width in (390, 1280):
+            initial = json.loads(self.data.read_text()) if self.data.exists() else {}
+            before_count = len(initial.get('listeningAttempts',[]))
+            was_complete = bool(initial.get('completed',{}).get('mandarin'))
+            if width == 1280:
+                p.set_viewport_size({'width':1280,'height':800})
+                q = p.locator('#mandarinTone')
+            audio = q.locator('audio').first
+            src = audio.get_attribute('src')
+            target = int(src.rsplit('ma',1)[1].split('.',1)[0])
+            q.locator('.play-clip').click()
+            p.wait_for_function('document.querySelector("#mandarinTone audio").ended')
+            wrong = next(t for t in (2,3,4) if t != target)
+            q.locator(f'[data-tone="{wrong}"]').click()
+            first = self.saved(p)
+            self.assertEqual(first['listeningAttempts'][-1]['target'],target)
+            self.assertFalse(first['listeningAttempts'][-1]['correct'])
+            self.assertEqual(q.locator('audio').count(),3)
+            self.assertIn('本题是',q.inner_text())
+            q.locator('[data-action="retry"]').click()
+            self.assertEqual(q.locator('audio').get_attribute('src'),src)
+            q.locator('.play-clip').click()
+            p.wait_for_function('document.querySelector("#mandarinTone audio").ended')
+            q.locator(f'[data-tone="{target}"]').click()
+            saved = self.saved(p)
+            self.assertEqual(len(saved['listeningAttempts']),before_count+2)
+            self.assertFalse(saved['listeningAttempts'][-2]['correct'])
+            self.assertTrue(saved['listeningAttempts'][-1]['correct'])
+            q.locator('[data-action="next"]').click()
+            q.locator('input').fill('先听音高方向，再看转折。')
+            q.locator('[data-action="keep"]').click()
+            self.saved(p)
+            self.assertIn('先听音高方向',q.inner_text())
+            p.reload(wait_until='domcontentloaded')
+            p.wait_for_function('loaded')
+            q = p.locator('#mandarinTone')
+            self.assertIn('先听音高方向',q.inner_text())
+            p.locator('#mandarinTone [data-complete]').click()
+            done=self.saved(p)
+            self.assertEqual(done['completed']['mandarin'],not was_complete)
+            q.locator('[data-action="restart"]').click()
+            self.assertEqual(len(self.saved(p)['listeningAttempts']),before_count+2)
+            self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'))
+
+    def test_mandarin_audio_failure_skip_does_not_score(self):
+        p = self.open('mandarin')
+        p.route('**/audio/collections/swac-yue-tan-cmn/cmn-ma*.mp3',lambda r:r.abort())
+        q=p.locator('#mandarinTone')
+        q.locator('.play-clip').click()
+        p.get_by_text('音频无法播放；重试或跳过，不计对错。').wait_for()
+        self.assertTrue(q.locator('[data-tone="2"]').is_disabled())
+        q.locator('[data-action="next"]').click()
+        q.locator('[data-action="omit"]').click()
+        saved=self.saved(p)
+        self.assertEqual(saved.get('listeningAttempts',[]),[])
+        self.assertFalse(saved.get('completed',{}).get('mandarin',False))
+
+    def test_japanese_mora_round_resumes_and_keeps_first_answer(self):
+        p=self.open('ja-rhythm')
+        q=p.locator('#jaMora')
+        totals={'kitte':3,'gakkou':4,'shinbun':4,'obaasan':5}
+        for i in range(3):
+            src=q.locator('audio').get_attribute('src')
+            target=src.rsplit('ja-',1)[1].split('.',1)[0]
+            correct=totals[target]
+            q.locator('.play-clip').click()
+            p.wait_for_function('document.querySelector("#jaMora audio").ended')
+            if i==0:
+                wrong=next(n for n in (3,4,5) if n!=correct)
+                q.locator(f'[data-mora="{wrong}"]').click()
+                first=self.saved(p)
+                self.assertFalse(first['listeningAttempts'][-1]['correct'])
+                q.locator('[data-action="retry"]').click()
+                self.assertEqual(q.locator('audio').get_attribute('src'),src)
+                q.locator('.play-clip').click()
+                p.wait_for_function('document.querySelector("#jaMora audio").ended')
+            q.locator(f'[data-mora="{correct}"]').click()
+            saved=self.saved(p)
+            self.assertTrue(saved['listeningAttempts'][-1]['correct'])
+            if i<2:q.locator('[data-action="next"]').click()
+        q.locator('[data-action="next"]').click()
+        q.locator('input').fill('長音、促音、ん 都占一拍。')
+        q.locator('[data-action="keep"]').click()
+        self.saved(p)
+        p.reload(wait_until='domcontentloaded');p.wait_for_function('loaded');q=p.locator('#jaMora')
+        self.assertIn('長音、促音',q.inner_text())
+        self.assertEqual(q.locator('.round-results li').count(),3)
+        q.locator('[data-action="restart"]').click()
+        saved=self.saved(p)
+        self.assertEqual(len(saved['listeningAttempts']),4)
+        self.assertTrue(p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+
+    def test_japanese_audio_failure_skip_does_not_score(self):
+        p=self.open('ja-rhythm');q=p.locator('#jaMora')
+        p.route('**/audio/collections/tofugu-wanikani-ja/ja-*.mp3',lambda r:r.abort())
+        q.locator('.play-clip').click()
+        p.get_by_text('播放失败；重试或跳过，不计分。').wait_for()
+        self.assertTrue(q.locator('[data-mora="3"]').is_disabled())
+        q.locator('[data-action="next"]').click();q.locator('[data-action="next"]').click();q.locator('[data-action="next"]').click()
+        q.locator('[data-action="omit"]').click()
+        saved=self.saved(p)
+        self.assertEqual(saved.get('listeningAttempts',[]),[])
+        self.assertFalse(saved.get('completed',{}).get('ja-rhythm',False))
+
+    def test_english_vowel_unit_retries_and_survives_reload(self):
+        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'}}),encoding='utf-8')
+        p=self.open('vowels');q=p.locator('#enPractice')
+        vowels={'sheep':'i','seat':'i','ship':'ih','sit':'ih'}
+        for i in range(3):
+            src=q.locator('audio').get_attribute('src')
+            target=src.rsplit('en-',1)[1].split('.',1)[0]
+            expected=vowels[target]
+            q.locator('.play-clip').click()
+            p.wait_for_function('document.querySelector("#enPractice audio").ended')
+            if i==0:
+                wrong='ih' if expected=='i' else 'i'
+                q.locator(f'[data-vowel="{wrong}"]').click()
+                self.assertFalse(self.saved(p)['listeningAttempts'][-1]['correct'])
+                q.locator('[data-action="retry"]').click()
+                self.assertEqual(q.locator('audio').get_attribute('src'),src)
+                q.locator('.play-clip').click()
+                p.wait_for_function('document.querySelector("#enPractice audio").ended')
+            q.locator(f'[data-vowel="{expected}"]').click()
+            saved=self.saved(p)
+            self.assertTrue(saved['listeningAttempts'][-1]['correct'])
+            if i<2:q.locator('[data-action="next"]').click()
+        q.locator('[data-action="next"]').click()
+        q.locator('input').fill('先听音质，不只按长短判断。')
+        q.locator('[data-action="keep"]').click();self.saved(p)
+        p.reload(wait_until='domcontentloaded');p.wait_for_function('loaded');q=p.locator('#enPractice')
+        self.assertIn('先听音质',q.inner_text())
+        self.assertEqual(q.locator('.round-results li').count(),3)
+        q.locator('[data-complete]').click()
+        done=self.saved(p);self.assertTrue(done['completed']['vowels'])
+        q.locator('[data-action="restart"]').click()
+        self.assertEqual(len(self.saved(p)['listeningAttempts']),4)
+
+    def test_english_audio_failure_skip_does_not_score(self):
+        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'}}),encoding='utf-8')
+        p=self.open('vowels');q=p.locator('#enPractice')
+        p.route('**/audio/collections/wikimedia-dvortygirl-en/en-*.ogg',lambda r:r.abort())
+        q.locator('.play-clip').click()
+        p.get_by_text('播放失败；重试或跳过，不计分。').wait_for()
+        self.assertTrue(q.locator('[data-vowel="i"]').is_disabled())
+        q.locator('[data-action="next"]').click();q.locator('[data-action="next"]').click();q.locator('[data-action="next"]').click();q.locator('[data-action="omit"]').click()
+        saved=self.saved(p);self.assertEqual(saved.get('listeningAttempts',[]),[]);self.assertFalse(saved.get('completed',{}).get('vowels',False))
+
+    def test_routes_tree_audio_and_save(self):
+        for viewport in [{'width':1280,'height':800},{'width':390,'height':844}]:
+            with self.subTest(viewport=viewport):
+                c=self.browser.new_context(viewport=viewport)
+                state={'version':1,'answers':{},'completed':{},'last':'welcome','foundation':{'status':'skipped'}}
+                self.data.write_text(json.dumps(state), encoding='utf-8')
+                c.route('https://**/*',lambda r:r.abort())
+                c.set_default_timeout(4000)
+                self.addCleanup(c.close)
+                page=c.new_page(); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+                page.goto(self.url+'/#directory',wait_until='networkidle')
+                modules=page.evaluate('window.IPA_CURRICULUM')
+                for module in modules:
+                    page.goto(self.url+'/#plan-'+module['id'],wait_until='domcontentloaded')
+                    self.assertEqual(page.locator('h1').inner_text(),module['title'])
+                    self.assertEqual(page.locator('#plan-goals + ol li').count(),len(module['outline']))
+                    self.assertEqual(page.locator(f'#nav details[data-module="{module["id"]}"] [aria-current="page"]').count(),1)
+                    self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1'))
+                page.goto(self.url+'/#vowels',wait_until='domcontentloaded')
+                q=page.locator('#enPractice')
+                audio=q.locator('audio').first
+                target=audio.get_attribute('src').rsplit('en-',1)[1].split('.',1)[0]
+                q.locator('.play-clip').click()
+                page.wait_for_function('document.querySelector("#enPractice audio").ended')
+                page.locator(f'#enPractice [data-vowel="{"i" if target in ("sheep","seat") else "ih"}"]').click()
+                state = self.saved(page)
+                self.assertEqual(state['listeningAttempts'][-1]['kind'],'english-high-front-v2')
+                self.assertFalse(errors,errors)
+                c.close()
+
+if __name__=='__main__':unittest.main()

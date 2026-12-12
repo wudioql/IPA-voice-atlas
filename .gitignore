@@ -1,0 +1,18 @@
+# Learning progress is personal and must not be published.
+/app/data/*
+!/app/data/.gitkeep
+
+# Python / editor / OS files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
+.trae/
+.workboddy/
+
+# Generated tooling / local logs
+node_modules/
+.venv/
+*.log

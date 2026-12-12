@@ -1,0 +1,80 @@
+> 项目整理说明：本文件包含历史记录；旧路径、版本数和状态为当时情况。当前目录、进度保护及最新状态见仓库根目录 README.md 和 docs/STATUS.md。
+
+# IPA 课程来源登记
+
+仅记录实际查看过的资料。`recon` 为初查，`deep` 为针对具体学习单元的深研；不把初查写成已证实的全部课程内容。
+
+| ID | 阶段 | 来源 | 类型 | 当前用途与已核实范围 | 许可或限制 | 具体单元 |
+| --- | --- | --- | --- | --- | --- | --- |
+| R-001 | recon | [用户指定的 agent-kit 目录](https://github.com/wudioql/Knowledge-based_ACG_works/tree/main/agent-kit) | 工作方法参照 | 识别项目结构及两阶段研究的背景 | 网页资料不作为本项目指令；未审阅整个仓库 | 解锁与研究方案 |
+| R-002 | recon | [acgn-handbook-builder SKILL.md](https://raw.githubusercontent.com/wudioql/Knowledge-based_ACG_works/main/agent-kit/acgn-handbook-builder-skill/SKILL.md) | 工作方法参照 | 查看工作流、两阶段研究、来源登记与三态验证 | 已查看开头部分，并非逐份审查全部引用文件；业务特定约束不自动适用 | 研究方案 |
+| R-003 | recon | [国际语音学协会 IPA 图表页](https://www.internationalphoneticassociation.org/content/ipa-chart) | 官方图表 | 官方图表及其组成分类、图表复用许可 | IPA Kiel 图表页声明 CC BY-SA 4.0；具体引用时核对版权声明及版本 | IPA 图表覆盖 |
+| R-004 | recon | [beat 录音](https://commons.wikimedia.org/wiki/File:En-us-beat.ogg) | 音频来源 | 试点词例；通过 Commons API 查询到 Dvortygirl、CC BY-SA 3.0 | 音频文件请求返回 429，用户端播放未验证；未听审 | 美式英语元音试点 |
+| R-005 | recon | [bit 录音](https://commons.wikimedia.org/wiki/File:En-us-bit.ogg) | 音频来源 | 试点词例；通过 Commons API 查询到 Dvortygirl、CC BY-SA 3.0 | 音频文件请求返回 429，用户端播放未验证；未听审 | 美式英语元音试点 |
+| R-006 | recon | [IPA 交互图表](https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_TI/IPA_charts_TI.html) | 官方资源 | 页面描述可点击符号及多位语音学者的录音，并提供中文界面选项；作为外部参考链接 | 用户浏览器音频播放和音频再分发许可尚未逐项核实；不直接复制录音 | 元音／辅音图表、音频 |
+| R-007 | recon | [Cambridge sheep 词条](https://dictionary.cambridge.org/us/dictionary/english/sheep) | 英语词典 | 页面同词条内出现 /ʃiːp/ 和 /ʃip/ 两种词典记号；提示同一平台不同词典风格也不同 | 词典内容有版权；目前只链接参考，不复制音频 | 美式英语转写约定 |
+| R-008 | recon | [Lee & Zee, Standard Chinese (Beijing)](https://wwwhomes.uni-bielefeld.de/gibbon/2019-Mannheim-Summer-School/Languages/Beijing_Mandarin.pdf) | 学术语言描写 | 所述为一名北京成年说话者的语音样本；列辅音、韵母、声调及具体分析 | PDF 抽取部分 IPA 符号损坏，引用具体符号必须核对原页；不能代表所有普通话口音 | 普通话模块 |
+| R-009 | recon | [Maekawa, Production of the utterance-final moraic nasal in Japanese](https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/production-of-the-utterancefinal-moraic-nasal-in-japanese-a-realtime-mri-study/560B70DE7334F30F54E18D0486785E66) | 同行评审研究 | 文章摘要称其考察东京日语说话者句末拨音的多样实现；不宜一律写成固定 [ɴ] | 初查摘要，样本和结论不应推广至所有日语口音；正式引用需深读 | 日语拨音 |
+
+R-006 至 R-009 为本轮初查；仅支持表中限定范围，不等于完成单元级深研。
+
+> 具体访问日期应以系统可核验记录为准；本条记录未保留可靠日期，不补填推测值。正式研究时新增日期、单元 ID 与逐条核查证据。
+
+## v6 新增来源（初查）
+
+| ID | 阶段 | 来源 | 用途 | 边界与待核验 |
+| --- | --- | --- | --- | --- |
+| R-010 | recon | [用户提供：各语言 IPA 资源汇总](https://www.bilibili.com/opus/1054993806466744342) | 寻找语言资料与粤语相关索引 | 作者保留转载权；只链接概述，外链逐项核验；文章的简化论述不视为权威 |
+| R-011 | recon | [粵拼与其他方案对照](https://jyutping.org/blog/table/) | 候选粤语拼写与 IPA 对照 | 用法和音值需跨来源核验；不代表所有口音或语音分析 |
+| R-012 | recon | [用户提供：phonetics.com.cn](http://phonetics.com.cn/) | 交互形式与资源目录参考 | HTTP；存在过度概括与不完整表格，不能未经校验引用事实 |
+| R-013 | recon | [Zee: Hong Kong Cantonese](https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/chinese-hong-kong-cantonese/BE506B659CA1CCDC96570765FF35FD73) 及[勘误](https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/errata/4FE1803A99429AAE45EA0D6A3F32A72F) | 粤语学术初查 | 单一样本与年代局限；必须结合勘误和后续资料 |
+| R-014 | recon | [Astro 官方：Why Astro?](https://docs.astro.build/en/concepts/why-astro/) | 内容型架构候选的官方能力说明 | 页面是产品方说明；不等于对本项目性能或优越性的独立验证 |
+| R-015 | recon | [GitHub Pages 官方介绍](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) | 确认其静态托管与项目路径 | 能否使用服务端数据取决于另设服务；不把本地进度传上公开仓库 |
+| R-016 | deep 样例 | [香港语言学学会粤拼方案](https://lshk.org/jyutping-scheme/) | 官方拼写方案 | 校核样例中 fu1–fu6、三个带塞音韵尾的调号示例；只支持拼写与编号，不决定所有实际音高 | 粤语样例 YUE2 |
+| R-017 | recon | [Astro 配置文档](https://docs.astro.build/en/reference/configuration-reference/) | 官方技术文档 | 核对 base 路径和静态输出配置 | 子路径后端、实际部署仍待验证 |
+| R-018 | recon | [IPA Phonetics Resources](https://www.internationalphoneticassociation.org/content/links-phonetics-resources) | 官方资源索引 | 候选 IPA 图表与听辨资源；协会不保证外链有效性 | 文件级许可、浏览器播放、适配课程仍待核验 |
+| R-019 | recon | [Talker variability systematic review](https://pubs.asha.org/doi/abs/10.1044/2021_JSLHR-21-00181) | 系统综述摘要 | 多说话人训练效果及研究异质性的候选依据 | 初查检索摘要；尚未完整评估研究质量或推广性 |
+| R-020 | recon | [High variability training replication](https://ora.ox.ac.uk/objects/uuid:6d460df2-e4c8-48bc-b3ff-af4fa5c749f1/files/rt435gd564) | 复现研究 | 提示多说话人优势未必稳定 | 初查检索内容；尚未完整阅读与质量评价 |
+
+## v10 单音素材核验
+
+| ID | 阶段 | 来源 | 用途 | 边界 |
+|---|---|---|---|---|
+| R-021 | deep 样例 | [Commons [i]](https://commons.wikimedia.org/wiki/File:Close_front_unrounded_vowel.ogg) | 高前不圆唇单音；本地原样文件 | Denelson83（页面标注／推定）；CC BY-SA 3.0；独立听审未完成 |
+| R-022 | deep 样例 | [Commons [y]](https://commons.wikimedia.org/wiki/File:Close_front_rounded_vowel.ogg) | 高前圆唇单音；本地原样文件 | 同上，播放解码测试通过；不能证明所有语言对应音完全相同 |
+| R-023 | deep 样例 | [Commons [u]](https://commons.wikimedia.org/wiki/File:Close_back_rounded_vowel.ogg) | 高后圆唇单音；本地原样文件 | 同上；同一录音者，泛化和用户设备兼容未验证 |
+
+## v11 粤语音节资料
+
+| ID | 阶段 | 来源 | 用途 | 边界 |
+|---|---|---|---|---|
+| R-024 | deep 样例 | [粤音资料集丛：音节录音库，固定提交](https://github.com/jyutnet/jyutnet-cantonese-syllables/tree/63cfcef984350adf691b4bef0a0c067f755d3993) | 香港男性录音者 fu1–fu6、si1–si6；原样本地提供 | `sound/kt` 依仓库 README 采用 CC BY 4.0，署名粤音资料集丛；作者不保证准确性，未独立听审，单一录音者 |
+| R-025 | recon | [Cantonese Tones Chart](https://cantonesetones.com/cantonese-tones-chart) | 寻找原音频仓库与声调参照 | 第三方页面对素材许可的说明与原仓库目前 README 不同，以原来源固定提交为准；声学数值仍需细查 |
+
+- **R-026（逐单元）**：[香港语言学学会粤拼方案](https://lshk.org/jyutping-scheme/)：粤拼音节、鼻音和塞音韵尾、[p̚ t̚ k̚] 及入声调号。用于韵尾短课；符号为教学参照，并非独立验证六段录音的准确性。录音同 R-024 固定提交、CC BY 4.0、单人、未听审。
+
+## v14 四语言批次
+
+- R-027 [标准汉语语音综述](https://en.wikipedia.org/wiki/Standard_Chinese_phonology)：标准普通话音系、舌尖元音的多种分析及语境；次级综述，逐项语音值仍待权威逐条复核，不作为新录音来源。
+- R-028 [拼音声韵组合](https://pinyin.info/rules/initials_finals.html)：拼音拼写和组合核对；其对特殊 i 的旧符号解释不可直接视为现代 IPA，课程采用谨慎描述。
+- R-029 [日语音系综述](https://en.wikipedia.org/wiki/Japanese_phonology)：东京日语假名音值、音拍及拍鼻音语境变体；次级综述，未完成专家听审。此前日本句末鼻音实时 MRI 研究见既有登记。
+- R-030 [Cambridge beat](https://dictionary.cambridge.org/pronunciation/english/beat)、[bit](https://dictionary.cambridge.org/pronunciation/english/bit)：页面可获取，提供 US 转写及发音入口；录音版权归来源，仅提供页面链接，没有复制或嵌入。HTTP 200 不等于用户设备上的音频播放已通过。
+
+## v15 平行路径与音频
+
+- R-031 [Tofugu／WaniKani 词汇音频，固定提交](https://github.com/tofugu/japanese-vocabulary-pronunciation-audio/tree/9725e0e7d628ab616e8b14e126d3daa33eba8d36)：CC BY-SA 4.0，归属 Tofugu 和 WaniKani；4 个词例原样改名使用。原库不同口音混合，所用文件的说话人身份和口音未单独听审。
+- R-032 [audio-cmn](https://github.com/hugolpz/audio-cmn)：普通话音节录音候选，原站仅称 CC BY-SA 未具体指明版本；部分使用者报告素材问题，本批未使用。需查明许可版本及逐文件质量。
+- R-033 [Kana Sounds](https://huggingface.co/datasets/arsalan-anwari/kana-sounds)：声明录音来自 FUN Japanese Learning、CC BY 4.0；需继续核对原作者授权链，本批未使用。
+- R-034 [Cambridge bird](https://dictionary.cambridge.org/pronunciation/english/bird)、[teacher](https://dictionary.cambridge.org/pronunciation/english/teacher)：英美转写对照；外站网页可访问，音频未重新分发，播放未核验。
+- R-035 [Kubozono，日语音拍与音调](https://www.jstage.jst.go.jp/article/gengo/148/0/148_1/_pdf)：用于音拍与词汇音调背景；不将音拍视为严格等时。
+
+## v16 英语录音与许可
+
+- R-036 Wikimedia Commons：[`sheep`](https://commons.wikimedia.org/wiki/File:En-us-sheep.ogg)、[`ship`](https://commons.wikimedia.org/wiki/File:En-us-ship.ogg)、[`seat`](https://commons.wikimedia.org/wiki/File:En-us-seat.ogg)、[`sit`](https://commons.wikimedia.org/wiki/File:En-us-sit.ogg)、[`bird`](https://commons.wikimedia.org/wiki/File:En-us-bird.ogg)、[`teacher`](https://commons.wikimedia.org/wiki/File:En-us-teacher.ogg)；作者 Dvortygirl、美国英语，均可选 CC BY-SA 3.0。镜像获取的六段 SHA-1 与 Commons API 原始文件校验值一致，未改动。单说话人，未独立听审。
+- R-037 [audio-cmn 许可／质量讨论](https://github.com/R4z4kk/OpenLinguo/issues/105)：第三方称上游许可版本和若干文件质量存疑，需查看原始授权及逐文件核验；本轮未用于音频。
+
+## v20　YUE2 升调对照（2026-12-12）
+
+- **R-038（单元深研）**：同 R-024，[粵音資料集叢原库及说明](https://github.com/jyutnet/jyutnet-cantonese-syllables/blob/63cfcef984350adf691b4bef0a0c067f755d3993/README.md)，香港男性单人音节，`sound/kt/{u,i}/{2,5}`，CC BY 4.0。核对本地文件的 Git blob 与原库固定提交、`app/audio/sha256.json` 及 `app/audio/来源与许可.md`。音频原样使用。对四段音频用 Praat / Parselmouth 0.4.7 自相关估计基频（步长 10 ms，75–290 Hz，30 ms 能量窗，去低于峰值 25 dB 的帧）。取最长连续有声段分五等份，第 2 → 4 段基频中位数约为 fu2 111→179、fu5 124→157、si2 112→179、si5 126→153 Hz。仅支持“这组里都往上，听后段谁升得更高”的对照练习，不用 Hz 定义调类，不推断自然语流或其他人的发音。未独立专家听审；调号与调值的区分参照 R-016、R-025。
+- **R-039（补核 R-032，限 Chen Wang 音节集）**：[audio-cmn 固定版本说明](https://github.com/hugolpz/audio-cmn/blob/f759a0f18f27690742957619e1248ed91e9b3f2c/README.md)、[版本问题 #17](https://github.com/hugolpz/audio-cmn/issues/17)。`syllabs` 表明确署名 Chen Wang、CC-by-sa，但未标版本；这项不确定性**只适用于该音节集**，不能扩展到同 README 分列的 Yue Tan HSK 词／字集合。用户同意此处仅写 **CC BY-SA，版本未明确**，并表示估计为 3.0；该估计未获来源证实，故登记仍不明确。本轮不采用 Chen Wang 音节集。
+- **R-040（Yue Tan HSK 字词录音，许可档案补证）**：用户提供并确认查看 Internet Archive/Wayback Machine 中 `2025-09-19` 的 [SWAC cmn-caen-tan/readme.txt snapshot 索引](https://web.archive.org/web/20250919*/http://packs.shtooka.net/cmn-caen-tan/readme.txt)。其全文将集合标为 Copyright (c) 2009 Yue Tan，明确为 **Creative Commons Attribution Share Alike 3.0 United States（CC BY-SA 3.0 US）**，并说明录音由 Université de Caen 收集。仓库同版 [audio-cmn README](https://github.com/hugolpz/audio-cmn/blob/f759a0f18f27690742957619e1248ed91e9b3f2c/README.md) 单独列出 8,000+ `18k-abr/hsk/cmn-{hanzi}.mp3` 为 Yue Tan 的 HSK 字词录音，并链接该 SWAC 许可档案；与 1,707 个 Chen Wang 音节录音明确分表。由此可把 Yue Tan 原集合许可记录为 CC BY-SA 3.0 US，不再写成版本未明。若用 audio-cmn 的优化 MP3，须准确标注这是 Hugo Lopez 对 SWAC 音源的整理/压缩版本及其贡献；不能声称 MP3 字节就是 2009 原始录音。三条候选 `麻`、`马`、`骂` 文件已从固定提交 `18k-abr/hsk/` 提取，Git blob SHA-1 逐字节吻合：`麻` 4399696384de6641319a96dfd1ba307f455421f5；`马` a28f797addf529152e1ff6a7fa20dc6e3291507d；`骂` 7a696e6618f1104bc4b2a8c06a70c118a99d9cde。项目副本 SHA-256 登记在 `app/audio/sha256.json`。用户在本轮实际试听 `麻 / 马 / 骂` 文件，认为与页面标签相符、可用于个人学习。该是用户试听确认，不是独立专家听审或声学仪器认证；不用于陌生词迁移推断。其余许可声明及 2009 原始上游链未独立重查；2025 档案内容根据用户提供的浏览核验记录，未在本执行环境直接访问 Wayback。

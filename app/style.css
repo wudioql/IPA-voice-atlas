@@ -1,0 +1,318 @@
+:root {
+  --ink: #202e28;
+  --muted: #51655a;
+  --green: #265940;
+  --soft: #e9f1e9;
+  --line: #dce5db;
+  --paper: #fbfcf9;
+  --sidebar: 252px;
+  --pad: clamp(28px, 4vw, 56px);
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 80px }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { line-height: 1.4 }
+h1 { font-size: clamp(27px, 3vw, 34px); font-weight: 650 }
+h2 { font-size: 21px }
+h3 { font-size: 17px }
+a { color: var(--green); text-underline-offset: 3px }
+a:hover { color: #0a3e24 }
+button, input, select { font: inherit; color: inherit }
+button, summary, select { cursor: pointer }
+button:disabled, input:disabled { cursor: not-allowed }
+:focus-visible { outline: 3px solid #965522; outline-offset: 3px }
+:where(h1,h2,section,div)[tabindex="-1"]:focus { outline: none }
+:where(.feedback, .quiz)[tabindex="-1"]:focus-visible { outline: 2px solid var(--green) }
+::selection { color: #132d22; background: #cfe5d5 }
+
+/* 单一可滚动的目录树 */
+.sidebar {
+  width: var(--sidebar);
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 4;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #f1f5ee;
+  border-right: 1px solid var(--line);
+  padding: 24px 16px 16px;
+}
+.brand { display: flex; gap: 12px; align-items: center; padding: 0 8px 24px; font-size: 19px; line-height: 1.35; font-weight: 750; letter-spacing: .06em }
+.brand-icon { width: 41px; height: 41px; display: grid; place-items: center; color: #fff; background: var(--green); border-radius: 12px }
+.brand small { display: block; font-size: 10px; letter-spacing: .14em; color: var(--muted); margin-top: 3px }
+#nav { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #a4b5a8 transparent; padding: 4px }
+#nav:focus-visible { outline-offset: 0; border-radius: 8px }
+#nav :focus-visible { outline-offset: -2px }
+.nav-heading, .side-label { display: block; font-size: 12px; color: var(--muted); letter-spacing: .08em; font-weight: 650; margin: 22px 10px 7px }
+.nav-heading:first-child { margin-top: 0 }
+.nav-item, .tree-group > summary, .tree-module > summary {
+  width: 100%; border-radius: 8px; line-height: 1.5; color: #3d5549; background: none; border: 0;
+  padding: 10px; font-size: 14px; text-align: left; overflow-wrap: anywhere;
+}
+.nav-item { display: flex; gap: 10px; align-items: center }
+.nav-item .num { font-size: 15px; width: 18px; text-align: center }
+.check { margin-left: auto; color: var(--green); font-weight: bold }
+.nav-item:hover, .tree-group > summary:hover, .tree-module > summary:hover { background: #e7eee5 }
+.nav-item.active { color: #254d39; background: #dce9dc; font-weight: 700 }
+.tree-group > summary, .tree-module > summary { list-style: none; user-select: none }
+.tree-group > summary::-webkit-details-marker, .tree-module > summary::-webkit-details-marker { display: none }
+.tree-group > summary { font-weight: 650 }
+.tree-group > summary::before, .tree-module > summary::before { content: '▸'; display: inline-block; width: 16px }
+.tree-group[open] > summary::before, .tree-module[open] > summary::before { content: '▾' }
+.tree-group > summary small { color: var(--muted); margin-left: 6px }
+.tree-module { margin-left: 12px; border-left: 1px solid #d1ded3 }
+.tree-module > summary { padding: 8px; font-size: 13px }
+.tree-module > summary span { font-size: 12px; font-weight: 700 }
+.tree-leaf { display: block; width: calc(100% - 12px); padding: 8px; margin-left: 12px; font-size: 13px }
+.tree-leaf small, .tree-pending { display: block; font-size: 12px; color: #42574a; margin-top: 3px }
+.tree-pending { margin: 4px 10px 10px 20px }
+.sidebar-footer { font-size: 12px; color: var(--muted); padding: 15px 6px 0; margin-top: 12px; border-top: 1px solid var(--line) }
+.menu-btn { display: none; padding: 0; background: none; border: 0; color: var(--green); font-size: 26px; width: 42px; height: 42px; flex: none }
+#closeMenu { margin-left: auto }
+#menuShade { position: fixed; inset: 0; background: #152f23a1; z-index: 3 }
+.drawer-open { overflow: hidden }
+
+/* 进度提示和处理失败的操作始终可见 */
+.main { margin-left: var(--sidebar) }
+.topbar {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+  min-height: 62px; padding: 8px var(--pad); gap: 12px; border-bottom: 1px solid var(--line); background: var(--paper);
+}
+.breadcrumbs { flex: 1; min-width: 0; font-size: 14px; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.save { display: flex; color: var(--green); font-size: 13px; flex-wrap: wrap; gap: 3px 12px; justify-content: flex-end; max-width: 100%; align-items: center }
+.save-text::before { content: ''; display: inline-block; background: currentColor; width: 7px; height: 7px; border-radius: 50%; vertical-align: 2px; margin-right: 7px }
+.save.error { color: #90391d }
+.save-hint { width: 100%; text-align: right }
+.save .retry { font: inherit; min-height: 36px; border: 0; background: none; padding: 4px 0; font-weight: 650; text-underline-offset: 3px; text-decoration: underline }
+.save[data-state="saving"], .save[data-state="reading"] { color: #765213 }
+.content { max-width: 1160px; padding: 34px var(--pad) 70px; margin: auto; overflow-wrap: anywhere }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px;
+  padding: 10px 18px; border: 1px solid transparent; border-radius: 9px; font-size: 14px; font-weight: 650;
+  text-decoration: none; color: #fff; background: var(--green);
+}
+.btn:hover:not(:disabled) { background: #194730; color: white }
+.btn.light { background: white; border-color: #b8cdbb; color: var(--green) }
+.btn.light:hover:not(:disabled) { background: #eaf4eb; color: #1f4e34 }
+.btn:disabled { background: #ebefea; border-color: var(--line); color: var(--muted) }
+.eyebrow { color: #42654e; font-size: 13px; font-weight: 700; letter-spacing: .09em }
+.page-title, .lesson h1 { margin: 10px 0 12px }
+.lead { color: var(--muted); line-height: 1.8 }
+
+/* 首屏：续学或一项具体练习，然后是四条独立选修路径 */
+.home-heading, .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.home-heading { margin-bottom: 20px }
+.home-heading a, .study-actions a { font-size: 14px; font-weight: 600; padding: 8px 0 }
+.study-prompt {
+  display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 18px; align-items: center;
+  padding: 26px 34px; border-radius: 18px; background: #e4efe6;
+}
+.study-prompt h2 { font-size: 25px; margin: 8px 0 4px; color: #1b402e }
+.study-prompt p { color: #3e594b; line-height: 1.75 }
+.study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px }
+.pitch-art { width: 100%; max-width: 300px; justify-self: end }
+.home-section { margin-top: 32px }
+.home-section > p { color: var(--muted); margin-top: 5px; font-size: 14px }
+.section-head > span { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--green) }
+#shortLessons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 15px }
+.language { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 5px 16px 6px }
+.language a { display: flex; justify-content: space-between; align-items: center; gap: 6px; text-decoration: none; min-height: 48px }
+.language a:hover { text-decoration: underline }
+.language h3 a { justify-content: flex-start; gap: 9px; padding: 10px 0; color: var(--ink) }
+.lang-symbol { display: grid; place-items: center; width: 34px; height: 34px; background: #e0efe2; color: #235739; border-radius: 10px; font: bold 20px/1 Georgia, serif }
+[data-language="ja"] .lang-symbol { background: #f8e7dc; color: #844329 }
+[data-language="en"] .lang-symbol { background: #e7ebf8; color: #455887 }
+[data-language="yue"] .lang-symbol { background: #f4e6ca; color: #79471f }
+.path-arrow { margin-left: auto; font-weight: normal; color: var(--muted) }
+.lesson-link { border-top: 1px solid #e7ede5; font-size: 14px; color: #283e33 }
+.lesson-link svg { flex: none; color: var(--green) }
+.reference-links, .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.reference-links { margin-top: 14px }
+.reference-links a { text-decoration: none; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 9px 15px }
+.reference-links a:hover { border-color: var(--green) }
+.checks { margin-top: 20px; font-size: 14px }
+.checks summary, .directory-group summary, .lesson summary { font-weight: 600; color: var(--green); padding: 7px 0 }
+.summary-progress { padding-top: 24px; border-top: 1px solid var(--line) }
+.summary-progress h2 { font-size: 16px }
+.summary-progress progress { width: 100%; height: 10px; accent-color: var(--green) }
+
+/* 目录与语言页 */
+.directory-group { margin: 28px 0 }
+.directory-group h2 { font-size: 18px; color: var(--green); margin-bottom: 10px }
+.directory-group p { margin: 8px 0 }
+.dir-item { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); color: #34483c }
+.dir-item > span:first-child { flex: none; min-width: 44px; color: var(--muted) }
+.dir-item small { flex: none; margin-left: auto; color: var(--muted); font-size: 13px }
+.subtle { font-size: 13px; color: var(--muted) }
+.cards, .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 }
+.course-card, .compare-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: #fff }
+.course-card { text-align: left }
+.course-card:hover { border-color: var(--green) }
+.card-top, .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted) }
+.card-foot { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 14px }
+.icon-box { font-size: 18px }
+.badge { border-radius: 20px; background: var(--soft); color: var(--green); padding: 4px 8px }
+.empty { max-width: 620px; padding: 40px 0 }
+.empty h1 { margin: 10px 0 16px }
+.empty p { color: var(--muted); line-height: 1.8 }
+
+/* 课程与练习 */
+.lesson-layout { display: grid; grid-template-columns: minmax(0, 1fr) 192px; gap: 36px }
+.lesson { max-width: 750px; min-width: 0 }
+.lesson h2 { margin: 36px 0 12px }
+.lesson h3 { margin: 20px 0 9px }
+.lesson p, .lesson li { line-height: 1.9; color: #41554a }
+.lesson p { margin: 12px 0 }
+.lesson strong { color: #224a35 }
+.lesson li { margin-bottom: 5px }
+.lesson ol, .lesson ul { padding-left: 24px }
+.lesson p.source, .source { font-size: 13px; line-height: 1.8; color: var(--muted); margin: 14px 0 }
+.compare-card p, .course-card p { font-size: 14px; margin: 8px 0 }
+.symbol { font: 32px/1.4 Georgia, serif; color: var(--green) }
+.outline { position: sticky; top: 90px; height: max-content; border-left: 1px solid var(--line); padding-left: 18px; margin-top: 6px }
+.outline .side-label { margin: 0 0 8px }
+.outline a { display: block; text-decoration: none; color: var(--muted); font-size: 14px; padding: 7px 0 }
+.outline a:hover { color: var(--green); text-decoration: underline }
+.callout { padding: 16px 18px; margin: 20px 0; background: #eef5ef; color: #385444; border-left: 3px solid #75a684; border-radius: 0 9px 9px 0; line-height: 1.85; font-size: 14px }
+.callout.warn { background: #fcf6ec; color: #704d2a; border-left-color: #c69753 }
+.callout .footer-actions { margin-top: 12px }
+.table { width: 100%; border-collapse: collapse; font-size: 14px }
+.table th, .table td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); color: #384d40 }
+.table th { color: var(--muted); font-size: 13px }
+.audio-box { background: #f4f7f2; border: 1px solid #e3eae2; border-radius: 10px; padding: 14px; margin: 12px 0 }
+.audio-title { display: flex; justify-content: space-between; gap: 6px; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 600 }
+.audio-box audio { width: 100%; height: 40px; display: block }
+.audio-box small { color: #465a4e; line-height: 1.65; display: block; font-size: 13px; margin-top: 6px }
+.quiz { background: #fff; border: 1px solid #d7e2d8; border-radius: 14px; padding: 22px; margin: 20px 0 }
+.quiz .footer-actions { margin-top: 16px }
+.q-head { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 12px; color: #41634d; font-weight: 650; letter-spacing: .03em }
+.quiz h3 { margin: 12px 0; line-height: 1.6 }
+.quiz select { padding: 6px; margin: 2px 0 2px 10px; max-width: 100%; border: 1px solid #8ba291; border-radius: 6px; background: white }
+.opt { display: block; width: 100%; text-align: left; background: white; border: 1px solid #cbd8ce; border-radius: 8px; padding: 12px 14px; margin: 8px 0; color: #384c40; cursor: pointer; line-height: 1.65 }
+.opt:hover:not(:disabled) { border-color: #7fa48a; background: #f6faf6 }
+.opt.selected { border-color: #4a7d58; background: #e5f1e6 }
+.feedback { margin-top: 14px; padding: 14px 16px; border-radius: 9px; background: #eaf4eb; color: #33583f; font-size: 14px; line-height: 1.8 }
+.feedback.wrong { background: #fbf2e9; color: #804626 }
+
+@media (min-width: 881px) and (max-width: 1100px) {
+  :root { --sidebar: 228px; --pad: 28px }
+  #shortLessons { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 1100px) {
+  .lesson-layout { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .outline { position: static; order: -1; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 10px; display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0 }
+  .outline .side-label { width: 100%; margin-bottom: 0 }
+  .outline a { font-size: 13px; padding: 6px 0 }
+}
+@media (max-width: 880px) {
+  .sidebar { visibility: hidden; width: min(308px, 86vw); padding-top: 16px }
+  .sidebar.open { visibility: visible }
+  .main { margin-left: 0 }
+  .menu-btn { display: grid; place-items: center }
+  .breadcrumbs > span { display: none }
+  .topbar { min-height: 56px; gap: 8px; padding: 6px var(--pad) 6px calc(var(--pad) - 10px) }
+  .content { padding-top: 24px }
+  #shortLessons { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 620px) {
+  :root { --pad: 18px }
+  .save { font-size: 12px; gap: 2px 9px; max-width: calc(100% - 56px) }
+  .save-hint { text-align: left }
+  .breadcrumbs { font-size: 13px }
+  .home-heading { margin-bottom: 14px }
+  .home-heading h1 { font-size: 25px }
+  .home-heading a, .study-actions a { font-size: 13px }
+  .study-prompt { display: block; padding: 18px 20px; border-radius: 14px }
+  .study-prompt h2 { font-size: 21px; margin: 5px 0 }
+  .study-prompt p, .home-section > p { font-size: 13px }
+  .study-actions { margin-top: 13px; gap: 8px 14px }
+  .pitch-art { display: none }
+  .home-section { margin-top: 24px }
+  h2 { font-size: 19px }
+  #shortLessons { gap: 10px; margin-top: 12px }
+  .language { padding: 2px 12px }
+  .language a { min-height: 44px }
+  .language h3 a { gap: 7px; font-size: 15px }
+  .lang-symbol { width: 28px; height: 28px; font-size: 17px; border-radius: 8px }
+  .lesson-link { font-size: 13px }
+  .reference-links { gap: 8px; margin-top: 10px }
+  .reference-links a { padding-inline: 11px }
+  .cards, .compare { grid-template-columns: minmax(0, 1fr) }
+  .quiz { padding: 16px }
+  .callout { padding: 14px }
+  .table th, .table td { padding: 8px 5px; font-size: 13px }
+  .dir-item { gap: 9px }
+  .dir-item > span:first-child { min-width: 38px }
+}
+@media (max-width: 360px) {
+  :root { --pad: 12px }
+  .language { padding-inline: 8px }
+  .study-prompt { padding-inline: 14px }
+  .study-actions .btn { padding-inline: 12px }
+  .quiz { padding-inline: 12px }
+}
+@media (max-height: 530px) {
+  .sidebar { padding-top: 10px; padding-bottom: 10px }
+  .brand { padding-bottom: 8px }
+  .sidebar-footer { display: none }
+  .nav-heading { margin-top: 12px }
+  .outline { position: static }
+}
+
+/* 盲听时不显示音频总时长。 */
+audio[hidden] { display: none }
+.play-clip { gap: 10px; min-width: 128px }
+.play-clip::before { content: ''; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor }
+.play-clip.playing::before { width: 4px; height: 13px; border: 0; border-inline: 3px solid }
+
+/* 粤语升调对照 */
+.rising { padding: 24px; margin: 18px 0 12px; border-color: #c5d8c9; border-radius: 18px }
+.rising-header, .minor-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px }
+.rising-header { color: var(--muted); font-size: 13px }
+.rising-header span:first-child { color: var(--green); font-weight: 700; font-size: 14px }
+.rising .steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 14px 0 20px }
+.rising .steps li { flex: 1; margin: 0; padding-bottom: 5px; font-size: 13px; color: var(--muted); border-bottom: 3px solid #e4eae3 }
+.rising .steps [aria-current] { color: var(--green); border-color: var(--green); font-weight: 700 }
+.rising h2 { margin: 0 0 6px; font-size: 22px }
+.rising p { margin: 5px 0 10px; line-height: 1.8 }
+.rising .play-stage { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; background: var(--soft); border-radius: 12px; padding: 20px; margin: 16px 0 }
+#risingStatus { font-size: 14px; color: #3e5644 }
+.rising .play-clip { min-height: 48px; font-size: 16px }
+.tone-choices, .tone-pair { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0,1fr)) }
+.tone-choices button { min-height: 50px; background: white; font-weight: 650; border: 1px solid #85a88f; color: var(--green); border-radius: 10px }
+.tone-choices button:not(:disabled):hover { background: var(--soft); border-color: var(--green) }
+.tone-choices button:disabled { background: #f5f6f4; color: var(--muted); border-color: #e1e7e0 }
+.minor-actions { margin-top: 8px }
+.minor-actions button { padding: 6px 0; min-height: 42px; font-size: 14px; border: 0; background: none; color: var(--green); text-decoration: underline; text-underline-offset: 4px }
+.tone-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 16px 0 }
+.tone-pair > div { padding: 12px 6px; border-radius: 12px; background: var(--soft); text-align: center }
+.tone-pair > div:last-child { background: #fbf2e5 }
+.tone-pair .play-clip { padding: 8px 10px; min-width: 0; font-size: 15px }
+.tone-pair > div:last-child .play-clip { background: #78471e }
+.tone-pair span { display: block; margin-top: 6px; color: #3e5146; font-size: 14px }
+.rising .rising-hint { font-size: 14px; border-left: 3px solid #93b09a; padding-left: 14px }
+#risingNote { width: 100%; border-radius: 8px; padding: 10px; font-size: 16px; border: 1px solid #89a590; margin: 6px 0 }
+.rising .round-results { padding-left: 0; list-style: none; margin: 14px 0 }
+@media (max-width: 620px) {
+  .rising { padding: 16px }
+  .rising h2 { font-size: 20px }
+  .rising .steps { margin: 10px 0 16px }
+  .rising .play-stage { flex-direction: column; padding: 16px 8px; gap: 6px }
+  .rising .footer-actions, .tone-choices, .tone-pair { gap: 8px }
+  .rising .footer-actions .btn { padding-inline: 12px }
+  .tone-choices button, .tone-pair .play-clip { font-size: 14px }
+  .tone-pair .play-clip { gap: 6px; padding-inline: 6px }
+}
+
+/* Middle-layer knowledge branches in the curriculum map. */
+.cluster-card{border:1px solid var(--line,#dce3e8);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--surface,#fff)}
+.cluster-card h3{margin:0 0 10px;font-size:1.08rem}.cluster-card p{margin:7px 0;line-height:1.55}.cluster-card p:last-child{padding-top:6px;border-top:1px solid var(--line,#dce3e8)}.cluster-card a{display:inline-block;margin:2px 5px 2px 0}
