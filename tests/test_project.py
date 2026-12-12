@@ -1,6 +1,7 @@
 """Dependency-free checks. A disposable app copy is used for all API writes."""
 import hashlib, json, os, shutil, socket, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -10,8 +11,8 @@ APP = ROOT / 'app'
 def run(*args):
     return subprocess.run(args, cwd=ROOT, text=True, capture_output=True, check=True)
 
-def request(url, method='GET', data=None):
-    req = Request(url, data=data, method=method, headers={'Content-Type':'application/json'})
+def request(url, method='GET', data=None, **headers):
+    req = Request(url, data=data, method=method, headers={'Content-Type':'application/json', **headers})
     try:
         with urlopen(req, timeout=3) as r:
             return r.status, r.read()
@@ -36,13 +37,24 @@ class ProjectChecks(unittest.TestCase):
             for link in x['links']:
                 self.assertIn("'"+link['page']+"'", (APP/'app.js').read_text(encoding='utf-8'), (x['id'], link))
 
+    def test_concept_cluster_map_covers_all_modules_and_renders_detail(self):
+        node=shutil.which('node')
+        if not node: self.skipTest('node is not installed')
+        harness="""const fs=require('fs'),vm=require('vm');const c={window:{},header:()=>'',esc:x=>String(x),TRACKS:{},curriculumGroups:[],lessons:[],ready:{},layout:x=>x};vm.createContext(c);vm.runInContext(fs.readFileSync('app/curriculum-data.js','utf8'),c);vm.runInContext(fs.readFileSync('app/curriculum-ui.js','utf8'),c);const ids=c.window.IPA_CURRICULUM.map(x=>x.id),clusters=c.window.IPA_CONCEPT_CLUSTERS;for(const x of clusters){if(!x.title||!x.goal||!x.steps||!x.pitfall||!x.evidence||!x.ids.length)throw Error('incomplete cluster '+x.title);for(const id of x.ids)if(!ids.includes(id))throw Error('unknown module '+id)}for(const id of ids){if(!clusters.some(x=>x.ids.includes(id)))throw Error('module has no concept branch: '+id);if(!c.curriculumDetail(id).includes('所属概念簇'))throw Error('detail omits branches: '+id)}console.log(JSON.stringify({modules:ids.length,clusters:clusters.length}));"""
+        result=run(node,'-e',harness)
+        self.assertIn('"modules":31',result.stdout)
+
     def test_audio_checksums(self):
-        hashes = json.loads((APP/'audio'/'sha256.json').read_text(encoding='utf-8'))
-        for stem, expected in hashes.items():
-            ext = '.opus' if stem.startswith('yue-') else '.mp3' if stem.startswith('ja-') else '.ogg'
-            path = APP/'audio'/(stem+ext)
-            self.assertTrue(path.is_file(), str(path))
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected, stem)
+        catalog=json.loads((APP/'audio'/'catalog.json').read_text(encoding='utf-8'))
+        assets=catalog['assets']; collections=catalog['collections']
+        for stem,item in assets.items():
+            self.assertIn(item['collection'],collections,stem)
+            path=APP/'audio'/item['file']
+            self.assertTrue(path.is_file(),str(path))
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),item['sha256'],stem)
+        actual={p.relative_to(APP/'audio').as_posix() for p in (APP/'audio'/'collections').rglob('*') if p.is_file()}
+        self.assertEqual(actual,{item['file'] for item in assets.values()})
+        run(sys.executable,'-B','tools/build_audio_catalog.py','--check')
 
     def test_script_syntax_if_node_available(self):
         if not shutil.which('node'):
@@ -70,6 +82,10 @@ class IsolatedServerChecks(unittest.TestCase):
         cls.app=Path(cls.tmp.name)/'app'
         shutil.copytree(APP,cls.app,ignore=shutil.ignore_patterns('data','__pycache__'))
         (cls.app/'data').mkdir()
+        cls.start_server()
+
+    @classmethod
+    def start_server(cls):
         sock=socket.socket(); sock.bind(('127.0.0.1',0)); port=sock.getsockname()[1]; sock.close()
         cls.url=f'http://127.0.0.1:{port}'
         cls.proc=subprocess.Popen([sys.executable,'-u',str(cls.app/'server.py')], env={**os.environ,'PORT':str(port)},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -82,6 +98,82 @@ class IsolatedServerChecks(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.proc.terminate(); cls.proc.wait(timeout=5); cls.tmp.cleanup()
+
+    def setUp(self):
+        # Only the disposable server's copy. Each test has its own starting state.
+        self.file = self.app/'data'/'progress.json'
+        self.file.unlink(missing_ok=True)
+
+    def read(self):
+        with urlopen(self.url+'/api/progress', timeout=5) as response:
+            self.assertIn('ETag', response.headers)
+            return json.load(response), response.headers['ETag']
+
+    def patch(self, tag, body):
+        return request(self.url+'/api/progress', 'PATCH', json.dumps(body).encode(),
+                       **{'If-Match': tag})[0]
+
+    def test_simultaneous_writes_require_the_current_revision(self):
+        data, revision = self.read()
+        updates = [{'set': {'answers': {key: {'choice': 0}}}} for key in ('q1','q2')]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(lambda update: self.patch(revision, update), updates))
+        self.assertEqual(sorted(results), [200, 412])
+        saved, newer = self.read()
+        self.assertNotEqual(newer, revision)
+        self.assertEqual(saved['answers'], updates[results.index(200)]['set']['answers'])
+        # An older, unconditional v1 client must not erase the newer answer either.
+        self.assertEqual(request(self.url+'/api/progress','POST', json.dumps(data).encode())[0], 428)
+        self.assertEqual(self.read(), (saved, newer))
+
+    def test_long_v1_history_and_lost_acknowledgement(self):
+        data = {'version':1, 'answers':{}, 'completed':{'intro':True}, 'custom':42,
+                'foundation':{'status':'skipped'},
+                'listeningAttempts':[{'kind':'test','target':i} for i in range(10000)]}
+        self.file.write_text(json.dumps(data),encoding='utf-8')
+        self.assertGreater(self.file.stat().st_size, 200000)
+        original, tag = self.read()
+        self.assertEqual(original, data)
+        update = {'set': {'last':'yue'},'append':{'listeningAttempts':[{'target':2}]}}
+        self.assertEqual(self.patch(tag, update), 200)
+        self.proc.terminate()
+        self.proc.wait(timeout=5)
+        self.start_server()
+        self.assertEqual(self.patch(tag, update), 200)  # timeout, then server restart
+        saved, newer = self.read()
+        data['last']='yue'
+        data['listeningAttempts'].append({'target':2})
+        self.assertEqual(len(saved.pop('_lastPatch')),64)
+        self.assertEqual(saved,data)
+        self.assertEqual(self.patch(newer, {'set':{'last':'intro'}}), 200)
+        self.assertEqual(self.patch(tag, update), 412)
+        self.assertEqual(len(self.read()[0]['listeningAttempts']),10001)
+
+    def test_language_practice_cursors_survive_server_restart(self):
+        _,tag=self.read()
+        cursor={
+            'mandarinPractice':{'version':1,'round':'m','step':'note','target':2},
+            'japanesePractice':{'version':1,'round':'j','step':'listen','index':1},
+            'englishVowelPractice':{'version':1,'round':'e','step':'summary','target':'ship'}
+        }
+        self.assertEqual(self.patch(tag,{'set':cursor}),200)
+        self.proc.terminate();self.proc.wait(timeout=5);self.start_server()
+        saved,_=self.read()
+        for key,value in cursor.items():self.assertEqual(saved[key],value)
+
+    def test_invalid_edits_do_not_replace_progress(self):
+        data, tag = self.read()
+        for invalid in [{'set':{'listeningAttempts':[]}}, {'set':{'answers':False}},
+                        {'append':{'completed':[{}]}}, {'append':{'listeningAttempts':'x'}},
+                        {'set':{'version':2}}, {'set':{'last':None}}]:
+            self.assertEqual(self.patch(tag, invalid),400)
+        body = json.dumps(data).encode().ljust(200000)
+        self.assertEqual(request(self.url+'/api/progress','POST',body+b' ')[0],413)
+        self.assertEqual(request(self.url+'/api/progress','POST',body)[0],200)
+        self.file.write_text('broken',encoding='utf-8')
+        self.assertEqual(request(self.url+'/api/progress')[0],500)
+        self.assertEqual(self.patch(tag,{'set':{'last':'intro'}}),500)
+        self.assertEqual(self.file.read_bytes(),b'broken')
 
     def test_read_write_and_atomic_storage(self):
         status, raw=request(self.url+'/api/progress'); self.assertEqual(status,200)

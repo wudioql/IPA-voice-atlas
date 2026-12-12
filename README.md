@@ -12,13 +12,13 @@
 python3 app/server.py
 ```
 
-在本机浏览器打开 <http://localhost:8000>。端口可通过 `PORT` 环境变量修改（例如 `PORT=8001 python3 app/server.py`）。左侧目录可展开领域、模块、大纲与已有短课；总目录显示规划和实际状态。
+在本机浏览器打开 <http://localhost:8000>。端口可通过 `PORT` 环境变量修改（例如 `PORT=8001 python3 app/server.py`）。首页提供上次练习、推荐、四语言短课和查阅入口；左侧目录仍可展开领域、模块、大纲与已有短课；总目录显示规划和实际状态。粤语页面另有同人 fu→si 的 2/5 调听辨练习；它只用于限定音节的练习，不是粤语水平测验。
 
 服务默认监听 `0.0.0.0` 以支持远程开发预览，**没有登录或多用户隔离**，不要将它直接暴露到不可信网络或公网。`/api/progress` 仍是无身份认证的读写接口；拒绝静态访问 `app/data` 不等于实现了账户安全。
 
 ## 学习进度与备份
 
-- 网页调用同源 `/api/progress`，服务器将进度自动写入 `app/data/progress.json`。清除浏览器数据通常不会清除此文件。
+- 网页通过同源 `GET /api/progress` 读取进度，并使用带 ETag 修订号的条件 `PATCH` 保存变更；服务器将 v1 兼容进度写入 `app/data/progress.json`。未授权覆盖、响应丢失重试及并发旧版本有明确冲突处理；这仍是单进程、单用户的整文件 JSON 存储，不是多设备同步或多进程数据库。清除浏览器数据通常不会清除此文件。
 - 没有账户、自动备份或跨设备同步；删除项目、清空容器或服务环境重置仍会丢失进度。请自行备份进度文件。
 - `app/data/` 下的 JSON 被 `.gitignore` 排除，**不要提交或公开学习记录**。首次全新运行时，服务会在首次保存时创建进度文件。`app/data/.gitkeep` 仅保留空目录。
 - 本次整理前的 Astro 小实验若存在独立进度，其备份为 `app/data/legacy-astro-progress.json`；与主试点数据不同，**不会自动合并或读取**。
@@ -31,7 +31,9 @@ ipa-voice-atlas/
 ├── README.md
 ├── app/                        # 唯一运行中的试点；Python 服务 + 静态前端
 │   ├── index.html / style.css
-│   ├── app.js                  # 路由、导航、进度与共同基础
+│   ├── app.js                  # 路由、导航、首页与共同基础
+│   ├── progress.js / listening.js / mandarin.js / japanese-mora.js
+│   ├── english-vowels.js / rising.js # 保存协议与限定听辨
 │   ├── curriculum-data.js      # 生成文件，勿直接修改
 │   ├── curriculum-ui.js        # 课程框架页面
 │   ├── module-bank.js          # 固定文字诊断题
