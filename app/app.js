@@ -7,16 +7,16 @@ const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c
 const units = {
   'intro':       { module: 'F1',   body: intro, title: '声音与符号', next: 'vowel-map' },
   'vowel-map':   { module: 'V1',   body: vowelMap, title: '元音图基础' },
-  'practice':    { module: 'V1',   body: practice, title: '听辨小练习', listening: 'listen-quiz' },
+  'practice':    { module: 'V1',   body: practice, title: '听辨小练习', listening: 'listen-quiz', anchor: 'listen-quiz' },
   'consonants':  { module: 'C2',   body: consonants, title: '辅音基础', next: 'welcome' },
-  'mandarin':    { module: 'ZH1',  body: mandarinLesson },
+  'mandarin':    { module: 'ZH1',  body: mandarinLesson, anchor: 'mandarinTone' },
   'zh-finals':   { module: 'ZH2',  body: zhFinals },
   'japanese':    { module: 'JA1',  body: japaneseLesson },
-  'ja-rhythm':   { module: 'JA2',  body: jaRhythm, listening: 'ja-listen' },
-  'vowels':      { module: 'EN1',  body: vowels, listening: 'en-listen' },
+  'ja-rhythm':   { module: 'JA2',  body: jaRhythm, listening: 'ja-listen', anchor: 'jaMora' },
+  'vowels':      { module: 'EN1',  body: vowels, listening: 'en-listen', anchor: 'enPractice' },
   'en-stress':   { module: 'EN2',  body: enStress },
-  'yue':         { module: 'YUE2', body: yue, listening: 'rising' },
-  'coda':        { module: 'YUE3', body: codaLesson, listening: 'coda-quiz' },
+  'yue':         { module: 'YUE2', body: yue, listening: 'rising', anchor: 'rising' },
+  'coda':        { module: 'YUE3', body: codaLesson, listening: 'coda-quiz', anchor: 'coda-quiz' },
   'contrast':    { module: 'X1',   body: contrastLesson, title: '四语言对照', next: 'welcome' }
 };
 for (const [track, { label, lessons }] of Object.entries(TRACKS)) {
@@ -29,6 +29,7 @@ const routes = {
   ...units,
   welcome: { title: '课程概览', body: welcome },
   directory: { title: '课程总目录', body: directory },
+  abilities: { title: '能力索引', body: abilityIndex },
   diagnostic: { title: '共同基础诊断', body: diagnostic },
   about: { title: '关于试点', body: about },
   locked: { title: '前置学习', body: locked }
@@ -43,11 +44,21 @@ for (const n of window.IPA_CURRICULUM) {
   routes[`plan-${n.id}`] = { title: n.id + ' · ' + n.title, body: () => curriculumDetail(n.id) };
 }
 
+// Older records stored Chinese page names or older listening slugs. Map them to the
+// practice card that exists in the page; keep real anchor IDs such as q1 or yue-s5.
+const LEGACY_SECTION = { 'tone-quiz': 'rising', 'ja-listen': 'jaMora', 'en-listen': 'enPractice' };
+function resumeTarget(id, section) {
+  const unit = units[id];
+  if (!unit) return null;
+  if (typeof section === 'string' && LEGACY_SECTION[section]) return LEGACY_SECTION[section];
+  if (typeof section === 'string' && /^[A-Za-z][\w-]*$/.test(section)) return section;
+  return unit.anchor || '';
+}
 function save(section = '', delay = 0) {
   if (!loaded) return;
   if (Object.hasOwn(units, page)) {
     state.last = page;
-    state.lastSection = section;
+    state.lastSection = resumeTarget(page, section);
   }
   progress.save(delay);
 }
@@ -106,7 +117,7 @@ function nav(){
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
  let html='<div class="nav-heading">学习空间</div>'+navBtn('welcome','◫','课程概览')+navBtn('directory','☷','课程总目录')+'<div class="nav-heading">课程框架 · 展开查看</div>';
  html+=curriculumGroups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'路径'):''}${nodes.map(n=>`<details class="tree-module" data-module="${n.id}" ${openModules.has(n.id)?'open':''}><summary><span>${n.id}</span> ${esc(n.title)}</summary><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细课待制作</div>':''}</details>`).join('')}</details>`}).join('');
- html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('about','ⓘ','关于试点与音频');
+ html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('abilities','◎','能力索引')+navBtn('about','ⓘ','关于试点与音频');
  root.innerHTML=html;root.scrollTop=savedScroll;
  if(lastNavPage!==page){let current=root.querySelector('[aria-current="page"]');if(current){let a=current.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.top<b.top)root.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)root.scrollTop+=a.bottom-b.bottom+8}lastNavPage=page}
 }
@@ -126,13 +137,14 @@ function pitchArt() {
   </svg>`;
 }
 function studyPrompt() {
-  const last = Object.hasOwn(units, state.last) ? units[state.last] : null;
-  const rising = last === units.yue && state.lastSection === 'rising';
-  const title = last && !rising ? last.title : '分清粤语的两个升调';
-  const subtitle = rising ? Rising.nextLabel() : last ? '从上次练习的位置继续，或在下方另选一节。' : '听一听 fu 和 si，比较粤拼第 2 调和第 5 调。';
-  const action = last ? `<button class="btn" id="resume" onclick="go(state.last, state.lastSection)">继续学习 <span aria-hidden="true">→</span></button>` :
+  const last = Object.hasOwn(units, state.last) ? state.last : null;
+  const unit = last ? units[last] : null;
+  const yue = last === 'yue';
+  const title = last && !yue ? unit.title : '分清粤语的两个升调';
+  const subtitle = yue ? Rising.nextLabel() : last ? '从上次练习的位置继续，或在下方另选一节。' : '听一听 fu 和 si，比较粤拼第 2 调和第 5 调。';
+  const action = last ? `<button class="btn" id="resume" onclick="resume()">继续学习 <span aria-hidden="true">→</span></button>` :
     `<button class="btn" id="recommended" onclick="go('yue','rising')">开始听辨 <span aria-hidden="true">→</span></button>`;
-  const link = last && !rising ? `<a href="#yue" onclick="go('yue','rising');return false">粤语 2 / 5 调听辨</a>` :
+  const link = last && !yue ? `<a href="#yue" onclick="go('yue','rising');return false">粤语 2 / 5 调听辨</a>` :
     `<a href="#yue" onclick="go('yue','y2');return false">查阅六调表</a>`;
   return `<section class="study-prompt">
     <div><div class="eyebrow">${last ? '上次练习' : '推荐听辨 · 约 10 分钟'}</div>
@@ -141,14 +153,20 @@ function studyPrompt() {
     </div>${pitchArt()}
   </section>`;
 }
+// Resume by the practice card itself, not by a stored page name.
+function resume() {
+  const last = Object.hasOwn(units, state.last) ? state.last : null;
+  if (!last) return go('yue', 'rising');
+  go(last, resumeTarget(last, state.lastSection));
+}
 function shortLessons() {
   const symbols = { zh: 'pʰ', ja: 'し', en: 'ɪ', yue: '˧˥' };
   return Object.entries(TRACKS).map(([id, track]) => `
     <div class="language" data-language="${id}">
       <h3><a href="#track-${id}"><span class="lang-symbol" aria-hidden="true">${symbols[id]}</span>${track.label}<span class="path-arrow" aria-hidden="true">↗</span></a></h3>
-      ${track.lessons.map(([key, name]) => `<a class="lesson-link" href="#${key}">
+      ${track.lessons.map(([key, name]) => `<a class="lesson-link" href="#${key}" data-route="${key}">
         <span>${name}${state.completed[key] ? ' <span class="check" aria-label="已标记完成">✓</span>' : ''}</span>
-        ${units[key].listening ? headphones() : ''}</a>`).join('')}
+        ${units[key].listening ? headphones() : ''}</a>${units[key].anchor ? `<a class="lesson-more" href="#${key}" data-route="${key}" onclick="go('${key}','${units[key].anchor}');return false">直接听辨 ↗</a>` : ''}`).join('')}
     </div>`).join('');
 }
 function welcome() {
@@ -157,13 +175,13 @@ function welcome() {
     ${studyPrompt()}
     <section class="home-section">
       <div class="section-head"><h2>四语言短课</h2><span>${headphones()} 可听辨</span></div>
-      <p>以普通话为参照，各课可单独选修。普通话暂为文字课。</p>
+      <p>以普通话为参照，各课可单独选修。带耳机标记的单元含真实录音听辨；「直接听辨」跳过课文，进入练习卡。</p>
       <div id="shortLessons">${shortLessons()}</div>
     </section>
     <section class="home-section">
       <h2>基础与查阅</h2>
       <div class="reference-links">
-        ${['intro','vowel-map','consonants','practice','contrast'].map(id => `<a href="#${id}">${units[id].title}</a>`).join('')}
+        ${['intro','vowel-map','consonants','practice','contrast','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
       </div>
       <details class="checks"><summary>文字诊断 · 不测听辨</summary>
         <div class="reference-links"><a href="#diagnostic">共同基础</a>
@@ -176,10 +194,51 @@ function welcome() {
       <p>只计有完成按钮的课，不代表通过诊断或已掌握听辨。</p>
     </section>`;
 }
+// Four working units, stated as what the learner can do right now. This is an index
+// of existing practice, not a claim that the module behind it is complete.
+const ABILITIES = [
+  { id: 'mandarin', anchor: 'mandarinTone', module: 'ZH1', title: '辨认普通话 ma 的 2 / 3 / 4 声',
+    task: '先听单音节，再选声调或不确定；答后可对照三条录音。',
+    material: 'Yue Tan 孤立字音 3 条（CC BY-SA 3.0 US）',
+    limit: '单人、单音节；不等于自然语流或陌生词。' },
+  { id: 'ja-rhythm', anchor: 'jaMora', module: 'JA2', title: '听日语词例数音拍',
+    task: '三词一轮，听完整段后选 3 / 4 / 5 拍。',
+    material: 'Tofugu / WaniKani 词例 4 条（CC BY-SA 4.0）',
+    limit: '固定词例，可依靠词汇识别；未测陌生词。' },
+  { id: 'vowels', anchor: 'enPractice', module: 'EN1', title: '分听 /i/ 与 /ɪ/ 的整词',
+    task: '听 sheep / ship / seat / sit，选元音或不确定。',
+    material: 'Dvortygirl 美式词例 4 条（CC BY-SA 3.0）',
+    limit: '整词含辅音与词汇线索；不是孤立元音。' },
+  { id: 'yue', anchor: 'rising', module: 'YUE2', title: '比较粤语 2 / 5 调的后半段',
+    task: 'fu 到 si 两组，听后半段判断升得更高还是较小。',
+    material: '粤音资料集丛同人音节 4 条（CC BY 4.0）',
+    limit: '同一位香港说话者；重复练习可能记住音色。' }
+];
+function abilityIndex() {
+  return `${header('ABILITY INDEX','能力索引','这里只列现在就能做的四项听辨，以及它们各自能说明什么、不能说明什么。')}
+    <div class="callout">这是已有练习的入口索引，不是完成度或能力认证；模块状态仍以课程总目录为准。</div>
+    <div class="ability-list">${ABILITIES.map(a => `<article class="ability">
+      <div class="ability-head"><span class="tag">${a.module}</span><b>${esc(a.title)}</b></div>
+      <p>${esc(a.task)}</p>
+      <p class="small"><b>材料：</b>${esc(a.material)}</p>
+      <p class="small"><b>边界：</b>${esc(a.limit)}</p>
+      <div class="footer-actions"><a class="btn light" href="#${a.id}" onclick="go('${a.id}','${a.anchor}');return false">直接进入练习 →</a>
+      <a href="#plan-${a.module}" onclick="go('plan-${a.module}');return false">所属模块大纲</a></div>
+    </article>`).join('')}</div>
+    <p class="source">四项都用固定录音；没有独立专家听审，也没有训练外材料或延迟测试。选择哪一项，先看你要查的声音是否在其中。</p>`;
+}
 function card(id,num,icon,title,desc,time,color){return `<button class="course-card" onclick="go('${id}')"><div class="card-top"><span class="icon-box ${color}">${icon}</span><span class="badge">${state.completed[id]?'已完成':'试点开放'}</span></div><h3>${title}</h3><p>${desc}</p><div class="card-foot"><span>${time} · 课程 ${num}</span><span>↗</span></div></button>`}
 function directory(){return curriculumIndex()}
-const qs={q1:{title:'看到 /t/，通常应如何理解？',options:['一定是精确记录每个发音细节的声音','某种语言中较抽象的音位表示','它是一个拼音字母'],correct:1,explain:'斜线通常标示音位；具体音值取决于语言与分析。它不包含所有实际发音细节。'},q2:{title:'同一个音位在不同环境中，可能有不同的实际读法吗？',options:['可能，例如英语 /t/ 在不同环境中可以有不同实现','不可能，每次都必须完全一样','只在不同文字系统中可能'],correct:0,explain:'同一音位可有不同语音实现。具体有哪些实现，要看语言、口音和语境。'},q3:{title:'用美式英语词例建立联系：哪个词的元音常写作 /ɪ/？',options:['beat','bit','两个都是 /i/'],correct:1,explain:'常见美式宽式转写中，beat /bit/，bit /bɪt/。/i/ 和 /ɪ/ 的区别不只是“轻重”，音质也不同。'},q4:{title:'关于英语 /i/ 与 /ɪ/，哪种理解更合适？',options:['只是音量大小不同','通常有音质差异；时长也可能不同','分别对应所有语言里完全一样的两个声音'],correct:1,explain:'它们的元音音质不同；时长受音位、后续辅音、重音和语境影响，不能简单当成唯一线索。'},q6:{title:'哪句话更准确？',options:['方括号一定记录了所有能测量到的发音细节','不同口音对同一单词可能有不同的实际发音','斜线中的符号和方括号里的符号必须永远相同'],correct:1,explain:'口音、语境与说话人可能影响实际发音。方括号也可能省略细节。'},q7:{title:'普通话拼音 b 和 p 的主要区别，应该怎样理解？',options:['主要是浊音和清音的区别','一般都是清音，主要区别是送气','两者完全相同'],correct:1,explain:'以标准普通话为参照，b 和 p 通常分别用不送气清塞音 [p] 与送气清塞音 [pʰ] 近似表示；送气与清浊是不同维度。'},q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit','不确定'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
-function quiz(id){let q=qs[id],a=state.answers[id];return `<section class="quiz" id="${id}"><div class="q-head"><span>QUICK CHECK &nbsp; · &nbsp; 随堂练习</span><span>不确定也没关系</span></div><h3>${q.title}</h3>${id==='q5'?audio('bit','隐藏词例 · 点击播放',true):''}${q.options.map((o,i)=>`<button class="opt ${a?.choice===i?'selected':''}" onclick="answer('${id}',${i})">${String.fromCharCode(65+i)} &nbsp; ${o}</button>`).join('')}${a?`<div class="feedback ${a.choice!==q.correct?'wrong':''}"><b>${id==='q5'&&a.choice===2?'已标记不确定':a.choice===q.correct?'✓ 回答正确':'再看一看'}</b><br>${q.explain}</div>`:''}</section>`}
+const qs={q1:{title:'看到 /t/，通常应如何理解？',options:['一定是精确记录每个发音细节的声音','某种语言中较抽象的音位表示','它是一个拼音字母'],correct:1,explain:'斜线通常标示音位；具体音值取决于语言与分析。它不包含所有实际发音细节。'},q2:{title:'同一个音位在不同环境中，可能有不同的实际读法吗？',options:['可能，例如英语 /t/ 在不同环境中可以有不同实现','不可能，每次都必须完全一样','只在不同文字系统中可能'],correct:0,explain:'同一音位可有不同语音实现。具体有哪些实现，要看语言、口音和语境。'},q3:{title:'用美式英语词例建立联系：哪个词的元音常写作 /ɪ/？',options:['beat','bit','两个都是 /i/'],correct:1,explain:'常见美式宽式转写中，beat /bit/，bit /bɪt/。/i/ 和 /ɪ/ 的区别不只是“轻重”，音质也不同。'},q4:{title:'关于英语 /i/ 与 /ɪ/，哪种理解更合适？',options:['只是音量大小不同','通常有音质差异；时长也可能不同','分别对应所有语言里完全一样的两个声音'],correct:1,explain:'它们的元音音质不同；时长受音位、后续辅音、重音和语境影响，不能简单当成唯一线索。'},q6:{title:'哪句话更准确？',options:['方括号一定记录了所有能测量到的发音细节','不同口音对同一单词可能有不同的实际发音','斜线中的符号和方括号里的符号必须永远相同'],correct:1,explain:'口音、语境与说话人可能影响实际发音。方括号也可能省略细节。'},q7:{title:'普通话拼音 b 和 p 的主要区别，应该怎样理解？',options:['主要是浊音和清音的区别','一般都是清音，主要区别是送气','两者完全相同'],correct:1,explain:'以标准普通话为参照，b 和 p 通常分别用不送气清塞音 [p] 与送气清塞音 [pʰ] 近似表示；送气与清浊是不同维度。'},q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
+const answerNote = {};
+function quiz(id){
+  const q=qs[id],a=state.answers[id],order=quizOrder(id,q),note=answerNote[id];
+  // Records written before layout-v1 stored the letter position; their option
+  // identity cannot be recovered, so show the verdict without a false highlight.
+  const legacy=!!a&&!a.version;
+  const chosen=!legacy&&Number.isInteger(a?.choice)?a.choice:null;
+  const unsure=chosen===q.options.length;
+  return `<section class="quiz" id="${id}"><div class="q-head"><span>QUICK CHECK &nbsp; · &nbsp; 随堂练习</span><span>不确定也没关系</span></div><h3>${q.title}</h3>${id==='q5'?audio('bit','隐藏词例 · 点击播放',true):''}${order.map((index,slot)=>`<button class="opt ${chosen===index?'selected':''}" onclick="answer('${id}',${index},${slot})">${String.fromCharCode(65+slot)} &nbsp; ${q.options[index]}</button>`).join('')}<button class="opt minor ${unsure?'selected':''}" onclick="answer('${id}',${q.options.length},${order.length})">不确定</button>${a?`<div class="feedback ${a.correct===false?'wrong':''}"><b>${a.correct===null?'已标记不确定':a.correct?'✓ 回答正确':'再看一看'}</b><br>${q.explain}</div>`:''}${note?`<p class="small retry-note" role="status">${note}</p>`:''}</section>`}
 function skipFoundation() {
   if (!loaded) return;
   if (!['passed','skipped'].includes(state.foundation?.status)) {
@@ -193,9 +252,23 @@ function skipFoundation() {
     alert(state.foundation.status === 'passed' ? '此前的诊断通过状态已保留。' : '已记录为自主跳过，相关分支已开放；这不代表测试通过。');
   }
 }
-function answer(id, i) {
+function answer(id, i, slot) {
   if (!loaded) return;
-  state.answers[id] = { choice: i, correct: i === qs[id].correct, at: new Date().toISOString() };
+  const q = qs[id], prior = state.answers[id];
+  const shown = slot ?? quizOrder(id, q).indexOf(i);
+  // The first submitted answer is never overwritten; later tries are kept apart.
+  if (prior) {
+    state.answerTries = Array.isArray(state.answerTries) ? state.answerTries : [];
+    state.answerTries.push({ q: id, choice: i, shown, version: 'layout-v1', at: new Date().toISOString() });
+    answerNote[id] = '已保留更早的首答；这次尝试只作为重做记录。';
+    save(id);
+    document.getElementById(id).outerHTML = quiz(id);
+    return;
+  }
+  state.answers[id] = {
+    choice: i, correct: i === q.options.length ? null : i === q.correct,
+    shown, version: 'layout-v1', text: q.options[i] ?? '不确定', at: new Date().toISOString()
+  };
   save(id);
   document.getElementById(id).outerHTML = quiz(id);
   focusArea(document.getElementById(id).querySelector('.feedback'));
@@ -244,11 +317,12 @@ const diagnosticQuestions=[
  {id:'d4',q:'关于音位 /p/ 与具体发音 [pʰ] 的关系，哪句话较准确？',opts:['/p/ 总是表示送气，而 [pʰ] 不表示送气','[pʰ] 标记送气；它是否是 /p/ 的一种实现取决于语言和分析','音位不能通过 IPA 字母表示'],correct:1,exp:'上标 ʰ 可标示送气；音位与实现的对应关系由具体语言分析决定。'},
  {id:'d5',q:'关于方括号 [ ] 的说法，哪项正确？',opts:['使用方括号意味着毫无遗漏地记录所有语音细节','方括号只允许用在英语里','方括号常用于语音转写，但记录的精细程度仍可不同'],correct:2,exp:'方括号通常用于语音层面，但宽式或较粗略的方括号记录仍可能省略细节。'}
 ];
+const DIAG_SLOTS={d1:2,d2:0,d3:1,d4:0,d5:2};
 let diagDraft={},diagSubmitted=null;
 function selectDiagnostic(id,value){if(!loaded)return;diagDraft[id]=Number(value)}
 function submitDiagnostic(){if(!loaded||diagSubmitted)return;if(diagnosticQuestions.some(q=>!(q.id in diagDraft))){alert('请先回答所有题目；不确定可以选择“不确定”。');return}let correct=diagnosticQuestions.filter(q=>diagDraft[q.id]===q.correct).length,pass=correct>=4&&diagDraft.d1===diagnosticQuestions[0].correct,previous=state.foundation?.status;let attempt={version:DIAG_VERSION,choices:{...diagDraft},correct,total:diagnosticQuestions.length,passed:pass,at:new Date().toISOString()};state.diagnosticAttempts=Array.isArray(state.diagnosticAttempts)?state.diagnosticAttempts:[];state.diagnosticAttempts.push(attempt);state.foundation=pass?{status:'passed',at:attempt.at,source:DIAG_VERSION}:['passed','skipped'].includes(previous)?state.foundation:{status:'needs_review',at:attempt.at,source:DIAG_VERSION};diagSubmitted=attempt;save();render();window.scrollTo(0,0)}
 function redoDiagnostic(){diagDraft={};diagSubmitted=null;render();window.scrollTo(0,0)}
-function diagnostic(){let a=diagSubmitted;return layout(`<div id="diagnostic-start" class="eyebrow">ENTRY CHECK &nbsp; · &nbsp; 共同基础</div><h1>先看看你已经会什么</h1><p class="lead">这是各分支共用的前置诊断，不是元音或辅音的独立诊断。五道题提交后才显示答案。</p><div class="callout">通过规则：五题至少答对四题，且第一题正确。也可以直接跳过。此诊断只是试点：题量少、固定题目可反复看到答案，不是标准化能力测评；识别不等于听辨。</div>${a?`<div class="callout ${a.passed?'':'warn'}"><b>${a.passed?'诊断通过':'建议回看或自主跳过'}</b> · ${a.correct} / ${a.total}<br>${a.passed?'元音和辅音分支已开放，请选择下一步。':'可以查看下方解释、回看基础课或自行跳过。已开放的路径不会因本次结果重新锁住。'}${a.passed?`<div class="footer-actions">${pendingBranch?`<button class="btn" onclick="go('${pendingBranch}')">继续：${units[pendingBranch].title} →</button>`:`<button class="btn" onclick="go('vowels')">学习元音 →</button><button class="btn light" onclick="go('consonants')">学习辅音 →</button>`}</div>`:''}</div>`:''}${diagnosticQuestions.map((q,i)=>`<section class="quiz"><div class="q-head"><span>QUESTION ${String(i+1).padStart(2,'0')}</span></div><h3>${q.q}</h3>${q.opts.concat(['不确定']).map((o,n)=>`<label class="opt"><input type="radio" name="${q.id}" value="${n}" ${diagDraft[q.id]===n?'checked':''} ${a?'disabled':''} onchange="selectDiagnostic('${q.id}',${n})"> &nbsp; ${o}</label>`).join('')}${a?`<div class="feedback ${a.choices[q.id]!==q.correct?'wrong':''}"><b>${a.choices[q.id]===q.correct?'✓ 正确':'正确答案：'+String.fromCharCode(65+q.correct)}</b><br>${q.exp}</div>`:''}</section>`).join('')}<div class="footer-actions">${a?'<button class="btn" onclick="redoDiagnostic()">重新作答</button>':'<button class="btn" data-save onclick="submitDiagnostic()">提交并查看结果</button>'}<button class="btn light" data-save onclick="skipFoundation()">自主跳过前置</button><button class="btn light" onclick="goFoundation('intro')">回看基础课</button></div><p class="source">提交结果与试点进度保存在项目中。重新答同一套题的结果容易受记忆影响，不代表独立复测。</p>`,[['diagnostic-start','01 · 诊断说明']])}
+function diagnostic(){let a=diagSubmitted;return layout(`<div id="diagnostic-start" class="eyebrow">ENTRY CHECK &nbsp; · &nbsp; 共同基础</div><h1>先看看你已经会什么</h1><p class="lead">这是各分支共用的前置诊断，不是元音或辅音的独立诊断。五道题提交后才显示答案。</p><div class="callout">通过规则：五题至少答对四题，且第一题正确。也可以直接跳过。此诊断只是试点：题量少、固定题目可反复看到答案，不是标准化能力测评；识别不等于听辨。</div>${a?`<div class="callout ${a.passed?'':'warn'}"><b>${a.passed?'诊断通过':'建议回看或自主跳过'}</b> · ${a.correct} / ${a.total}<br>${a.passed?'元音和辅音分支已开放，请选择下一步。':'可以查看下方解释、回看基础课或自行跳过。已开放的路径不会因本次结果重新锁住。'}${a.passed?`<div class="footer-actions">${pendingBranch?`<button class="btn" onclick="go('${pendingBranch}')">继续：${units[pendingBranch].title} →</button>`:`<button class="btn" onclick="go('vowels')">学习元音 →</button><button class="btn light" onclick="go('consonants')">学习辅音 →</button>`}</div>`:''}</div>`:''}${diagnosticQuestions.map((q,i)=>`<section class="quiz"><div class="q-head"><span>QUESTION ${String(i+1).padStart(2,'0')}</span></div><h3>${q.q}</h3>${(()=>{const order=optionOrder(q.opts.length+1,q.correct,fallbackSlot(q.id,q.opts.length+1));return order.map(index=>`<label class="opt"><input type="radio" name="${q.id}" value="${index}" ${diagDraft[q.id]===index?'checked':''} ${a?'disabled':''} onchange="selectDiagnostic('${q.id}',${index})"> &nbsp; ${q.opts.concat(['不确定'])[index]}</label>`).join('')})()}${a?`<div class="feedback ${a.choices[q.id]!==q.correct?'wrong':''}"><b>${a.choices[q.id]===q.correct?'✓ 正确':'正确答案：'+q.opts[q.correct]}</b><br>${q.exp}</div>`:''}</section>`).join('')}<div class="footer-actions">${a?'<button class="btn" onclick="redoDiagnostic()">重新作答</button>':'<button class="btn" data-save onclick="submitDiagnostic()">提交并查看结果</button>'}<button class="btn light" data-save onclick="skipFoundation()">自主跳过前置</button><button class="btn light" onclick="goFoundation('intro')">回看基础课</button></div><p class="source">提交结果与试点进度保存在项目中。重新答同一套题的结果容易受记忆影响，不代表独立复测。</p>`,[['diagnostic-start','01 · 诊断说明']])}
 function consonants(){return layout(`<div class="eyebrow">LESSON 07 &nbsp; · &nbsp; 辅音基础</div><h1>清浊与送气，是两回事</h1><p class="lead">从你已熟悉的普通话 b、p 出发，建立辅音地图的一个坐标。</p><div class="callout">这是机制试点中的短单元，不是完整的辅音课程。它和元音分支并行开放，不需要先完成元音课。</div><h2 id="c1">两个不同的维度</h2><p><strong>清浊</strong>关注声带是否振动；<strong>送气</strong>关注塞音释放后是否有较明显的气流。它们不是同一个区别。具体声音的实际表现随语言和语境而变。</p><div class="compare"><div class="compare-card"><span class="symbol">[p]</span><h3>普通话拼音 b</h3><p>通常可近似表示为不送气的清双唇塞音。</p></div><div class="compare-card"><span class="symbol">[pʰ]</span><h3>普通话拼音 p</h3><p>通常可近似表示为送气的清双唇塞音。上标 ʰ 表示送气。</p></div></div><div class="callout warn">拼音 b 不应机械等同于 IPA [b]。英语的 /b/ 与 /p/ 也不能不加语境地直接等同于这组普通话声母。</div><h2 id="c2">试着判断</h2><p><button class="btn light" onclick="go('module-C2')">进入清浊与送气独立诊断 →</button></p>${quiz('q7')}${completion('consonants')}`,[['c1','01 · 两个维度'],['c2','02 · 随堂练习']])}
 function locked() {
   return `<div class="empty"><div class="eyebrow">共同基础 · 可跳过</div>
@@ -262,9 +336,9 @@ function locked() {
 }
 const moduleDrafts={},moduleResults={};
 function pickModule(id,qid,value){if(!loaded)return;(moduleDrafts[id]||(moduleDrafts[id]={}))[qid]=Number(value)}
-function submitModule(id){if(!loaded||moduleResults[id])return;const m=window.IPA_MODULES.find(x=>x.id===id),draft=moduleDrafts[id]||{};if(m.questions.some(q=>!(q.id in draft))){alert('请回答每一题；不确定可以选择“不确定”。');return}let score=m.questions.filter(q=>draft[q.id]===q.correct).length;const result={version:'module-v1',score,total:m.questions.length,choices:{...draft},at:new Date().toISOString()};moduleResults[id]=result;state.moduleDiagnostics=state.moduleDiagnostics||{};state.moduleDiagnostics[id]=result;const target={V1:'vowel-map',C2:'consonants',YUE2:'yue'}[id];state.branchAccess=state.branchAccess||{};state.branchAccess[target]=true;save();render();window.scrollTo(0,0)}
+function submitModule(id){if(!loaded||moduleResults[id])return;const m=window.IPA_MODULES.find(x=>x.id===id),draft=moduleDrafts[id]||{};if(m.questions.some(q=>!(q.id in draft))){alert('请回答每一题；不确定可以选择“不确定”。');return}let score=m.questions.filter(q=>draft[q.id]===q.correct).length;const shown={};m.questions.forEach(q=>{shown[q.id]=moduleOrder(q).indexOf(q.correct)});const result={version:'module-v2',score,total:m.questions.length,choices:{...draft},shown,at:new Date().toISOString()};moduleResults[id]=result;state.moduleDiagnostics=state.moduleDiagnostics||{};state.moduleDiagnostics[id]=result;const target={V1:'vowel-map',C2:'consonants',YUE2:'yue'}[id];state.branchAccess=state.branchAccess||{};state.branchAccess[target]=true;save();render();window.scrollTo(0,0)}
 function redoModule(id){delete moduleResults[id];delete moduleDrafts[id];render();window.scrollTo(0,0)}
-function moduleDiagnostic(id){const m=window.IPA_MODULES.find(x=>x.id===id);if(!m)return '<h1>诊断不存在</h1>';const result=moduleResults[id],draft=moduleDrafts[id]||{},prev=state.moduleDiagnostics?.[id],target={V1:'vowel-map',C2:'consonants',YUE2:'yue'}[id],targetName={V1:'进入元音图学习',C2:'进入辅音学习',YUE2:'进入粤语声调课程'}[id];return `<article class="lesson"><div class="eyebrow">独立模块诊断 · ${id}</div><h1>${esc(m.title)}</h1><p class="lead">${esc(m.description)} 本模块三道文字题全部提交后显示解释；不会跳到共同基础诊断。</p><div class="callout">此为短样例，不测听辨，不作为掌握认证。提交后可直接进入对应学习内容，不必再次完成共同基础诊断。</div>${!result&&prev?`<p class="source">上次诊断：${prev.score} / ${prev.total}。固定题重做不能证明独立复测。</p>`:''}${result?`<div class="callout"><b>诊断已完成 · ${result.score} / ${result.total}</b><br>可查看下方解释，并继续到对应内容。<div class="footer-actions"><button class="btn" onclick="go('${target}')">${targetName} →</button><button class="btn light" onclick="redoModule('${id}')">重新作答</button></div></div>`:''}${m.questions.map((q,i)=>`<section class="quiz"><div class="q-head"><span>第 ${i+1} 题 / ${m.questions.length}</span></div><h3>${esc(q.q)}</h3>${[...q.options,'不确定'].map((o,j)=>`<label class="opt"><input type="radio" name="${esc(q.id)}" value="${j}" ${draft[q.id]===j?'checked':''} ${result?'disabled':''} onchange="pickModule('${id}','${q.id}',${j})"> &nbsp; ${esc(o)}</label>`).join('')}${result?`<div class="feedback ${result.choices[q.id]===q.correct?'':'wrong'}"><b>${result.choices[q.id]===q.correct?'✓ 正确':'需要回看'}</b><br>${esc(q.explain)}</div>`:''}</section>`).join('')}${!result?`<div class="footer-actions"><button class="btn" data-save onclick="submitModule('${id}')">提交并查看结果</button><button class="btn light" onclick="go('welcome')">返回首页</button></div>`:''}</article>`}
+function moduleDiagnostic(id){const m=window.IPA_MODULES.find(x=>x.id===id);if(!m)return '<h1>诊断不存在</h1>';const result=moduleResults[id],draft=moduleDrafts[id]||{},prev=state.moduleDiagnostics?.[id],target={V1:'vowel-map',C2:'consonants',YUE2:'yue'}[id],targetName={V1:'进入元音图学习',C2:'进入辅音学习',YUE2:'进入粤语声调课程'}[id];return `<article class="lesson"><div class="eyebrow">独立模块诊断 · ${id}</div><h1>${esc(m.title)}</h1><p class="lead">${esc(m.description)} 本模块三道文字题全部提交后显示解释；不会跳到共同基础诊断。</p><div class="callout">此为短样例，不测听辨，不作为掌握认证。提交后可直接进入对应学习内容，不必再次完成共同基础诊断。</div>${!result&&prev?`<p class="source">上次诊断：${prev.score} / ${prev.total}。固定题重做不能证明独立复测。</p>`:''}${result?`<div class="callout"><b>诊断已完成 · ${result.score} / ${result.total}</b><br>可查看下方解释，并继续到对应内容。<div class="footer-actions"><button class="btn" onclick="go('${target}')">${targetName} →</button><button class="btn light" onclick="redoModule('${id}')">重新作答</button></div></div>`:''}${m.questions.map((q,i)=>`<section class="quiz"><div class="q-head"><span>第 ${i+1} 题 / ${m.questions.length}</span></div><h3>${esc(q.q)}</h3>${(()=>{const order=moduleOrder(q);return order.map(index=>`<label class="opt"><input type="radio" name="${esc(q.id)}" value="${index}" ${draft[q.id]===index?'checked':''} ${result?'disabled':''} onchange="pickModule('${id}','${q.id}',${index})"> &nbsp; ${esc([...q.options,'不确定'][index])}</label>`).join('')})()}${result?`<div class="feedback ${result.choices[q.id]===q.correct?'':'wrong'}"><b>${result.choices[q.id]===q.correct?'✓ 正确':result.choices[q.id]===q.options.length?'已标记不确定':'需要回看'}</b><br>${esc(q.explain)}</div>`:''}</section>`).join('')}${!result?`<div class="footer-actions"><button class="btn" data-save onclick="submitModule('${id}')">提交并查看结果</button><button class="btn light" onclick="go('welcome')">返回首页</button></div>`:''}</article>`}
 function vowelMap(){return layout(`<div class="eyebrow">元音学习 · 试点样例</div><h1>元音图：前后、高低与圆唇</h1><p class="lead">用三个熟悉的声音建立第一张坐标图。</p><div class="callout">这是元音图入门短样例，而非完整元音课程。对照用于建立印象，并非断言不同语言的实际音值完全相同。</div><h2 id="vm1">三个维度</h2><p>元音图通常按大致的<strong>舌位高低</strong>和<strong>舌位前后</strong>组织。符号成对出现时，右边的符号代表圆唇元音。</p><div class="compare"><div class="compare-card"><span class="symbol">[i]</span><h3>高 · 前 · 不圆唇</h3><p>可联想普通话“衣”或日语 い 的元音。</p></div><div class="compare-card"><span class="symbol">[y]</span><h3>高 · 前 · 圆唇</h3><p>可联想普通话拼音 ü 的主要元音；不同语境可能有差异。</p></div></div><div class="compare-card"><span class="symbol">[u]</span><h3>高 · 后 · 圆唇</h3><p>可用普通话“乌”作参照；不直接等同标准日语 う 的实际发音。</p></div><h2 id="vm2">怎样阅读比较？</h2><p>[i] 和 [y] 同是高前元音，主要对比圆唇；[y] 和 [u] 都圆唇，主要对比舌位前后。这是帮助起步的简化描述，不是精确的发音动作要求。</p><p><button class="btn light" onclick="go('practice')">听 [i]、[y]、[u] 示范与练习 →</button></p><p class="source">参考：<a href="https://www.internationalphoneticassociation.org/content/ipa-chart" target="_blank" rel="noopener">国际语音学协会官方 IPA 图表 ↗</a>。本页可通过上方按钮打开单音录音与练习。</p><div class="footer-actions"><button class="btn" onclick="go('module-V1')">返回元音图诊断</button><button class="btn light" onclick="go('vowels')">继续：美式英语元音 →</button></div>` ,[['vm1','01 · 三个维度'],['vm2','02 · 读懂比较']])}
 const toneTable=[{n:1,shape:'高平',value:'55',ipa:'˥',fu:'夫'},{n:2,shape:'中升',value:'35',ipa:'˧˥',fu:'虎'},{n:3,shape:'中平',value:'33',ipa:'˧',fu:'副'},{n:4,shape:'低降',value:'21',ipa:'˨˩',fu:'扶'},{n:5,shape:'低升',value:'13 / 23',ipa:'˩˧ / ˨˧',fu:'婦'},{n:6,shape:'低平',value:'22',ipa:'˨',fu:'父'}];
 const toneModes={level:[1,3,6],rising:[2,5],low:[4,6],all:[1,2,3,4,5,6]};let yueListen={mode:'level',target:null,syllable:null,played:false,result:null,choice:null};

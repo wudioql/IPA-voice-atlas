@@ -13,7 +13,7 @@ const MandarinTone = (() => {
   function answer(choice) {
     if (!loaded || !heard || task.step!=='listen' || ![...tones,'unsure'].includes(choice)) return;
     heard=false;state.listeningAttempts ||= [];
-    const prior=attempts();state.listeningAttempts.push({kind,round:task.round,target:task.target,choice,attempt:prior.length?'retry':'first',correct:choice==='unsure'?null:choice===task.target,at:new Date().toISOString()});
+    const prior=attempts();state.listeningAttempts.push({kind,round:task.round,target:task.target,choice,attempt:prior.length?'retry':'first',afterDemo:!!task.previewed,correct:choice==='unsure'?null:choice===task.target,at:new Date().toISOString()});
     step('feedback');
   }
   function click(e) {

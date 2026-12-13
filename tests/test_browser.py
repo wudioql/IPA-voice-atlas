@@ -165,7 +165,7 @@ class BrowserChecks(unittest.TestCase):
         self.assertEqual(home.locator('a.lesson-link').count(), 8)
         for track, (first, second) in pairs.items():
             for route, target in [(first, second), (second, 'track-'+track)]:
-                home.locator(f'a[href="#{route}"]').tap()
+                home.locator(f'a.lesson-link[data-route="{route}"]').tap()
                 p.wait_for_function('route => page === route', arg=route)
                 p.get_by_text('标记本节完成',exact=True).tap()
                 self.assertEqual(self.saved(p)['last'], route)
@@ -239,6 +239,80 @@ class BrowserChecks(unittest.TestCase):
         p.keyboard.press('Enter')
         self.saved(p)
         self.assertTrue(p.evaluate("!!document.activeElement.closest('#qzh1')"))
+
+    def test_resume_returns_to_the_practice_card(self):
+        """Home resume must open the listening card, not the top of the page."""
+        cases = [('mandarin','mandarinTone'), ('ja-rhythm','jaMora'),
+                 ('vowels','enPractice'), ('yue','rising')]
+        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},
+                                         'foundation':{'status':'skipped'}}),encoding='utf-8')
+        for route, anchor in cases:
+            with self.subTest(route=route):
+                p = self.open(route)
+                p.get_by_text('标记本节完成', exact=True).tap()
+                saved = self.saved(p)
+                self.assertEqual(saved['last'], route)
+                self.assertEqual(saved['lastSection'], anchor)
+                # Legacy values from before this fix must keep working.
+                for legacy in ({}, {'section': anchor}, {'section': '语音与符号'}):
+                    old = {'version':1,'answers':{},'completed':{},'last':route,
+                           'foundation':{'status':'skipped'},
+                           'lastSection':legacy.get('section','')}
+                    self.data.write_text(json.dumps(old),encoding='utf-8')
+                    p2 = self.open()
+                    p2.locator('#resume').tap()
+                    p2.wait_for_function('route => page === route', arg=route)
+                    box = p2.locator(f'#{anchor}').bounding_box()
+                    self.assertTrue(0 <= box['y'] < 844, (route, legacy, box))
+                    p2.close()
+                p.close()
+
+    def test_first_option_no_longer_wins_most_questions(self):
+        """Stored answers keep the canonical option, not the letter that was shown."""
+        p = self.open('mandarin')
+        q = p.locator('#qzh1')
+        buttons = q.locator('button.opt:not(.minor)')
+        self.assertEqual(buttons.count(), 3)
+        labels = [buttons.nth(i).inner_text() for i in range(3)]
+        self.assertEqual(len(set(label[4:] for label in labels)), 3)
+        first = buttons.first
+        first.tap()
+        answer = self.saved(p)['answers']['qzh1']
+        self.assertIn('shown', answer)
+        self.assertEqual(answer['text'], labels[0][4:])
+        # Clicking a different option later must not overwrite the first answer.
+        p.locator('#qzh1 button.opt').nth(1).tap()
+        data = self.saved(p)
+        self.assertEqual(data['answers']['qzh1'], answer)
+        self.assertEqual(len(data['answerTries']), 1)
+        self.assertEqual(data['answerTries'][0]['q'], 'qzh1')
+
+    def test_unsure_is_not_a_wrong_answer(self):
+        p = self.open('intro')
+        q = p.locator('#q1')
+        q.get_by_text('不确定', exact=True).tap()
+        saved = self.saved(p)['answers']['q1']
+        self.assertIsNone(saved['correct'])
+        self.assertEqual(saved['text'], '不确定')
+        self.assertIn('已标记不确定', q.inner_text())
+
+    def test_ability_index_links_to_existing_practice(self):
+        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},
+                                         'foundation':{'status':'skipped'}}),encoding='utf-8')
+        p = self.open('abilities')
+        cards = p.locator('.ability')
+        self.assertEqual(cards.count(), 4)
+        for i, anchor in enumerate(['mandarinTone','jaMora','enPractice','rising']):
+            card = cards.nth(i)
+            self.assertIn('边界', card.inner_text())
+            card.locator('a.btn').first.tap()
+            box = p.locator(f'#{anchor}').bounding_box()
+            self.assertTrue(0 <= box['y'] < 844, anchor)
+            p.evaluate("go('abilities')")
+            p.wait_for_function("page === 'abilities'")
+        # The page is an index, not a new claim of completion.
+        self.assertIn('不是完成度', p.locator('.callout').first.inner_text())
+        self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'))
 
     def test_rising_tones_resume_redo_new_syllable_and_note(self):
         for w,h in [(1280,800),(390,844)]:

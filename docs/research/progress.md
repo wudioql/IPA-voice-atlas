@@ -117,3 +117,12 @@
 - 验证：`python -m unittest discover -s tests -v` 11/11 非浏览器测试通过；JS 语法、目录生成器 `--check`、`git diff --check` 通过。真实 Chromium 尚未启动：环境已有浏览器二进制但缺 `libnspr4.so`、`libnss3.so` 等系统库，Playwright 明确启动失败；因此不能声称本轮完成浏览器播放实测。测试仅针对临时副本，不读取/写入真实用户进度。未提交、未部署。
 - 下一批实际落地：将中层概念簇从总目录延伸到每一个模块大纲页，逐模块展示其所属枝干及目标、学习递进、易混点和听辨证据；31/31 模块页面均经 Node 渲染烟测确认有概念簇段落。此为渲染级检查，不代替浏览器 UI 实测。
 - 结构层的回归保护也已补上：测试会校验每个概念簇字段完整、每个模块 ID 有分支归属、引用的模块 ID 均存在，并逐一渲染 31 个模块详情确认分支段落存在，避免后续改课程图时退化为空壳或悬空链接。
+
+## v25　续学落点、答案位次与记录语义（2026-12-12）
+
+- 范围：按只读复审方案 A、B、C 的首批修复，不扩课程、不新增音频、不改锁定/跳过三态语义。基线 `51c00af`；分支 `arena/4cc43e0a-ipa-voice-atlas`。
+- A 续学落点：旧代码把 `last` 页名当作 DOM 元素 id（`showRoute(state.lastSection)`），中、日、英的 `lastSection` 存的是中文页名或 `en-listen` 等旧 slug，只有粤语恰好是 `rising`。改为 `units[id].anchor` + `resumeTarget()`：真实锚点原样保留，旧 slug 映射（`tone-quiz`→`rising`、`ja-listen`→`jaMora`、`en-listen`→`enPractice`），中文页名回落到练习卡。首页五处练习新增“直接听辨”链接。浏览器测试 `test_resume_returns_to_the_practice_card` 覆盖四语言 × {新记录、仅 anchor、旧中文值}，练习卡顶端落在视口内。
+- B 题与记录：新增 `app/quiz-layout.js`，为 33 道文字题登记 A/B/C 位次（12/10/11，最大 36.4%，阈值 40%），三道模块诊断各用满 A/B/C 一次；`answer()` 按规范选项索引保存，同时存 `shown`、`version`、`text`，重做写入追加历史 `answerTries`，不覆盖首答；按钮文案随位次显示，旧记录（无 `version`）只显示判定、不伪造高亮。新增“不确定”为独立按钮，`correct: null`。日/英轮次改用无放回抽样（原 `sort(()=>Math.random()-.5).slice(0,3)` 使「新聞」漏选率 37.4%），记录版本升到 v2 并兼容 v1。普通话、日语、英语、粤语四练习的回答记录补 `afterDemo`；粤语把已看对照的音节写入 `task.seen`，换音节不再清空。粤语韵尾记录升到 `cantonese-coda-v2`，带 `round`/`attempt`/`afterDemo`，同类两题不再共用一条重做判定。
+- C 能力索引：新路由 `#abilities`（首页“基础与查阅”、侧栏），只列四项现有听辨，逐项写清任务、材料、边界和所属模块大纲，页首声明不是完成度或能力认证。
+- 验证：`python3 -B -m unittest discover -s tests` **33/33 PASS**（浏览器 21 项，Chromium 141 + Playwright 1.56，临时副本与模拟进度）；`tests/test_project.py` 新增位次登记与平衡检查（任一位置 ≤40%）。目检 390/320/1280 首页、能力索引、英语练习卡、#intro 首答/重做反馈，无横向溢出或文字裁切；320 宽能力索引标签已改为不换行。真实设备、Safari/Firefox、专家听审、训练外材料与延迟测试仍 SKIP。
+- 未改：`app/data/` 真实进度（本次 `app/data/` 仅 `.gitkeep`），锁定/跳过/完成语义，音频文件与哈希。

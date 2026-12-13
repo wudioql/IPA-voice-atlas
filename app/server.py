@@ -14,7 +14,7 @@ DATA = ROOT / 'data' / 'progress.json'
 PROGRESS = '/api/progress'
 MAX_REQUEST = 200_000
 WRITE_LOCK = Lock()
-HISTORIES = {'listeningAttempts', 'diagnosticAttempts'}
+HISTORIES = {'listeningAttempts', 'diagnosticAttempts', 'answerTries'}
 OBJECTS = {'answers', 'completed', 'foundation', 'branchAccess', 'moduleDiagnostics', 'risingPractice', 'mandarinPractice', 'japanesePractice', 'englishVowelPractice'}
 STRINGS = {'last', 'lastSection'}
 os.chdir(ROOT)
