@@ -51,6 +51,16 @@ window.IPA_AUDIO_CATALOG = {
       "revision": "audio-cmn f759a0f18f27690742957619e1248ed91e9b3f2c",
       "speaker": "Yue Tan; individual speaker identity not independently audited",
       "processing": "18k-abr optimized MP3 derivative; bytes copied unchanged from fixed audio-cmn commit"
+    },
+    "syllabs-chenwang": {
+      "name": "Chen Wang 普通话音节（syllabs v2）",
+      "language": "cmn",
+      "creator": "Chen Wang",
+      "license": "CC BY-SA（版本未注明，README 仅写 CC-by-sa）",
+      "source": "https://github.com/hugolpz/audio-cmn; syllabs 表署名 Chen Wang",
+      "revision": "f759a0f18f27690742957619e1248ed91e9b3f2c (18k-abr/syllabs/)",
+      "speaker": "second speaker, distinct from Yue Tan",
+      "processing": "原样复制，仅改名"
     }
   },
   "assets": {
@@ -431,6 +441,33 @@ window.IPA_AUDIO_CATALOG = {
       "detail": "韵母 iu · 第5调 · 低升",
       "language": "yue-HK",
       "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
+    },
+    "cmn-chen-ma2": {
+      "collection": "syllabs-chenwang",
+      "file": "collections/syllabs-chenwang/cmn-chen-ma2.mp3",
+      "sha256": "ad9aab52aef2a9266d429eaf457eb90d147745fef15520abcdf72fc5b063daf4",
+      "label": "ma · 第二声（升）",
+      "detail": "syllabs v2 ma2；第二位说话人；许可版本未注明",
+      "language": "cmn",
+      "verification": "bytes/hash verified against pinned upstream commit; browser decode tested; license version unresolved (user-approved use)"
+    },
+    "cmn-chen-ma3": {
+      "collection": "syllabs-chenwang",
+      "file": "collections/syllabs-chenwang/cmn-chen-ma3.mp3",
+      "sha256": "1c5365d81fdc0bc4fb9a33ea49a269494fa958988887ebf24f4b61db2cae8972",
+      "label": "ma · 第三声（低，常带回升）",
+      "detail": "syllabs v2 ma3；第二位说话人；许可版本未注明",
+      "language": "cmn",
+      "verification": "bytes/hash verified against pinned upstream commit; browser decode tested; license version unresolved (user-approved use)"
+    },
+    "cmn-chen-ma4": {
+      "collection": "syllabs-chenwang",
+      "file": "collections/syllabs-chenwang/cmn-chen-ma4.mp3",
+      "sha256": "4a0fe9cbe065dbea44c8aad4e62538868375ae3da7ef6988d007af75f392ae46",
+      "label": "ma · 第四声（降）",
+      "detail": "syllabs v2 ma4；第二位说话人；许可版本未注明",
+      "language": "cmn",
+      "verification": "bytes/hash verified against pinned upstream commit; browser decode tested; license version unresolved (user-approved use)"
     }
   }
 };

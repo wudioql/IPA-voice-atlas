@@ -30,6 +30,7 @@ const routes = {
   welcome: { title: '课程概览', body: welcome },
   directory: { title: '课程总目录', body: directory },
   abilities: { title: '能力索引', body: abilityIndex },
+  'speaker-b': { title: '换一位说话人 · 录音核对', body: speakerCheck },
   diagnostic: { title: '共同基础诊断', body: diagnostic },
   about: { title: '关于试点', body: about },
   locked: { title: '前置学习', body: locked }
@@ -117,7 +118,7 @@ function nav(){
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
  let html='<div class="nav-heading">学习空间</div>'+navBtn('welcome','◫','课程概览')+navBtn('directory','☷','课程总目录')+'<div class="nav-heading">课程框架 · 展开查看</div>';
  html+=curriculumGroups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'路径'):''}${nodes.map(n=>`<details class="tree-module" data-module="${n.id}" ${openModules.has(n.id)?'open':''}><summary><span>${n.id}</span> ${esc(n.title)}</summary><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细课待制作</div>':''}</details>`).join('')}</details>`}).join('');
- html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('abilities','◎','能力索引')+navBtn('about','ⓘ','关于试点与音频');
+ html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('abilities','◎','能力索引')+navBtn('speaker-b','◑','录音核对')+navBtn('about','ⓘ','关于试点与音频');
  root.innerHTML=html;root.scrollTop=savedScroll;
  if(lastNavPage!==page){let current=root.querySelector('[aria-current="page"]');if(current){let a=current.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.top<b.top)root.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)root.scrollTop+=a.bottom-b.bottom+8}lastNavPage=page}
 }
@@ -182,6 +183,7 @@ function welcome() {
       <h2>基础与查阅</h2>
       <div class="reference-links">
         ${['intro','vowel-map','consonants','practice','contrast','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
+        <a href="#speaker-b" data-route="speaker-b">换一位说话人 · 录音核对</a>
       </div>
       <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span></p>
       <details class="checks"><summary>文字诊断 · 不测听辨</summary>
@@ -197,11 +199,39 @@ function welcome() {
 }
 // Four working units, stated as what the learner can do right now. This is an index
 // of existing practice, not a claim that the module behind it is complete.
+// A listening check, not a lesson: the second speaker's clips are new material
+// whose licence version is unresolved, so they stay in one page until a person
+// says the recordings are usable. Nothing here is scored or counted as progress.
+const SPEAKER_B = [
+  { id: 'cmn-chen-ma2', tone: 2, shape: '第二声（升）' },
+  { id: 'cmn-chen-ma3', tone: 3, shape: '第三声（低，常带回升）' },
+  { id: 'cmn-chen-ma4', tone: 4, shape: '第四声（降）' }
+];
+function speakerCheck() {
+  return `${header('LISTENING CHECK','换一位说话人：ma 的三个声调','这是给制作者和试用者核对录音用的页面，不是新课程，也不计分、不计入能力索引。')}
+    <div class="callout"><b>要你听的只有三段。</b> 每段都是普通话单音节 ma，来自 Chen Wang 的 syllabs 录音（同一位第三方的另一批录音，与课程里 Yue Tan 的 ma 不是同一个人、也不是同一次录制）。</div>
+    <div class="callout warn"><b>请你判断三件事：</b>
+      <ol><li>每段是否确实就是所标的声调（2 升、3 低、4 降）？</li>
+        <li>三段听起来是不是同一个人、同一套录音条件？</li>
+        <li>有没有爆音、截断、明显噪声或听起来像另一个字？</li></ol>
+      如果哪段不对，直接告诉我是哪一段（例如“第 3 声那条听起来像别的字”）。</div>
+    <h2 id="sc">三段录音</h2>
+    ${SPEAKER_B.map((x, i) => `<div class="audio-box"><div class="audio-title"><span>第 ${i + 1} 条 · ma ${x.shape}</span><span class="subtle">${x.id}</span></div>
+      <audio controls preload="none" src="${audioSrc(x.id)}">你的浏览器不支持音频。</audio>
+      <small>点击播放即可，不需要作答。文件名中的数字就是声调号。</small></div>`).join('')}
+    <h2 id="sc-compare">和课程里的第一组对照（可选）</h2>
+    <p>如果愿意，可以再听同样标为 2 / 3 / 4 的 Yue Tan 那三条，判断两批录音的差别是否会影响判断。这三条是课程里已经在用的。</p>
+    ${[2,3,4].map(t => `<div class="audio-box"><div class="audio-title"><span>cmn-ma${t} · 第一组（Yue Tan）</span><span class="subtle">课程已用</span></div>
+      <audio controls preload="none" src="${audioSrc('cmn-ma' + t)}">你的浏览器不支持音频。</audio></div>`).join('')}
+    <h2 id="sc-limits">已经知道的限制</h2>
+    <p>这批录音的上游 README 只写 CC-by-sa，<strong>没有注明许可版本</strong>；本项目按你的授权暂作个人学习用途，不据此声称许可已完全明确。声学时长的自动分析（各 0.3–0.7 秒、四条基频轮廓方向与标注一致）只能说明没有明显错标，不能代替人耳。</p>
+    <div class="footer-actions"><button class="btn" onclick="go('mandarin','mandarinTone')">去普通话练习（可选）</button><button class="btn light" onclick="go('welcome')">回课程概览</button></div>`;
+}
 const ABILITIES = [
   { id: 'mandarin', anchor: 'mandarinTone', module: 'ZH1', title: '辨认普通话 ma 的 2 / 3 / 4 声',
     task: '先听单音节，再选声调或不确定；答后可对照三条录音。',
     material: 'Yue Tan 孤立字音 3 条（CC BY-SA 3.0 US）',
-    limit: '单人、单音节；不等于自然语流或陌生词。' },
+    limit: '单音节；练习里可切到第二位说话人，但那组录音的许可版本未注明，只见于录音核对页。' },
   { id: 'ja-rhythm', anchor: 'jaMora', module: 'JA2', title: '听日语词例数音拍',
     task: '三词一轮，听完整段后选 3 / 4 / 5 拍。',
     material: 'Tofugu / WaniKani 词例 4 条（CC BY-SA 4.0）',

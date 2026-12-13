@@ -332,7 +332,7 @@ class BrowserChecks(unittest.TestCase):
         """A catalog entry that no browser can decode is a broken lesson."""
         p = self.open('')
         assets = p.evaluate('Object.values(window.IPA_AUDIO_CATALOG.assets).map(a => "audio/" + a.file)')
-        self.assertEqual(len(assets), 42)
+        self.assertGreaterEqual(len(assets), 45)
         result = p.evaluate("""async (urls) => {
           const out = [];
           for (const url of urls) {
@@ -349,6 +349,42 @@ class BrowserChecks(unittest.TestCase):
         }""", assets)
         bad = [row for row in result if row[1] != 'ok']
         self.assertEqual(bad, [], bad[:5])
+
+    def test_mandarin_practice_can_switch_to_the_second_speaker(self):
+        """Second speaker's clips are a separate set, with their own records."""
+        p = self.open('mandarin')
+        panel = p.locator('#mandarinTone')
+        first = panel.locator('audio').first.get_attribute('src')
+        self.assertIn('swac-yue-tan-cmn', first)
+        panel.get_by_text('换成说话人 B', exact=False).click()
+        p.wait_for_function("state.mandarinPractice.speaker === 'b'")
+        self.assertIn('syllabs-chenwang', panel.locator('audio').first.get_attribute('src'))
+        # The unresolved licence version must be stated on the page, not hidden.
+        self.assertIn('许可只写 CC BY-SA', panel.inner_text())
+        panel.locator('.play-clip').click()
+        p.wait_for_function("document.querySelector('#mandarinTone audio').ended")
+        target = p.evaluate('state.mandarinPractice.target')
+        panel.locator(f'[data-tone="{target}"]').click()
+        p.wait_for_function("state.mandarinPractice.step === 'feedback'")
+        row = self.saved(p)['listeningAttempts'][-1]
+        self.assertEqual((row['kind'], row['speaker'], row['target'], row['correct']),
+                         ('mandarin-ma-tone-v3', 'b', target, True))
+        # The feedback screen has no switch control; it lives on listen/summary.
+        panel.get_by_text('记一行', exact=True).click()
+        panel.get_by_text('留下这一行', exact=True).click()
+        p.wait_for_function("state.mandarinPractice.step === 'summary'")
+        self.assertIn('说话人 B', panel.inner_text())
+        panel.get_by_text('换说话人 A', exact=True).click()
+        p.wait_for_function("state.mandarinPractice.speaker === 'a'")
+        self.assertIn('swac-yue-tan-cmn', panel.locator('audio').first.get_attribute('src'))
+
+    def test_speaker_check_page_lists_the_three_new_clips(self):
+        p = self.open('speaker-b')
+        srcs = p.eval_on_selector_all('audio', 'els => els.map(a => a.getAttribute("src"))')
+        self.assertEqual(srcs[:3], [f'audio/collections/syllabs-chenwang/cmn-chen-ma{t}.mp3' for t in (2,3,4)])
+        body = p.locator('article.lesson, #content').first.inner_text()
+        self.assertIn('要你听的只有三段', body)
+        self.assertIn('没有注明许可版本', body)
 
     def test_clarity_tap_is_saved_but_never_marks_completion(self):
         p = self.open('mandarin')

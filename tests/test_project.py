@@ -143,6 +143,27 @@ console.log('ok');"""
         page=(ROOT/'app'/'rising.js').read_text(encoding='utf-8')
         self.assertIn('不是陌生人测试',page)
 
+    def test_second_speaker_clips_are_distinct_and_labelled(self):
+        catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
+        self.assertEqual(catalog['collections']['syllabs-chenwang']['license'],
+                         'CC BY-SA（版本未注明，README 仅写 CC-by-sa）')
+        first={catalog['assets'][f'cmn-ma{t}']['sha256'] for t in (2,3,4)}
+        second={}
+        for tone in (2,3,4):
+            key=f'cmn-chen-ma{tone}'
+            asset=catalog['assets'][key]
+            self.assertEqual(asset['collection'],'syllabs-chenwang')
+            path=ROOT/'app'/'audio'/asset['file']
+            digest=hashlib.sha256(path.read_bytes()).hexdigest()
+            self.assertEqual(digest,asset['sha256'])
+            second[digest]=tone
+        # Different recordings: no shared bytes with the Yue Tan set.
+        self.assertFalse(first & set(second))
+        self.assertEqual(second,{catalog['assets'][f'cmn-chen-ma{t}']['sha256']:t for t in (2,3,4)})
+        # The page must state the unresolved licence, not just store it.
+        page=(ROOT/'app'/'app.js').read_text(encoding='utf-8')
+        self.assertIn('没有注明许可版本',page)
+
     def test_private_progress_ignored_by_git(self):
         if not shutil.which('git'):
             self.skipTest('Git unavailable')
