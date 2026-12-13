@@ -107,6 +107,8 @@ const cases=[
  [[{at:'2026-12-12T00:00:00Z'},{at:'2026-12-13T00:00:00Z',phase:'revisit'}],'recent'],
  [[{at:'2026-12-10T00:00:00Z'},{at:'2026-12-11T00:00:00Z',phase:'revisit'},{at:'2026-12-13T00:00:00Z',phase:'revisit'}],'recent'],
  [[{at:'2026-12-13T06:00:00Z'}],'wait'],
+ [[{at:'2026-12-12T06:00:00Z'}],'due'],
+ [[{at:'2026-12-01T00:00:00Z'},{at:'2026-12-13T11:00:00Z'}],'wait'],
  [[{at:'invalid'}],'none']
 ];
 for(const [rows,want] of cases){const got=c.revisitStatus(rows,now).state;if(got!==want)throw Error(want+' != '+got)}

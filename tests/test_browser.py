@@ -479,15 +479,18 @@ class BrowserChecks(unittest.TestCase):
         minutes_ago = datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
         rows = [{'kind':'cantonese-rising-v1','round':'r1','syllable':'fu','target':2,
                  'choice':2,'attempt':'first','correct':True,'phase':'practice','at':minutes_ago}]
+        # A round completed today must not read as a 24 h revisit either.
+        fresh = {'kind':'cantonese-rising-v1','round':'r2','syllable':'si','target':5,
+                 'choice':5,'attempt':'first','correct':True,'phase':'practice','at':minutes_ago}
         old = {'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'},
                'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
                                  'syllable':'si','target':5,'note':''},
-               'listeningAttempts':rows}
+               'listeningAttempts':rows+[fresh]}
         self.data.write_text(json.dumps(old),encoding='utf-8')
         p = self.open('yue')
         panel = p.locator('#rising')
         self.assertEqual(panel.get_by_text('开始回访 · 同一组录音', exact=True).count(), 0)
-        self.assertIn('小时可做同材料回访', panel.inner_text())
+        self.assertIn('小时后才谈得上隔天回访', panel.inner_text())
 
     def test_rising_audio_failure_skip_and_reference(self):
         p = self.open('yue')

@@ -11,18 +11,19 @@ function recordAttempt(fields) {
 }
 
 // Decide whether the fixed recordings can be revisited. Rows without a phase are
-// older practice attempts. A revisit only means "same material", never transfer.
+// older practice attempts. Eligibility is spacing from the last exposure of this
+// material, so a round done just now never invites an immediate "revisit".
+// A revisit only means "same material", never transfer.
 function revisitStatus(rows, now = Date.now()) {
   const usable = (rows || []).filter(row => row && typeof row.at === 'string' && !Number.isNaN(Date.parse(row.at)));
   const practice = usable.filter(row => row.phase !== 'revisit');
   if (!practice.length) return { state: 'none' };
-  const first = Math.min(...practice.map(row => Date.parse(row.at)));
+  const practiceAt = Math.max(...practice.map(row => Date.parse(row.at)));
   const revisits = usable.filter(row => row.phase === 'revisit').map(row => Date.parse(row.at));
-  if (revisits.length) {
-    const last = Math.max(...revisits);
-    if (now - last < REVISIT_HOURS * HOUR_MS) return { state: 'recent', hours: (now - last) / HOUR_MS };
-  }
-  const elapsed = now - first;
+  const revisitAt = revisits.length ? Math.max(...revisits) : null;
+  const last = revisitAt === null ? practiceAt : Math.max(practiceAt, revisitAt);
+  const elapsed = now - last;
   if (elapsed >= REVISIT_HOURS * HOUR_MS) return { state: 'due', hours: elapsed / HOUR_MS };
+  if (revisitAt === last) return { state: 'recent', hours: elapsed / HOUR_MS };
   return { state: 'wait', hours: (REVISIT_HOURS * HOUR_MS - elapsed) / HOUR_MS };
 }

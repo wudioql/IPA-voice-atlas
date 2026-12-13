@@ -199,7 +199,7 @@ const Rising = (() => {
         <div class="footer-actions"><button class="btn" data-action="revisit">开始回访 · 同一组录音</button></div>`;
     }
     if (status.state === 'wait') {
-      return `<p class="small">还有约 ${Math.ceil(status.hours)} 小时可做同材料回访；现在重听只是当次练习。</p>`;
+      return `<p class="small">距上次练这节还不到 24 小时：约 ${Math.ceil(status.hours)} 小时后才谈得上隔天回访。其间重听只是当次练习。</p>`;
     }
     if (status.state === 'recent') {
       return `<p class="small">这次回访刚做过；再做一轮常规练习，或等下一次间隔。</p>`;
