@@ -161,13 +161,13 @@ class BrowserChecks(unittest.TestCase):
         # continues into tone-values instead of jumping back to the track page.
         pairs = {'zh': ('mandarin','zh-finals'), 'ja': ('japanese','ja-rhythm'),
                  'en': ('vowels','en-stress'), 'yue': ('yue','coda')}
-        nexts = {('zh-finals','track-zh'): 'pinyin-i', ('pinyin-i','zh-finals'): 'tone-values'}
+        nexts = {('zh-finals','track-zh'): 'pinyin-i', ('pinyin-i','zh-finals'): 'nasal-coda'}
         self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':{},
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        # Ten short lessons now: zh carries pinyin-i and tone-values as well.
-        self.assertEqual(home.locator('a.lesson-link').count(), 10)
+        # Eleven short lessons now: zh carries pinyin-i, nasal-coda and tone-values.
+        self.assertEqual(home.locator('a.lesson-link').count(), 11)
         self.assertEqual(len(pairs), 4)
         for track, (first, second) in pairs.items():
             for route, target in [(first, second), (second, 'track-'+track)]:
@@ -183,7 +183,7 @@ class BrowserChecks(unittest.TestCase):
                 p.evaluate("go('welcome')")
         # zh has two extra lessons beyond the two on the home page; the home list
         # only shows the first two per track, so reach them through the sidebar.
-        for extra in ('pinyin-i', 'tone-values'):
+        for extra in ('pinyin-i', 'nasal-coda', 'tone-values'):
             p.evaluate('r => go(r)', extra)
             p.wait_for_function('r => page === r', arg=extra)
             p.get_by_text('标记本节完成',exact=True).tap()
@@ -197,8 +197,8 @@ class BrowserChecks(unittest.TestCase):
         p.locator('#nav').get_by_text('课程概览').tap()
         p.reload()
         p.get_by_text('进度已载入').wait_for()
-        # 13 markable units now (11 + pinyin-i + tone-values); all are complete here.
-        self.assertIn('13 / 13',p.locator('#completionCount').inner_text())
+        # 14 markable units now (11 + pinyin-i + nasal-coda + tone-values).
+        self.assertIn('14 / 14',p.locator('#completionCount').inner_text())
         p.locator('#resume').tap()
         self.assertTrue(p.url.endswith('#contrast'))
 
@@ -394,6 +394,29 @@ class BrowserChecks(unittest.TestCase):
         # A correct first answer should not print the same label twice.
         self.assertIn('与录音标注一致', summary)
         self.assertNotIn('录音标注为', summary)
+
+    def test_nasal_coda_page_pairs_share_a_tone(self):
+        """The pairs must differ only in the coda - same syllable, same tone."""
+        p = self.open('nasal-coda')
+        article = p.locator('article.lesson')
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 8)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(8)]
+        self.assertEqual(names, ['cmn-ban1.mp3', 'cmn-bang1.mp3', 'cmn-zhen1.mp3', 'cmn-zheng1.mp3',
+                                 'cmn-yin2.mp3', 'cmn-ying2.mp3', 'cmn-guan1.mp3', 'cmn-guang1.mp3'])
+        # tone digit must match inside each pair
+        for a, b in zip(names[0::2], names[1::2]):
+            self.assertEqual(a[-5], b[-5], (a, b))
+        text = article.inner_text()
+        # The page must separate the reliable measure from the unreliable one.
+        self.assertIn('81 / 92', text)
+        self.assertIn('47 / 92', text)
+        self.assertIn('不可靠', text)
+        self.assertIn('尚未单独试听', text)
+        for i in range(8):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
 
     def test_pinyin_i_page_separates_three_vowels_without_fake_numbers(self):
         """ZH2 step 2: the collision is the lesson; unmeasurable claims are not."""

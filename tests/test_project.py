@@ -172,6 +172,90 @@ console.log('ok');"""
         self.assertIn('162 → 185 Hz',page)
         self.assertIn('没有被测',page)
 
+    def test_nasal_coda_numbers_come_from_the_repo_tool(self):
+        """Every published number must be reproducible by tools/audit_audio.py.
+
+        This test used to carry its own copy of the measurement, which meant the
+        page could drift from the tool and nobody would notice - and worse, the
+        "13 of 14" generalisation came from a script that had been deleted. Now
+        the test calls the tool: same code path, no reimplementation.
+        """
+        try:
+            import numpy  # noqa: F401
+            import imageio_ffmpeg  # noqa: F401
+        except Exception:
+            self.skipTest('ffmpeg/numpy not installed here')
+        sys.path.insert(0, str(ROOT / 'tools'))
+        import audit_audio as audit
+        exe = audit.ffmpeg()
+        if not exe:
+            self.skipTest('ffmpeg not installed here')
+        import re
+        import json as _json
+
+        page = (ROOT / 'app' / 'nasal-coda.js').read_text(encoding='utf-8')
+        tilts = [(float(a), float(b)) for a, b in re.findall(r'tilt: \[(-?[\d.]+), (-?[\d.]+)\]', page)]
+        cents = [(float(a), float(b)) for a, b in re.findall(r'cen: \[([\d.]+), ([\d.]+)\]', page)]
+        voiced = [(float(a), float(b)) for a, b in
+                  re.findall(r'voiced: \[([\d.]+), ([\d.]+)\]', page)]
+        self.assertEqual(len(tilts), 4)
+        self.assertEqual(len(cents), 4)
+        self.assertEqual(len(voiced), 4)
+
+        catalog = _json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))['assets']
+        audio = ROOT / 'app' / 'audio'
+        for i, (a, b) in enumerate(audit.NASAL_PAIRS):
+            ra = audit.nasal_metrics(audio / catalog[a]['file'], exe)
+            rb = audit.nasal_metrics(audio / catalog[b]['file'], exe)
+            self.assertIsNotNone(ra, a)
+            self.assertIsNotNone(rb, b)
+            # published values must match the tool to the printed precision
+            self.assertAlmostEqual(ra['tilt'], tilts[i][0], delta=0.05, msg=f'{a} tilt')
+            self.assertAlmostEqual(rb['tilt'], tilts[i][1], delta=0.05, msg=f'{b} tilt')
+            self.assertAlmostEqual(ra['centroid'], cents[i][0], delta=1.0, msg=f'{a} centroid')
+            self.assertAlmostEqual(rb['centroid'], cents[i][1], delta=1.0, msg=f'{b} centroid')
+            self.assertAlmostEqual(ra['voiced'], voiced[i][0], delta=0.01, msg=f'{a} voiced')
+            self.assertAlmostEqual(rb['voiced'], voiced[i][1], delta=0.01, msg=f'{b} voiced')
+            # the one claim the page does teach: the -ng member is darker
+            self.assertLess(rb['tilt'], ra['tilt'], f'{a}/{b}: page says -ng is darker')
+
+    def test_nasal_coda_distribution_claim_matches_the_tool(self):
+        """The page's headline percentages must equal what the tool computes.
+
+        The generator needs the unpacked upstream corpus, so it is skipped when
+        that is absent; the page's two fractions are checked against the numbers
+        the tool prints, not against constants copied into the test.
+        """
+        try:
+            import numpy  # noqa: F401
+            import imageio_ffmpeg  # noqa: F401
+        except Exception:
+            self.skipTest('ffmpeg/numpy not installed here')
+        if not Path('/tmp/cmn/96k/hsk').is_dir():
+            self.skipTest('upstream corpus not unpacked here')
+        sys.path.insert(0, str(ROOT / 'tools'))
+        import audit_audio as audit
+        if not audit.ffmpeg():
+            self.skipTest('ffmpeg not installed here')
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = audit.nasal_distribution(verbose=True)
+        out = buf.getvalue()
+        self.assertEqual(code, 0, out)
+        page = (ROOT / 'app' / 'nasal-coda.js').read_text(encoding='utf-8')
+        # e.g. "81 / 92" and "47 / 92" must be exactly what the tool reported
+        import re
+        m = re.search(r'(\d+)/(\d+) \(.*?\) have a steeper tilt', out)
+        self.assertIsNotNone(m, out)
+        steep, total = m.group(1), m.group(2)
+        m2 = re.search(r'(\d+)/(\d+) \(.*?\) have a higher centroid', out)
+        self.assertIsNotNone(m2, out)
+        higher = m2.group(1)
+        self.assertIn(f'{steep} / {total}', page)
+        self.assertIn(f'{higher} / {total}', page)
+
     def test_pinyin_i_page_makes_no_formant_claims(self):
         """The measurement was tried and was not trustworthy; the page must say so.
 

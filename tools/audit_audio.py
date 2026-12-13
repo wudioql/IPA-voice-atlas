@@ -18,6 +18,8 @@ Usage:
     python3 tools/audit_audio.py --collection DIR     # screen a local checkout
     python3 tools/audit_audio.py --english            # /i/ vs /ɪ/ formants
     python3 tools/audit_audio.py --mandarin-set       # shipped tone set + withdrawn controls
+    python3 tools/audit_audio.py --nasal-pairs        # v33 -n/-ng spectral tilt
+    python3 tools/audit_audio.py --nasal-distribution # v33: how often the pattern holds
     python3 tools/audit_audio.py --distribution DIR   # how often the rule holds
     python3 tools/audit_audio.py --select-heldout DIR --count 4
 
@@ -321,6 +323,176 @@ def audibility(path, exe):
     return row
 
 
+
+def nasal_metrics(path, exe=None, nfft=8192):
+    """Spectral tilt / centroid / voiced span for one Mandarin syllable clip.
+
+    This exists because the v33 page published tilt, centroid and voiced-length
+    numbers that only a throwaway script had produced. A number on a lesson page
+    has to come from code in this repo, or it is not checkable. The measurement
+    is deliberately coarse:
+
+      * frames are 40 ms Hamming with 10 ms hop; a frame counts as voiced if the
+        best autocorrelation peak in the 70-500 Hz lag band reaches 0.50 (a
+        stricter gate than `audibility`, because here a bad frame would skew the
+        spectrum, not just the contour);
+      * the spectrum is the mean magnitude over the middle third of the voiced
+        span, i.e. the vowel body, avoiding the release and the onset;
+      * tilt is a least-squares slope of dB against log2(f) over 500-3000 Hz in
+        1/12-octave bands - "how fast the highs fall off", dB per octave;
+      * centroid is the power-weighted mean frequency over the same bands,
+        300-3600 Hz.
+
+    Why the bands: my first version gated at -30 dB and summed 10**(e/10) over the
+    surviving bins. With few surviving samples that sum overflowed to ~1e40 and the
+    centroid was meaningless. Full-band power weighting after normalising the
+    envelope keeps the number in a sane range. Always sanity-check the magnitude
+    of a contrast metric before reading its direction.
+    """
+    np = numpy()
+    if np is None or not exe:
+        return None
+    sr = 16000
+    raw = subprocess.run([exe, '-v', 'error', '-i', str(path), '-f', 'f32le',
+                          '-ac', '1', '-ar', str(sr), '-'], capture_output=True)
+    x = np.frombuffer(raw.stdout, dtype='<f4')
+    win, hop = int(0.040 * sr), int(0.010 * sr)
+    if len(x) < 2 * win:
+        return None
+    frames = []
+    for i in range(0, len(x) - win, hop):
+        seg = x[i:i + win] - x[i:i + win].mean()
+        ac = np.correlate(seg, seg, 'full')[win - 1:]
+        if ac[0] <= 0:
+            continue
+        if float((ac / ac[0])[int(sr / 500):int(sr / 70)].max()) >= 0.50:
+            frames.append(i)
+    if len(frames) < 5:
+        return None
+    a, b = frames[0], frames[-1]
+    n = b - a
+    segs = np.array([x[i:i + win] * np.hamming(win)
+                     for i in range(a + n // 3, a + 2 * n // 3, hop) if i + win <= len(x)])
+    if not len(segs):
+        return None
+    spec = np.abs(np.fft.rfft(segs, nfft)).mean(0)
+    freq = np.fft.rfftfreq(nfft, 1 / sr)
+    spec = spec / spec.max()
+    cents = np.arange(300.0, 3601.0, 50.0)
+    env = np.array([20 * np.log10(spec[(freq >= c / 2 ** (1 / 12)) & (freq < c * 2 ** (1 / 12))].max()
+                                  + 1e-12) for c in cents])
+    env -= env.max()
+    w = 10 ** (env / 10)
+    band = (cents >= 500) & (cents <= 3000)
+    return {'tilt': float(np.polyfit(np.log2(cents[band]), env[band], 1)[0]),
+            'centroid': float((cents * w).sum() / w.sum()),
+            'voiced': n / sr}
+
+
+NASAL_PAIRS = (('cmn-ban1', 'cmn-bang1'), ('cmn-zhen1', 'cmn-zheng1'),
+               ('cmn-yin2', 'cmn-ying2'), ('cmn-guan1', 'cmn-guang1'))
+
+
+def nasal_pairs(keys=NASAL_PAIRS, verbose=True):
+    """Recompute the four published -n/-ng pairs and check the page's own claim.
+
+    The page says two things: the -ng member is darker (steeper tilt) in every
+    published pair, and centroid direction is NOT reliable. The first is asserted
+    here; the second is asserted only as "the page must not claim it", which the
+    browser tests cover. If a re-encode ever flipped a tilt, this fails instead of
+    the page quietly teaching the wrong direction.
+    """
+    exe, np = ffmpeg(), numpy()
+    if not exe or np is None:
+        print('SKIP: needs ffmpeg (or imageio-ffmpeg) and numpy')
+        return 0
+    catalog = json.loads(CATALOG.read_text(encoding='utf-8'))['assets']
+    ok = True
+    for a, b in keys:
+        ra = nasal_metrics(AUDIO / catalog[a]['file'], exe)
+        rb = nasal_metrics(AUDIO / catalog[b]['file'], exe)
+        if not ra or not rb:
+            print(f'FAIL: {a}/{b} could not be measured')
+            ok = False
+            continue
+        darker = rb['tilt'] < ra['tilt']
+        ok &= darker
+        if verbose:
+            print(f"{'PASS' if darker else 'FAIL'}: {a} tilt {ra['tilt']:+.1f} / {b} {rb['tilt']:+.1f} dB/oct, "
+                  f"centroid {ra['centroid']:.0f}/{rb['centroid']:.0f} Hz, "
+                  f"voiced {ra['voiced']:.2f}/{rb['voiced']:.2f} s")
+    if verbose:
+        print('NOTE: centroid is measured but NOT taught - over all 92 same-tone pairs it agrees'
+              ' with -ng only about half the time (run --nasal-distribution).')
+    return 0 if ok else 1
+
+
+
+NASAL_PAIRS_JSON = ROOT / 'tools' / 'nasal_pairs.json'
+
+
+def nasal_distribution(json_path=NASAL_PAIRS_JSON, min_voiced=0.30, verbose=True):
+    """The v33 page's generalisation, recomputed from the shipped file list.
+
+    The page first said "13 of 14 pairs" - a set assembled by hand in a throwaway
+    script that no longer existed. That is not reproducible, so it is replaced:
+    every same-syllable, same-tone -n/-ng pair that the pinned upstream character
+    list supports (98 of them), enumerated mechanically by pinyin rather than
+    chosen. The set is frozen in tools/nasal_pairs.json so the enumeration is
+    auditable even though only 8 of the clips ship. Regenerating that file needs
+    `pypinyin`; using it does not - so this check runs offline.
+
+    What it reports: how often the -ng member has the steeper tilt, and how often
+    it has the higher centroid. The first is the page's teaching claim; the second
+    is the reason the page refuses to teach centroid direction.
+    """
+    import statistics
+    exe, np = ffmpeg(), numpy()
+    if not exe or np is None:
+        print('SKIP: needs ffmpeg (or imageio-ffmpeg) and numpy')
+        return 0
+    spec = json.loads(Path(json_path).read_text(encoding='utf-8'))['pairs']
+    rows = []
+    skipped = 0
+    for item in spec:
+        a = Path('/tmp/cmn/96k/hsk') / f"cmn-{item['n']}.mp3"
+        b = Path('/tmp/cmn/96k/hsk') / f"cmn-{item['ng']}.mp3"
+        if not (a.exists() and b.exists()):
+            skipped += 1
+            continue
+        ra, rb = nasal_metrics(a, exe), nasal_metrics(b, exe)
+        if not ra or not rb:
+            skipped += 1
+            continue
+        rows.append({'syl': f"{item['syllable']}{item['tone']}", 'n': item['n'], 'ng': item['ng'],
+                     'ta': ra['tilt'], 'tb': rb['tilt'], 'ca': ra['centroid'], 'cb': rb['centroid'],
+                     'va': ra['voiced'], 'vb': rb['voiced']})
+    if not rows:
+        print('SKIP: the upstream character list is not unpacked on this machine')
+        return 0
+    kept = [r for r in rows if min(r['va'], r['vb']) >= min_voiced]
+    def summary(rs):
+        t = sum(1 for r in rs if r['tb'] < r['ta'])
+        c = sum(1 for r in rs if r['cb'] > r['ca'])
+        dt = statistics.median(r['tb'] - r['ta'] for r in rs)
+        dc = statistics.median(r['cb'] - r['ca'] for r in rs)
+        return t, c, dt, dc
+    t, c, dt, dc = summary(kept)
+    n = len(kept)
+    if verbose:
+        print(f'pairs measured: {n} (skipped {skipped} files not present)')
+        print(f'{t}/{n} ({t / n:.0%}) have a steeper tilt on the -ng member, median {dt:+.1f} dB/oct')
+        print(f'{c}/{n} ({c / n:.0%}) have a higher centroid on the -ng member, median {dc:+.0f} Hz')
+        print('=> the page may teach the tilt; it must NOT teach centroid direction.')
+    if t / n < 0.75:
+        print('FAIL: the tilt claim no longer holds on this material; the page would be wrong')
+        return 1
+    if c / n > 0.70:
+        print("FAIL: centroid now agrees too often; the page's 'unreliable' wording is stale")
+        return 1
+    return 0
+
+
 def tone_ok(tone, row, min_audible=0.30, max_step=None, max_big=None):
     """Ear-calibrated pass rule for one Mandarin tone clip (1, 2, 3 or 4).
 
@@ -573,6 +745,10 @@ if __name__ == '__main__':
         raise SystemExit(distribution(args[index + 1]))
     if '--english' in args:
         raise SystemExit(english_check())
+    if '--nasal-pairs' in args:
+        raise SystemExit(nasal_pairs())
+    if '--nasal-distribution' in args:
+        raise SystemExit(nasal_distribution())
     if '--mandarin-set' in args or '--second-speaker' in args:
         code = check_assets()
         raise SystemExit(code or withdraw_control())

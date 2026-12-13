@@ -13,6 +13,7 @@ const units = {
   'zh-finals':   { module: 'ZH2',  body: zhFinals },
   'tone-values': { module: 'ZH3',  body: ToneValues.render, title: '四个调类与调值' },
   'pinyin-i':   { module: 'ZH2',  body: PinyinI.render, title: '不同的拼音 i' },
+  'nasal-coda': { module: 'ZH2',  body: NasalCoda.render, title: '鼻音韵尾 -n 与 -ng' },
   'japanese':    { module: 'JA1',  body: japaneseLesson },
   'ja-rhythm':   { module: 'JA2',  body: jaRhythm, listening: 'ja-listen', anchor: 'jaMora' },
   'vowels':      { module: 'EN1',  body: vowels, listening: 'en-listen', anchor: 'enPractice' },
@@ -274,6 +275,9 @@ tv3:{title:'这段 tang 的实测基频在第四声降到约 100 Hz。这说明�
 pi1:{title:'拼音 si 和 shi 里的 -i，是同一种元音吗？',options:['是，都写作 i，所以相同','不是；si 是舌尖前元音，shi 是舌尖后元音','不是；si 是 [i]，shi 是 [y]'],correct:1,explain:'两者都写作 -i，但 si 出现在 z/c/s 之后（[ɿ] 一类），shi 出现在 zh/ch/sh/r 之后（[ʅ] 一类）。普通话使用者听得出这两个字不同。'},
 pi2:{title:'看到一个拼音音节，怎样判断它的 -i 是哪一类最可靠？',options:['凭感觉听它的音色','看它前面是什么声母；分布规律是硬性的','看它标的是第几声'],correct:1,explain:'z/c/s 之后是舌尖前、zh/ch/sh/r 之后是舌尖后、其他声母后是普通 [i]。这条分布不依赖听感，也不会因说话人而变。'},
 pi3:{title:'关于 [ɿ] / [ʅ] 这类符号，哪种说法更准确？',options:['只有一个符号是官方正确的','不同分析传统会写 [ɿ]/[ʅ]、[ɨ] 或 [z̩]/[ʐ̩]，是记法选择','这些元音其实不存在'],correct:1,explain:'IPA 没有专门为这两个舌尖元音设符号，文献里用不同写法表示。选哪个是分析与惯例问题，不是对错问题。'},
+nc1:{title:'“班 bān”和“帮 bāng”的区别主要在哪里？',options:['只有最后一个辅音不同，元音完全一样','鼻音的部位不同，而且元音往往也跟着变','声调不同'],correct:1,explain:'-n 与 -ng 的阻挡位置不同（齿龈 vs 软腭），同时韵腹元音常更靠后、鼻化更重、时长也可能不同。所以不是“只换一个音”。'},
+nc2:{title:'下面哪个说法符合本页的测量结果？',options:['-ng 的元音频谱质心一定更高','频谱斜率较稳定（92 组里 81 组 -ng 更陡），质心方向不稳定','两者都完全没有规律'],correct:1,explain:'斜率在 81/92 组里方向一致；质心只有 47/92，约等于掷硬币，方向随音节而变。方向不稳的量不该被当作教学规律。'},
+nc3:{title:'在粤语或某些方言里，-n 与 -ng 的关系是？',options:['和标准普通话完全一样','可能合流或弱化，有的方言不分','粤语只有 -ng，没有 -n'],correct:1,explain:'韵尾系统因语言和方言而异。粤语还有 -m 和塞音韵尾，不能把普通话的韵尾套过去。'},
 q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
 const answerNote = {};
 function quiz(id){

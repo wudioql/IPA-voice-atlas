@@ -494,6 +494,78 @@ window.IPA_AUDIO_CATALOG = {
       "detail": "shi1 / 第一声",
       "language": "cmn",
       "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长实测（tools/audit_audio.py）。音色类别未做声学断言（见 #pinyin-i）"
+    },
+    "cmn-ban1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-ban1.mp3",
+      "sha256": "6e5207ea4acd664d1e9d9d9e38c5b9c8fd44fd7a4a5f169ae17f00a7d0e9f0d7",
+      "label": "班",
+      "detail": "ban1 / 第一声 / -n 韵尾",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
+    },
+    "cmn-bang1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bang1.mp3",
+      "sha256": "1110bc96c37fd5aed0a3f6551fdd961b1c58226d18b4e63fd4e90c08e86f5e39",
+      "label": "帮",
+      "detail": "bang1 / 第一声 / -ng 韵尾",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
+    },
+    "cmn-zhen1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-zhen1.mp3",
+      "sha256": "c833bafccae2de2f296516a158dbc4aaaeed59ef250b36e8579b63f07f358d71",
+      "label": "真",
+      "detail": "zhen1 / 第一声 / -n",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
+    },
+    "cmn-zheng1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-zheng1.mp3",
+      "sha256": "78ed4d0aabcf4ef425352dc5ba72cd9d4bdea3c81d9edb3ed0fc9e46a4820554",
+      "label": "争",
+      "detail": "zheng1 / 第一声 / -ng",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
+    },
+    "cmn-yin2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yin2.mp3",
+      "sha256": "3990210635216a050f5c4d4bbe5a1a4aeb39bcb622aaf3ce8b10f143993d3dd5",
+      "label": "银",
+      "detail": "yin2 / 第二声 / -n",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
+    },
+    "cmn-ying2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-ying2.mp3",
+      "sha256": "899a8a798e068f422b3b868a563f31c3cefe38062533f95c38c1a49c227f51fa",
+      "label": "赢",
+      "detail": "ying2 / 第二声 / -ng",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
+    },
+    "cmn-guan1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-guan1.mp3",
+      "sha256": "8dd4f912f4859b7e7a083f6a0094b0d70e1c6e92cc1326b62b2dde76fac50c37",
+      "label": "关",
+      "detail": "guan1 / 第一声 / -n",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
+    },
+    "cmn-guang1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-guang1.mp3",
+      "sha256": "499d3fe45af1a7b34c76b35ef1b1870c45aee9ec8c68ec3812ae3c0bba679654",
+      "label": "光",
+      "detail": "guang1 / 第一声 / -ng",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
     }
   }
 };
