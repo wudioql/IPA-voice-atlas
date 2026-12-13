@@ -439,6 +439,60 @@
    "detail": "tang4 / 第4声",
    "language": "cmn",
    "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长为实测（tools/audit_audio.py）"
+  },
+  "cmn-zi4": {
+   "collection": "swac-yue-tan-cmn",
+   "file": "collections/swac-yue-tan-cmn/cmn-zi4.mp3",
+   "sha256": "76b6a3de103d088a94780d517c4d8f9adaa4bd8f521a5ad0e5f8b73313b977d2",
+   "label": "字",
+   "detail": "zi4 / 第四声",
+   "language": "cmn",
+   "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长实测（tools/audit_audio.py）。音色类别未做声学断言（见 #pinyin-i）"
+  },
+  "cmn-ci2": {
+   "collection": "swac-yue-tan-cmn",
+   "file": "collections/swac-yue-tan-cmn/cmn-ci2.mp3",
+   "sha256": "440f774ed7df086c464465a15503d74474ecb3a3de468a283b1644c5c893e59d",
+   "label": "词",
+   "detail": "ci2 / 第二声",
+   "language": "cmn",
+   "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长实测（tools/audit_audio.py）。音色类别未做声学断言（见 #pinyin-i）"
+  },
+  "cmn-si4": {
+   "collection": "swac-yue-tan-cmn",
+   "file": "collections/swac-yue-tan-cmn/cmn-si4.mp3",
+   "sha256": "591aaecf877652b6d712adf7c3a6bcf37b0fc801203e9735990a433489e54a39",
+   "label": "四",
+   "detail": "si4 / 第四声",
+   "language": "cmn",
+   "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长实测（tools/audit_audio.py）。音色类别未做声学断言（见 #pinyin-i）"
+  },
+  "cmn-zhi1": {
+   "collection": "swac-yue-tan-cmn",
+   "file": "collections/swac-yue-tan-cmn/cmn-zhi1.mp3",
+   "sha256": "f4c3bc016c0d0ce60ac9ccb4eb25ca90ca789439130fbb7803dc1c2d0106e2d2",
+   "label": "知",
+   "detail": "zhi1 / 第一声",
+   "language": "cmn",
+   "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长实测（tools/audit_audio.py）。音色类别未做声学断言（见 #pinyin-i）"
+  },
+  "cmn-chi1": {
+   "collection": "swac-yue-tan-cmn",
+   "file": "collections/swac-yue-tan-cmn/cmn-chi1.mp3",
+   "sha256": "c46f7071716f8a2852e37c6cf00b664e3fe562eaca61eb75b6c2b94ec8ba5288",
+   "label": "吃",
+   "detail": "chi1 / 第一声",
+   "language": "cmn",
+   "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长实测（tools/audit_audio.py）。音色类别未做声学断言（见 #pinyin-i）"
+  },
+  "cmn-shi1": {
+   "collection": "swac-yue-tan-cmn",
+   "file": "collections/swac-yue-tan-cmn/cmn-shi1.mp3",
+   "sha256": "bb6292f44c0893f369aaf45e1a8af280254edd9956545dffce1019357157de3d",
+   "label": "诗",
+   "detail": "shi1 / 第一声",
+   "language": "cmn",
+   "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长实测（tools/audit_audio.py）。音色类别未做声学断言（见 #pinyin-i）"
   }
  }
 }

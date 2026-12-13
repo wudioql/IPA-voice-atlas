@@ -161,13 +161,13 @@ class BrowserChecks(unittest.TestCase):
         # continues into tone-values instead of jumping back to the track page.
         pairs = {'zh': ('mandarin','zh-finals'), 'ja': ('japanese','ja-rhythm'),
                  'en': ('vowels','en-stress'), 'yue': ('yue','coda')}
-        nexts = {('zh-finals','track-zh'): 'tone-values'}
+        nexts = {('zh-finals','track-zh'): 'pinyin-i', ('pinyin-i','zh-finals'): 'tone-values'}
         self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':{},
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        # Nine short lessons now: the zh track gained the ZH3 tone-value lesson.
-        self.assertEqual(home.locator('a.lesson-link').count(), 9)
+        # Ten short lessons now: zh carries pinyin-i and tone-values as well.
+        self.assertEqual(home.locator('a.lesson-link').count(), 10)
         self.assertEqual(len(pairs), 4)
         for track, (first, second) in pairs.items():
             for route, target in [(first, second), (second, 'track-'+track)]:
@@ -181,11 +181,13 @@ class BrowserChecks(unittest.TestCase):
                 p.locator('#resume').tap()
                 p.wait_for_function('route => page === route', arg=route)
                 p.evaluate("go('welcome')")
-        # The zh track has a third lesson now; walk it too, or the count stops at 11.
-        home.locator('a.lesson-link[data-route="tone-values"]').tap()
-        p.wait_for_function("page === 'tone-values'")
-        p.get_by_text('标记本节完成',exact=True).tap()
-        self.saved(p)
+        # zh has two extra lessons beyond the two on the home page; the home list
+        # only shows the first two per track, so reach them through the sidebar.
+        for extra in ('pinyin-i', 'tone-values'):
+            p.evaluate('r => go(r)', extra)
+            p.wait_for_function('r => page === r', arg=extra)
+            p.get_by_text('标记本节完成',exact=True).tap()
+            self.saved(p)
         p.evaluate("go('welcome')")
         for route in ['intro','consonants','contrast']:
             p.evaluate('r=>go(r)', route)
@@ -195,8 +197,8 @@ class BrowserChecks(unittest.TestCase):
         p.locator('#nav').get_by_text('课程概览').tap()
         p.reload()
         p.get_by_text('进度已载入').wait_for()
-        # 12 markable units now (11 + the ZH3 tone-value lesson); all are complete here.
-        self.assertIn('12 / 12',p.locator('#completionCount').inner_text())
+        # 13 markable units now (11 + pinyin-i + tone-values); all are complete here.
+        self.assertIn('13 / 13',p.locator('#completionCount').inner_text())
         p.locator('#resume').tap()
         self.assertTrue(p.url.endswith('#contrast'))
 
@@ -392,6 +394,30 @@ class BrowserChecks(unittest.TestCase):
         # A correct first answer should not print the same label twice.
         self.assertIn('与录音标注一致', summary)
         self.assertNotIn('录音标注为', summary)
+
+    def test_pinyin_i_page_separates_three_vowels_without_fake_numbers(self):
+        """ZH2 step 2: the collision is the lesson; unmeasurable claims are not."""
+        p = self.open('pinyin-i')
+        article = p.locator('article.lesson')
+        self.assertIn('不同的拼音 i', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 6)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(6)]
+        self.assertEqual(names, ['cmn-zi4.mp3', 'cmn-ci2.mp3', 'cmn-si4.mp3',
+                                 'cmn-zhi1.mp3', 'cmn-chi1.mp3', 'cmn-shi1.mp3'])
+        text = article.inner_text()
+        # The three environments and both competing symbol traditions.
+        for needed in ('z / c / s', 'zh / ch / sh / r', '[ɿ]', '[ʅ]', '分布'):
+            self.assertIn(needed, text, needed)
+        # The page must own the gap rather than invent formant numbers.
+        self.assertIn('没有给共振峰数字', text)
+        self.assertIn('尚未单独试听', text)
+        # No bare Hz claims about vowel quality anywhere on this page.
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        for i in range(6):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
 
     def test_tone_values_page_teaches_relative_pitch_with_measured_clips(self):
         """ZH3 step 1 must not present 55/35/214/51 as absolute hertz."""

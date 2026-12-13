@@ -12,6 +12,7 @@ const units = {
   'mandarin':    { module: 'ZH1',  body: mandarinLesson, anchor: 'mandarinTone' },
   'zh-finals':   { module: 'ZH2',  body: zhFinals },
   'tone-values': { module: 'ZH3',  body: ToneValues.render, title: '四个调类与调值' },
+  'pinyin-i':   { module: 'ZH2',  body: PinyinI.render, title: '不同的拼音 i' },
   'japanese':    { module: 'JA1',  body: japaneseLesson },
   'ja-rhythm':   { module: 'JA2',  body: jaRhythm, listening: 'ja-listen', anchor: 'jaMora' },
   'vowels':      { module: 'EN1',  body: vowels, listening: 'en-listen', anchor: 'enPractice' },
@@ -270,6 +271,9 @@ function directory(){return curriculumIndex()}
 const qs={q1:{title:'看到 /t/，通常应如何理解？',options:['一定是精确记录每个发音细节的声音','某种语言中较抽象的音位表示','它是一个拼音字母'],correct:1,explain:'斜线通常标示音位；具体音值取决于语言与分析。它不包含所有实际发音细节。'},q2:{title:'同一个音位在不同环境中，可能有不同的实际读法吗？',options:['可能，例如英语 /t/ 在不同环境中可以有不同实现','不可能，每次都必须完全一样','只在不同文字系统中可能'],correct:0,explain:'同一音位可有不同语音实现。具体有哪些实现，要看语言、口音和语境。'},q3:{title:'用美式英语词例建立联系：哪个词的元音常写作 /ɪ/？',options:['beat','bit','两个都是 /i/'],correct:1,explain:'常见美式宽式转写中，beat /bit/，bit /bɪt/。/i/ 和 /ɪ/ 的区别不只是“轻重”，音质也不同。'},q4:{title:'关于英语 /i/ 与 /ɪ/，哪种理解更合适？',options:['只是音量大小不同','通常有音质差异；时长也可能不同','分别对应所有语言里完全一样的两个声音'],correct:1,explain:'它们的元音音质不同；时长受音位、后续辅音、重音和语境影响，不能简单当成唯一线索。'},q6:{title:'哪句话更准确？',options:['方括号一定记录了所有能测量到的发音细节','不同口音对同一单词可能有不同的实际发音','斜线中的符号和方括号里的符号必须永远相同'],correct:1,explain:'口音、语境与说话人可能影响实际发音。方括号也可能省略细节。'},q7:{title:'普通话拼音 b 和 p 的主要区别，应该怎样理解？',options:['主要是浊音和清音的区别','一般都是清音，主要区别是送气','两者完全相同'],correct:1,explain:'以标准普通话为参照，b 和 p 通常分别用不送气清塞音 [p] 与送气清塞音 [pʰ] 近似表示；送气与清浊是不同维度。'},tv1:{title:'五度标记法里的“55”说的是什么？',options:['固定的 550 Hz','这位说话人音域里的最高一层，高而平','必须读满 55 毫秒'],correct:1,explain:'五度标记法描述相对音高：5 是说话人自然音域的高处，不是固定的赫兹数。男声与女声读“55”，绝对频率可以差一倍。'},
 tv2:{title:'第三声写作 214，是不是每次都要读完整“降到底再升上去”？',options:['是，任何位置都必须读完整','不一定；停顿前常读得完整，连读时可能只读前半（半三声）','第三声其实没有低点'],correct:1,explain:'调值是描述这一类通常怎么走，具体实现受语速、位置和连读影响。半三声仍然属于第三声这个调类。'},
 tv3:{title:'这段 tang 的实测基频在第四声降到约 100 Hz。这说明什么？',options:['录音坏了，应该修成 200 Hz','这是这位说话人真实的低端，说明调值是相对的','说明第四声不是降调'],correct:1,explain:'同一位说话人的音域本身就有高低差；100 Hz 落在她音域的低端，正对应五度里的“1”。不同人读同一个调，赫兹可以差很多。'},
+pi1:{title:'拼音 si 和 shi 里的 -i，是同一种元音吗？',options:['是，都写作 i，所以相同','不是；si 是舌尖前元音，shi 是舌尖后元音','不是；si 是 [i]，shi 是 [y]'],correct:1,explain:'两者都写作 -i，但 si 出现在 z/c/s 之后（[ɿ] 一类），shi 出现在 zh/ch/sh/r 之后（[ʅ] 一类）。普通话使用者听得出这两个字不同。'},
+pi2:{title:'看到一个拼音音节，怎样判断它的 -i 是哪一类最可靠？',options:['凭感觉听它的音色','看它前面是什么声母；分布规律是硬性的','看它标的是第几声'],correct:1,explain:'z/c/s 之后是舌尖前、zh/ch/sh/r 之后是舌尖后、其他声母后是普通 [i]。这条分布不依赖听感，也不会因说话人而变。'},
+pi3:{title:'关于 [ɿ] / [ʅ] 这类符号，哪种说法更准确？',options:['只有一个符号是官方正确的','不同分析传统会写 [ɿ]/[ʅ]、[ɨ] 或 [z̩]/[ʐ̩]，是记法选择','这些元音其实不存在'],correct:1,explain:'IPA 没有专门为这两个舌尖元音设符号，文献里用不同写法表示。选哪个是分析与惯例问题，不是对错问题。'},
 q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
 const answerNote = {};
 function quiz(id){

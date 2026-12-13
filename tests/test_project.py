@@ -172,6 +172,28 @@ console.log('ok');"""
         self.assertIn('162 → 185 Hz',page)
         self.assertIn('没有被测',page)
 
+    def test_pinyin_i_page_makes_no_formant_claims(self):
+        """The measurement was tried and was not trustworthy; the page must say so.
+
+        This is the project's own rule after three rounds of "measured it, then the
+        ear found a defect": a number goes on a page only if it survives a control.
+        The vowel-quality numbers failed on these files (the retroflex syllable came
+        out with a LOWER crude F2 than the control 低), so they are not published.
+        """
+        page=(ROOT/'app'/'pinyin-i.js').read_text(encoding='utf-8')
+        # Only the rendered page matters: the source comment records the failed F2
+        # value on purpose, so a whole-file regex would flag the evidence itself.
+        rendered=page[page.index('render:'):]
+        self.assertNotRegex(rendered,r'\d{3,4}\s*Hz')
+        for needed in ('[ɿ]','[ʅ]','分布','没有给共振峰数字','尚未单独试听'):
+            self.assertIn(needed,page,needed)
+        catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
+        for key in ('cmn-zi4','cmn-ci2','cmn-si4','cmn-zhi1','cmn-chi1','cmn-shi1'):
+            asset=catalog['assets'][key]
+            path=ROOT/'app'/'audio'/asset['file']
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),asset['sha256'],key)
+            self.assertIn('未做声学断言',asset['verification'],key)
+
     def test_tone_value_page_does_not_claim_textbook_production(self):
         """Measured numbers are allowed; claiming the reading is standard is not."""
         page=(ROOT/'app'/'tone-values.js').read_text(encoding='utf-8')
