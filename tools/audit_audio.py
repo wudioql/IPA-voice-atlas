@@ -16,6 +16,8 @@ these files do / do not support the pairing the exercise teaches".
 Usage:
     python3 tools/audit_audio.py --self-test          # taught clips: PASS/SKIP
     python3 tools/audit_audio.py --collection DIR     # screen a local checkout
+    python3 tools/audit_audio.py --english            # /i/ vs /ɪ/ formants
+    python3 tools/audit_audio.py --distribution DIR   # how often the rule holds
     python3 tools/audit_audio.py --select-heldout DIR --count 4
 
 The collection directory must look like the pinned upstream tree:
@@ -110,6 +112,110 @@ def contour(path, exe):
     return {'frames': len(seg), 'start': start, 'end': end, 'rise': end - start}
 
 
+def _levinson(r, order):
+    np = numpy()
+    a = np.zeros(order)
+    e = r[0]
+    if e <= 0:
+        return None
+    for i in range(order):
+        k = (r[i + 1] - np.dot(a[:i], r[i:0:-1])) / e
+        newer = a.copy()
+        newer[i] = k
+        for j in range(i):
+            newer[j] = a[j] - k * a[i - 1 - j]
+        a = newer
+        e *= (1 - k * k)
+        if e <= 1e-12:
+            break
+    return np.r_[1, -a]
+
+
+def _periodicity(seg, sr):
+    """Share of autocorrelation energy in the pitch period range."""
+    np = numpy()
+    seg = seg - seg.mean()
+    if np.sqrt(np.mean(seg ** 2)) < 1e-4:
+        return 0.0
+    ac = np.correlate(seg, seg, 'full')[len(seg) - 1:]
+    lo, hi = int(sr / 350), int(sr / 70)
+    if hi >= len(ac) or ac[0] <= 0:
+        return 0.0
+    return float(ac[lo:hi].max() / ac[0])
+
+
+def _formants(seg, sr, order=16):
+    np = numpy()
+    seg = seg - seg.mean()
+    seg = np.append(seg[0], seg[1:] - 0.94 * seg[:-1])
+    r = np.correlate(seg, seg, 'full')[len(seg) - 1:len(seg) + order]
+    a = _levinson(r, order)
+    if a is None:
+        return []
+    roots = np.roots(a)
+    roots = roots[np.imag(roots) > 0]
+    freqs = np.angle(roots) * sr / (2 * np.pi)
+    widths = -0.5 * (sr / (2 * np.pi)) * np.log(np.abs(roots) + 1e-12)
+    return sorted((float(f), float(b)) for f, b in zip(freqs, widths) if 150 < f < 3500 and 0 < b < 350)
+
+
+def vowel(asset_key, sr=16000):
+    """Median F1/F2 of clearly voiced frames.
+
+    The first attempt treated every loud frame as voiced and returned nonsense
+    (F1 near 950 Hz for /i/). Gating on autocorrelation periodicity first, and
+    keeping only frames whose F1/F2 look like a high front vowel, is stable.
+    """
+    np = numpy()
+    exe = ffmpeg()
+    if not exe:
+        return None
+    catalog = json.loads(CATALOG.read_text(encoding='utf-8'))['assets']
+    path = AUDIO / catalog[asset_key]['file']
+    raw = subprocess.run([exe, '-v', 'quiet', '-i', str(path), '-f', 'f32le',
+                          '-ac', '1', '-ar', str(sr), '-'], capture_output=True)
+    x = np.frombuffer(raw.stdout, dtype='<f4').astype(float)
+    win, hop = int(0.040 * sr), int(0.005 * sr)
+    rows = []
+    for i in range(0, len(x) - win, hop):
+        seg = x[i:i + win]
+        if _periodicity(seg, sr) < 0.45:
+            continue
+        f = _formants(seg, sr)
+        if len(f) < 2:
+            continue
+        f1, f2 = f[0][0], f[1][0]
+        if 180 < f1 < 900 and 1400 < f2 < 3200:
+            rows.append((f1, f2))
+    if len(rows) < 4:
+        return None
+    return np.median(np.array(rows), axis=0)
+
+
+def english_check():
+    """The page says /i/ is closer and higher than /ɪ/. Check F1 and F2."""
+    np = numpy()
+    if not ffmpeg() or np is None:
+        print('SKIP: needs ffmpeg (or imageio-ffmpeg) and numpy')
+        return 0
+    measured = {key: vowel(key) for key in ('en-sheep', 'en-ship', 'en-seat', 'en-sit')}
+    keys = [k for k, v in measured.items() if v is None]
+    if keys:
+        print('FAIL: no stable voiced frames for ' + ', '.join(keys))
+        return 1
+    ok = True
+    for high, low in (('en-sheep', 'en-ship'), ('en-seat', 'en-sit')):
+        a, b = measured[high], measured[low]
+        lower_f1 = b[0] - a[0]           # /ɪ/ must sit higher (higher F1)
+        higher_f2 = a[1] - b[1]          # /i/ must sit fronter (higher F2)
+        good = lower_f1 >= 60 and higher_f2 >= 150
+        ok &= good
+        print(f"{'PASS' if good else 'FAIL'}: {high} F1 {a[0]:.0f}/F2 {a[1]:.0f} vs {low} F1 {b[0]:.0f}/F2 {b[1]:.0f} "
+              f"(F1 gap {lower_f1:+.0f} Hz, F2 gap {higher_f2:+.0f} Hz)")
+    print('NOTE: one speaker, whole words; this checks the contrast exists, not that learners hear it.')
+    return 0 if ok else 1
+
+
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -175,6 +281,40 @@ def screen(directory):
     return out
 
 
+def distribution(directory):
+    """How often the taught rule holds across every measurable pair.
+
+    This is the honest counterpart to picking nice examples: it reports the
+    counterexamples too, which is why the page says the contrast is a tendency
+    of this material, not a definition of the tones.
+    """
+    exe, np = ffmpeg(), numpy()
+    if not exe or np is None:
+        print('SKIP: needs ffmpeg (or imageio-ffmpeg) and numpy')
+        return 0
+    total = listed = clear = clear_kept = 0
+    for tone2 in sorted(Path(directory).glob('*/2')):
+        for two in sorted(tone2.glob('*.opus')):
+            five = tone2.parent / '5' / f'{two.stem[:-1]}5.opus'
+            if not five.exists():
+                continue
+            a, b = contour(two, exe), contour(five, exe)
+            if not a or not b:
+                continue
+            total += 1
+            if a['rise'] > b['rise']:
+                listed += 1
+            if a['rise'] >= 60 and b['rise'] <= 60:
+                clear += 1
+                if a['rise'] - b['rise'] >= 30:
+                    clear_kept += 1
+    print(f'{listed}/{total} pairs ({listed / total:.1%}) have tone 2 rising more than tone 5')
+    if clear:
+        print(f'{clear_kept}/{clear} clear cases ({clear_kept / clear:.1%}) keep a >=30 Hz margin')
+    print('NOTE: the exceptions are real; the page must not present this as a rule of the tones.')
+    return 0
+
+
 def select(directory, count):
     picked = screen(directory)
     if not picked:
@@ -211,6 +351,11 @@ if __name__ == '__main__':
         found = screen(args[index + 1])
         print(f'{len(found)} pairs satisfy the rule')
         raise SystemExit(0 if found else 1)
+    if '--distribution' in args:
+        index = args.index('--distribution')
+        raise SystemExit(distribution(args[index + 1]))
+    if '--english' in args:
+        raise SystemExit(english_check())
     if '--self-test' in args or not args:
         raise SystemExit(self_test())
     print(__doc__)

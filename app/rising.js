@@ -34,8 +34,13 @@ const Rising = (() => {
   function kindRows() {
     return (state.listeningAttempts || []).filter(a => a?.kind === kind);
   }
+  // Only fu/si exposures decide whether fu/si can be revisited. Held-out rows are
+  // excluded: they are different material, so they must not reset that clock.
+  function taughtRows() {
+    return kindRows().filter(a => !a.phase || a.phase === 'practice' || a.phase === 'revisit');
+  }
   function revisitOf() {
-    return revisitStatus(kindRows());
+    return revisitStatus(taughtRows());
   }
   const freshRound = () => crypto.getRandomValues(new Uint32Array(2)).join('-');
   function beginRevisit() {
@@ -240,7 +245,8 @@ const Rising = (() => {
       const first = attempts[0];
       return `<li><b>${syllable}</b> · ${first ? `判断：${choiceLabel(first)}（录音为 ${syllable}${first.target}），${first.correct === null ? '未计对错' : first.correct ? '正确' : '未答对'}` : '未作答'}</li>`;
     });
-    const fresh = kindRows().filter(a => a.phase === 'heldout' && a.correct !== null);
+    const fresh = (state.listeningAttempts || []).filter(a =>
+      a?.kind === kind && a.phase === 'heldout' && a.round === task.round && a.correct !== null);
     const right = fresh.filter(a => a.correct).length;
     return `<h2 id="risingTitle">换材料的结果</h2>
       <ul class="round-results">${rows.join('')}</ul>
