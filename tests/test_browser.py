@@ -157,13 +157,18 @@ class BrowserChecks(unittest.TestCase):
         self.assertEqual(self.saved(p)['listeningAttempts'], rows)
 
     def test_home_tracks_completion_and_resume(self):
+        # The zh track now ends with the ZH3 tone-value lesson, so zh-finals
+        # continues into tone-values instead of jumping back to the track page.
         pairs = {'zh': ('mandarin','zh-finals'), 'ja': ('japanese','ja-rhythm'),
                  'en': ('vowels','en-stress'), 'yue': ('yue','coda')}
+        nexts = {('zh-finals','track-zh'): 'tone-values'}
         self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':{},
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        self.assertEqual(home.locator('a.lesson-link').count(), 8)
+        # Nine short lessons now: the zh track gained the ZH3 tone-value lesson.
+        self.assertEqual(home.locator('a.lesson-link').count(), 9)
+        self.assertEqual(len(pairs), 4)
         for track, (first, second) in pairs.items():
             for route, target in [(first, second), (second, 'track-'+track)]:
                 home.locator(f'a.lesson-link[data-route="{route}"]').tap()
@@ -171,11 +176,17 @@ class BrowserChecks(unittest.TestCase):
                 p.get_by_text('标记本节完成',exact=True).tap()
                 self.assertEqual(self.saved(p)['last'], route)
                 p.locator('.next-unit').tap()
-                p.wait_for_function('route => page === route', arg=target)
+                p.wait_for_function('route => page === route', arg=nexts.get((route, target), target))
                 p.evaluate("go('welcome')")
                 p.locator('#resume').tap()
                 p.wait_for_function('route => page === route', arg=route)
                 p.evaluate("go('welcome')")
+        # The zh track has a third lesson now; walk it too, or the count stops at 11.
+        home.locator('a.lesson-link[data-route="tone-values"]').tap()
+        p.wait_for_function("page === 'tone-values'")
+        p.get_by_text('标记本节完成',exact=True).tap()
+        self.saved(p)
+        p.evaluate("go('welcome')")
         for route in ['intro','consonants','contrast']:
             p.evaluate('r=>go(r)', route)
             p.get_by_text('标记本节完成',exact=True).tap()
@@ -184,7 +195,8 @@ class BrowserChecks(unittest.TestCase):
         p.locator('#nav').get_by_text('课程概览').tap()
         p.reload()
         p.get_by_text('进度已载入').wait_for()
-        self.assertIn('11 / 11',p.locator('#completionCount').inner_text())
+        # 12 markable units now (11 + the ZH3 tone-value lesson); all are complete here.
+        self.assertIn('12 / 12',p.locator('#completionCount').inner_text())
         p.locator('#resume').tap()
         self.assertTrue(p.url.endswith('#contrast'))
 
@@ -315,8 +327,10 @@ class BrowserChecks(unittest.TestCase):
                                          'foundation':{'status':'skipped'}}),encoding='utf-8')
         p = self.open('abilities')
         cards = p.locator('.ability')
-        self.assertEqual(cards.count(), 4)
-        for i, anchor in enumerate(['mandarinTone','jaMora','enPractice','rising']):
+        # Five entries: the new ZH3 tone-value lesson was added next to the four skills.
+        self.assertEqual(cards.count(), 5)
+        self.assertIn('tone-values', p.locator('.ability a.btn').first.get_attribute('onclick') or '')
+        for i, anchor in enumerate(["toneTable","mandarinTone","jaMora","enPractice","rising"]):
             card = cards.nth(i)
             self.assertIn('边界', card.inner_text())
             card.locator('a.btn').first.tap()
@@ -378,6 +392,34 @@ class BrowserChecks(unittest.TestCase):
         # A correct first answer should not print the same label twice.
         self.assertIn('与录音标注一致', summary)
         self.assertNotIn('录音标注为', summary)
+
+    def test_tone_values_page_teaches_relative_pitch_with_measured_clips(self):
+        """ZH3 step 1 must not present 55/35/214/51 as absolute hertz."""
+        p = self.open('tone-values')
+        article = p.locator('article.lesson')
+        srcs = article.locator('audio')
+        self.assertEqual(srcs.count(), 4)
+        self.assertEqual([srcs.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(4)],
+                         [f'cmn-tang{t}.mp3' for t in (1, 2, 3, 4)])
+        text = article.inner_text()
+        for canonical in ('55', '35', '214', '51'):
+            self.assertIn(canonical, text)
+        # The page must say the numbers are relative, and must admit the two
+        # places where the measurement is genuinely unreliable.
+        self.assertIn('相对', text)
+        self.assertIn('嘎裂', text)
+        self.assertIn('等分五层', text)
+        self.assertIn('不等于“读得标准”', text)
+        # Every clip plays to its end.
+        for i in range(4):
+            srcs.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+        # The measured band folding must match the conventional values, not be off by one.
+        rows = article.locator('.tone-row .small')
+        folded = [rows.nth(i).inner_text() for i in range(4)]
+        for i, want in enumerate(('5–5–5', '3–3–5', '3–2–4', '5–3–1')):
+            self.assertIn(want, folded[i], folded)
 
     def test_old_ma_records_are_kept_but_not_counted(self):
         """Changing the syllable must not reset progress, and must not merge scores."""

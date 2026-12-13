@@ -11,6 +11,7 @@ const units = {
   'consonants':  { module: 'C2',   body: consonants, title: '辅音基础', next: 'welcome' },
   'mandarin':    { module: 'ZH1',  body: mandarinLesson, anchor: 'mandarinTone' },
   'zh-finals':   { module: 'ZH2',  body: zhFinals },
+  'tone-values': { module: 'ZH3',  body: ToneValues.render, title: '四个调类与调值' },
   'japanese':    { module: 'JA1',  body: japaneseLesson },
   'ja-rhythm':   { module: 'JA2',  body: jaRhythm, listening: 'ja-listen', anchor: 'jaMora' },
   'vowels':      { module: 'EN1',  body: vowels, listening: 'en-listen', anchor: 'enPractice' },
@@ -226,10 +227,14 @@ function speakerCheck() {
       <small>可听部分 ${['0.39','0.43','0.55','0.46'][t-1]} 秒（实测）。文件名中的数字就是声调号。</small></div>`).join('')}
     <h2 id="sc-why">已经知道的限制</h2>
     <p>这四段是<b>同一位说话人</b>的孤立字音，所以“换个人还能不能听出来”这件事<b>没有被测</b>。以后要测，得先找到质量不输 Yue Tan 的第二种录音——找不到就不做，这比硬凑一段更诚实。第三声仍然不能简单理解为每次都完整先降再升；这一组也不能代表词语或自然语流里的辨认。</p>
-    <p>自动测量能说明可听长度和基频走向，<b>不能判断好听与否</b>；好不好听仍然由你的耳朵决定。你已确认 ma 组里的 2/3/4 声可以听辨，新的 tang 四段<b>还没有经过你的试听</b>。</p>
+    <p>自动测量能说明可听长度和基频走向，<b>不能判断好听与否</b>；好不好听仍然由你的耳朵决定。你 2026-12-13 听过这四段 tang 并回复“听着没问题”，所以它们现在可以直接用于练习；此前 ma 组的 2/3/4 声你也确认过。这是你的试听验收，<b>不是独立专家听审</b>。</p>
     <div class="footer-actions"><button class="btn" onclick="go('mandarin','mandarinTone')">去普通话练习</button><button class="btn light" onclick="go('welcome')">回课程概览</button></div>`;
 }
 const ABILITIES = [
+  { id: 'tone-values', anchor: 'toneTable', module: 'ZH3', title: '看懂普通话四声的五度标记',
+    task: '读 55 / 35 / 214 / 51，对照四段录音的实测走向。',
+    material: 'Yue Tan tang 四声，96 kHz 原件（CC BY-SA 3.0 US）',
+    limit: '只讲单字调值与相对音高；变调、轻声与语流实现另属一步。' },
   { id: 'mandarin', anchor: 'mandarinTone', module: 'ZH1', title: '辨认普通话 tang 的 1 / 2 / 3 / 4 声',
     task: '先听单音节，再选声调或不确定；答后可对照四条录音。',
     material: 'Yue Tan 孤立字音 4 条，96 kHz 原件（CC BY-SA 3.0 US）',
@@ -262,7 +267,10 @@ function abilityIndex() {
 }
 function card(id,num,icon,title,desc,time,color){return `<button class="course-card" onclick="go('${id}')"><div class="card-top"><span class="icon-box ${color}">${icon}</span><span class="badge">${state.completed[id]?'已完成':'试点开放'}</span></div><h3>${title}</h3><p>${desc}</p><div class="card-foot"><span>${time} · 课程 ${num}</span><span>↗</span></div></button>`}
 function directory(){return curriculumIndex()}
-const qs={q1:{title:'看到 /t/，通常应如何理解？',options:['一定是精确记录每个发音细节的声音','某种语言中较抽象的音位表示','它是一个拼音字母'],correct:1,explain:'斜线通常标示音位；具体音值取决于语言与分析。它不包含所有实际发音细节。'},q2:{title:'同一个音位在不同环境中，可能有不同的实际读法吗？',options:['可能，例如英语 /t/ 在不同环境中可以有不同实现','不可能，每次都必须完全一样','只在不同文字系统中可能'],correct:0,explain:'同一音位可有不同语音实现。具体有哪些实现，要看语言、口音和语境。'},q3:{title:'用美式英语词例建立联系：哪个词的元音常写作 /ɪ/？',options:['beat','bit','两个都是 /i/'],correct:1,explain:'常见美式宽式转写中，beat /bit/，bit /bɪt/。/i/ 和 /ɪ/ 的区别不只是“轻重”，音质也不同。'},q4:{title:'关于英语 /i/ 与 /ɪ/，哪种理解更合适？',options:['只是音量大小不同','通常有音质差异；时长也可能不同','分别对应所有语言里完全一样的两个声音'],correct:1,explain:'它们的元音音质不同；时长受音位、后续辅音、重音和语境影响，不能简单当成唯一线索。'},q6:{title:'哪句话更准确？',options:['方括号一定记录了所有能测量到的发音细节','不同口音对同一单词可能有不同的实际发音','斜线中的符号和方括号里的符号必须永远相同'],correct:1,explain:'口音、语境与说话人可能影响实际发音。方括号也可能省略细节。'},q7:{title:'普通话拼音 b 和 p 的主要区别，应该怎样理解？',options:['主要是浊音和清音的区别','一般都是清音，主要区别是送气','两者完全相同'],correct:1,explain:'以标准普通话为参照，b 和 p 通常分别用不送气清塞音 [p] 与送气清塞音 [pʰ] 近似表示；送气与清浊是不同维度。'},q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
+const qs={q1:{title:'看到 /t/，通常应如何理解？',options:['一定是精确记录每个发音细节的声音','某种语言中较抽象的音位表示','它是一个拼音字母'],correct:1,explain:'斜线通常标示音位；具体音值取决于语言与分析。它不包含所有实际发音细节。'},q2:{title:'同一个音位在不同环境中，可能有不同的实际读法吗？',options:['可能，例如英语 /t/ 在不同环境中可以有不同实现','不可能，每次都必须完全一样','只在不同文字系统中可能'],correct:0,explain:'同一音位可有不同语音实现。具体有哪些实现，要看语言、口音和语境。'},q3:{title:'用美式英语词例建立联系：哪个词的元音常写作 /ɪ/？',options:['beat','bit','两个都是 /i/'],correct:1,explain:'常见美式宽式转写中，beat /bit/，bit /bɪt/。/i/ 和 /ɪ/ 的区别不只是“轻重”，音质也不同。'},q4:{title:'关于英语 /i/ 与 /ɪ/，哪种理解更合适？',options:['只是音量大小不同','通常有音质差异；时长也可能不同','分别对应所有语言里完全一样的两个声音'],correct:1,explain:'它们的元音音质不同；时长受音位、后续辅音、重音和语境影响，不能简单当成唯一线索。'},q6:{title:'哪句话更准确？',options:['方括号一定记录了所有能测量到的发音细节','不同口音对同一单词可能有不同的实际发音','斜线中的符号和方括号里的符号必须永远相同'],correct:1,explain:'口音、语境与说话人可能影响实际发音。方括号也可能省略细节。'},q7:{title:'普通话拼音 b 和 p 的主要区别，应该怎样理解？',options:['主要是浊音和清音的区别','一般都是清音，主要区别是送气','两者完全相同'],correct:1,explain:'以标准普通话为参照，b 和 p 通常分别用不送气清塞音 [p] 与送气清塞音 [pʰ] 近似表示；送气与清浊是不同维度。'},tv1:{title:'五度标记法里的“55”说的是什么？',options:['固定的 550 Hz','这位说话人音域里的最高一层，高而平','必须读满 55 毫秒'],correct:1,explain:'五度标记法描述相对音高：5 是说话人自然音域的高处，不是固定的赫兹数。男声与女声读“55”，绝对频率可以差一倍。'},
+tv2:{title:'第三声写作 214，是不是每次都要读完整“降到底再升上去”？',options:['是，任何位置都必须读完整','不一定；停顿前常读得完整，连读时可能只读前半（半三声）','第三声其实没有低点'],correct:1,explain:'调值是描述这一类通常怎么走，具体实现受语速、位置和连读影响。半三声仍然属于第三声这个调类。'},
+tv3:{title:'这段 tang 的实测基频在第四声降到约 100 Hz。这说明什么？',options:['录音坏了，应该修成 200 Hz','这是这位说话人真实的低端，说明调值是相对的','说明第四声不是降调'],correct:1,explain:'同一位说话人的音域本身就有高低差；100 Hz 落在她音域的低端，正对应五度里的“1”。不同人读同一个调，赫兹可以差很多。'},
+q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
 const answerNote = {};
 function quiz(id){
   const q=qs[id],a=state.answers[id],order=quizOrder(id,q),note=answerNote[id];

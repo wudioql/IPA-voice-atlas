@@ -364,6 +364,10 @@ window.IPA_CURRICULUM = [
     ],
     "links": [
       {
+        "page": "tone-values",
+        "label": "四个调类与调值（第 1 步）"
+      },
+      {
         "page": "mandarin",
         "label": "拼音与 IPA（声调入门）"
       }

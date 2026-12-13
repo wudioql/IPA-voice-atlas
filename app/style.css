@@ -344,3 +344,12 @@ audio[hidden] { display: none }
 /* Middle-layer knowledge branches in the curriculum map. */
 .cluster-card{border:1px solid var(--line,#dce3e8);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--surface,#fff)}
 .cluster-card h3{margin:0 0 10px;font-size:1.08rem}.cluster-card p{margin:7px 0;line-height:1.55}.cluster-card p:last-child{padding-top:6px;border-top:1px solid var(--line,#dce3e8)}.cluster-card a{display:inline-block;margin:2px 5px 2px 0}
+
+/* ZH3: four tone rows with a clip each. Single column at every width: the
+   measurements need to stay next to the audio, not wrap into a table. */
+.tone-table { display: grid; gap: 12px; margin: 18px 0 }
+.tone-row { padding: 14px; border-radius: 14px; background: var(--soft) }
+.tone-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px }
+.tone-head .subtle { font-variant-numeric: tabular-nums; letter-spacing: .08em }
+.tone-row audio { width: 100% }
+.tone-row p { margin: 8px 0 0 }
