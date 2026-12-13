@@ -50,18 +50,7 @@ window.IPA_AUDIO_CATALOG = {
       "source": "http://packs.shtooka.net/cmn-caen-tan/readme.txt; Wayback 2025-09-19 per user verified snapshot",
       "revision": "audio-cmn f759a0f18f27690742957619e1248ed91e9b3f2c",
       "speaker": "Yue Tan; individual speaker identity not independently audited",
-      "processing": "18k-abr optimized MP3 derivative; bytes copied unchanged from fixed audio-cmn commit"
-    },
-    "syllabs-chenwang": {
-      "name": "Chen Wang 普通话音节（syllabs v2）",
-      "language": "cmn",
-      "creator": "Chen Wang",
-      "license": "CC BY-SA（版本未注明，README 仅写 CC-by-sa）",
-      "source": "https://github.com/hugolpz/audio-cmn; syllabs 表署名 Chen Wang",
-      "revision": "f759a0f18f27690742957619e1248ed91e9b3f2c (18k-abr/syllabs/)",
-      "speaker": "second speaker, distinct from Yue Tan",
-      "processing": "原样复制，仅改名",
-      "note": "ma2 was auditioned and rejected as cut off (audible 0.23 s); replaced by min2/3/4 chosen by a rule fixed before selection"
+      "processing": "96k originals copied unchanged (the mandarin tang set); 18k-abr derivatives were used before 2026-12-13"
     }
   },
   "assets": {
@@ -344,33 +333,6 @@ window.IPA_AUDIO_CATALOG = {
       "language": "en-US",
       "verification": "source bytes/hash verified; browser decode tested"
     },
-    "cmn-ma2": {
-      "collection": "swac-yue-tan-cmn",
-      "file": "collections/swac-yue-tan-cmn/cmn-ma2.mp3",
-      "sha256": "537d911949787e771f82da16378851f39d1e54f237cbe3dce62b8b3bb280aba6",
-      "label": "麻",
-      "detail": "ma2 / 第二声",
-      "language": "cmn",
-      "verification": "source Git blob matches; user audition accepted label for personal learning"
-    },
-    "cmn-ma3": {
-      "collection": "swac-yue-tan-cmn",
-      "file": "collections/swac-yue-tan-cmn/cmn-ma3.mp3",
-      "sha256": "5a4feca043b57bee644c04e6d9010f1037e456b5dd0173847c6265420aa9b4c6",
-      "label": "马",
-      "detail": "ma3 / 第三声",
-      "language": "cmn",
-      "verification": "source Git blob matches; user audition accepted label for personal learning"
-    },
-    "cmn-ma4": {
-      "collection": "swac-yue-tan-cmn",
-      "file": "collections/swac-yue-tan-cmn/cmn-ma4.mp3",
-      "sha256": "f6bb644305084bc25201ee05f4836c0c85e9d41f4800f811a2c8e47a7bd5b55d",
-      "label": "骂",
-      "detail": "ma4 / 第四声",
-      "language": "cmn",
-      "verification": "source Git blob matches; user audition accepted label for personal learning"
-    },
     "yue-jaa2": {
       "collection": "jyutnet-kt",
       "file": "collections/jyutnet-kt/yue-jaa2.opus",
@@ -443,32 +405,41 @@ window.IPA_AUDIO_CATALOG = {
       "language": "yue-HK",
       "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
     },
-    "cmn-chen-min2": {
-      "collection": "syllabs-chenwang",
-      "file": "collections/syllabs-chenwang/cmn-chen-min2.mp3",
-      "sha256": "dcb9337578af452a3a5edd3b4f894a883d570883916f9f201261cda2a6e12189",
-      "label": "min · 第二声",
-      "detail": "syllabs v2 min2；第二位说话人；许可版本未注明",
+    "cmn-tang1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-tang1.mp3",
+      "sha256": "b3061c951119ef533f20043695b2588702084758f927d5ff3fd2062ce36b7944",
+      "label": "汤",
+      "detail": "tang1 / 第1声",
       "language": "cmn",
-      "verification": "bytes verified against pinned upstream commit; audible span and tone shape measured (tools/audit_audio.py --second-speaker); licence version unresolved (user-approved use)"
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长为实测（tools/audit_audio.py）"
     },
-    "cmn-chen-min3": {
-      "collection": "syllabs-chenwang",
-      "file": "collections/syllabs-chenwang/cmn-chen-min3.mp3",
-      "sha256": "a56d991bb1426c7233e2d056ef3d43f5e0ac5e3014efa154b1fd508bed1a1299",
-      "label": "min · 第三声",
-      "detail": "syllabs v2 min3；第二位说话人；许可版本未注明",
+    "cmn-tang2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-tang2.mp3",
+      "sha256": "e62f509e0665d613018ebe43747a69308bf9ea8b00444f800251a767c651e760",
+      "label": "糖",
+      "detail": "tang2 / 第2声",
       "language": "cmn",
-      "verification": "bytes verified against pinned upstream commit; audible span and tone shape measured (tools/audit_audio.py --second-speaker); licence version unresolved (user-approved use)"
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长为实测（tools/audit_audio.py）"
     },
-    "cmn-chen-min4": {
-      "collection": "syllabs-chenwang",
-      "file": "collections/syllabs-chenwang/cmn-chen-min4.mp3",
-      "sha256": "bf39911f08c18d87e7ebd1de02018308cd9b47bc2bb26117e26f8b3df8d958ae",
-      "label": "min · 第四声",
-      "detail": "syllabs v2 min4；第二位说话人；许可版本未注明",
+    "cmn-tang3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-tang3.mp3",
+      "sha256": "61ad966d3bc7ccaaabae2d5e29fd69b85a7c337ba68fc6a7b1da46fddf086ccf",
+      "label": "躺",
+      "detail": "tang3 / 第3声",
       "language": "cmn",
-      "verification": "bytes verified against pinned upstream commit; audible span and tone shape measured (tools/audit_audio.py --second-speaker); licence version unresolved (user-approved use)"
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长为实测（tools/audit_audio.py）"
+    },
+    "cmn-tang4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-tang4.mp3",
+      "sha256": "a228f5531096b484f28575379a1ea937797f05e8d71e07794b90e87a7481ecc0",
+      "label": "烫",
+      "detail": "tang4 / 第4声",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长为实测（tools/audit_audio.py）"
     }
   }
 };

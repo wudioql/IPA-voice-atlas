@@ -143,31 +143,34 @@ console.log('ok');"""
         page=(ROOT/'app'/'rising.js').read_text(encoding='utf-8')
         self.assertIn('不是陌生人测试',page)
 
-    def test_second_speaker_clips_are_distinct_and_labelled(self):
+    def test_mandarin_set_has_all_four_tones_from_one_speaker(self):
+        """The shipped set is one syllable, four tones, one speaker, 96k originals."""
         catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
-        self.assertEqual(catalog['collections']['syllabs-chenwang']['license'],
-                         'CC BY-SA（版本未注明，README 仅写 CC-by-sa）')
-        first={catalog['assets'][f'cmn-ma{t}']['sha256'] for t in (2,3,4)}
-        second={}
-        for tone in (2,3,4):
-            key=f'cmn-chen-min{tone}'
+        keys=[f'cmn-tang{t}' for t in (1,2,3,4)]
+        for key in keys:
+            self.assertIn(key,catalog['assets'],f'{key} missing from catalog')
             asset=catalog['assets'][key]
-            self.assertEqual(asset['collection'],'syllabs-chenwang')
             path=ROOT/'app'/'audio'/asset['file']
-            digest=hashlib.sha256(path.read_bytes()).hexdigest()
-            self.assertEqual(digest,asset['sha256'])
-            second[digest]=tone
-        # Different recordings: no shared bytes with the Yue Tan set.
-        self.assertFalse(first & set(second))
-        self.assertEqual(second,{catalog['assets'][f'cmn-chen-min{t}']['sha256']:t for t in (2,3,4)})
-        # The rejected ma set must not linger in the catalog or on disk.
-        for tone in (2,3,4):
-            self.assertNotIn(f'cmn-chen-ma{tone}',catalog['assets'])
-            self.assertFalse((ROOT/'app'/'audio'/'collections'/'syllabs-chenwang'/f'cmn-chen-ma{tone}.mp3').exists())
-        # The page must state the unresolved licence and why the material changed.
+            self.assertTrue(path.exists(),f'{key} file missing')
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),asset['sha256'])
+        # Tone 1 must exist: the old ma set had only 2/3/4 because upstream has no
+        # standalone 妈. That omission is fixed here, not papered over.
+        self.assertEqual(sorted(int(k[-1]) for k in keys),[1,2,3,4])
+        # The withdrawn second-speaker material must not linger anywhere.
+        for death in list((ROOT/'app'/'audio'/'collections'/'syllabs-chenwang').glob('*.mp3')) if (ROOT/'app'/'audio'/'collections'/'syllabs-chenwang').exists() else []:
+            self.fail(f'withdrawn second-speaker clip still on disk: {death.name}')
+        self.assertNotIn('syllabs-chenwang',catalog['collections'])
+        for key in list(catalog['assets']):
+            self.assertNotIn('chen',key)
+            self.assertFalse(key.startswith('cmn-ma'),f'old ma asset still indexed: {key}')
+
+    def test_mandarin_page_states_why_there_is_one_speaker(self):
         page=(ROOT/'app'/'app.js').read_text(encoding='utf-8')
-        self.assertIn('没有注明许可版本',page)
-        self.assertIn('0.23',page)
+        # The reason has to be on the page, not only in the log.
+        self.assertIn('为什么现在没有第二位说话人',page)
+        self.assertIn('没有单独的“妈”',page)
+        self.assertIn('162 → 185 Hz',page)
+        self.assertIn('没有被测',page)
 
     def test_mandarin_clips_stay_audible(self):
         """Every Mandarin tone clip must have enough audible audio to be judged.
@@ -198,16 +201,16 @@ console.log('ok');"""
                 short.append((key,round(row['audible'],2)))
         self.assertEqual(short,[],f'Mandarin clips with under 0.28 s audible audio: {short}')
 
-    def test_second_speaker_clips_stay_audible(self):
-        """The ear found a 0.23 s clip; this keeps the replacement measurable."""
-        result=subprocess.run([sys.executable,'tools/audit_audio.py','--second-speaker'],
+    def test_mandarin_set_passes_the_ear_calibrated_rule(self):
+        """The shipped four clips must pass, and the 0.23 s control must still fail."""
+        result=subprocess.run([sys.executable,'tools/audit_audio.py','--mandarin-set'],
                               cwd=ROOT,text=True,capture_output=True)
         if 'SKIP' in result.stdout:
             self.skipTest('ffmpeg/numpy not installed here')
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
-        self.assertIn('control rejected',result.stdout)
-        for key in ('cmn-chen-min2','cmn-chen-min3','cmn-chen-min4'):
+        for key in ('cmn-tang1','cmn-tang2','cmn-tang3','cmn-tang4'):
             self.assertIn(f'PASS: {key}',result.stdout)
+        self.assertIn('correctly rejected',result.stdout)
 
     def test_private_progress_ignored_by_git(self):
         if not shutil.which('git'):

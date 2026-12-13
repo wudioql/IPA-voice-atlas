@@ -30,7 +30,7 @@ const routes = {
   welcome: { title: '课程概览', body: welcome },
   directory: { title: '课程总目录', body: directory },
   abilities: { title: '能力索引', body: abilityIndex },
-  'speaker-b': { title: '换一位说话人 · 录音核对', body: speakerCheck },
+  'speaker-b': { title: '为什么现在没有第二位说话人', body: speakerCheck },
   diagnostic: { title: '共同基础诊断', body: diagnostic },
   about: { title: '关于试点', body: about },
   locked: { title: '前置学习', body: locked }
@@ -118,7 +118,7 @@ function nav(){
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
  let html='<div class="nav-heading">学习空间</div>'+navBtn('welcome','◫','课程概览')+navBtn('directory','☷','课程总目录')+'<div class="nav-heading">课程框架 · 展开查看</div>';
  html+=curriculumGroups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'路径'):''}${nodes.map(n=>`<details class="tree-module" data-module="${n.id}" ${openModules.has(n.id)?'open':''}><summary><span>${n.id}</span> ${esc(n.title)}</summary><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细课待制作</div>':''}</details>`).join('')}</details>`}).join('');
- html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('abilities','◎','能力索引')+navBtn('speaker-b','◑','录音核对')+navBtn('about','ⓘ','关于试点与音频');
+ html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('abilities','◎','能力索引')+navBtn('speaker-b','◑','材料说明')+navBtn('about','ⓘ','关于试点与音频');
  root.innerHTML=html;root.scrollTop=savedScroll;
  if(lastNavPage!==page){let current=root.querySelector('[aria-current="page"]');if(current){let a=current.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.top<b.top)root.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)root.scrollTop+=a.bottom-b.bottom+8}lastNavPage=page}
 }
@@ -183,7 +183,7 @@ function welcome() {
       <h2>基础与查阅</h2>
       <div class="reference-links">
         ${['intro','vowel-map','consonants','practice','contrast','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
-        <a href="#speaker-b" data-route="speaker-b">换一位说话人 · 录音核对</a>
+        <a href="#speaker-b" data-route="speaker-b">为什么现在没有第二位说话人</a>
       </div>
       <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span></p>
       <details class="checks"><summary>文字诊断 · 不测听辨</summary>
@@ -202,42 +202,38 @@ function welcome() {
 // A listening check, not a lesson: the second speaker's clips are new material
 // whose licence version is unresolved, so they stay in one page until a person
 // says the recordings are usable. Nothing here is scored or counted as progress.
-// 2026-12-13: the user auditioned Chen Wang's ma set and reported that ma2 was
-// cut off after the first sound (measured: only 0.23 s audible, the rise sat in
-// the fade-out). ma2/3/4 were withdrawn; min2/3/4 were chosen from the same
-// collection by a rule fixed before selection (audible span >= 0.30 s, movement
-// on the audible part, no clipping) and still need the user's ear.
-const SPEAKER_B = [
+// 2026-12-13, after two rounds of audition: the ma set was only tones 2/3/4
+// (upstream has no standalone 妈), Chen Wang's ma2 was heard as cut off (0.23 s
+// audible), and the replacement min set was heard as uneven ("min3 jumps") and
+// less pleasant than Yue Tan. Decision (user, 2026-12-13): one speaker only, the
+// tang family (汤糖躺烫) in all four tones, from the 96 kHz originals instead of
+// the 18k transcodes. The second-speaker page is kept as a record of why there is
+// no B set, not as a listening check.
+const SPEAKER_B_RETIRED = [
   { id: 'cmn-chen-min2', word: '民', tone: 2, shape: '第二声（升）' },
   { id: 'cmn-chen-min3', word: '敏', tone: 3, shape: '第三声（低，常带回升）' },
   { id: 'cmn-chen-min4', word: '抿', tone: 4, shape: '第四声（降）' }
 ];
 function speakerCheck() {
-  return `${header('LISTENING CHECK','换一位说话人：min 的三个声调','这是给制作者和试用者核对录音用的页面，不是新课程，也不计分、不计入能力索引。')}
-    <div class="callout"><b>要你听的只有三段。</b> 每段都是普通话单音节 min（民 / 敏 / 抿），来自 Chen Wang 的 syllabs 录音（同一位第三方的另一批录音，与课程里 Yue Tan 的 ma 不是同一个人、也不是同一次录制）。<br><br>
-      换材料的原因：你听出上一批的 ma2 刚出声就没了。我复测确认它只有 <b>0.23 秒</b>能听清，升调藏在随后的淡出里；另外两条 ma3、ma4 的声音长度正常。这三段 min 是用同一条规则（每段可听部分 ≥ 0.30 秒、声调走向落在可听段内、无削波）从同一批 1707 个音节里筛出来的，<b>机器只证明它们不再是“截断”的那种</b>，好不好听仍要你判断。</div>
-    <div class="callout warn"><b>请你判断三件事：</b>
-      <ol><li>每段是否确实就是所标的声调（2 升、3 低、4 降）？</li>
-        <li>三段听起来是不是同一个人、同一套录音条件？</li>
-        <li>有没有爆音、截断、明显噪声或听起来像另一个字？</li></ol>
-      如果哪段不对，直接告诉我是哪一段（例如“第 3 声那条听起来像别的字”）。</div>
-    <h2 id="sc">三段录音</h2>
-    ${SPEAKER_B.map((x, i) => `<div class="audio-box"><div class="audio-title"><span>第 ${i + 1} 条 · min ${x.shape}</span><span class="subtle">${x.id}</span></div>
-      <audio controls preload="none" src="${audioSrc(x.id)}">你的浏览器不支持音频。</audio>
-      <small>点击播放即可，不需要作答。文件名中的数字就是声调号；括号里的字只是帮助定位这个音节，录音本身是单音节。</small></div>`).join('')}
-    <h2 id="sc-compare">和课程里的第一组对照（可选）</h2>
-    <p>如果愿意，可以再听同样标为 2 / 3 / 4 的 Yue Tan 那三条，判断两批录音的差别是否会影响判断。这三条是课程里已经在用的。</p>
-    ${[2,3,4].map(t => `<div class="audio-box"><div class="audio-title"><span>cmn-ma${t} · 第一组（Yue Tan）</span><span class="subtle">课程已用</span></div>
-      <audio controls preload="none" src="${audioSrc('cmn-ma' + t)}">你的浏览器不支持音频。</audio></div>`).join('')}
-    <h2 id="sc-limits">已经知道的限制</h2>
-    <p>这批录音的上游 README 只写 CC-by-sa，<strong>没有注明许可版本</strong>；本项目按你的授权暂作个人学习用途，不据此声称许可已完全明确。自动测量：三段的<b>可听部分</b>分别为 0.43 / 0.44 / 0.37 秒，基频走向为升 / 低后回升 / 降，无削波——这只说明它们不是上次那种“截断”，不能代替人耳。</p>
-    <div class="footer-actions"><button class="btn" onclick="go('mandarin','mandarinTone')">去普通话练习（可选）</button><button class="btn light" onclick="go('welcome')">回课程概览</button></div>`;
+  return `${header('LISTENING NOTE','为什么现在没有第二位说话人','这一页记录的是决定，不是新课程，也不计分、不计入能力索引。原来的三段 Chen Wang 录音已从课程里撤下。')}
+    <div class="callout"><b>结论：只用 Yue Tan 一位说话人，但把材料换成更好的原件。</b><br><br>
+      你听完 min 三段后的判断是：能辨出调，但读得不如 Yue Tan，min3 中间像有跳变。我复测确认 <b>min3 在 0.66 秒处 162 → 185 Hz 一帧跳完</b>，正好跨过第三声最要紧的“低点→回升”，而且 64 kHz 版本同样存在，<b>不是压缩造成的</b>。你也说过：没必要为了换人而用更差的录音。这一点我同意并且照办。</div>
+    <div class="callout warn"><b>为什么之前只有 2 / 3 / 4 声</b><br>
+      最初的 ma 组只配到“麻 / 马 / 骂”三条——上游 HSK 词表里<b>没有单独的“妈”</b>（只有“妈妈”“老大妈”这样的词）。第一声因此一直没有材料，这是我的省略，不是有意的设计。现在换成 <b>tang（汤糖躺烫）</b>，四个声调都在同一个音节上，全部来自 Yue Tan 的 <b>96 kHz 原件</b>（此前用的是约 21 kb/s 的 18k 压缩版）。</div>
+    <h2 id="sc">现在的四段录音</h2>
+    ${[1,2,3,4].map(t => `<div class="audio-box"><div class="audio-title"><span>第 ${t} 声 · ${['汤','糖','躺','烫'][t-1]}</span><span class="subtle">cmn-tang${t}</span></div>
+      <audio controls preload="none" src="${audioSrc('cmn-tang' + t)}">你的浏览器不支持音频。</audio>
+      <small>可听部分 ${['0.39','0.43','0.55','0.46'][t-1]} 秒（实测）。文件名中的数字就是声调号。</small></div>`).join('')}
+    <h2 id="sc-why">已经知道的限制</h2>
+    <p>这四段是<b>同一位说话人</b>的孤立字音，所以“换个人还能不能听出来”这件事<b>没有被测</b>。以后要测，得先找到质量不输 Yue Tan 的第二种录音——找不到就不做，这比硬凑一段更诚实。第三声仍然不能简单理解为每次都完整先降再升；这一组也不能代表词语或自然语流里的辨认。</p>
+    <p>自动测量能说明可听长度和基频走向，<b>不能判断好听与否</b>；好不好听仍然由你的耳朵决定。你已确认 ma 组里的 2/3/4 声可以听辨，新的 tang 四段<b>还没有经过你的试听</b>。</p>
+    <div class="footer-actions"><button class="btn" onclick="go('mandarin','mandarinTone')">去普通话练习</button><button class="btn light" onclick="go('welcome')">回课程概览</button></div>`;
 }
 const ABILITIES = [
-  { id: 'mandarin', anchor: 'mandarinTone', module: 'ZH1', title: '辨认普通话 ma 的 2 / 3 / 4 声',
-    task: '先听单音节，再选声调或不确定；答后可对照三条录音。',
-    material: 'Yue Tan 孤立字音 3 条（CC BY-SA 3.0 US）；第二位说话人 Chen Wang 用 min 3 条（许可版本未注明）',
-    limit: '单音节；可切到第二位说话人的 min 三条，两组分开计、不合并；那组许可版本未注明，只听不听由你。' },
+  { id: 'mandarin', anchor: 'mandarinTone', module: 'ZH1', title: '辨认普通话 tang 的 1 / 2 / 3 / 4 声',
+    task: '先听单音节，再选声调或不确定；答后可对照四条录音。',
+    material: 'Yue Tan 孤立字音 4 条，96 kHz 原件（CC BY-SA 3.0 US）',
+    limit: '单音节、一位说话人；换人后的辨认没有被测（没有可接受质量的第二组录音）。' },
   { id: 'ja-rhythm', anchor: 'jaMora', module: 'JA2', title: '听日语词例数音拍',
     task: '三词一轮，听完整段后选 3 / 4 / 5 拍。',
     material: 'Tofugu / WaniKani 词例 4 条（CC BY-SA 4.0）',
