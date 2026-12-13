@@ -183,6 +183,7 @@ function welcome() {
       <div class="reference-links">
         ${['intro','vowel-map','consonants','practice','contrast','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
       </div>
+      <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span></p>
       <details class="checks"><summary>文字诊断 · 不测听辨</summary>
         <div class="reference-links"><a href="#diagnostic">共同基础</a>
         ${window.IPA_MODULES.map(m => `<a href="#module-${m.id}">${esc(m.title)}</a>`).join('')}</div>
@@ -273,6 +274,32 @@ function answer(id, i, slot) {
   document.getElementById(id).outerHTML = quiz(id);
   focusArea(document.getElementById(id).querySelector('.feedback'));
 }
+// One tap after the content: "clear" or "stuck". It only records what the learner
+// said; it never marks the lesson complete and never feeds a score.
+function markClarity(button, value) {
+  if (!loaded) return;
+  const box = button.closest('.clarity');
+  if (!box) return;
+  const id = box.dataset.for;
+  state.clarity = state.clarity && typeof state.clarity === 'object' ? state.clarity : {};
+  const prior = state.clarity[id]?.value;
+  state.clarity[id] = { value, at: new Date().toISOString(), prior: prior || null };
+  save();
+  for (const b of box.querySelectorAll('[data-clarity]')) {
+    const on = b === button;
+    b.classList.toggle('selected', on);
+    b.setAttribute('aria-pressed', String(on));
+  }
+  box.querySelector('.clarity-saved').textContent = clarityNote(id);
+}
+function clarityState(id) {
+  const saved = state.clarity?.[id];
+  return saved?.value === 'clarity-stuck' ? 'clarity-stuck' : saved?.value === 'clarity-clear' ? 'clarity-clear' : '';
+}
+function clarityNote(id) {
+  const value = clarityState(id);
+  return value === 'clarity-stuck' ? '已记下这页卡住，不计错。' : value === 'clarity-clear' ? '已记下。' : '';
+}
 function completionLabel(id) {
   return state.completed[id] ? '✓ 已标记完成 · 点击撤销' : '标记本节完成';
 }
@@ -294,7 +321,13 @@ function completion(id) {
 function layout(html, outline) {
   return `<div class="lesson-layout"><article class="lesson">${html}</article>
     <aside class="outline" aria-label="本页大纲"><span class="side-label">本页大纲</span>
-    ${outline.map(([id,t]) => `<a href="#${id}" onclick="focusArea(document.getElementById('${id}'),'start');return false">${t}</a>`).join('')}</aside></div>`;
+    ${outline.map(([id,t]) => `<a href="#${id}" onclick="focusArea(document.getElementById('${id}'),'start');return false">${t}</a>`).join('')}
+    <div class="clarity" data-for="${page}">
+      <span class="side-label">这一页看得懂吗</span>
+      <button type="button" class="clarity-btn ${clarityState(page)==='clarity-clear'?'selected':''}" data-clarity="clarity-clear" aria-pressed="${clarityState(page)==='clarity-clear'}" onclick="markClarity(this,'clarity-clear')">清楚</button>
+      <button type="button" class="clarity-btn ${clarityState(page)==='clarity-stuck'?'selected':''}" data-clarity="clarity-stuck" aria-pressed="${clarityState(page)==='clarity-stuck'}" onclick="markClarity(this,'clarity-stuck')">卡住了</button>
+      <span class="clarity-saved" role="status">${clarityNote(page)}</span>
+    </div></aside></div>`;
 }
 function intro(){return layout(`<div class="eyebrow">LESSON 01 &nbsp; · &nbsp; 基础概念</div><h1>声音与符号</h1><p class="lead">在开始认识符号之前，先弄清楚两种括号在做什么。</p><div class="callout">本节目标：区分音位与实际语音。已熟悉？可直接进入独立诊断，或选择自主跳过。<div class="footer-actions"><button class="btn light" onclick="goFoundation('diagnostic')">直接进入诊断 →</button><button class="btn light" data-save onclick="skipFoundation()">我已熟悉，跳过</button></div></div><h2 id="i1">同一个字，不止一种实际读法</h2><p>我们说话时，同一个“语言中的音”并不是每次都完全一样。说话速度、口音和相邻声音，都可能影响它的实际发音。IPA 允许我们在不同细节层次上记录它。</p><h2 id="i2">两个层次，两种括号</h2><div class="compare"><div class="compare-card"><span class="symbol">/t/</span><h3>斜线：音位</h3><p>表示某种语言分析中的一个音位，重在语言内部的区别；省略许多具体发音细节。</p></div><div class="compare-card"><span class="symbol">[t]</span><h3>方括号：语音</h3><p>表示实际语音，可以记录更具体的发音特征；但方括号也不一定记录所有细节。</p></div></div><p>一个音位可对应多个语音实现。比如在许多美式英语口音中，<em>top</em> 的 /t/ 常带明显送气，可较细地写作 [tʰ]；而 <em>stop</em> 中的 /t/ 一般没有同样明显的送气，可写作 [t]。两者在英语中通常仍按 /t/ 处理。</p><div class="callout warn">例子针对常见美式英语，实际实现还会随说话人、语境及转写精细程度变化。/ / 不等于“不准确”，[ ] 也不自动等于“极其精确”。</div><h2 id="i3">试着判断</h2>${quiz('q1')}${quiz('q2')}${quiz('q6')}<div class="callout"><b>共同基础 · 解锁诊断</b><br>上面是学习练习；独立诊断会在全部提交后才显示答案，也可以自主跳过。当前：${state.foundation?.status==='passed'?'诊断通过':state.foundation?.status==='skipped'?'自主跳过':state.foundation?.status==='needs_review'?'建议复习':'尚未诊断'}。<div class="footer-actions"><button class="btn" onclick="goFoundation('diagnostic')">进入独立诊断 →</button><button class="btn light" data-save onclick="skipFoundation()">我已熟悉，跳过</button></div></div><h2 id="i4">记住这三点</h2><ul><li>音位与语音是不同分析层次，不是两套互相替换的字母。</li><li>同一个音位可有不同的实际语音实现。</li><li>读转写时，要结合语言、口音和记法约定。</li></ul>${completion('intro')}`,[['i1','01 · 同一个音'],['i2','02 · 两种括号'],['i3','03 · 随堂练习'],['i4','04 · 本节小结']])}
 const audios={beat:['https://upload.wikimedia.org/wikipedia/commons/1/11/En-us-beat.ogg','https://commons.wikimedia.org/wiki/File:En-us-beat.ogg'],bit:['https://upload.wikimedia.org/wikipedia/commons/d/de/En-us-bit.ogg','https://commons.wikimedia.org/wiki/File:En-us-bit.ogg']};
@@ -305,7 +338,7 @@ let listenRound={target:null,played:false,choice:null,result:null};
 function initListening(){if(!listenRound.target){const keys=Object.keys(vowelSounds);listenRound.target=keys[Math.floor(Math.random()*keys.length)]}}
 function onListenPlayed(){listenRound.played=true;const el=document.getElementById('listen-status');if(el)el.textContent='已开始播放，可以选择答案；也可以重复听。'}
 function onListenError(){listenRound.played=false;const el=document.getElementById('listen-status');if(el)el.textContent='音频无法播放。本题不会计入结果，请检查浏览器或暂时跳过。'}
-function listenAnswer(choice){if(!loaded||listenRound.result!==null)return;if(!listenRound.played){alert('请先播放音频；如果无法播放，可以跳过，本题不会计分。');return}listenRound.choice=choice;listenRound.result=choice===listenRound.target;state.listeningAttempts=state.listeningAttempts||[];state.listeningAttempts.push({kind:'vowel-single-v1',target:listenRound.target,choice,correct:listenRound.result,at:new Date().toISOString()});save('listen-quiz');render();document.getElementById('listen-quiz')?.scrollIntoView({block:'start',behavior:'smooth'})}
+function listenAnswer(choice){if(!loaded||listenRound.result!==null)return;if(!listenRound.played){alert('请先播放音频；如果无法播放，可以跳过，本题不会计分。');return}listenRound.choice=choice;listenRound.result=choice===listenRound.target;recordAttempt({kind:'vowel-single-v1',target:listenRound.target,choice,attempt:'first',phase:'practice',correct:listenRound.result});save('listen-quiz');render();document.getElementById('listen-quiz')?.scrollIntoView({block:'start',behavior:'smooth'})}
 function nextListening(){const previous=listenRound.target,keys=Object.keys(vowelSounds).filter(x=>x!==previous);listenRound={target:keys[Math.floor(Math.random()*keys.length)],played:false,choice:null,result:null};render()}
 function practice(){initListening();const result=listenRound.result, target=vowelSounds[listenRound.target];return layout(`<div class="eyebrow">LISTENING PRACTICE &nbsp; · &nbsp; 元音单音</div><h1>听音，找到符号</h1><p class="lead">先听三个示范，再尝试隐藏答案的小练习；你可以反复播放。</p><div class="callout">这三段是同一位录音者的孤立 IPA 元音示范，不是粤语、普通话或英语词例。它们用来建立音与符号的初步联系，不足以单独证明跨语言听辨能力。</div><h2 id="p1">第一步：先听示范</h2><div class="audio-box"><div class="audio-title"><span>[i] · 高前不圆唇</span></div><audio controls preload="none" src="${audioSrc('ipa-i')}">浏览器不支持音频</audio></div><div class="audio-box"><div class="audio-title"><span>[y] · 高前圆唇</span></div><audio controls preload="none" src="${audioSrc('ipa-y')}">浏览器不支持音频</audio></div><div class="audio-box"><div class="audio-title"><span>[u] · 高后圆唇</span></div><audio controls preload="none" src="${audioSrc('ipa-u')}">浏览器不支持音频</audio></div><h2 id="p2">第二步：不看答案听</h2><section class="quiz" id="listen-quiz"><div class="q-head"><span>听音辨认 · 可重复播放</span></div><h3>这段单音最接近哪个符号？</h3><div class="audio-box"><div class="audio-title"><span>♫ &nbsp; 隐藏答案的示范音</span></div><audio data-clip hidden preload="none" src="${target.url}" onplaying="if(this.isConnected)onListenPlayed()" onerror="if(this.isConnected)onListenError()">浏览器不支持音频</audio><small id="listen-status">${listenRound.played?'已开始播放，可以选择答案。':'请先播放；无法播放时不会计分。'}</small></div>${['i','y','u'].map(x=>`<button class="opt ${listenRound.choice===x?'selected':''}" onclick="listenAnswer('${x}')" ${result!==null?'disabled':''}>${vowelSounds[x].label}</button>`).join('')}${result!==null?`<div class="feedback ${result?'':'wrong'}"><b>${result?'✓ 选对了':'再对照听一听'}</b><br>本次示范是 ${target.label}。回到上方可带着标签对比；固定的三个录音反复使用，分数仅供练习。</div>`:''}<div class="footer-actions"><button class="btn light" onclick="nextListening()">${result!==null?'再听一题':'跳过这一题'}</button></div></section><h2 id="p3">录音与边界</h2><p>录音：Denelson83（Wikimedia Commons 文件页标注／推定），CC BY-SA 3.0，未作改动。可以反复听，不需要发音或默写。</p><p class="source"><a href="audio/来源与许可.md" target="_blank" rel="noopener">查看各录音来源与许可 ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0 ↗</a></p><div class="footer-actions"><button class="btn light" onclick="go('vowel-map')">返回元音图</button><button class="btn light" onclick="go('welcome')">返回首页</button></div>`,[['p1','01 · 听示范'],['p2','02 · 听音选择'],['p3','03 · 录音说明']])}
 
@@ -346,7 +379,7 @@ function initYueRound(){if(yueListen.target===null){let choices=toneModes[yueLis
 function setYueMode(mode){if(!toneModes[mode])return;yueListen={mode,target:null,syllable:null,played:false,result:null,choice:null};render();document.getElementById('tone-quiz')?.scrollIntoView({block:'start'})}
 function onYuePlaying(){yueListen.played=true;let x=document.getElementById('tone-status');if(x)x.textContent='已开始播放，可以选择；也可以重复听。'}
 function onYueError(){yueListen.played=false;let x=document.getElementById('tone-status');if(x)x.textContent='音频无法播放，本题不会记分；可更换浏览器或跳过。'}
-function chooseYueTone(choice){if(!loaded||yueListen.result!==null)return;if(!yueListen.played){alert('请先播放音频；无法播放时可以跳过，本题不会记分。');return}yueListen.choice=choice;yueListen.result=choice===yueListen.target;state.listeningAttempts=state.listeningAttempts||[];state.listeningAttempts.push({kind:'cantonese-tone-v1',syllable:yueListen.syllable,mode:yueListen.mode,target:yueListen.target,choice,correct:yueListen.result,at:new Date().toISOString()});save('tone-quiz');render();document.getElementById('tone-quiz')?.scrollIntoView({block:'start'})}
+function chooseYueTone(choice){if(!loaded||yueListen.result!==null)return;if(!yueListen.played){alert('请先播放音频；无法播放时可以跳过，本题不会记分。');return}yueListen.choice=choice;yueListen.result=choice===yueListen.target;recordAttempt({kind:'cantonese-tone-v1',syllable:yueListen.syllable,mode:yueListen.mode,target:yueListen.target,choice,attempt:'first',phase:'practice',correct:yueListen.result});save('tone-quiz');render();document.getElementById('tone-quiz')?.scrollIntoView({block:'start'})}
 function nextYueTone(){let mode=yueListen.mode,choices=toneModes[mode];yueListen={mode,target:choices[Math.floor(Math.random()*choices.length)],syllable:Math.random()<0.5?'fu':'si',played:false,result:null,choice:null};render();document.getElementById('tone-quiz')?.scrollIntoView({block:'start'})}
 function toneRows(syllable){return toneTable.map(t=>`<div class="audio-box"><div class="audio-title"><span>${syllable}${t.n} ${syllable==='fu'?'· '+t.fu:''} · 粤拼第 ${t.n} 调</span><span class="subtle">${t.shape}</span></div><audio controls preload="none" src="${audioSrc('yue-'+syllable+t.n)}">浏览器不支持音频</audio></div>`).join('')}
 function yue() {
@@ -362,7 +395,9 @@ function yue() {
     [['rising','升调 2 / 5 · 听辨'],['y1','01 · 调号与调值'],['y2','02 · 六调与 IPA'],['y3','03 · 示范录音'],['y4','04 · 听音练习'],['y5','05 · 入声与韵尾']]);
 }
 
-function about(){return `${header('ABOUT THE PILOT','关于这个试点','当前版本用于验证学习体验、音频和项目内进度保存，并非完整课程。')}<div class="lesson"><h2>音频来源与限制</h2><p>beat 与 bit 为 Wikimedia Commons 上的美式英语词例录音，作者 Dvortygirl，许可 CC BY-SA 3.0。播放依赖访问 Wikimedia 的网络。这两段词例在制作环境曾被限流，但用户已反馈其设备播放正常；不同网络可能不同。另在“听辨小练习”提供三段本地 IPA 单音示范。</p><p class="source"><a href="https://commons.wikimedia.org/wiki/File:En-us-beat.ogg" target="_blank" rel="noopener">beat 来源及许可 ↗</a> &nbsp; · &nbsp; <a href="https://commons.wikimedia.org/wiki/File:En-us-bit.ogg" target="_blank" rel="noopener">bit 来源及许可 ↗</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0 ↗</a></p><h2>进度保存在哪里？</h2><p>网页向项目服务提交进度，由服务写入 <code>data/progress.json</code>。清除浏览器记录通常不会删除此文件。若项目目录被清除或运行环境重置，进度仍可能丢失。确认已保存后，关闭服务，将 <code>app/data/progress.json</code> 复制到项目外的私人目录。不同设备和不同项目副本不会自动同步。</p><p>看到“未保存”，请保留当前页。网络恢复后点重试。若其他页面已更新，先下载本页草稿，再读取新版，对照草稿补录；不要直接覆盖文件。下载内容可能包含个人笔记，请勿公开。</p><p>项目不提供账户、跨设备同步或自动备份，进度接口无认证。请勿将服务暴露于不可信的公共网络。</p><h2>试点不包含</h2><p>尚未制作大部分课程、完整 IPA 对照表、间隔复习、批量进度导入导出或完整音频库。完成按钮为自主标记，不是能力认证。</p><button class="btn light" onclick="go('welcome')">返回首页</button></div>`}
+function about(){return `${header('ABOUT THE PILOT','关于这个试点','当前版本用于验证学习体验、音频和项目内进度保存，并非完整课程。')}<div class="lesson"><h2>音频来源与限制</h2><p>beat 与 bit 为 Wikimedia Commons 上的美式英语词例录音，作者 Dvortygirl，许可 CC BY-SA 3.0。播放依赖访问 Wikimedia 的网络。这两段词例在制作环境曾被限流，但用户已反馈其设备播放正常；不同网络可能不同。另在“听辨小练习”提供三段本地 IPA 单音示范。</p><p class="source"><a href="https://commons.wikimedia.org/wiki/File:En-us-beat.ogg" target="_blank" rel="noopener">beat 来源及许可 ↗</a> &nbsp; · &nbsp; <a href="https://commons.wikimedia.org/wiki/File:En-us-bit.ogg" target="_blank" rel="noopener">bit 来源及许可 ↗</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0 ↗</a></p><h2>进度保存在哪里？</h2><p>网页向项目服务提交进度，由服务写入 <code>data/progress.json</code>。清除浏览器记录通常不会删除此文件。若项目目录被清除或运行环境重置，进度仍可能丢失。确认已保存后，关闭服务，将 <code>app/data/progress.json</code> 复制到项目外的私人目录。不同设备和不同项目副本不会自动同步。</p><p>看到“未保存”，请保留当前页。网络恢复后点重试。若其他页面已更新，先下载本页草稿，再读取新版，对照草稿补录；不要直接覆盖文件。下载内容可能包含个人笔记，请勿公开。</p><p>要留一份副本，可在下面下载当前的完整进度（包含笔记与听辨历史）。下载的是浏览器已载入的版本，不是自动定时备份。</p>
+<p><button class="btn light" onclick="progress.download('backup')">下载进度备份 JSON</button></p>
+<p>项目不提供账户、跨设备同步或自动备份，进度接口无认证。请勿将服务暴露于不可信的公共网络。</p><h2>试点不包含</h2><p>尚未制作大部分课程、完整 IPA 对照表、间隔复习、批量进度导入导出或完整音频库。完成按钮为自主标记，不是能力认证。</p><button class="btn light" onclick="go('welcome')">返回首页</button></div>`}
 function render() {
   nav();
   renderPage();

@@ -12,8 +12,7 @@ const MandarinTone = (() => {
   function step(s) { task.step=s;persist();paint();focusArea(panel,'start'); }
   function answer(choice) {
     if (!loaded || !heard || task.step!=='listen' || ![...tones,'unsure'].includes(choice)) return;
-    heard=false;state.listeningAttempts ||= [];
-    const prior=attempts();state.listeningAttempts.push({kind,round:task.round,target:task.target,choice,attempt:prior.length?'retry':'first',afterDemo:!!task.previewed,correct:choice==='unsure'?null:choice===task.target,at:new Date().toISOString()});
+    heard=false;const prior=attempts();recordAttempt({kind,round:task.round,target:task.target,choice,attempt:prior.length?'retry':'first',phase:'practice',afterDemo:!!task.previewed,correct:choice==='unsure'?null:choice===task.target});
     step('feedback');
   }
   function click(e) {

@@ -1,5 +1,6 @@
 """Optional Chromium smoke tests. No actual progress file is read or written."""
 import json, os, shutil, socket, subprocess, sys, tempfile, time, unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
 try:
@@ -267,6 +268,19 @@ class BrowserChecks(unittest.TestCase):
                     p2.close()
                 p.close()
 
+    def test_backup_download_contains_no_patch_token(self):
+        p = self.open('mandarin')
+        p.locator('#qzh1 .opt').first.tap()
+        self.saved(p)
+        p.evaluate("go('welcome')")
+        p.wait_for_function("page === 'welcome'")
+        with p.expect_download() as event:
+            p.get_by_text('下载进度备份', exact=True).tap()
+        draft = json.loads(event.value.path().read_text(encoding='utf-8'))
+        self.assertIn('answers', draft)
+        self.assertIn('qzh1', draft['answers'])
+        self.assertNotIn('_lastPatch', draft)
+
     def test_first_option_no_longer_wins_most_questions(self):
         """Stored answers keep the canonical option, not the letter that was shown."""
         p = self.open('mandarin')
@@ -313,6 +327,24 @@ class BrowserChecks(unittest.TestCase):
         # The page is an index, not a new claim of completion.
         self.assertIn('不是完成度', p.locator('.callout').first.inner_text())
         self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'))
+
+    def test_clarity_tap_is_saved_but_never_marks_completion(self):
+        p = self.open('mandarin')
+        box = p.locator('.clarity')
+        self.assertEqual(box.count(), 1)
+        box.get_by_role('button', name='卡住了').tap()
+        data = self.saved(p)
+        self.assertEqual(data['clarity']['mandarin']['value'], 'clarity-stuck')
+        self.assertFalse(data.get('completed', {}).get('mandarin'))
+        self.assertIn('不计错', box.inner_text())
+        p.reload()
+        p.get_by_text('进度已载入').wait_for()
+        box = p.locator('.clarity')
+        self.assertEqual(box.get_by_role('button', name='卡住了').get_attribute('aria-pressed'), 'true')
+        box.get_by_role('button', name='清楚').tap()
+        data = self.saved(p)
+        self.assertEqual(data['clarity']['mandarin'], {**data['clarity']['mandarin'], 'value': 'clarity-clear', 'prior': 'clarity-stuck'})
+        self.assertFalse(data.get('completed', {}).get('mandarin'))
 
     def test_rising_tones_resume_redo_new_syllable_and_note(self):
         for w,h in [(1280,800),(390,844)]:
@@ -394,6 +426,71 @@ class BrowserChecks(unittest.TestCase):
                 self.assertIn(note+'！', panel.inner_text())
                 self.assertIn('已标记完成', panel.inner_text())
                 p.close()
+
+    def test_yue_revisit_is_gated_by_time_and_never_scored_as_transfer(self):
+        """A revisit can only start after 24 h and only uses the same four clips."""
+        rows = [{'kind':'cantonese-rising-v1','round':'r1','syllable':'fu','target':2,
+                 'choice':5,'attempt':'first','correct':False,'phase':'practice',
+                 'at':'2026-12-01T00:00:00Z'},
+                {'kind':'cantonese-rising-v1','round':'r1','syllable':'si','target':5,
+                 'choice':5,'attempt':'first','correct':True,'phase':'practice',
+                 'at':'2026-12-01T00:05:00Z'}]
+        old = {'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'},
+               'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
+                                 'syllable':'si','target':5,'note':''},
+               'listeningAttempts':rows}
+        self.data.write_text(json.dumps(old),encoding='utf-8')
+        p = self.open('yue')
+        panel = p.locator('#rising')
+        panel.get_by_text('开始回访 · 同一组录音', exact=True).click()
+        p.wait_for_function("state.risingPractice.phase === 'revisit'")
+        self.assertIn('隔天回访', panel.inner_text())
+        self.assertIn('不是新材料迁移', panel.inner_text())
+        # No comparison during the revisit: it would hand out the answer.
+        self.assertEqual(panel.get_by_text('直接听对照', exact=True).count(), 0)
+        self.assertIn('回访时不给对照', panel.inner_text())
+        player = panel.locator('.play-clip')
+        clip = panel.locator('audio').get_attribute('src')
+        target = 2 if 'fu2' in clip else 5
+        player.click()
+        p.wait_for_function("document.querySelector('#rising audio').ended")
+        panel.locator(f'[data-tone=\"{target}\"]').click()
+        saved = self.saved(p)
+        revisit = saved['listeningAttempts'][-1]
+        self.assertEqual(revisit['phase'],'revisit')
+        self.assertEqual((revisit['syllable'],revisit['correct']),('fu',True))
+        panel.get_by_text('换个音节', exact=False).click()
+        self.assertIn('si',panel.locator('audio').get_attribute('src'))
+        player.click()
+        p.wait_for_function("document.querySelector('#rising audio').ended")
+        si_target = 2 if 'si2' in panel.locator('audio').get_attribute('src') else 5
+        panel.locator(f'[data-tone=\"{si_target}\"]').click()
+        p.wait_for_function("state.risingPractice.step === 'feedback'")
+        # A revisit round goes straight to the summary, not to the note form.
+        panel.get_by_text('看回访记录', exact=True).click()
+        self.assertIn('这一轮回访的记录', panel.inner_text())
+        self.assertEqual(p.evaluate('state.risingPractice.step'),'summary')
+        # Recent revisit: the gate must not offer a second one immediately.
+        panel.get_by_text('回到常规练习', exact=True).click()
+        self.assertIn('听到的是第几调', panel.inner_text())
+        self.assertNotIn('回访', p.locator('.rising-header').inner_text())
+
+    def test_yue_revisit_stays_closed_before_24_hours(self):
+        minutes_ago = datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+        rows = [{'kind':'cantonese-rising-v1','round':'r1','syllable':'fu','target':2,
+                 'choice':2,'attempt':'first','correct':True,'phase':'practice','at':minutes_ago}]
+        # A round completed today must not read as a 24 h revisit either.
+        fresh = {'kind':'cantonese-rising-v1','round':'r2','syllable':'si','target':5,
+                 'choice':5,'attempt':'first','correct':True,'phase':'practice','at':minutes_ago}
+        old = {'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'},
+               'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
+                                 'syllable':'si','target':5,'note':''},
+               'listeningAttempts':rows+[fresh]}
+        self.data.write_text(json.dumps(old),encoding='utf-8')
+        p = self.open('yue')
+        panel = p.locator('#rising')
+        self.assertEqual(panel.get_by_text('开始回访 · 同一组录音', exact=True).count(), 0)
+        self.assertIn('小时后才谈得上隔天回访', panel.inner_text())
 
     def test_rising_audio_failure_skip_and_reference(self):
         p = self.open('yue')
