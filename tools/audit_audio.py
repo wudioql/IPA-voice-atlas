@@ -248,10 +248,22 @@ def audibility(path, exe):
     # comparing each frame with the median of its neighbours and re-picking the
     # candidate lag closest to that median. A single pass either locks onto half the
     # period (89 Hz inside a 180 Hz contour) or refuses to move at all.
+    # Creaky voice (the low point of tone 3, the end of tone 4) defeats plain
+    # autocorrelation: the period is 5-7 ms, the 30 ms window holds too few of them,
+    # and the best peak falls to 0.2-0.36. Measured on the shipped tang3: frames at
+    # 0.16-0.22 s returned 87/109/110/220/126/79/122 Hz while the ear hears one
+    # falling tone. Treating those as data put a fake 93 Hz "low point" into the
+    # contour and would have produced a wrong tone-value claim. So a frame whose
+    # best autocorrelation peak is below `voice` is not voiced for our purposes;
+    # the contour records None and the low point is taken from the last voiced
+    # frame before the creak, not from the creak itself.
+    voice = 0.45
+    peaks = []
     lags = []
     for i in range(0, len(x) - win, hop):
         seg = x[i:i + win]
         if rms[min(i // hop, len(rms) - 1)] < 0.03 * peak:
+            peaks.append(0.0)
             lags.append(None)
             continue
         seg = seg - seg.mean()
@@ -259,7 +271,12 @@ def audibility(path, exe):
         ac /= ac[0] if ac[0] else 1
         lo, hi = int(sr / 500), int(sr / 70)
         band = ac[lo:hi]
-        if not len(band) or band.max() < 0.40:
+        if not len(band):
+            peaks.append(0.0)
+            lags.append(None)
+            continue
+        peaks.append(float(band.max()))
+        if band.max() < voice:
             lags.append(None)
             continue
         lags.append([int(v) for v in lo + np.where(band >= 0.85 * band.max())[0]])
@@ -291,11 +308,16 @@ def audibility(path, exe):
                    f0_series=[round(v, 1) for v in series])
     if len(cue) >= 5:
         fs = [c[1] for c in cue]
-        # Robust ends and a robust low: creaky tone-3 voice puts the odd subharmonic
-        # frame at half the real pitch, so single frames must not decide a verdict.
+        # Robust ends: single frames must not decide a verdict.
         k = max(1, len(fs) // 5)
         row.update(f0_first=float(np.median(fs[:k])), f0_last=float(np.median(fs[-k:])),
                    f0_min=float(np.percentile(fs, 15)), f0_max=float(np.percentile(fs, 85)))
+        # How much of the loud part is creak (periodic but not measurable in 30 ms).
+        # This is reported, not judged: the user accepted these clips with it.
+        loud_frames = [i for i in range(len(peaks)) if rms[i] >= 0.15 * peak]
+        creak = [i for i in loud_frames if peaks[i] < voice]
+        row['creak_share'] = len(creak) / max(1, len(loud_frames))
+        row['creak_at'] = [round(i * 0.01, 2) for i in creak[:6]]
     return row
 
 

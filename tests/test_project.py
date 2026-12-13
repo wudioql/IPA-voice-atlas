@@ -172,6 +172,40 @@ console.log('ok');"""
         self.assertIn('162 → 185 Hz',page)
         self.assertIn('没有被测',page)
 
+    def test_tone_value_page_does_not_claim_textbook_production(self):
+        """Measured numbers are allowed; claiming the reading is standard is not."""
+        page=(ROOT/'app'/'tone-values.js').read_text(encoding='utf-8')
+        # Honest limits that must stay on the page.
+        for needed in ('嘎裂','相对','等分五层','不等于“读得标准”','变调'):
+            self.assertIn(needed,page,needed)
+        # The band folding must be five equal bands, not the linear map that
+        # turned 55 into "4.7" and shrank 214 to 3.4.
+        self.assertIn('Math.floor',page)
+        self.assertNotIn('* 4).toFixed',page)
+        # Scope: this page is not allowed to claim the clips are expert-checked.
+        self.assertIn('不是独立专家听审',page)
+
+    def test_tone_value_measurements_match_the_shipped_clips(self):
+        """The Hz numbers printed on the page must come from the shipped files."""
+        try:
+            import numpy  # noqa: F401
+            import imageio_ffmpeg  # noqa: F401
+        except Exception:
+            self.skipTest('ffmpeg/numpy not installed here')
+        sys.path.insert(0,str(ROOT/'tools'))
+        import audit_audio as audit
+        exe=audit.ffmpeg()
+        if not exe:
+            self.skipTest('ffmpeg not installed here')
+        page=(ROOT/'app'/'tone-values.js').read_text(encoding='utf-8')
+        for tone,start,end in ((1,333,353),(2,218,331),(3,221,273),(4,312,99)):
+            row=audit.audibility(ROOT/'app'/'audio'/'collections'/'swac-yue-tan-cmn'/f'cmn-tang{tone}.mp3',exe)
+            self.assertAlmostEqual(row['f0_first'],start,delta=8,msg=f'tone {tone} first {row["f0_first"]:.0f}')
+            self.assertAlmostEqual(row['f0_last'],end,delta=12,msg=f'tone {tone} last {row["f0_last"]:.0f}')
+        # And the page's rounded numbers must be present, so the copy cannot drift.
+        for value in ('332','331','353','214','224','320','216','191','253','310','221','100'):
+            self.assertIn(value,page,value)
+
     def test_mandarin_clips_stay_audible(self):
         """Every Mandarin tone clip must have enough audible audio to be judged.
 
