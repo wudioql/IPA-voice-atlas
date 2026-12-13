@@ -373,7 +373,11 @@ class BrowserChecks(unittest.TestCase):
         panel.get_by_text('记一行', exact=True).click()
         panel.get_by_text('留下这一行', exact=True).click()
         p.wait_for_function("state.mandarinPractice.step === 'summary'")
-        self.assertIn('说话人 B', panel.inner_text())
+        summary = panel.inner_text()
+        self.assertIn('说话人 B', summary)
+        # A correct first answer should not print the same label twice.
+        self.assertIn('与录音标注一致', summary)
+        self.assertNotIn('录音标注为', summary)
         panel.get_by_text('换说话人 A', exact=True).click()
         p.wait_for_function("state.mandarinPractice.speaker === 'a'")
         self.assertIn('swac-yue-tan-cmn', panel.locator('audio').first.get_attribute('src'))
