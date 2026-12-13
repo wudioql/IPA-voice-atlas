@@ -338,6 +338,10 @@ window.IPA_CURRICULUM = [
     ],
     "links": [
       {
+        "page": "pinyin-i",
+        "label": "不同的拼音 i（第 2 步）"
+      },
+      {
         "page": "zh-finals",
         "label": "韵母与音节结构"
       },
