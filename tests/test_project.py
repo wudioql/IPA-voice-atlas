@@ -117,6 +117,32 @@ console.log('ok');"""
         result=run(node,'-e',harness)
         self.assertIn('ok',result.stdout)
 
+    def test_audio_contours_support_the_taught_yue_contrast(self):
+        """Cheap guard on the acoustic premise; skips when ffmpeg/numpy are absent."""
+        result=subprocess.run([sys.executable,'tools/audit_audio.py','--self-test'],cwd=ROOT,text=True,capture_output=True)
+        if 'SKIP' in result.stdout:
+            self.skipTest('ffmpeg/numpy not installed here')
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertIn('PASS: the taught contrast',result.stdout)
+
+    def test_heldout_audio_is_registered_and_not_previously_used(self):
+        catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
+        taught={'fu','si'}
+        held={'jaa','kaai','waau','siu'}
+        for syl in held:
+            for tone in (2,5):
+                key=f'yue-{syl}{tone}'
+                self.assertIn(key,catalog['assets'])
+                asset=catalog['assets'][key]
+                self.assertEqual(asset['collection'],'jyutnet-kt')
+                self.assertTrue(asset['detail'],f'{key} needs a detail line')
+                path=ROOT/'app'/'audio'/asset['file']
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),asset['sha256'])
+        self.assertFalse(taught & held)
+        # The page must not promise transfer: the copy says what it cannot show.
+        page=(ROOT/'app'/'rising.js').read_text(encoding='utf-8')
+        self.assertIn('不是陌生人测试',page)
+
     def test_private_progress_ignored_by_git(self):
         if not shutil.which('git'):
             self.skipTest('Git unavailable')

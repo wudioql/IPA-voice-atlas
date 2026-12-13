@@ -475,6 +475,53 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('听到的是第几调', panel.inner_text())
         self.assertNotIn('回访', p.locator('.rising-header').inner_text())
 
+    def test_yue_heldout_round_uses_new_clips_and_stays_separate(self):
+        """The held-out round plays only untaught syllables and never merges scores."""
+        rows = [{'kind':'cantonese-rising-v1','round':'r1','syllable':'fu','target':2,
+                 'choice':2,'attempt':'first','correct':True,'phase':'practice',
+                 'at':'2026-12-13T00:00:00Z'}]
+        old = {'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'},
+               'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
+                                 'syllable':'si','target':5,'note':''},
+               'listeningAttempts':rows}
+        self.data.write_text(json.dumps(old),encoding='utf-8')
+        p = self.open('yue')
+        panel = p.locator('#rising')
+        panel.get_by_text('换一组没练过的录音', exact=True).click()
+        p.wait_for_function("state.risingPractice.phase === 'heldout'")
+        first = p.evaluate('state.risingPractice.syllable')
+        self.assertIn(first, ['jaa','kaai','waau','siu'])
+        self.assertNotIn('直接听对照', panel.inner_text())
+        self.assertIn('此前没在练习里出现', panel.inner_text())
+        heard = []
+        for _ in range(4):
+            if p.evaluate('state.risingPractice.step') != 'listen':
+                break
+            heard.append(p.evaluate('state.risingPractice.syllable'))
+            panel.locator('.play-clip').click()
+            p.wait_for_function("document.querySelector('#rising audio').ended")
+            panel.locator('[data-tone="2"]').click()
+            p.wait_for_function("state.risingPractice.step === 'feedback'")
+            self.assertIn('这一组是新录音', panel.inner_text())
+            panel.locator('[data-action="next"]').click()
+            p.wait_for_timeout(120)
+        self.assertEqual(heard, ['jaa','kaai','waau','siu'])
+        # Every clip must come from the new set, never from fu/si.
+        self.assertIn('换材料的结果', panel.inner_text())
+        saved = self.saved(p)
+        held = [a for a in saved['listeningAttempts'] if a.get('phase') == 'heldout']
+        self.assertEqual([a['syllable'] for a in held], ['jaa','kaai','waau','siu'])
+        self.assertTrue(all(a['kind'] == 'cantonese-rising-v1' for a in held))
+        self.assertIn('不是掌握率', panel.inner_text())
+        # Return to practice: a fresh practice round, not another held-out run.
+        panel.get_by_text('回到常规练习', exact=True).click()
+        # A fresh round carries no phase field, which is read as practice everywhere.
+        self.assertIn(p.evaluate('state.risingPractice.phase'),(None,'practice'))
+        # On a later summary the gate points at the existing record instead of
+        # offering the same four clips again.
+        p.evaluate("state.risingPractice.step='summary'; Rising.mount()")
+        self.assertIn('已经有换材料的记录', panel.inner_text())
+
     def test_yue_revisit_stays_closed_before_24_hours(self):
         minutes_ago = datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
         rows = [{'kind':'cantonese-rising-v1','round':'r1','syllable':'fu','target':2,

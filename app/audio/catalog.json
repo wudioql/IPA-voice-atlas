@@ -358,6 +358,78 @@
       "detail": "ma4 / 第四声",
       "language": "cmn",
       "verification": "source Git blob matches; user audition accepted label for personal learning"
+    },
+    "yue-jaa2": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-jaa2.opus",
+      "sha256": "1503f13ce9da630e0977b7160d1654a50d410859ddb39cf7ec67f69520f5e12c",
+      "label": "jaa2",
+      "detail": "韵母 aa · 第2调 · 中升",
+      "language": "yue-HK",
+      "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
+    },
+    "yue-jaa5": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-jaa5.opus",
+      "sha256": "412e59a20d2afc344c11de7076b37ec935b4dc039b564b396d1d5e3cd5ddbe2e",
+      "label": "jaa5",
+      "detail": "韵母 aa · 第5调 · 低升",
+      "language": "yue-HK",
+      "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
+    },
+    "yue-kaai2": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-kaai2.opus",
+      "sha256": "a31fd3b5bfb9fa7d93970e88dc57529f8fd7a016b9581f059233db9888282b5f",
+      "label": "kaai2",
+      "detail": "韵母 aai · 第2调 · 中升",
+      "language": "yue-HK",
+      "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
+    },
+    "yue-kaai5": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-kaai5.opus",
+      "sha256": "1b3dca856d1973ba847caddcb35e9402ed5f91d8b5f03516dd8312035a3c5dc0",
+      "label": "kaai5",
+      "detail": "韵母 aai · 第5调 · 低升",
+      "language": "yue-HK",
+      "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
+    },
+    "yue-waau2": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-waau2.opus",
+      "sha256": "cdb88391bcf9fed99ed3a674b902b40b84d2a0d070a9042a25fe9261aa0c78a3",
+      "label": "waau2",
+      "detail": "韵母 aau · 第2调 · 中升",
+      "language": "yue-HK",
+      "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
+    },
+    "yue-waau5": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-waau5.opus",
+      "sha256": "b34b867225a0a1ccdcb9f2c719637c45a3cf7566c200b0490a086788ff51da84",
+      "label": "waau5",
+      "detail": "韵母 aau · 第5调 · 低升",
+      "language": "yue-HK",
+      "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
+    },
+    "yue-siu2": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-siu2.opus",
+      "sha256": "9f536ba326c33781f681b5e9e2f92f6ba8a91f108b3122e397c12b6b4977b8bf",
+      "label": "siu2",
+      "detail": "韵母 iu · 第2调 · 中升",
+      "language": "yue-HK",
+      "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
+    },
+    "yue-siu5": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-siu5.opus",
+      "sha256": "14febcc486a5e2f07a4ea01c4a24d029ff80818d15adcb91d100218fbad55230",
+      "label": "siu5",
+      "detail": "韵母 iu · 第5调 · 低升",
+      "language": "yue-HK",
+      "verification": "source bytes/hash verified against pinned upstream commit; browser decode tested"
     }
   }
 }
