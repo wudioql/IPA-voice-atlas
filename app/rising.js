@@ -43,8 +43,8 @@ const Rising = (() => {
     if (!valid(t)) return '先听 fu，再换 si。';
     if (t.step === 'listen') return `继续听 ${t.syllable}，判断是第 2 调还是第 5 调。`;
     if (t.step === 'note') return '继续编辑留给下次的一行提醒。';
-    if (t.step === 'summary') return '回看这轮记录，或再听一轮。';
-    return t.syllable === 'fu' ? '重听 fu 的两个升调，再换 si。' : '重听 si 的两个升调，再留一行提醒。';
+    if (t.step === 'summary') return t.phase === 'revisit' ? '回看这次回访的记录。' : '回看这轮记录，或再听一轮。';
+    return t.syllable === 'fu' ? '重听 fu 的两个升调，再换 si。' : t.phase === 'revisit' ? '重听 si 的两个升调，再看回访记录。' : '重听 si 的两个升调，再留一行提醒。';
   }
   function persist(delay = 0) {
     state.risingPractice = task;
