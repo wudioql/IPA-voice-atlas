@@ -183,7 +183,7 @@ function welcome() {
       <div class="reference-links">
         ${['intro','vowel-map','consonants','practice','contrast','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
       </div>
-      <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button> 包含笔记、听辨记录与课程位置；不做自动备份。</p>
+      <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span></p>
       <details class="checks"><summary>文字诊断 · 不测听辨</summary>
         <div class="reference-links"><a href="#diagnostic">共同基础</a>
         ${window.IPA_MODULES.map(m => `<a href="#module-${m.id}">${esc(m.title)}</a>`).join('')}</div>

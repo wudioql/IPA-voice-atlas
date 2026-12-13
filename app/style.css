@@ -148,7 +148,8 @@ button:disabled, input:disabled { cursor: not-allowed }
 .reference-links { margin-top: 14px }
 .reference-links a { text-decoration: none; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 9px 15px }
 .reference-links a:hover { border-color: var(--green) }
-.backup-line { margin-top: 14px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+.backup-line { margin-top: 18px; max-width: 44em; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center }
+.backup-line > span { flex: 1 1 15em }
 .btn.small { min-height: 36px; padding: 6px 13px; font-size: 13px }
 .checks { margin-top: 20px; font-size: 14px }
 .checks summary, .directory-group summary, .lesson summary { font-weight: 600; color: var(--green); padding: 7px 0 }
