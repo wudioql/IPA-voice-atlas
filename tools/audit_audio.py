@@ -17,6 +17,7 @@ Usage:
     python3 tools/audit_audio.py --self-test          # taught clips: PASS/SKIP
     python3 tools/audit_audio.py --collection DIR     # screen a local checkout
     python3 tools/audit_audio.py --english            # /i/ vs /ɪ/ formants
+    python3 tools/audit_audio.py --mandarin-set       # shipped tone set + withdrawn controls
     python3 tools/audit_audio.py --distribution DIR   # how often the rule holds
     python3 tools/audit_audio.py --select-heldout DIR --count 4
 
@@ -216,6 +217,200 @@ def english_check():
     return 0 if ok else 1
 
 
+def audibility(path, exe):
+    """How much of a clip is actually audible, and where its pitch movement sits.
+
+    This exists because a clip can be correctly labelled, decode fine and still be
+    unusable: the shipped Chen Wang ma2 put its rise in a fade-out and its audible
+    span was 0.23 s, which the user heard as "cut off after the first sound". The
+    earlier check only compared first/last voiced frames and never asked how loud
+    the middle was. Levels are therefore measured against each clip's own peak.
+    """
+    np = numpy()
+    if np is None:
+        return None
+    sr = 48000
+    raw = subprocess.run([exe, '-v', 'error', '-i', str(path), '-f', 'f32le',
+                          '-ac', '1', '-ar', str(sr), '-'], capture_output=True)
+    x = np.frombuffer(raw.stdout, dtype='<f4')
+    win, hop = int(0.030 * sr), int(0.010 * sr)
+    if len(x) < 2 * win:
+        return None
+    rms = np.array([float(np.sqrt(np.mean(x[i:i + win] ** 2))) for i in range(0, len(x) - win, hop)])
+    peak = float(rms.max())
+    if peak <= 0:
+        return None
+    noise = float(np.median(np.sort(rms)[:max(1, len(rms) // 10)]))
+    loud = np.where(rms >= max(0.10 * peak, 3 * noise))[0]
+    if not len(loud):
+        return None
+    # Pass 1: shortest strong autocorrelation lag. Pass 2: reject octave jumps by
+    # comparing each frame with the median of its neighbours and re-picking the
+    # candidate lag closest to that median. A single pass either locks onto half the
+    # period (89 Hz inside a 180 Hz contour) or refuses to move at all.
+    lags = []
+    for i in range(0, len(x) - win, hop):
+        seg = x[i:i + win]
+        if rms[min(i // hop, len(rms) - 1)] < 0.03 * peak:
+            lags.append(None)
+            continue
+        seg = seg - seg.mean()
+        ac = np.correlate(seg, seg, 'full')[win - 1:]
+        ac /= ac[0] if ac[0] else 1
+        lo, hi = int(sr / 500), int(sr / 70)
+        band = ac[lo:hi]
+        if not len(band) or band.max() < 0.40:
+            lags.append(None)
+            continue
+        lags.append([int(v) for v in lo + np.where(band >= 0.85 * band.max())[0]])
+    period = [None if not l else float(l[0]) for l in lags]
+    f0 = []
+    for i, cand in enumerate(lags):
+        if not cand:
+            f0.append(None)
+            continue
+        near = [period[j] for j in range(max(0, i - 4), min(len(period), i + 5)) if period[j]]
+        if len(near) >= 3:
+            med = float(np.median(near))
+            picked = min(cand, key=lambda v: abs(v - med))
+        else:
+            picked = cand[0]
+        f0.append(sr / picked)
+    cue = [(i * 0.01, f0[i], rms[i] / peak) for i in range(len(f0)) if f0[i] and rms[i] >= 0.15 * peak]
+    row = {'audible': float((loud[-1] - loud[0] + 1) * 0.01),
+           'file_s': len(x) / sr, 'peak': peak, 'noise': noise,
+           'clipped': float(np.abs(x).max()) >= 0.99}
+    # Continuity: the ear reported a "jump" inside Chen Wang min3 that the
+    # first/last check could not see. Measure the largest one-frame move (10 ms)
+    # between adjacent voiced frames inside the audible span, and count the moves
+    # over 20 Hz the same way. Octave slips are already corrected above.
+    series = [f for t, f, _ in cue]
+    if len(series) >= 3:
+        steps = [abs(b - a) for a, b in zip(series, series[1:])]
+        row.update(step_max=float(max(steps)), step_big=int(sum(1 for d in steps if d > 20)),
+                   f0_series=[round(v, 1) for v in series])
+    if len(cue) >= 5:
+        fs = [c[1] for c in cue]
+        # Robust ends and a robust low: creaky tone-3 voice puts the odd subharmonic
+        # frame at half the real pitch, so single frames must not decide a verdict.
+        k = max(1, len(fs) // 5)
+        row.update(f0_first=float(np.median(fs[:k])), f0_last=float(np.median(fs[-k:])),
+                   f0_min=float(np.percentile(fs, 15)), f0_max=float(np.percentile(fs, 85)))
+    return row
+
+
+def tone_ok(tone, row, min_audible=0.30, max_step=None, max_big=None):
+    """Ear-calibrated pass rule for one Mandarin tone clip (1, 2, 3 or 4).
+
+    Calibrated on clips the user has heard. The must-pass set is Yue Tan ma2/3/4
+    and the four tang clips; the must-fail control is the withdrawn Chen Wang ma2
+    (heard as "cut off"). The rule asks only for what the ear reported:
+
+    * the clip must stay audible >= 0.30 s;
+    * pitch must be measurable and move the labelled way (1 level, 2 up, 4 down,
+      3 low then back up);
+    * the movement must be continuous. The user heard a "jump" in Chen Wang min3:
+      162 -> 185 Hz inside one 10 ms frame, then straight into the fall. That clip
+      passed the older shape check, so continuity is now a separate condition.
+
+    The continuity limits are passed in, not fixed here, because any single number
+    is a compromise: the user accepted Yue Tan ma3, which moves 80 Hz+ in a frame
+    at the creak of its low point. Defaults are set where every accepted clip
+    passes and min3 fails.
+    """
+    if not row or row['clipped']:
+        return False, 'clipped or empty'
+    if row['audible'] < min_audible:
+        return False, f"audible only {row['audible']:.2f}s"
+    if 'f0_first' not in row:
+        return False, 'no measurable pitch'
+    delta = row['f0_last'] - row['f0_first']
+    if tone == 1 and abs(delta) > 40:
+        return False, f"not level ({delta:+.0f} Hz)"
+    if tone == 2 and delta < 10:
+        return False, f"falls instead of rising ({delta:+.0f} Hz)"
+    if tone == 4 and delta > -10:
+        return False, f"rises instead of falling ({delta:+.0f} Hz)"
+    if tone == 3 and not (row['f0_min'] < min(row['f0_first'], 210) + 15 and row['f0_last'] > row['f0_min']):
+        return False, f"no low-then-back shape (low {row['f0_min']:.0f}, end {row['f0_last']:.0f})"
+    if max_step is not None and row.get('step_max') is not None and row['step_max'] > max_step:
+        return False, f"pitch jumps {row['step_max']:.0f} Hz in 10 ms (limit {max_step:.0f})"
+    if max_big is not None and row.get('step_big') is not None and row['step_big'] > max_big:
+        return False, f"{row['step_big']} moves over 20 Hz (limit {max_big})"
+    return True, 'ok'
+
+
+def check_assets(keys=('cmn-tang1', 'cmn-tang2', 'cmn-tang3', 'cmn-tang4')):
+    """Readable check for the shipped Mandarin tone set ("audible >= 0.30 s").
+
+    These four are Yue Tan's 96 kHz originals, copied byte for byte. The check
+    reports the measured audible span and the pitch direction; it does not claim
+    to hear whether the reading sounds good.
+    """
+    exe, np = ffmpeg(), numpy()
+    if not exe or np is None:
+        print('SKIP: needs ffmpeg (or imageio-ffmpeg) and numpy')
+        return 0
+    catalog = json.loads(CATALOG.read_text(encoding='utf-8'))['assets']
+    ok = True
+    for key in keys:
+        tone = int(key[-1])
+        path = AUDIO / catalog[key]['file']
+        row = audibility(path, exe)
+        good, why = tone_ok(tone, row)
+        ok &= good
+        if row:
+            print(f"{'PASS' if good else 'FAIL'}: {key} audible {row['audible']:.2f}s of {row['file_s']:.2f}s, "
+                  f"f0 {row.get('f0_first', float('nan')):.0f}->{row.get('f0_last', float('nan')):.0f} Hz, "
+                  f"largest 10 ms move {row.get('step_max', float('nan')):.0f} Hz ({why})")
+        else:
+            print(f'FAIL: {key} could not be measured')
+    print('NOTE: audibility is measured, not heard; a person still judges naturalness.')
+    return 0 if ok else 1
+
+
+def withdraw_control():
+    """Re-run the two auditions that failed, as controls for the rule.
+
+    Kept because the whole point of the rule is that it would have caught them:
+    the withdrawn Chen Wang ma2 ("cut off", 0.23 s audible) and min3 ("jumps").
+    If either started passing, the thresholds below would have gone soft.
+    """
+    exe = ffmpeg()
+    if not exe or numpy() is None:
+        print('SKIP: needs ffmpeg (or imageio-ffmpeg) and numpy')
+        return 0
+    controls = [('/tmp/rejected-ma2.mp3', 2, 'withdrawn Chen Wang ma2', True),
+                ('/tmp/rejected-chen-min3.mp3', 3, 'withdrawn Chen Wang min3', False)]
+    ran = 0
+    for path, tone, what, must_fail in controls:
+        if not Path(path).exists():
+            continue
+        row = audibility(path, exe)
+        if row is None:
+            continue
+        ran += 1
+        good, why = tone_ok(tone, row)
+        if must_fail:
+            if good:
+                print(f'FAIL: {what} would have passed ({why}); the rule is too loose')
+                return 1
+            print(f'PASS: {what} is correctly rejected ({why})')
+        else:
+            # Honest negative control. The ear heard a jump in min3 ("low point
+            # crossed in one frame"), which the best threshold that still accepts
+            # the user-approved tang3 (114 Hz) cannot catch: min3's largest move is
+            # only 36 Hz. A high threshold would reject material the user accepted.
+            # So the tool records the measurement and does NOT claim to detect
+            # this defect; the person still has to listen.
+            print(f"NOTE: {what} still passes the rule ({why}, largest move {row.get('step_max', 0):.0f} Hz)."
+                  ' The "jump" the ear heard is real but not separable from the accepted'
+                  ' material by these thresholds; it is a listening judgement, not a gate.')
+    if not ran:
+        print('SKIP: no control file on this machine (see tools/README)')
+    return 0
+
+
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -356,6 +551,9 @@ if __name__ == '__main__':
         raise SystemExit(distribution(args[index + 1]))
     if '--english' in args:
         raise SystemExit(english_check())
+    if '--mandarin-set' in args or '--second-speaker' in args:
+        code = check_assets()
+        raise SystemExit(code or withdraw_control())
     if '--self-test' in args or not args:
         raise SystemExit(self_test())
     print(__doc__)

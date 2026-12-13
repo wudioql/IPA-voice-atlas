@@ -236,8 +236,9 @@ const Rising = (() => {
       return `<p class="small">已经有换材料的记录；它只说明这四条新录音上的判断，不是陌生人测试。</p>`;
     }
     if (!practiced) return '';
-    return `<div class="callout"><b>想试试离开原来的两条音节吗？</b> 用同一位说话人的四条新录音再听一遍。第一次判断可以和第 1 轮的记录对照，但两组不会合并成掌握率，也不算陌生人测试。</div>
-      <div class="footer-actions"><button class="btn light" data-action="heldout">换一组没练过的录音</button></div>`;
+    return `<div class="practice-more"><b>想试试离开原来的两条音节吗？</b>
+        <p>用同一位说话人的四条新录音再听一遍。第一次判断可以和第 1 轮的记录对照，但两组不会合并成掌握率，也不算陌生人测试。</p>
+        <button class="btn light" data-action="heldout">换一组没练过的录音</button></div>`;
   }
   function heldoutCard() {
     const rows = itemsList().map(syllable => {

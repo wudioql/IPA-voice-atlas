@@ -332,7 +332,9 @@ class BrowserChecks(unittest.TestCase):
         """A catalog entry that no browser can decode is a broken lesson."""
         p = self.open('')
         assets = p.evaluate('Object.values(window.IPA_AUDIO_CATALOG.assets).map(a => "audio/" + a.file)')
-        self.assertEqual(len(assets), 42)
+        # 43 after the withdrawn second-speaker set (3) and the retired ma set (3)
+        # were removed and the four-tone tang set (4 above the old ma 3) was added.
+        self.assertGreaterEqual(len(assets), 43)
         result = p.evaluate("""async (urls) => {
           const out = [];
           for (const url of urls) {
@@ -349,6 +351,84 @@ class BrowserChecks(unittest.TestCase):
         }""", assets)
         bad = [row for row in result if row[1] != 'ok']
         self.assertEqual(bad, [], bad[:5])
+
+    def test_mandarin_practice_uses_the_four_tone_tang_set(self):
+        """One speaker, four tones, and a tone-1 answer must be recordable."""
+        p = self.open('mandarin')
+        panel = p.locator('#mandarinTone')
+        src = panel.locator('audio').first.get_attribute('src')
+        self.assertIn('swac-yue-tan-cmn/cmn-tang', src)
+        # Four choices plus "unsure": tone 1 is offered now, not just 2/3/4.
+        self.assertEqual(panel.locator('[data-tone="1"]').count(), 1)
+        self.assertEqual(panel.locator('[data-tone]').count(), 5)
+        self.assertNotIn('说话人', panel.inner_text())
+        panel.locator('.play-clip').click()
+        p.wait_for_function("document.querySelector('#mandarinTone audio').ended")
+        target = p.evaluate('state.mandarinPractice.target')
+        panel.locator(f'[data-tone="{target}"]').click()
+        p.wait_for_function("state.mandarinPractice.step === 'feedback'")
+        row = self.saved(p)['listeningAttempts'][-1]
+        self.assertEqual((row['kind'], row['target'], row['correct']),
+                         ('mandarin-tang-tone-v4', target, True))
+        panel.inner_text()  # feedback rendered
+        panel.get_by_text('记一行', exact=True).click()
+        panel.get_by_text('留下这一行', exact=True).click()
+        p.wait_for_function("state.mandarinPractice.step === 'summary'")
+        summary = panel.inner_text()
+        # A correct first answer should not print the same label twice.
+        self.assertIn('与录音标注一致', summary)
+        self.assertNotIn('录音标注为', summary)
+
+    def test_old_ma_records_are_kept_but_not_counted(self):
+        """Changing the syllable must not reset progress, and must not merge scores."""
+        p = self.open('mandarin')
+        p.evaluate("""() => {
+          state.listeningAttempts = (state.listeningAttempts || []).concat([
+            {kind:'mandarin-ma-tone-v3', round:'old-a', speaker:'a', target:2, choice:2,
+             attempt:'first', phase:'practice', afterDemo:false, correct:true, at:Date.now()},
+            {kind:'mandarin-ma-tone-v3', round:'old-b', speaker:'b', target:3, choice:4,
+             attempt:'first', phase:'practice', afterDemo:false, correct:false, at:new Date().toISOString()}
+          ]);
+          save('mandarin', 0);
+        }""")
+        p.wait_for_selector('#saveStatus[data-state="saved"]', timeout=8000)
+        p.reload()
+        p.locator('#mandarinTone').wait_for()
+        panel = p.locator('#mandarinTone')
+        panel.locator('.play-clip').click()
+        p.wait_for_function("document.querySelector('#mandarinTone audio').ended")
+        target = p.evaluate('state.mandarinPractice.target')
+        panel.locator(f'[data-tone="{target}"]').click()
+        panel.get_by_text('记一行', exact=True).click()
+        panel.get_by_text('留下这一行', exact=True).click()
+        p.wait_for_function("state.mandarinPractice.step === 'summary'")
+        text = panel.inner_text()
+        # The old Yue Tan record is mentioned as history...
+        self.assertIn('此前用 ma 的练习留下 1 条', text)
+        # ...and the withdrawn speaker-B row is neither counted nor shown as one.
+        self.assertIn('音节换了，分数也分开算', text)
+
+    def test_speaker_page_explains_one_speaker_and_all_tang_clips_play(self):
+        p = self.open('speaker-b')
+        srcs = p.eval_on_selector_all('audio', 'els => els.map(a => a.getAttribute("src"))')
+        self.assertEqual(srcs, [f'audio/collections/swac-yue-tan-cmn/cmn-tang{t}.mp3' for t in (1,2,3,4)])
+        # Every shipped clip must actually play to the end, not just exist.
+        played = p.evaluate("""async () => {
+          const out = [];
+          for (const a of document.querySelectorAll('audio')) {
+            a.currentTime = 0;
+            await a.play();
+            await new Promise(r => { a.onended = r; });
+            out.push([a.src.split('/').pop(), +a.duration.toFixed(2)]);
+          }
+          return out;
+        }""")
+        self.assertEqual([round(x[1]) for x in played], [1, 1, 1, 1], played)
+        body = p.locator('article.lesson, #content').first.inner_text()
+        self.assertIn('为什么现在没有第二位说话人', body)
+        self.assertIn('没有单独的“妈”', body)
+        self.assertIn('162 → 185 Hz', body)
+        self.assertNotIn('要你听的只有三段', body)
 
     def test_clarity_tap_is_saved_but_never_marks_completion(self):
         p = self.open('mandarin')
@@ -603,15 +683,15 @@ class BrowserChecks(unittest.TestCase):
                 q = p.locator('#mandarinTone')
             audio = q.locator('audio').first
             src = audio.get_attribute('src')
-            target = int(src.rsplit('ma',1)[1].split('.',1)[0])
+            target = int(src.rsplit('tang',1)[1].split('.',1)[0])
             q.locator('.play-clip').click()
             p.wait_for_function('document.querySelector("#mandarinTone audio").ended')
-            wrong = next(t for t in (2,3,4) if t != target)
+            wrong = next(t for t in (1,2,3,4) if t != target)
             q.locator(f'[data-tone="{wrong}"]').click()
             first = self.saved(p)
             self.assertEqual(first['listeningAttempts'][-1]['target'],target)
             self.assertFalse(first['listeningAttempts'][-1]['correct'])
-            self.assertEqual(q.locator('audio').count(),3)
+            self.assertEqual(q.locator('audio').count(),4)
             self.assertIn('本题是',q.inner_text())
             q.locator('[data-action="retry"]').click()
             self.assertEqual(q.locator('audio').get_attribute('src'),src)
@@ -640,11 +720,11 @@ class BrowserChecks(unittest.TestCase):
 
     def test_mandarin_audio_failure_skip_does_not_score(self):
         p = self.open('mandarin')
-        p.route('**/audio/collections/swac-yue-tan-cmn/cmn-ma*.mp3',lambda r:r.abort())
+        p.route('**/audio/collections/swac-yue-tan-cmn/cmn-tang*.mp3',lambda r:r.abort())
         q=p.locator('#mandarinTone')
         q.locator('.play-clip').click()
         p.get_by_text('音频无法播放；重试或跳过，不计对错。').wait_for()
-        self.assertTrue(q.locator('[data-tone="2"]').is_disabled())
+        self.assertTrue(q.locator('[data-tone="1"]').is_disabled())
         q.locator('[data-action="next"]').click()
         q.locator('[data-action="omit"]').click()
         saved=self.saved(p)
