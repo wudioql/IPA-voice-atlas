@@ -15,12 +15,28 @@ const Rising = (() => {
     return Math.random() < 0.5 ? 2 : 5;
   }
   function valid(t) {
-    return t?.version === 1 && typeof t.round === 'string' && ['fu','si'].includes(t.syllable) &&
+    return [1,2].includes(t?.version) && typeof t.round === 'string' && ['fu','si'].includes(t.syllable) &&
       [2,5].includes(t.target) && ['listen','feedback','compare','note','summary'].includes(t.step);
   }
   function answers(syllable) {
     return (state.listeningAttempts || []).filter(a =>
       a?.kind === kind && a.round === task.round && a.syllable === syllable);
+  }
+  // Practice attempts on this material, in the shared history. Older rows have no
+  // phase and still count as practice so past work is not lost.
+  function kindRows() {
+    return (state.listeningAttempts || []).filter(a => a?.kind === kind);
+  }
+  function revisitOf() {
+    return revisitStatus(kindRows());
+  }
+  function beginRevisit() {
+    const tone = drawTone();
+    task = {
+      version: 2, phase: 'revisit', round: crypto.getRandomValues(new Uint32Array(2)).join('-'),
+      step: 'listen', syllable: 'fu', target: tone, note: task?.note || ''
+    };
+    step('listen');
   }
   function nextLabel() {
     const t = state.risingPractice;
@@ -45,13 +61,12 @@ const Rising = (() => {
     heard = false;
     const { round, syllable, target } = task;
     const attempt = answers(syllable).length ? 'retry' : 'first';
-    state.listeningAttempts ||= [];
-    state.listeningAttempts.push({
-      kind, round, syllable, target, choice, attempt,
+    recordAttempt({
+      kind, round, syllable, target, choice, attempt, phase: task.phase || 'practice',
       // Keep a retrievable trace of whether the comparison had been shown. A reload
       // keeps the answer; only this flag stays unverified across rounds.
       afterDemo: task.seen?.includes(syllable) ?? !!task.previewed,
-      correct: choice === 'unsure' ? null : choice === target, at: new Date().toISOString()
+      correct: choice === 'unsure' ? null : choice === target
     });
     step('feedback');
   }
@@ -61,6 +76,8 @@ const Rising = (() => {
       task.syllable = 'si';
       task.target = drawTone();
       step('listen');
+    } else if (task.phase === 'revisit') {
+      step('summary');
     } else {
       step('note');
     }
@@ -85,6 +102,7 @@ const Rising = (() => {
         delete task.draft;
         step('summary');
         break;
+      case 'revisit': beginRevisit(); break;
       case 'restart':
         task = newRound(task.note);
         step('listen');
@@ -94,16 +112,17 @@ const Rising = (() => {
 
   function indicator() {
     const index = ['note','summary'].includes(task.step) ? 2 : task.syllable === 'fu' ? 0 : 1;
-    return `<div class="rising-header"><span>粤语 · 升调 2 / 5</span><span>约 10 分钟</span></div>
+    return `<div class="rising-header"><span>粤语 · 升调 2 / 5${task.phase === 'revisit' ? ' · 回访' : ''}</span><span>约 10 分钟</span></div>
       <ol class="steps">${['听 fu', '换 si', '记一行'].map((name, i) =>
         `<li ${index === i ? 'aria-current="step"' : ''}>0${i+1} · ${name}</li>`).join('')}</ol>`;
   }
   function listen() {
     const { syllable, target } = task;
     const retry = answers(syllable).length > 0;
-    return `<h2 id="risingTitle">${retry ? '原题重做：' : ''}听到的是第几调？</h2>
+    const revisit = task.phase === 'revisit';
+    return `<h2 id="risingTitle">${retry ? '原题重做：' : revisit ? '隔天回访：' : ''}听到的是第几调？</h2>
       <p>${syllable === 'fu' ? '先听香港粤语音节 fu。可以反复听，不必跟读。' : '换成 si，仍是同一位香港说话人，不是陌生录音测试。'}
-        ${retry ? '重做会单独记录，不改首答。' : ''}</p>
+        ${revisit ? '这次只用原来那四条录音；它检验能否记得，不是新材料迁移。' : retry ? '重做会单独记录，不改首答。' : ''}</p>
       <div class="play-stage">
         <audio data-clip hidden preload="none" src="${audioSrc('yue-'+syllable+target)}"></audio>
         <span id="risingStatus" role="status">听完后即可选择。</span>
@@ -154,7 +173,39 @@ const Rising = (() => {
         <button class="btn light" data-action="omit">${task.note ? '保留原文' : '略过'}</button>
       </div>`;
   }
+  function revisitCard() {
+    const rows = ['fu','si'].map(syllable => {
+      const attempts = (state.listeningAttempts || []).filter(a =>
+        a?.kind === kind && a.round === task.round && a.syllable === syllable);
+      const first = attempts[0];
+      return `<li><b>${syllable}</b> · ${first ? `回访首答：${choiceLabel(first)}（录音为 ${syllable}${first.target}），${first.correct === null ? '未计对错' : first.correct ? '正确' : '未答对'}` : '未作答'}</li>`;
+    });
+    const note = '回访只用原来的四条录音，不等于换音节或换说话人也能分辨。';
+    return `<h2 id="risingTitle">这一轮回访的记录</h2>
+      <ul class="round-results">${rows}</ul>
+      <p class="rising-hint">${note}</p>
+      <p class="small">若要检验是否迁移，需要许可清楚、此前未曝光的材料；这一步不会自动开始。</p>
+      <div class="minor-actions">
+        <button data-action="restart">回到常规练习</button>
+      </div>
+      ${completion('yue')}`;
+  }
+  function revisitGate() {
+    const status = revisitOf();
+    if (status.state === 'due') {
+      return `<div class="callout"><b>可以回访。</b> 距第一次练习已超过 24 小时。用原来四条录音再听一次，只说明能否记得这组材料，不是迁移。</div>
+        <div class="footer-actions"><button class="btn" data-action="revisit">开始回访 · 同一组录音</button></div>`;
+    }
+    if (status.state === 'wait') {
+      return `<p class="small">还有约 ${Math.ceil(status.hours)} 小时可做同材料回访；现在重听只是当次练习。</p>`;
+    }
+    if (status.state === 'recent') {
+      return `<p class="small">这次回访刚做过；再做一轮常规练习，或等下一次间隔。</p>`;
+    }
+    return '';
+  }
   function summary() {
+    if (task.phase === 'revisit') return revisitCard();
     return `<h2 id="risingTitle">这一轮的记录</h2>
       <ul class="round-results">${['fu','si'].map(s => {
         const rows = answers(s);
@@ -162,6 +213,7 @@ const Rising = (() => {
         return `<li><b>${s}</b> · ${first ? `首答：${choiceLabel(first)}（录音为 ${s}${first.target === 2 ? 2 : 5}），重做 ${rows.length - 1} 次` : '未作答，不计对错'}</li>`;
       }).join('')}</ul>
       <p class="rising-hint">${task.note ? esc(task.note) : '本轮没有留笔记。'}</p>
+      ${revisitGate()}
       <div class="minor-actions">
         <button data-action="edit">${task.note ? '编辑这一行' : '补记一行'}</button>
         <button data-action="restart">再练一轮</button>

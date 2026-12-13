@@ -93,6 +93,28 @@ class ProjectChecks(unittest.TestCase):
                 positions.append(int(hit.group(1)))
             self.assertEqual(sorted(positions), [0, 1, 2], m['id'])
 
+    def test_revisit_rule_in_unit_js(self):
+        """The 24 h revisit rule is shared code, tested without a browser."""
+        node=shutil.which('node')
+        if not node:self.skipTest('node is not installed')
+        harness="""const fs=require('fs'),vm=require('vm');
+const c={state:{}};vm.createContext(c);vm.runInContext(fs.readFileSync('app/evidence.js','utf8'),c);
+const now=Date.parse('2026-12-13T12:00:00Z');
+const cases=[
+ [[], 'none'],
+ [[{at:'2026-12-01T00:00:00Z',phase:'practice'}],'due'],
+ [[{at:'2026-12-01T00:00:00Z'}],'due'],
+ [[{at:'2026-12-12T00:00:00Z'},{at:'2026-12-13T00:00:00Z',phase:'revisit'}],'recent'],
+ [[{at:'2026-12-10T00:00:00Z'},{at:'2026-12-11T00:00:00Z',phase:'revisit'},{at:'2026-12-13T00:00:00Z',phase:'revisit'}],'recent'],
+ [[{at:'2026-12-13T06:00:00Z'}],'wait'],
+ [[{at:'invalid'}],'none']
+];
+for(const [rows,want] of cases){const got=c.revisitStatus(rows,now).state;if(got!==want)throw Error(want+' != '+got)}
+const rec=c.recordAttempt({kind:'x'});if(!c.state.listeningAttempts.length||!rec.at)throw Error('record');
+console.log('ok');"""
+        result=run(node,'-e',harness)
+        self.assertIn('ok',result.stdout)
+
     def test_private_progress_ignored_by_git(self):
         if not shutil.which('git'):
             self.skipTest('Git unavailable')
