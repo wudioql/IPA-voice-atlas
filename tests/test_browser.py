@@ -328,6 +328,28 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('不是完成度', p.locator('.callout').first.inner_text())
         self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'))
 
+    def test_every_catalog_clip_decodes_in_the_browser(self):
+        """A catalog entry that no browser can decode is a broken lesson."""
+        p = self.open('')
+        assets = p.evaluate('Object.values(window.IPA_AUDIO_CATALOG.assets).map(a => "audio/" + a.file)')
+        self.assertEqual(len(assets), 42)
+        result = p.evaluate("""async (urls) => {
+          const out = [];
+          for (const url of urls) {
+            try {
+              const response = await fetch(url);
+              if (!response.ok) { out.push([url, 'HTTP ' + response.status]); continue; }
+              const buffer = await response.arrayBuffer();
+              const context = new OfflineAudioContext(1, 44100, 44100);
+              const audio = await context.decodeAudioData(buffer.slice(0));
+              out.push([url, audio.duration > 0.05 ? 'ok' : 'too short']);
+            } catch (error) { out.push([url, 'ERR ' + String(error).slice(0, 40)]); }
+          }
+          return out;
+        }""", assets)
+        bad = [row for row in result if row[1] != 'ok']
+        self.assertEqual(bad, [], bad[:5])
+
     def test_clarity_tap_is_saved_but_never_marks_completion(self):
         p = self.open('mandarin')
         box = p.locator('.clarity')
