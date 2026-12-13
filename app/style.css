@@ -135,7 +135,16 @@ button:disabled, input:disabled { cursor: not-allowed }
 .path-arrow { margin-left: auto; font-weight: normal; color: var(--muted) }
 .lesson-link { border-top: 1px solid #e7ede5; font-size: 14px; color: #283e33 }
 .lesson-link svg { flex: none; color: var(--green) }
+.lesson-more { justify-content: flex-end; min-height: 34px; margin-top: -4px; border-top: 0; font-size: 12.5px; color: var(--green) }
+.lesson-more:hover { text-decoration: underline }
 .reference-links, .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.ability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 }
+.ability { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px }
+.ability-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px }
+.ability p { margin: 6px 0; color: #41554a; line-height: 1.75 }
+.ability .tag { flex: none; white-space: nowrap; border-radius: 20px; background: var(--soft); color: var(--green); padding: 3px 9px; font-size: 12px; font-weight: 700 }
+.ability .footer-actions { margin-top: 12px; align-items: center }
+@media (max-width: 880px) { .ability-list { grid-template-columns: minmax(0, 1fr) } }
 .reference-links { margin-top: 14px }
 .reference-links a { text-decoration: none; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 9px 15px }
 .reference-links a:hover { border-color: var(--green) }
@@ -200,6 +209,8 @@ button:disabled, input:disabled { cursor: not-allowed }
 .opt { display: block; width: 100%; text-align: left; background: white; border: 1px solid #cbd8ce; border-radius: 8px; padding: 12px 14px; margin: 8px 0; color: #384c40; cursor: pointer; line-height: 1.65 }
 .opt:hover:not(:disabled) { border-color: #7fa48a; background: #f6faf6 }
 .opt.selected { border-color: #4a7d58; background: #e5f1e6 }
+.opt.minor { width: auto; padding: 8px 14px; margin-top: 4px; color: var(--muted); border-style: dashed; font-size: 14px }
+.retry-note { margin: 10px 0 0; color: #765213 }
 .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 9px; background: #eaf4eb; color: #33583f; font-size: 14px; line-height: 1.8 }
 .feedback.wrong { background: #fbf2e9; color: #804626 }
 

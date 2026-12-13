@@ -47,7 +47,10 @@ const Rising = (() => {
     const attempt = answers(syllable).length ? 'retry' : 'first';
     state.listeningAttempts ||= [];
     state.listeningAttempts.push({
-      kind, round, syllable, target, choice, attempt, afterDemo: !!task.previewed,
+      kind, round, syllable, target, choice, attempt,
+      // Keep a retrievable trace of whether the comparison had been shown. A reload
+      // keeps the answer; only this flag stays unverified across rounds.
+      afterDemo: task.seen?.includes(syllable) ?? !!task.previewed,
       correct: choice === 'unsure' ? null : choice === target, at: new Date().toISOString()
     });
     step('feedback');
@@ -57,7 +60,6 @@ const Rising = (() => {
       // Independent draw: si need not be the opposite tone.
       task.syllable = 'si';
       task.target = drawTone();
-      task.previewed = false;
       step('listen');
     } else {
       step('note');
@@ -71,6 +73,7 @@ const Rising = (() => {
     switch (action) {
       case 'compare':
         task.previewed = true;
+        task.seen = [...new Set([...(task.seen || []), task.syllable])];
         step('compare');
         break;
       case 'retry': step('listen'); break;

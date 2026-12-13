@@ -62,6 +62,37 @@ class ProjectChecks(unittest.TestCase):
         for f in APP.glob('*.js'):
             run('node', '--check', str(f))
 
+    def test_fixed_choice_positions_are_registered_and_balanced(self):
+        """Clicking the first option every time must not reach 40%."""
+        import re
+        quiz = (APP/'quiz-layout.js').read_text(encoding='utf-8')
+        def block(name):
+            start = quiz.index(f'const {name} = {{')
+            return quiz[start:quiz.index('};', start)]
+        slots = [int(n) for n in re.findall(r':\s*([0-2])\b', block('QUIZ_SLOTS'))]
+        self.assertGreaterEqual(len(slots), 30)
+        for position, label in enumerate('ABC'):
+            share = slots.count(position) / len(slots)
+            self.assertLessEqual(share, 0.40, f'{label} 位占比 {share:.1%}')
+        self.assertEqual(set(slots), {0, 1, 2})
+        # Every question the app actually mounts needs a registered display slot.
+        app = (APP/'app.js').read_text(encoding='utf-8') + ''.join(
+            (APP/name).read_text(encoding='utf-8') for name in ('coda.js', 'languages.js', 'batch.js'))
+        asked = set(re.findall(r"quiz\('([a-z0-9]+)'\)", app))
+        registered = set(re.findall(r'\b([a-z0-9]+)\s*:\s*[0-2]\b', block('QUIZ_SLOTS')))
+        self.assertTrue(asked)
+        self.assertFalse(asked - registered, f'未登记显示位：{sorted(asked - registered)}')
+        # Each three-question module diagnostic uses all three slots once.
+        modules = json.loads((APP/'module-bank.js').read_text(encoding='utf-8').split('=', 1)[1].rstrip().rstrip(';'))
+        module_slots = block('MODULE_SLOTS')
+        for m in modules:
+            positions = []
+            for q in m['questions']:
+                hit = re.search(r'\b' + q['id'] + r'\s*:\s*([0-2])\b', module_slots)
+                self.assertIsNotNone(hit, q['id'])
+                positions.append(int(hit.group(1)))
+            self.assertEqual(sorted(positions), [0, 1, 2], m['id'])
+
     def test_private_progress_ignored_by_git(self):
         if not shutil.which('git'):
             self.skipTest('Git unavailable')
