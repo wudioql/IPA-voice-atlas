@@ -112,8 +112,9 @@ const Rising = (() => {
 
   function indicator() {
     const index = ['note','summary'].includes(task.step) ? 2 : task.syllable === 'fu' ? 0 : 1;
+    const last = task.phase === 'revisit' ? '看记录' : '记一行';
     return `<div class="rising-header"><span>粤语 · 升调 2 / 5${task.phase === 'revisit' ? ' · 回访' : ''}</span><span>约 10 分钟</span></div>
-      <ol class="steps">${['听 fu', '换 si', '记一行'].map((name, i) =>
+      <ol class="steps">${['听 fu', '换 si', last].map((name, i) =>
         `<li ${index === i ? 'aria-current="step"' : ''}>0${i+1} · ${name}</li>`).join('')}</ol>`;
   }
   function listen() {
@@ -132,7 +133,8 @@ const Rising = (() => {
         <button data-tone="5" disabled>第 5 调</button>
         <button data-tone="unsure" disabled>不确定</button>
       </div>
-      <div class="minor-actions"><button data-action="compare">直接听对照</button><button data-action="next">跳过本题</button></div>`;
+      <div class="minor-actions">${revisit ? '' : '<button data-action="compare">直接听对照</button>'}<button data-action="next">跳过本题</button></div>
+      ${revisit ? '<p class="small">回访时不给对照，先凭记忆作答；答完再看解释。</p>' : ''}`;
   }
   function choiceLabel(a) {
     if (a.choice === 'unsure') return '不确定';
@@ -161,7 +163,7 @@ const Rising = (() => {
       <p class="rising-hint">2、5 是粤拼调号，不是音高。IPA 的 ${toneTable[1].ipa} 和 ${toneTable[4].ipa} 分别示意两种调形，不是这位说话人的精确曲线。</p>
       <div class="footer-actions">
         <button class="btn light" data-action="retry">${feedback ? '原题重做' : '回到听辨'}</button>
-        <button class="btn" data-action="next">${syllable === 'fu' ? '换个音节 · si' : '记一行'}</button>
+        <button class="btn" data-action="next">${syllable === 'fu' ? '换个音节 · si' : task.phase === 'revisit' ? '看回访记录' : '记一行'}</button>
       </div>`;
   }
   function noteForm() {

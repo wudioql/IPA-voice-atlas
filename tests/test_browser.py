@@ -446,6 +446,9 @@ class BrowserChecks(unittest.TestCase):
         p.wait_for_function("state.risingPractice.phase === 'revisit'")
         self.assertIn('隔天回访', panel.inner_text())
         self.assertIn('不是新材料迁移', panel.inner_text())
+        # No comparison during the revisit: it would hand out the answer.
+        self.assertEqual(panel.get_by_text('直接听对照', exact=True).count(), 0)
+        self.assertIn('回访时不给对照', panel.inner_text())
         player = panel.locator('.play-clip')
         clip = panel.locator('audio').get_attribute('src')
         target = 2 if 'fu2' in clip else 5
@@ -464,7 +467,7 @@ class BrowserChecks(unittest.TestCase):
         panel.locator(f'[data-tone=\"{si_target}\"]').click()
         p.wait_for_function("state.risingPractice.step === 'feedback'")
         # A revisit round goes straight to the summary, not to the note form.
-        panel.get_by_text('记一行', exact=True).last.click()
+        panel.get_by_text('看回访记录', exact=True).click()
         self.assertIn('这一轮回访的记录', panel.inner_text())
         self.assertEqual(p.evaluate('state.risingPractice.step'),'summary')
         # Recent revisit: the gate must not offer a second one immediately.
