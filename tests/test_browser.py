@@ -358,7 +358,7 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('swac-yue-tan-cmn', first)
         panel.get_by_text('换成说话人 B', exact=False).click()
         p.wait_for_function("state.mandarinPractice.speaker === 'b'")
-        self.assertIn('syllabs-chenwang', panel.locator('audio').first.get_attribute('src'))
+        self.assertIn('syllabs-chenwang/cmn-chen-min', panel.locator('audio').first.get_attribute('src'))
         # The unresolved licence version must be stated on the page, not hidden.
         self.assertIn('许可只写 CC BY-SA', panel.inner_text())
         panel.locator('.play-clip').click()
@@ -385,8 +385,10 @@ class BrowserChecks(unittest.TestCase):
     def test_speaker_check_page_lists_the_three_new_clips(self):
         p = self.open('speaker-b')
         srcs = p.eval_on_selector_all('audio', 'els => els.map(a => a.getAttribute("src"))')
-        self.assertEqual(srcs[:3], [f'audio/collections/syllabs-chenwang/cmn-chen-ma{t}.mp3' for t in (2,3,4)])
+        self.assertEqual(srcs[:3], [f'audio/collections/syllabs-chenwang/cmn-chen-min{t}.mp3' for t in (2,3,4)])
         body = p.locator('article.lesson, #content').first.inner_text()
+        # The reason for swapping material has to be on the page, not just in the log.
+        self.assertIn('0.23', body)
         self.assertIn('要你听的只有三段', body)
         self.assertIn('没有注明许可版本', body)
 

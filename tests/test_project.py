@@ -150,7 +150,7 @@ console.log('ok');"""
         first={catalog['assets'][f'cmn-ma{t}']['sha256'] for t in (2,3,4)}
         second={}
         for tone in (2,3,4):
-            key=f'cmn-chen-ma{tone}'
+            key=f'cmn-chen-min{tone}'
             asset=catalog['assets'][key]
             self.assertEqual(asset['collection'],'syllabs-chenwang')
             path=ROOT/'app'/'audio'/asset['file']
@@ -159,10 +159,55 @@ console.log('ok');"""
             second[digest]=tone
         # Different recordings: no shared bytes with the Yue Tan set.
         self.assertFalse(first & set(second))
-        self.assertEqual(second,{catalog['assets'][f'cmn-chen-ma{t}']['sha256']:t for t in (2,3,4)})
-        # The page must state the unresolved licence, not just store it.
+        self.assertEqual(second,{catalog['assets'][f'cmn-chen-min{t}']['sha256']:t for t in (2,3,4)})
+        # The rejected ma set must not linger in the catalog or on disk.
+        for tone in (2,3,4):
+            self.assertNotIn(f'cmn-chen-ma{tone}',catalog['assets'])
+            self.assertFalse((ROOT/'app'/'audio'/'collections'/'syllabs-chenwang'/f'cmn-chen-ma{tone}.mp3').exists())
+        # The page must state the unresolved licence and why the material changed.
         page=(ROOT/'app'/'app.js').read_text(encoding='utf-8')
         self.assertIn('没有注明许可版本',page)
+        self.assertIn('0.23',page)
+
+    def test_mandarin_clips_stay_audible(self):
+        """Every Mandarin tone clip must have enough audible audio to be judged.
+
+        The withdrawn ma2 measured 0.23 s audible and was heard as cut off; the
+        approved Yue Tan clips and the replacement set are all >= 0.33 s. The floor
+        here is 0.28 s (measured RMS envelope, not guessed). English word clips are
+        not covered: short vowels there are not a defect, and those clips were
+        accepted by the user as they are.
+        """
+        catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
+        try:
+            import numpy  # noqa: F401
+            import imageio_ffmpeg  # noqa: F401
+        except Exception:
+            self.skipTest('ffmpeg/numpy not installed here')
+        sys.path.insert(0,str(ROOT/'tools'))
+        import audit_audio as audit
+        exe=audit.ffmpeg()
+        if not exe:
+            self.skipTest('ffmpeg not installed here')
+        short=[]
+        for key,asset in catalog['assets'].items():
+            if asset.get('language') != 'cmn':
+                continue
+            row=audit.audibility(ROOT/'app'/'audio'/asset['file'],exe)
+            if row and row['audible'] < 0.28:
+                short.append((key,round(row['audible'],2)))
+        self.assertEqual(short,[],f'Mandarin clips with under 0.28 s audible audio: {short}')
+
+    def test_second_speaker_clips_stay_audible(self):
+        """The ear found a 0.23 s clip; this keeps the replacement measurable."""
+        result=subprocess.run([sys.executable,'tools/audit_audio.py','--second-speaker'],
+                              cwd=ROOT,text=True,capture_output=True)
+        if 'SKIP' in result.stdout:
+            self.skipTest('ffmpeg/numpy not installed here')
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertIn('control rejected',result.stdout)
+        for key in ('cmn-chen-min2','cmn-chen-min3','cmn-chen-min4'):
+            self.assertIn(f'PASS: {key}',result.stdout)
 
     def test_private_progress_ignored_by_git(self):
         if not shutil.which('git'):

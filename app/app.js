@@ -202,36 +202,42 @@ function welcome() {
 // A listening check, not a lesson: the second speaker's clips are new material
 // whose licence version is unresolved, so they stay in one page until a person
 // says the recordings are usable. Nothing here is scored or counted as progress.
+// 2026-12-13: the user auditioned Chen Wang's ma set and reported that ma2 was
+// cut off after the first sound (measured: only 0.23 s audible, the rise sat in
+// the fade-out). ma2/3/4 were withdrawn; min2/3/4 were chosen from the same
+// collection by a rule fixed before selection (audible span >= 0.30 s, movement
+// on the audible part, no clipping) and still need the user's ear.
 const SPEAKER_B = [
-  { id: 'cmn-chen-ma2', tone: 2, shape: '第二声（升）' },
-  { id: 'cmn-chen-ma3', tone: 3, shape: '第三声（低，常带回升）' },
-  { id: 'cmn-chen-ma4', tone: 4, shape: '第四声（降）' }
+  { id: 'cmn-chen-min2', word: '民', tone: 2, shape: '第二声（升）' },
+  { id: 'cmn-chen-min3', word: '敏', tone: 3, shape: '第三声（低，常带回升）' },
+  { id: 'cmn-chen-min4', word: '抿', tone: 4, shape: '第四声（降）' }
 ];
 function speakerCheck() {
-  return `${header('LISTENING CHECK','换一位说话人：ma 的三个声调','这是给制作者和试用者核对录音用的页面，不是新课程，也不计分、不计入能力索引。')}
-    <div class="callout"><b>要你听的只有三段。</b> 每段都是普通话单音节 ma，来自 Chen Wang 的 syllabs 录音（同一位第三方的另一批录音，与课程里 Yue Tan 的 ma 不是同一个人、也不是同一次录制）。</div>
+  return `${header('LISTENING CHECK','换一位说话人：min 的三个声调','这是给制作者和试用者核对录音用的页面，不是新课程，也不计分、不计入能力索引。')}
+    <div class="callout"><b>要你听的只有三段。</b> 每段都是普通话单音节 min（民 / 敏 / 抿），来自 Chen Wang 的 syllabs 录音（同一位第三方的另一批录音，与课程里 Yue Tan 的 ma 不是同一个人、也不是同一次录制）。<br><br>
+      换材料的原因：你听出上一批的 ma2 刚出声就没了。我复测确认它只有 <b>0.23 秒</b>能听清，升调藏在随后的淡出里；另外两条 ma3、ma4 的声音长度正常。这三段 min 是用同一条规则（每段可听部分 ≥ 0.30 秒、声调走向落在可听段内、无削波）从同一批 1707 个音节里筛出来的，<b>机器只证明它们不再是“截断”的那种</b>，好不好听仍要你判断。</div>
     <div class="callout warn"><b>请你判断三件事：</b>
       <ol><li>每段是否确实就是所标的声调（2 升、3 低、4 降）？</li>
         <li>三段听起来是不是同一个人、同一套录音条件？</li>
         <li>有没有爆音、截断、明显噪声或听起来像另一个字？</li></ol>
       如果哪段不对，直接告诉我是哪一段（例如“第 3 声那条听起来像别的字”）。</div>
     <h2 id="sc">三段录音</h2>
-    ${SPEAKER_B.map((x, i) => `<div class="audio-box"><div class="audio-title"><span>第 ${i + 1} 条 · ma ${x.shape}</span><span class="subtle">${x.id}</span></div>
+    ${SPEAKER_B.map((x, i) => `<div class="audio-box"><div class="audio-title"><span>第 ${i + 1} 条 · min ${x.shape}</span><span class="subtle">${x.id}</span></div>
       <audio controls preload="none" src="${audioSrc(x.id)}">你的浏览器不支持音频。</audio>
-      <small>点击播放即可，不需要作答。文件名中的数字就是声调号。</small></div>`).join('')}
+      <small>点击播放即可，不需要作答。文件名中的数字就是声调号；括号里的字只是帮助定位这个音节，录音本身是单音节。</small></div>`).join('')}
     <h2 id="sc-compare">和课程里的第一组对照（可选）</h2>
     <p>如果愿意，可以再听同样标为 2 / 3 / 4 的 Yue Tan 那三条，判断两批录音的差别是否会影响判断。这三条是课程里已经在用的。</p>
     ${[2,3,4].map(t => `<div class="audio-box"><div class="audio-title"><span>cmn-ma${t} · 第一组（Yue Tan）</span><span class="subtle">课程已用</span></div>
       <audio controls preload="none" src="${audioSrc('cmn-ma' + t)}">你的浏览器不支持音频。</audio></div>`).join('')}
     <h2 id="sc-limits">已经知道的限制</h2>
-    <p>这批录音的上游 README 只写 CC-by-sa，<strong>没有注明许可版本</strong>；本项目按你的授权暂作个人学习用途，不据此声称许可已完全明确。声学时长的自动分析（各 0.3–0.7 秒、四条基频轮廓方向与标注一致）只能说明没有明显错标，不能代替人耳。</p>
+    <p>这批录音的上游 README 只写 CC-by-sa，<strong>没有注明许可版本</strong>；本项目按你的授权暂作个人学习用途，不据此声称许可已完全明确。自动测量：三段的<b>可听部分</b>分别为 0.43 / 0.44 / 0.37 秒，基频走向为升 / 低后回升 / 降，无削波——这只说明它们不是上次那种“截断”，不能代替人耳。</p>
     <div class="footer-actions"><button class="btn" onclick="go('mandarin','mandarinTone')">去普通话练习（可选）</button><button class="btn light" onclick="go('welcome')">回课程概览</button></div>`;
 }
 const ABILITIES = [
   { id: 'mandarin', anchor: 'mandarinTone', module: 'ZH1', title: '辨认普通话 ma 的 2 / 3 / 4 声',
     task: '先听单音节，再选声调或不确定；答后可对照三条录音。',
-    material: 'Yue Tan 孤立字音 3 条（CC BY-SA 3.0 US）',
-    limit: '单音节；练习里可切到第二位说话人，但那组录音的许可版本未注明，只见于录音核对页。' },
+    material: 'Yue Tan 孤立字音 3 条（CC BY-SA 3.0 US）；第二位说话人 Chen Wang 用 min 3 条（许可版本未注明）',
+    limit: '单音节；可切到第二位说话人的 min 三条，两组分开计、不合并；那组许可版本未注明，只听不听由你。' },
   { id: 'ja-rhythm', anchor: 'jaMora', module: 'JA2', title: '听日语词例数音拍',
     task: '三词一轮，听完整段后选 3 / 4 / 5 拍。',
     material: 'Tofugu / WaniKani 词例 4 条（CC BY-SA 4.0）',

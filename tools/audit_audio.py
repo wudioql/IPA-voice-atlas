@@ -17,6 +17,7 @@ Usage:
     python3 tools/audit_audio.py --self-test          # taught clips: PASS/SKIP
     python3 tools/audit_audio.py --collection DIR     # screen a local checkout
     python3 tools/audit_audio.py --english            # /i/ vs /ɪ/ formants
+    python3 tools/audit_audio.py --second-speaker     # second speaker: audible span + tone shape
     python3 tools/audit_audio.py --distribution DIR   # how often the rule holds
     python3 tools/audit_audio.py --select-heldout DIR --count 4
 
@@ -216,6 +217,142 @@ def english_check():
     return 0 if ok else 1
 
 
+def audibility(path, exe):
+    """How much of a clip is actually audible, and where its pitch movement sits.
+
+    This exists because a clip can be correctly labelled, decode fine and still be
+    unusable: the shipped Chen Wang ma2 put its rise in a fade-out and its audible
+    span was 0.23 s, which the user heard as "cut off after the first sound". The
+    earlier check only compared first/last voiced frames and never asked how loud
+    the middle was. Levels are therefore measured against each clip's own peak.
+    """
+    np = numpy()
+    if np is None:
+        return None
+    sr = 48000
+    raw = subprocess.run([exe, '-v', 'error', '-i', str(path), '-f', 'f32le',
+                          '-ac', '1', '-ar', str(sr), '-'], capture_output=True)
+    x = np.frombuffer(raw.stdout, dtype='<f4')
+    win, hop = int(0.030 * sr), int(0.010 * sr)
+    if len(x) < 2 * win:
+        return None
+    rms = np.array([float(np.sqrt(np.mean(x[i:i + win] ** 2))) for i in range(0, len(x) - win, hop)])
+    peak = float(rms.max())
+    if peak <= 0:
+        return None
+    noise = float(np.median(np.sort(rms)[:max(1, len(rms) // 10)]))
+    loud = np.where(rms >= max(0.10 * peak, 3 * noise))[0]
+    if not len(loud):
+        return None
+    # Pass 1: shortest strong autocorrelation lag. Pass 2: reject octave jumps by
+    # comparing each frame with the median of its neighbours and re-picking the
+    # candidate lag closest to that median. A single pass either locks onto half the
+    # period (89 Hz inside a 180 Hz contour) or refuses to move at all.
+    lags = []
+    for i in range(0, len(x) - win, hop):
+        seg = x[i:i + win]
+        if rms[min(i // hop, len(rms) - 1)] < 0.03 * peak:
+            lags.append(None)
+            continue
+        seg = seg - seg.mean()
+        ac = np.correlate(seg, seg, 'full')[win - 1:]
+        ac /= ac[0] if ac[0] else 1
+        lo, hi = int(sr / 500), int(sr / 70)
+        band = ac[lo:hi]
+        if not len(band) or band.max() < 0.40:
+            lags.append(None)
+            continue
+        lags.append([int(v) for v in lo + np.where(band >= 0.85 * band.max())[0]])
+    period = [None if not l else float(l[0]) for l in lags]
+    f0 = []
+    for i, cand in enumerate(lags):
+        if not cand:
+            f0.append(None)
+            continue
+        near = [period[j] for j in range(max(0, i - 4), min(len(period), i + 5)) if period[j]]
+        if len(near) >= 3:
+            med = float(np.median(near))
+            picked = min(cand, key=lambda v: abs(v - med))
+        else:
+            picked = cand[0]
+        f0.append(sr / picked)
+    cue = [(i * 0.01, f0[i], rms[i] / peak) for i in range(len(f0)) if f0[i] and rms[i] >= 0.15 * peak]
+    row = {'audible': float((loud[-1] - loud[0] + 1) * 0.01),
+           'file_s': len(x) / sr, 'peak': peak, 'noise': noise,
+           'clipped': float(np.abs(x).max()) >= 0.99}
+    if len(cue) >= 5:
+        fs = [c[1] for c in cue]
+        # Robust ends and a robust low: creaky tone-3 voice puts the odd subharmonic
+        # frame at half the real pitch, so single frames must not decide a verdict.
+        k = max(1, len(fs) // 5)
+        row.update(f0_first=float(np.median(fs[:k])), f0_last=float(np.median(fs[-k:])),
+                   f0_min=float(np.percentile(fs, 15)), f0_max=float(np.percentile(fs, 85)))
+    return row
+
+
+def tone_ok(tone, row, min_audible=0.30):
+    """Ear-calibrated pass rule for one tone-2/3/4 clip.
+
+    Calibrated on clips the user has heard: Yue Tan ma2/ma3/ma4 (all fine) must
+    pass; the withdrawn Chen Wang ma2 (heard as "cut off") must fail. The rule
+    therefore does not re-judge small pitch distances — it asks for what mattered:
+    the clip must stay audible >= 0.30 s, pitch must be measurable, and the
+    movement must go the labelled way at all (2 up, 4 down, 3 low then up).
+    """
+    if not row or row['clipped']:
+        return False, 'clipped or empty'
+    if row['audible'] < min_audible:
+        return False, f"audible only {row['audible']:.2f}s"
+    if 'f0_first' not in row:
+        return False, 'no measurable pitch'
+    if tone == 2 and row['f0_last'] - row['f0_first'] < 10:
+        return False, f"falls instead of rising ({row['f0_last'] - row['f0_first']:+.0f} Hz)"
+    if tone == 4 and row['f0_last'] - row['f0_first'] > -10:
+        return False, f"rises instead of falling ({row['f0_last'] - row['f0_first']:+.0f} Hz)"
+    if tone == 3 and not (row['f0_min'] < min(row['f0_first'], 210) + 15 and row['f0_last'] > row['f0_min']):
+        return False, f"no low-then-back shape (low {row['f0_min']:.0f}, end {row['f0_last']:.0f})"
+    return True, 'ok'
+
+
+def check_assets(keys=('cmn-chen-min2', 'cmn-chen-min3', 'cmn-chen-min4')):
+    """Readable check for the second speaker's three clips ("audible >= 0.30 s")."""
+    exe, np = ffmpeg(), numpy()
+    if not exe or np is None:
+        print('SKIP: needs ffmpeg (or imageio-ffmpeg) and numpy')
+        return 0
+    catalog = json.loads(CATALOG.read_text(encoding='utf-8'))['assets']
+    ok = True
+    for key in keys:
+        tone = int(key[-1])
+        path = AUDIO / catalog[key]['file']
+        row = audibility(path, exe)
+        good, why = tone_ok(tone, row)
+        ok &= good
+        if row:
+            print(f"{'PASS' if good else 'FAIL'}: {key} audible {row['audible']:.2f}s of {row['file_s']:.2f}s, "
+                  f"f0 {row.get('f0_first', float('nan')):.0f}->{row.get('f0_last', float('nan')):.0f} Hz ({why})")
+        else:
+            print(f'FAIL: {key} could not be measured')
+    print('NOTE: audibility is measured, not heard; a person still judges naturalness.')
+    return 0 if ok else 1
+
+
+def register_second_speaker():
+    """The three chosen clips must satisfy the calibrated rule, and a failing
+    control must be rejected — otherwise the rule itself is not doing any work."""
+    code = check_assets()
+    if code:
+        return code
+    row = audibility('/tmp/rejected-ma2.mp3', ffmpeg()) if Path('/tmp/rejected-ma2.mp3').exists() else None
+    if row is not None:
+        good, why = tone_ok(2, row)
+        if good:
+            print('FAIL: the withdrawn ma2 would have passed; the rule is too loose')
+            return 1
+        print(f'PASS: control rejected ({why})')
+    return 0
+
+
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -356,6 +493,8 @@ if __name__ == '__main__':
         raise SystemExit(distribution(args[index + 1]))
     if '--english' in args:
         raise SystemExit(english_check())
+    if '--second-speaker' in args:
+        raise SystemExit(register_second_speaker())
     if '--self-test' in args or not args:
         raise SystemExit(self_test())
     print(__doc__)
