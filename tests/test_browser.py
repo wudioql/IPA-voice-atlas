@@ -167,8 +167,8 @@ class BrowserChecks(unittest.TestCase):
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        # Fourteen short lessons now: zh carries pinyin-i, u-umlaut, nasal-coda, tone-values, neutral-tone and tone-sandhi.
-        self.assertEqual(home.locator('a.lesson-link').count(), 14)
+        # Fifteen short lessons now: zh carries pinyin-i, u-umlaut, nasal-coda, tone-values, neutral-tone, tone-sandhi and word-flow.
+        self.assertEqual(home.locator('a.lesson-link').count(), 15)
         self.assertEqual(len(pairs), 4)
         for track, (first, second) in pairs.items():
             for route, target in [(first, second), (second, 'track-'+track)]:
@@ -184,7 +184,7 @@ class BrowserChecks(unittest.TestCase):
                 p.evaluate("go('welcome')")
         # zh has two extra lessons beyond the two on the home page; the home list
         # only shows the first two per track, so reach them through the sidebar.
-        for extra in ('pinyin-i', 'u-umlaut', 'nasal-coda', 'tone-values', 'neutral-tone', 'tone-sandhi'):
+        for extra in ('pinyin-i', 'u-umlaut', 'nasal-coda', 'tone-values', 'neutral-tone', 'tone-sandhi', 'word-flow'):
             p.evaluate('r => go(r)', extra)
             p.wait_for_function('r => page === r', arg=extra)
             p.get_by_text('标记本节完成',exact=True).tap()
@@ -198,8 +198,8 @@ class BrowserChecks(unittest.TestCase):
         p.locator('#nav').get_by_text('课程概览').tap()
         p.reload()
         p.get_by_text('进度已载入').wait_for()
-        # 17 markable units now (12 + pinyin-i + u-umlaut + nasal-coda + tone-values + neutral-tone + tone-sandhi).
-        self.assertIn('17 / 17',p.locator('#completionCount').inner_text())
+        # 18 markable units now (12 + pinyin-i + u-umlaut + nasal-coda + tone-values + neutral-tone + tone-sandhi + word-flow).
+        self.assertIn('18 / 18',p.locator('#completionCount').inner_text())
         p.locator('#resume').tap()
         self.assertTrue(p.url.endswith('#contrast'))
 
@@ -476,6 +476,30 @@ class BrowserChecks(unittest.TestCase):
         self.assertNotRegex(text, r'\d{3,4}\s*Hz')
         self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
         for i in range(20):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_word_flow_page_compares_same_char_alone_and_in_word(self):
+        """ZH3 step 4: single character vs. word-initial — dip, come-back, duration."""
+        p = self.open('word-flow')
+        article = p.locator('article.lesson')
+        self.assertIn('单字与自然语流比较', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 9)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(9)]
+        self.assertEqual(names, [
+            'cmn-hao3.mp3', 'cmn-hao3jiu3.mp3', 'cmn-hao3kan4.mp3',
+            'cmn-shui3.mp3', 'cmn-shui3guo3.mp3', 'cmn-shui3ping2.mp3',
+            'cmn-gu3.mp3', 'cmn-gu3dian3.mp3', 'cmn-gu3dai4.mp3'])
+        text = article.inner_text()
+        for needed in ('20.4%', '1.07', '312/334', '19.8%', '0.12', '147/949',
+                       '723/750', '96.4%', '0.66', '0.96–1.18', '0.10–0.15', '96.1–96.8%',
+                       '没有句子录音', '没有给赫兹数字', '已由你试听并确认可用', '不是独立专家听审'):
+            self.assertIn(needed, text, needed)
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
+        for i in range(9):
             clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
             p.wait_for_function(
                 f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)

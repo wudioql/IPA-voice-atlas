@@ -368,6 +368,35 @@ console.log('ok');"""
         self.assertEqual(len(words['yi_before_4']), 17)
         self.assertEqual(len(words['bu_before_123']), 35)
 
+    def test_word_flow_numbers_match_the_repo_tool(self):
+        """The single-vs-word numbers on #word-flow must come from tools/flow_check.py."""
+        try:
+            import numpy  # noqa: F401
+            import imageio_ffmpeg  # noqa: F401
+        except Exception:
+            self.skipTest('ffmpeg/numpy not installed here')
+        if not (Path('/tmp/cmn/96k/hsk')).is_dir():
+            self.skipTest('upstream clips are not unpacked here')
+        r = subprocess.run([sys.executable, '-B', 'tools/flow_check.py'], cwd=ROOT,
+                           text=True, capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('single T3: n=334 dip median 20.4% come-back ratio median 1.07 (312/334 over 0.5)', r.stdout)
+        self.assertIn('word-initial T3: n=949 dip median 19.8% come-back ratio median 0.12 (147/949 over 0.5)', r.stdout)
+        self.assertIn('pairs: n=750 word-initial shorter 723/750 (96.4%), median ratio 0.66', r.stdout)
+        page = (ROOT / 'app' / 'word-flow.js').read_text(encoding='utf-8')
+        for needed in ('20.4%', '1.07', '312/334', '19.8%', '0.12', '147/949',
+                       '723/750', '96.4%', '0.66', '没有给赫兹数字', '已由你试听并确认可用', '不是独立专家听审'):
+            self.assertIn(needed, page, needed)
+        rendered = page[page.index('render:'):]
+        self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
+        catalog = json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))
+        for key in ('cmn-hao3', 'cmn-shui3', 'cmn-gu3', 'cmn-hao3jiu3', 'cmn-hao3kan4',
+                    'cmn-shui3guo3', 'cmn-shui3ping2', 'cmn-gu3dian3', 'cmn-gu3dai4'):
+            asset = catalog['assets'][key]
+            path = ROOT / 'app' / 'audio' / asset['file']
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset['sha256'], key)
+
     def test_pinyin_i_page_makes_no_formant_claims(self):
         """The measurement was tried and was not trustworthy; the page must say so.
 

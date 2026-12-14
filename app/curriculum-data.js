@@ -388,6 +388,10 @@ window.IPA_CURRICULUM = [
         "label": "第三声、一、不的变调（第 3 步）"
       },
       {
+        "page": "word-flow",
+        "label": "单字与自然语流比较（第 4 步）"
+      },
+      {
         "page": "mandarin",
         "label": "拼音与 IPA（声调入门）"
       }
