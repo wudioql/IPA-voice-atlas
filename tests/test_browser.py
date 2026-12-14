@@ -454,26 +454,27 @@ class BrowserChecks(unittest.TestCase):
         article = p.locator('article.lesson')
         self.assertIn('第三声、一、不的变调', article.locator('h1').inner_text())
         clips = article.locator('audio')
-        self.assertEqual(clips.count(), 19)
-        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(19)]
+        self.assertEqual(clips.count(), 20)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(20)]
         self.assertEqual(names, [
             'cmn-hao3jiu3.mp3', 'cmn-hao3kan4.mp3', 'cmn-shui3guo3.mp3', 'cmn-shui3ping2.mp3',
             'cmn-gu3dian3.mp3', 'cmn-gu3dai4.mp3',
             'cmn-yi1.mp3',
             'cmn-yi1ding4.mp3', 'cmn-yi1ban1.mp3', 'cmn-yi1yang4.mp3', 'cmn-yi1zhi2.mp3',
             'cmn-yi1gong4.mp3', 'cmn-yi1qi3.mp3',
+            'cmn-bu4.mp3',
             'cmn-bu4shi4.mp3', 'cmn-bu4tong2.mp3', 'cmn-bu4dui4.mp3', 'cmn-bu4ru2.mp3',
             'cmn-bu4guo4.mp3', 'cmn-bu4shao3.mp3'])
         text = article.inner_text()
         for needed in ('197', '3.6%', '170/197', '949', '934', '19.8%', '23.0%', '326/327',
                        '17/17', '18/18', '21/21', '35/35', '没有给赫兹数字',
-                       '0.25 秒', '0.28 秒', '没有', '尚未单独试听', '不是独立专家听审'):
+                       '0.25 秒', '0.28 秒', '按使用者的要求', '尚未单独试听', '不是独立专家听审'):
             self.assertIn(needed, text, needed)
         # No Hz figures may be printed on this page. "Hz" appears only in the
         # sentence that refuses to print them, without a number attached.
         self.assertNotRegex(text, r'\d{3,4}\s*Hz')
         self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
-        for i in range(19):
+        for i in range(20):
             clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
             p.wait_for_function(
                 f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)

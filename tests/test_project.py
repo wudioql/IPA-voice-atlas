@@ -339,13 +339,13 @@ console.log('ok');"""
         page = (ROOT / 'app' / 'tone-sandhi.js').read_text(encoding='utf-8')
         for needed in ('3.6%', '170/197', '934', '19.8%', '23.0%', '326/327',
                        '17/17', '18/18', '21/21', '35/35',
-                       '没有给赫兹数字', '尚未单独试听', '不是独立专家听审'):
+                       '没有给赫兹数字', '0.25 秒', '尚未单独试听', '不是独立专家听审'):
             self.assertIn(needed, page, needed)
         rendered = page[page.index('render:'):]
         self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
         self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
         catalog = json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))
-        keys = ('cmn-yi1', 'cmn-hao3jiu3', 'cmn-hao3kan4', 'cmn-shui3guo3', 'cmn-shui3ping2',
+        keys = ('cmn-yi1', 'cmn-bu4', 'cmn-hao3jiu3', 'cmn-hao3kan4', 'cmn-shui3guo3', 'cmn-shui3ping2',
                 'cmn-gu3dian3', 'cmn-gu3dai4', 'cmn-yi1ding4', 'cmn-yi1ban1', 'cmn-yi1yang4', 'cmn-yi1zhi2',
                 'cmn-yi1gong4', 'cmn-yi1qi3', 'cmn-bu4shi4', 'cmn-bu4tong2', 'cmn-bu4dui4', 'cmn-bu4ru2',
                 'cmn-bu4guo4', 'cmn-bu4shao3')
@@ -353,10 +353,15 @@ console.log('ok');"""
             asset = catalog['assets'][key]
             path = ROOT / 'app' / 'audio' / asset['file']
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset['sha256'], key)
-        # The single-character 不 clip was withdrawn for the same reason as Chen Wang ma2:
-        # 0.25 s audibly, under the ear-calibrated 0.28 s floor. It must not linger.
-        self.assertNotIn('cmn-bu4', catalog['assets'])
-        self.assertFalse((ROOT / 'app' / 'audio' / 'collections' / 'swac-yue-tan-cmn' / 'cmn-bu4.mp3').exists())
+        # The single-character 不 clip is back at the user's request so they can judge it
+        # by ear; the page states its 0.25 s audible span (under the 0.28 s floor).
+        self.assertIn('cmn-bu4', catalog['assets'])
+        path = ROOT / 'app' / 'audio' / catalog['assets']['cmn-bu4']['file']
+        self.assertTrue(path.exists())
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), catalog['assets']['cmn-bu4']['sha256'])
+        page = (ROOT / 'app' / 'tone-sandhi.js').read_text(encoding='utf-8')
+        for needed in ('0.25 秒', '0.28 秒', '按使用者的要求'):
+            self.assertIn(needed, page, needed)
         words = json.loads((ROOT / 'tools' / 'sandhi_words.json').read_text(encoding='utf-8'))
         self.assertEqual(len(words['t3_t3']), 197)
         self.assertEqual(len(words['yi_before_4']), 17)
@@ -446,7 +451,15 @@ console.log('ok');"""
             row=audit.audibility(ROOT/'app'/'audio'/asset['file'],exe)
             if row and row['audible'] < 0.28:
                 short.append((key,round(row['audible'],2)))
-        self.assertEqual(short,[],f'Mandarin clips with under 0.28 s audible audio: {short}')
+        # One deliberate exception, requested by the user for their own ear check:
+        # cmn-不.mp3 is 0.25 s audible, under the 0.28 s floor calibrated on the
+        # withdrawn ma2. It is on the page marked as un-auditioned pending the user's
+        # verdict; every other Mandarin clip still has to pass the floor.
+        self.assertIn('cmn-bu4', catalog['assets'])
+        self.assertIn('尚未单独试听', (ROOT/'app'/'tone-sandhi.js').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(k for k,_ in short), ['cmn-bu4'], short)
+        self.assertLess(dict(short)['cmn-bu4'], 0.28)
+        self.assertLessEqual(len(short),1)
 
     def test_mandarin_set_passes_the_ear_calibrated_rule(self):
         """The shipped four clips must pass, and the 0.23 s control must still fail."""

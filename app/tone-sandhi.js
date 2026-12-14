@@ -73,7 +73,9 @@ const ToneSandhi = (() => {
 
       <h2 id="ts-s3">3. 不：和「一」同一套</h2>
       <p>「不」单独读是第四声 bù（本调）。规则和「一」一样：<b>后面是第四声</b>时读得像第二声（不是 búshì、不对 búduì、不过 búguò）；<b>后面是别的声调</b>时保持第四声（不同 bùtóng、不如 bùrú、不少 bùshǎo）。</p>
-      <div class="callout warn">本页<b>没有</b>放「不」的单字本调录音：上游 <code>cmn-不.mp3</code> 的可听部分只有 <b>0.25 秒</b>，低于本项目当初用来撤下 Chen Wang ma2 的同一条 <b>0.28 秒</b>门槛（见「为什么现在没有第二位说话人」）。「一」的单字录音 0.63 秒，保留作对照。</div>
+      <div class="audio-box"><div class="audio-title"><span>本调：不 bù（第四声）</span></div>
+        <audio controls preload="none" src="${audioSrc('cmn-bu4')}">你的浏览器不支持音频。</audio>
+        <small>单字，第四声；用来对照下面的词内读法。<b>可听部分只有 0.25 秒</b>，低于本项目用来撤下 Chen Wang ma2 的同一条 <b>0.28 秒</b>自动门槛（见「为什么现在没有第二位说话人」）；按使用者的要求放在这里试听——自动门槛只负责筛查，好不好听由耳朵判断。这一段<b>尚未单独试听</b>。</small></div>
       ${pairTable(buPairs)}
       <div class="callout warn">「一」「不」在<b>短语或句子里</b>还会受重音和停顿影响（比如特别强调时读回本调），这里只讲词内的变化。第三声连读时三个音节以上的变调怎么分，也有不同分析。</div>
 
@@ -99,7 +101,7 @@ const ToneSandhi = (() => {
       <h2 id="ts-s6">6. 检查理解</h2>
       ${quizIds.map(id => quiz(id)).join('')}
       <div class="footer-actions"><button class="btn light" onclick="go('neutral-tone','nt-s1')">回去看「轻声与重音环境」 →</button></div>
-      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。十九段<b>尚未单独试听</b>；计数与方向由 <code>tools/sandhi_check.py</code> 复算，不是独立专家听审，也没有第二位说话人。</p>
+      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。十九段已由使用者试听并确认可用（2026-12-14），单字「不」一段（0.25 秒）尚未单独试听；计数与方向由 <code>tools/sandhi_check.py</code> 复算，不是独立专家听审，也没有第二位说话人。</p>
       ${completion('tone-sandhi')}`,
       [['ts-s1', '01 · 三声 + 三声'], ['ts-s2', '02 · 一'], ['ts-s3', '03 · 不'], ['ts-s4', '04 · 有多硬'], ['ts-s5', '05 · 边界'], ['ts-s6', '06 · 检查理解']])
   };

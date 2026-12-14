@@ -774,6 +774,15 @@ window.IPA_AUDIO_CATALOG = {
       "language": "cmn",
       "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #tone-sandhi 的本调对照"
     },
+    "cmn-bu4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bu4.mp3",
+      "sha256": "7448220e096fa582987a99cc252ad82067f82a7404f91f59e2b79d93b5146d5c",
+      "label": "不",
+      "detail": "不 bù / 第四声（单字，本调）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #tone-sandhi 的本调对照；可听部分 0.25 秒，低于自动门槛 0.28 秒，按使用者要求放回页面供试听"
+    },
     "cmn-hao3jiu3": {
       "collection": "swac-yue-tan-cmn",
       "file": "collections/swac-yue-tan-cmn/cmn-hao3jiu3.mp3",
