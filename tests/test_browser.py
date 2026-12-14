@@ -161,13 +161,14 @@ class BrowserChecks(unittest.TestCase):
         # continues into tone-values instead of jumping back to the track page.
         pairs = {'zh': ('mandarin','zh-finals'), 'ja': ('japanese','ja-rhythm'),
                  'en': ('vowels','en-stress'), 'yue': ('yue','coda')}
-        nexts = {('zh-finals','track-zh'): 'pinyin-i', ('pinyin-i','zh-finals'): 'nasal-coda'}
+        nexts = {('zh-finals','track-zh'): 'pinyin-i', ('pinyin-i','zh-finals'): 'u-umlaut',
+                 ('u-umlaut','zh-finals'): 'nasal-coda'}
         self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':{},
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        # Eleven short lessons now: zh carries pinyin-i, nasal-coda and tone-values.
-        self.assertEqual(home.locator('a.lesson-link').count(), 11)
+        # Twelve short lessons now: zh carries pinyin-i, u-umlaut, nasal-coda and tone-values.
+        self.assertEqual(home.locator('a.lesson-link').count(), 12)
         self.assertEqual(len(pairs), 4)
         for track, (first, second) in pairs.items():
             for route, target in [(first, second), (second, 'track-'+track)]:
@@ -183,7 +184,7 @@ class BrowserChecks(unittest.TestCase):
                 p.evaluate("go('welcome')")
         # zh has two extra lessons beyond the two on the home page; the home list
         # only shows the first two per track, so reach them through the sidebar.
-        for extra in ('pinyin-i', 'nasal-coda', 'tone-values'):
+        for extra in ('pinyin-i', 'u-umlaut', 'nasal-coda', 'tone-values'):
             p.evaluate('r => go(r)', extra)
             p.wait_for_function('r => page === r', arg=extra)
             p.get_by_text('标记本节完成',exact=True).tap()
@@ -197,8 +198,8 @@ class BrowserChecks(unittest.TestCase):
         p.locator('#nav').get_by_text('课程概览').tap()
         p.reload()
         p.get_by_text('进度已载入').wait_for()
-        # 14 markable units now (11 + pinyin-i + nasal-coda + tone-values).
-        self.assertIn('14 / 14',p.locator('#completionCount').inner_text())
+        # 15 markable units now (12 + pinyin-i + u-umlaut + nasal-coda + tone-values).
+        self.assertIn('15 / 15',p.locator('#completionCount').inner_text())
         p.locator('#resume').tap()
         self.assertTrue(p.url.endswith('#contrast'))
 
@@ -416,6 +417,30 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('不是独立专家听审', text)
         self.assertNotIn('尚未单独试听', text)
         for i in range(8):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_u_umlaut_page_counts_written_u_without_claiming_sound(self):
+        """ZH2 step 3: a spelling lesson. It must not print acoustic numbers."""
+        p = self.open('u-umlaut')
+        article = p.locator('article.lesson')
+        self.assertIn('ü 的省写与拼写规则', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 11)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(11)]
+        self.assertEqual(names, ['cmn-lu4.mp3', 'cmn-lv4.mp3', 'cmn-yue4.mp3', 'cmn-yuan2.mp3',
+                                 'cmn-yun2.mp3', 'cmn-nv3.mp3', 'cmn-ju1.mp3', 'cmn-qu4.mp3',
+                                 'cmn-xu1.mp3', 'cmn-yu2.mp3', 'cmn-jiu4.mp3'])
+        text = article.inner_text()
+        for needed in ('路 lù', '绿 lǜ', '114', '89', '25', '没有给共振峰数字', '尚未单独试听',
+                       'jiu', 'iou'):
+            self.assertIn(needed, text, needed)
+        # The two points: 绿 keeps them, 居 drops them. The page must say why.
+        self.assertIn('两点', text)
+        # A spelling lesson must not drift into publishing formant numbers.
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        for i in range(11):
             clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
             p.wait_for_function(
                 f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)

@@ -256,6 +256,27 @@ console.log('ok');"""
         self.assertIn(f'{steep} / {total}', page)
         self.assertIn(f'{higher} / {total}', page)
 
+    def test_u_umlaut_counts_match_the_repo_tool(self):
+        """The distribution counts on #u-umlaut must come from tools/u_umlaut_check.py."""
+        import subprocess as _sp
+        r=_sp.run([sys.executable,'-B','tools/u_umlaut_check.py'],cwd=ROOT,text=True,capture_output=True)
+        self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+        self.assertIn('114',r.stdout)
+        page=(ROOT/'app'/'u-umlaut.js').read_text(encoding='utf-8')
+        for n in ('114','89','25'):
+            self.assertIn(n,page,n)
+        # This page is a spelling lesson: the rendered text must not print Hz numbers.
+        rendered=page[page.index('render:'):]
+        self.assertNotRegex(rendered,r'\d{3,4}\s*Hz')
+        for needed in ('没有给共振峰数字','尚未单独试听'):
+            self.assertIn(needed,page,needed)
+        catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
+        for key in ('cmn-lu4','cmn-lv4','cmn-nv3','cmn-ju1','cmn-qu4','cmn-xu1','cmn-yu2',
+                    'cmn-yue4','cmn-yuan2','cmn-yun2','cmn-jiu4'):
+            asset=catalog['assets'][key]
+            path=ROOT/'app'/'audio'/asset['file']
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),asset['sha256'],key)
+
     def test_pinyin_i_page_makes_no_formant_claims(self):
         """The measurement was tried and was not trustworthy; the page must say so.
 

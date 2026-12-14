@@ -566,6 +566,105 @@ window.IPA_AUDIO_CATALOG = {
       "detail": "guang1 / 第一声 / -ng",
       "language": "cmn",
       "verification": "与上游 96k 原件逐字节一致（未转码）；可听时长与频谱斜率实测（见 #nasal-coda 与 R-053）"
+    },
+    "cmn-lu4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-lu4.mp3",
+      "sha256": "aef5d8bda71624d9c425c007f0afc12a3e0ba96bc1f807ddb1ce3f2120028a7a",
+      "label": "路",
+      "detail": "lu4 / 第四声；拼写写 u（lù）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-lv4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-lv4.mp3",
+      "sha256": "cbf81fccf0fb635eb369d984140d9d90e1a553aef35b50b950d7b4455d368c1a",
+      "label": "绿",
+      "detail": "lv4 / 第四声；拼写给 ü（lǜ），与 路 同调最小对立",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-nv3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-nv3.mp3",
+      "sha256": "37bdc51ff69a79d21d79c09cdae630794a080a8877efe378a1a1ca18fd960a34",
+      "label": "女",
+      "detail": "nv3 / 第三声；拼写给 ü（nǚ）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-ju1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-ju1.mp3",
+      "sha256": "af59aa2df4e4c689a9146042742de3779b13276788e27eca18f7cd5ee24d739a",
+      "label": "居",
+      "detail": "ju1 / 第一声；j 后省去两点，拼写作 ju",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-qu4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-qu4.mp3",
+      "sha256": "ff334514c159a12515c2ea8e27afe10a50ab6152c13f961fbc1c365a20bfe991",
+      "label": "去",
+      "detail": "qu4 / 第四声；q 后省去两点，拼写作 qu",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-xu1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-xu1.mp3",
+      "sha256": "6a376828a859489a7884bb34e702969358cf17251182b5c8271e1e63e46c8ce6",
+      "label": "虚",
+      "detail": "xu1 / 第一声；x 后省去两点，拼写作 xu",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-yu2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yu2.mp3",
+      "sha256": "d78fd060585fe5239672271019ea33d50f30b18c41462b3691783478a6d2f806",
+      "label": "鱼",
+      "detail": "yu2 / 第二声；y 行（零声母），拼写作 yu",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-yue4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yue4.mp3",
+      "sha256": "858014fb7ad7c6d41692bcceff2b69e87e8ca5dc7117c2a81309d7c2c00060d5",
+      "label": "越",
+      "detail": "yue4 / 第四声；y 行，拼写作 yue",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-yuan2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yuan2.mp3",
+      "sha256": "2113f786f270f4be2fc136aa0598d53784e1b358f68a584e5bb945429c02f87f",
+      "label": "元",
+      "detail": "yuan2 / 第二声；y 行，拼写作 yuan",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-yun2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yun2.mp3",
+      "sha256": "315e3f23bfa599ce1ff323de467766e0dc7c371eafda4b1e3078c24f1df3297b",
+      "label": "云",
+      "detail": "yun2 / 第二声；y 行，拼写作 yun",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-jiu4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-jiu4.mp3",
+      "sha256": "55b51cf9226de590f0fd1d9e647b8e36c14d1337faf1dcf2d86d7f465676275b",
+      "label": "就",
+      "detail": "jiu4 / 第四声；这里的 u 是 iou 的省写，不是 ü",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
     }
   }
 };
