@@ -14,6 +14,7 @@ const units = {
   'tone-values': { module: 'ZH3',  body: ToneValues.render, title: '四个调类与调值' },
   'pinyin-i':   { module: 'ZH2',  body: PinyinI.render, title: '不同的拼音 i' },
   'nasal-coda': { module: 'ZH2',  body: NasalCoda.render, title: '鼻音韵尾 -n 与 -ng' },
+  'u-umlaut':   { module: 'ZH2',  body: UUmlaut.render, title: 'ü 的省写与拼写规则' },
   'japanese':    { module: 'JA1',  body: japaneseLesson },
   'ja-rhythm':   { module: 'JA2',  body: jaRhythm, listening: 'ja-listen', anchor: 'jaMora' },
   'vowels':      { module: 'EN1',  body: vowels, listening: 'en-listen', anchor: 'enPractice' },
@@ -278,6 +279,9 @@ pi3:{title:'关于 [ɿ] / [ʅ] 这类符号，哪种说法更准确？',options:
 nc1:{title:'“班 bān”和“帮 bāng”的区别主要在哪里？',options:['只有最后一个辅音不同，元音完全一样','鼻音的部位不同，而且元音往往也跟着变','声调不同'],correct:1,explain:'-n 与 -ng 的阻挡位置不同（齿龈 vs 软腭），同时韵腹元音常更靠后、鼻化更重、时长也可能不同。所以不是“只换一个音”。'},
 nc2:{title:'下面哪个说法符合本页的测量结果？',options:['-ng 的元音频谱质心一定更高','频谱斜率较稳定（92 组里 81 组 -ng 更陡），质心方向不稳定','两者都完全没有规律'],correct:1,explain:'斜率在 81/92 组里方向一致；质心只有 47/92，约等于掷硬币，方向随音节而变。方向不稳的量不该被当作教学规律。'},
 nc3:{title:'在粤语或某些方言里，-n 与 -ng 的关系是？',options:['和标准普通话完全一样','可能合流或弱化，有的方言不分','粤语只有 -ng，没有 -n'],correct:1,explain:'韵尾系统因语言和方言而异。粤语还有 -m 和塞音韵尾，不能把普通话的韵尾套过去。'},
+uu1:{title:'“居 jū”拼写里的字母 u，实际表示的韵母是？',options:['就是 [u]，和 wu 的韵腹相同','ü（高前圆唇）——j/q/x 后省写两点','iou 的省写'],correct:1,explain:'j / q / x 后面不能接真正的 [u]；这里的 u 是 ü 省去两点。同类：qu、xu、yu。'},
+uu2:{title:'“就 jiù”拼写里的 u 是哪一类？',options:['ü，和 jū 的 u 相同','iou 的省写，不是 ü 也不是单独的 [u]','和 wu 的 u 相同'],correct:1,explain:'jiu 是 jiou 的省写，这个 u 来自 ou 里的 o；它和 ju 里的 ü 长得一样但来源不同。'},
+uu3:{title:'为什么 lù 路 / lǜ 绿 要保留两点，而 jū 居 却省掉？',options:['随机约定，没有规律','l / n 后 u 与 ü 都能出现，要靠两点区分；j/q/x 后不会出现真正的 [u]，省了不会歧义','因为第四声要写两点'],correct:1,explain:'省写只看前面的声母。l / n 后面 u 和 ü 都出现（lù/lǜ、nù/nǚ），必须保留两点；j/q/x 后只有 ü 系列，省写不会产生歧义。'}, 
 q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
 const answerNote = {};
 function quiz(id){

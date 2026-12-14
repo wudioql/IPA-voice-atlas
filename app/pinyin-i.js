@@ -82,7 +82,7 @@ const PinyinI = (() => {
       <h2 id="p5">5. 检查理解</h2>
       ${quizIds.map(id => quiz(id)).join('')}
       <div class="footer-actions"><button class="btn light" onclick="go('mandarin','mandarinTone')">去四声听辨练习 →</button></div>
-      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件。六段由使用者试听过 tang 四段后同一批次授权使用；<b>这六段尚未单独试听</b>，也不是独立专家听审。</p>
+      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件。六段已由使用者试听并确认可用（2026-12-13），但<b>不是独立专家听审</b>，也没有第二位说话人。</p>
       ${completion('pinyin-i')}`,
       [['p1', '01 · 三种环境'], ['p2', '02 · 撞车的拼写'], ['p3', '03 · 用分布判断'], ['p4', '04 · 易错处'], ['p5', '05 · 检查理解']])
   };

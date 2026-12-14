@@ -342,6 +342,10 @@ window.IPA_CURRICULUM = [
         "label": "不同的拼音 i（第 2 步）"
       },
       {
+        "page": "u-umlaut",
+        "label": "ü 的省写与拼写规则（第 3 步）"
+      },
+      {
         "page": "nasal-coda",
         "label": "鼻音韵尾 -n 与 -ng（第 4 步）"
       },
