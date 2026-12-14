@@ -495,7 +495,7 @@ class BrowserChecks(unittest.TestCase):
         text = article.inner_text()
         for needed in ('20.4%', '1.07', '312/334', '19.8%', '0.12', '147/949',
                        '723/750', '96.4%', '0.66', '0.96–1.18', '0.10–0.15', '96.1–96.8%',
-                       '没有句子录音', '没有给赫兹数字', '尚未单独试听', '不是独立专家听审'):
+                       '没有句子录音', '没有给赫兹数字', '已由你试听并确认可用', '不是独立专家听审'):
             self.assertIn(needed, text, needed)
         self.assertNotRegex(text, r'\d{3,4}\s*Hz')
         self.assertNotRegex(text, r'\d{3,4}\s*赫兹')

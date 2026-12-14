@@ -86,7 +86,7 @@ const WordFlow = (() => {
       <h2 id="wf-s6">6. 检查理解</h2>
       ${quizIds.map(id => quiz(id)).join('')}
       <div class="footer-actions"><button class="btn light" onclick="go('tone-sandhi','ts-s1')">回去看「第三声、一、不的变调」 →</button></div>
-      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。本页新增 3 段单字（好、水、古）<b>尚未单独试听</b>；计数与比例由 <code>tools/flow_check.py</code> 复算，不是独立专家听审，也没有第二位说话人。</p>
+      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。本页新增 3 段单字（好、水、古）<b>已由你试听并确认可用</b>；计数与比例由 <code>tools/flow_check.py</code> 复算，不是独立专家听审，也没有第二位说话人。</p>
       ${completion('word-flow')}`,
       [['wf-s1', '01 · 三种读法'], ['wf-s2', '02 · 半三声'], ['wf-s3', '03 · 时长'], ['wf-s4', '04 · 稳定性'], ['wf-s5', '05 · 边界'], ['wf-s6', '06 · 检查理解']])
   };

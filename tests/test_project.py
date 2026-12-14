@@ -385,7 +385,7 @@ console.log('ok');"""
         self.assertIn('pairs: n=750 word-initial shorter 723/750 (96.4%), median ratio 0.66', r.stdout)
         page = (ROOT / 'app' / 'word-flow.js').read_text(encoding='utf-8')
         for needed in ('20.4%', '1.07', '312/334', '19.8%', '0.12', '147/949',
-                       '723/750', '96.4%', '0.66', '没有给赫兹数字', '尚未单独试听', '不是独立专家听审'):
+                       '723/750', '96.4%', '0.66', '没有给赫兹数字', '已由你试听并确认可用', '不是独立专家听审'):
             self.assertIn(needed, page, needed)
         rendered = page[page.index('render:'):]
         self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
