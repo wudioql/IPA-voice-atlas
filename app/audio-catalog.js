@@ -944,6 +944,33 @@ window.IPA_AUDIO_CATALOG = {
       "detail": "不+3 / 变调示范词",
       "language": "cmn",
       "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-hao3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-hao3.mp3",
+      "sha256": "a22b13a0562004e9c53c8156253249908dc9b0aa7462dba8a65e6b9c66e5b0a1",
+      "label": "好",
+      "detail": "好 hǎo / 第三声（单字）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #word-flow 的单字与词内对比（tools/flow_check.py）"
+    },
+    "cmn-shui3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-shui3.mp3",
+      "sha256": "8a9407a543dc9a9386bd5f51bdc045b2883fd915f856b62f4995ad7ee9d0b96a",
+      "label": "水",
+      "detail": "水 shuǐ / 第三声（单字）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #word-flow 的单字与词内对比（tools/flow_check.py）"
+    },
+    "cmn-gu3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-gu3.mp3",
+      "sha256": "1c595003f7cd69d6bf1579b49c25b3f53bd29babf2634b4c8166f643dac872e3",
+      "label": "古",
+      "detail": "古 gǔ / 第三声（单字）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #word-flow 的单字与词内对比（tools/flow_check.py）"
     }
   }
 };
