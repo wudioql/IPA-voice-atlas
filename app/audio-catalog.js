@@ -764,6 +764,177 @@ window.IPA_AUDIO_CATALOG = {
       "detail": "kai1 tou2 / 本调 tóu",
       "language": "cmn",
       "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节本调 0.49 s（tools/neutral_check.py）"
+    },
+    "cmn-yi1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yi1.mp3",
+      "sha256": "1dd0dd344561e1c30fa6391b867e17f0c6afc10b8df10b55a91394417eb89e58",
+      "label": "一",
+      "detail": "一 yī / 第一声（单字，本调）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #tone-sandhi 的本调对照"
+    },
+    "cmn-hao3jiu3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-hao3jiu3.mp3",
+      "sha256": "d18ef7df47b9e447a6687c71b4df0f802ef8fb21874e8a60d8dbfa46d3ce6930",
+      "label": "好久",
+      "detail": "3+3 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-hao3kan4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-hao3kan4.mp3",
+      "sha256": "06f81516518eceed0f4baaf9a3f822e98358b7c90ae4cb7fb2f714af44ee15d5",
+      "label": "好看",
+      "detail": "3+4 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-shui3guo3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-shui3guo3.mp3",
+      "sha256": "364fb331b05ab06c3683ccd4979fc3a6a461842a4b123fadf77833f095c4dd0a",
+      "label": "水果",
+      "detail": "3+3 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-shui3ping2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-shui3ping2.mp3",
+      "sha256": "3e9f47681b33604de8afdd6c60b72e56dec3a2c1363b136012166552c2cdc275",
+      "label": "水平",
+      "detail": "3+2 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-gu3dian3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-gu3dian3.mp3",
+      "sha256": "0cf94e3762ae3f7504f093064f30bb24b1b19ea4bcfad8a14d89d77c12dbdb5c",
+      "label": "古典",
+      "detail": "3+3 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-gu3dai4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-gu3dai4.mp3",
+      "sha256": "97809d01443dad4850ac8207e542064a07f7ef460da4c575cb535947f9d57036",
+      "label": "古代",
+      "detail": "3+4 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-yi1ding4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yi1ding4.mp3",
+      "sha256": "56a3938b0221ce9b03c666cadcb8f3726b950ac14210f1a6676988f9b15583be",
+      "label": "一定",
+      "detail": "一+4 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-yi1ban1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yi1ban1.mp3",
+      "sha256": "57aeeaaf278193ae6d2faa791065cb062c2959c8d22be1ba69389c74b62b1c26",
+      "label": "一般",
+      "detail": "一+1 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-yi1yang4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yi1yang4.mp3",
+      "sha256": "5939e34f7791863b06465e05592cfa6cdfa0dee97f21067ffe2a9ceb7cfc2b9d",
+      "label": "一样",
+      "detail": "一+4 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-yi1zhi2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yi1zhi2.mp3",
+      "sha256": "e59670c9fb9e27912c8ba31e791d68cb971023556319b539d18a1485f7b8d436",
+      "label": "一直",
+      "detail": "一+2 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-yi1gong4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yi1gong4.mp3",
+      "sha256": "5ed66004287ab55e241cdcdef3fb4dbe1eb528570ffee5605ea16976e19f3e70",
+      "label": "一共",
+      "detail": "一+4 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-yi1qi3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yi1qi3.mp3",
+      "sha256": "f8e1158c121a832460e4750255a38f34af8831083e0455549f513c9fd69f1cbe",
+      "label": "一起",
+      "detail": "一+3 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-bu4shi4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bu4shi4.mp3",
+      "sha256": "1868956eae5761129f09216664bfe53d00f3f70f58baa6faf9672edaccae904b",
+      "label": "不是",
+      "detail": "不+4 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-bu4tong2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bu4tong2.mp3",
+      "sha256": "82d5d92315e0c4f35c2d817d583fae6da9261de4e341206777635b81a53d8133",
+      "label": "不同",
+      "detail": "不+2 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-bu4dui4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bu4dui4.mp3",
+      "sha256": "ffb667de1e2752396b4e9b28c00f721e5f2e6c7afa6073acae9e0fca6682c174",
+      "label": "不对",
+      "detail": "不+4 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-bu4ru2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bu4ru2.mp3",
+      "sha256": "876ba09d062015b4dc7941178b95956200024c79614d54b3edbc019a3bb7e33d",
+      "label": "不如",
+      "detail": "不+2 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-bu4guo4": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bu4guo4.mp3",
+      "sha256": "0ba06bfc9dae563056f409e47c5ec5a2d9b6889cc0393de13a4a34718b2c97f0",
+      "label": "不过",
+      "detail": "不+4 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
+    },
+    "cmn-bu4shao3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bu4shao3.mp3",
+      "sha256": "1d6ceef80895e0a14f4d1673d4bd561f5ea1751406eff134439eed118f530431",
+      "label": "不少",
+      "detail": "不+3 / 变调示范词",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；用于 #tone-sandhi 的成对对照（tools/sandhi_check.py）"
     }
   }
 };

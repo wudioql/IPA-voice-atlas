@@ -167,8 +167,8 @@ class BrowserChecks(unittest.TestCase):
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        # Thirteen short lessons now: zh carries pinyin-i, u-umlaut, nasal-coda, tone-values and neutral-tone.
-        self.assertEqual(home.locator('a.lesson-link').count(), 13)
+        # Fourteen short lessons now: zh carries pinyin-i, u-umlaut, nasal-coda, tone-values, neutral-tone and tone-sandhi.
+        self.assertEqual(home.locator('a.lesson-link').count(), 14)
         self.assertEqual(len(pairs), 4)
         for track, (first, second) in pairs.items():
             for route, target in [(first, second), (second, 'track-'+track)]:
@@ -184,7 +184,7 @@ class BrowserChecks(unittest.TestCase):
                 p.evaluate("go('welcome')")
         # zh has two extra lessons beyond the two on the home page; the home list
         # only shows the first two per track, so reach them through the sidebar.
-        for extra in ('pinyin-i', 'u-umlaut', 'nasal-coda', 'tone-values', 'neutral-tone'):
+        for extra in ('pinyin-i', 'u-umlaut', 'nasal-coda', 'tone-values', 'neutral-tone', 'tone-sandhi'):
             p.evaluate('r => go(r)', extra)
             p.wait_for_function('r => page === r', arg=extra)
             p.get_by_text('标记本节完成',exact=True).tap()
@@ -198,8 +198,8 @@ class BrowserChecks(unittest.TestCase):
         p.locator('#nav').get_by_text('课程概览').tap()
         p.reload()
         p.get_by_text('进度已载入').wait_for()
-        # 16 markable units now (12 + pinyin-i + u-umlaut + nasal-coda + tone-values + neutral-tone).
-        self.assertIn('16 / 16',p.locator('#completionCount').inner_text())
+        # 17 markable units now (12 + pinyin-i + u-umlaut + nasal-coda + tone-values + neutral-tone + tone-sandhi).
+        self.assertIn('17 / 17',p.locator('#completionCount').inner_text())
         p.locator('#resume').tap()
         self.assertTrue(p.url.endswith('#contrast'))
 
@@ -444,6 +444,36 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('不是独立专家听审', text)
         self.assertNotIn('尚未单独试听', text)
         for i in range(11):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_tone_sandhi_page_pairs_first_syllables_without_hz(self):
+        """ZH3 step 3: sandhi — dip counts and directions, no Hz figures."""
+        p = self.open('tone-sandhi')
+        article = p.locator('article.lesson')
+        self.assertIn('第三声、一、不的变调', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 19)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(19)]
+        self.assertEqual(names, [
+            'cmn-hao3jiu3.mp3', 'cmn-hao3kan4.mp3', 'cmn-shui3guo3.mp3', 'cmn-shui3ping2.mp3',
+            'cmn-gu3dian3.mp3', 'cmn-gu3dai4.mp3',
+            'cmn-yi1.mp3',
+            'cmn-yi1ding4.mp3', 'cmn-yi1ban1.mp3', 'cmn-yi1yang4.mp3', 'cmn-yi1zhi2.mp3',
+            'cmn-yi1gong4.mp3', 'cmn-yi1qi3.mp3',
+            'cmn-bu4shi4.mp3', 'cmn-bu4tong2.mp3', 'cmn-bu4dui4.mp3', 'cmn-bu4ru2.mp3',
+            'cmn-bu4guo4.mp3', 'cmn-bu4shao3.mp3'])
+        text = article.inner_text()
+        for needed in ('197', '3.6%', '170/197', '949', '934', '19.8%', '23.0%', '326/327',
+                       '17/17', '18/18', '21/21', '35/35', '没有给赫兹数字',
+                       '0.25 秒', '0.28 秒', '没有', '尚未单独试听', '不是独立专家听审'):
+            self.assertIn(needed, text, needed)
+        # No Hz figures may be printed on this page. "Hz" appears only in the
+        # sentence that refuses to print them, without a number attached.
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
+        for i in range(19):
             clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
             p.wait_for_function(
                 f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)

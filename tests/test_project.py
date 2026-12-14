@@ -316,6 +316,52 @@ console.log('ok');"""
             path = ROOT / 'app' / 'audio' / asset['file']
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset['sha256'], key)
 
+    def test_tone_sandhi_numbers_match_the_repo_tool(self):
+        """The sandhi counts on #tone-sandhi must come from tools/sandhi_check.py."""
+        try:
+            import numpy  # noqa: F401
+            import imageio_ffmpeg  # noqa: F401
+        except Exception:
+            self.skipTest('ffmpeg/numpy not installed here')
+        if not (Path('/tmp/cmn/96k/hsk')).is_dir():
+            self.skipTest('upstream clips are not unpacked here')
+        r = subprocess.run([sys.executable, '-B', 'tools/sandhi_check.py'], cwd=ROOT,
+                           text=True, capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for line in ('3+3: n=197 dip median 3.6% (63/197 over 8%) rising 170/197',
+                     '3+not3: n=949 dip median 19.8% (934/949 over 8%)',
+                     'yi before T4: n=17 rising 17/17 (falling 0)',
+                     'yi before T1-3: n=18 falling 18/18 (rising 0)',
+                     'bu before T4: n=21 rising 21/21 (falling 0)',
+                     'bu before T1-3: n=35 falling 35/35 (rising 0)',
+                     'exceptions: yi before T1-3 rising: []; bu before T1-3 rising: []'):
+            self.assertIn(line, r.stdout)
+        page = (ROOT / 'app' / 'tone-sandhi.js').read_text(encoding='utf-8')
+        for needed in ('3.6%', '170/197', '934', '19.8%', '23.0%', '326/327',
+                       '17/17', '18/18', '21/21', '35/35',
+                       '没有给赫兹数字', '尚未单独试听', '不是独立专家听审'):
+            self.assertIn(needed, page, needed)
+        rendered = page[page.index('render:'):]
+        self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
+        catalog = json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))
+        keys = ('cmn-yi1', 'cmn-hao3jiu3', 'cmn-hao3kan4', 'cmn-shui3guo3', 'cmn-shui3ping2',
+                'cmn-gu3dian3', 'cmn-gu3dai4', 'cmn-yi1ding4', 'cmn-yi1ban1', 'cmn-yi1yang4', 'cmn-yi1zhi2',
+                'cmn-yi1gong4', 'cmn-yi1qi3', 'cmn-bu4shi4', 'cmn-bu4tong2', 'cmn-bu4dui4', 'cmn-bu4ru2',
+                'cmn-bu4guo4', 'cmn-bu4shao3')
+        for key in keys:
+            asset = catalog['assets'][key]
+            path = ROOT / 'app' / 'audio' / asset['file']
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset['sha256'], key)
+        # The single-character 不 clip was withdrawn for the same reason as Chen Wang ma2:
+        # 0.25 s audibly, under the ear-calibrated 0.28 s floor. It must not linger.
+        self.assertNotIn('cmn-bu4', catalog['assets'])
+        self.assertFalse((ROOT / 'app' / 'audio' / 'collections' / 'swac-yue-tan-cmn' / 'cmn-bu4.mp3').exists())
+        words = json.loads((ROOT / 'tools' / 'sandhi_words.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(words['t3_t3']), 197)
+        self.assertEqual(len(words['yi_before_4']), 17)
+        self.assertEqual(len(words['bu_before_123']), 35)
+
     def test_pinyin_i_page_makes_no_formant_claims(self):
         """The measurement was tried and was not trustworthy; the page must say so.
 
