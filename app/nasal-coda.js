@@ -73,7 +73,7 @@ const NasalCoda = (() => {
       <h2 id="n5">5. 检查理解</h2>
       ${quizIds.map(id => quiz(id)).join('')}
       <div class="footer-actions"><button class="btn light" onclick="go('pinyin-i','p1')">回去看「不同的拼音 i」 →</button></div>
-      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。八段<b>尚未单独试听</b>；分析数字由 <code>tools/audit_audio.py</code> 的可复跑方法得到，但不能替代人耳。</p>
+      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。八段已由使用者在预览里试听并确认可用（2026-12-13），但<b>不是独立专家听审</b>，也没有第二位说话人；分析数字由 <code>tools/audit_audio.py</code> 的可复跑方法得到，但不能替代人耳。</p>
       ${completion('nasal-coda')}`,
       [['n1', '01 · 对立在哪'], ['n2', '02 · 四组对立'], ['n3', '03 · 可靠与不可靠'], ['n4', '04 · 边界'], ['n5', '05 · 检查理解']])
   };

@@ -412,7 +412,9 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('81 / 92', text)
         self.assertIn('47 / 92', text)
         self.assertIn('不可靠', text)
-        self.assertIn('尚未单独试听', text)
+        self.assertIn('试听', text)
+        self.assertIn('不是独立专家听审', text)
+        self.assertNotIn('尚未单独试听', text)
         for i in range(8):
             clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
             p.wait_for_function(

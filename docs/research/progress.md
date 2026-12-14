@@ -213,3 +213,10 @@
 - **接线**：`app/nasal-coda.js`（unit `nasal-coda`、module ZH2）；`app/app.js` 加 unit 与 `nc1`–`nc3`；`app/batch.js` 普通话轨道顺序改为 zh-finals → pinyin-i → nasal-coda → tone-values；`build_curriculum.py` 的 ZH2 关联页加「第 4 步」并重生成（`--check` PASS）；`catalog.json` **57** 资产。
 - **测试**：**57/57**（项目 24、浏览器 33）。新增：`#nasal-coda` 八段按顺序播完、每对页面标注的声调数字相同、页面必含 81 / 92 与 47 / 92 与“不可靠”“尚未单独试听”；项目测试调用 `tools/audit_audio.py` 重算四对的斜率/质心/时长并要求与页面逐值一致，且 -ng 更陡；另有一条测试跑 `nasal_distribution()` 并要求页面上的分数与工具输出相同，`numpy`/`ffmpeg` 缺失时 skip。首页 course 10→11、可标记 13→14、可完成单元 13→14，zh 轨道遍历加 nasal-coda。
 - **未做**：八段未经用户单独试听；未做跨说话人；`#nasal-coda` 的 axe 与 6 视口溢出为手工脚本核验（0 违规、无横溢），未入 unittest。
+
+## v33 听审（2026-12-13）
+
+- **用户听审（原话）**：“那 8 个录音我听着没问题，继续吧。”据此关闭 v33 的“待试听”状态，八段可用于页面。
+- **范围**：仅 `cmn-{ban1,bang1,zhen1,zheng1,yin2,ying2,guan1,guang1}` 八段；仍是使用者试听验收，不是独立专家听审，也无第二位说话人。
+- **同步改动**：`app/nasal-coda.js` 页脚文案与 `tests/test_browser.py` 断言（要求“不是独立专家听审”，且不得再出现“尚未单独试听”）；研究登记 R-054。
+- **未变**：页面统计仍是 92 组的 81/92 与 47/92，听审不触碰它们。
