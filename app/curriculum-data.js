@@ -384,6 +384,10 @@ window.IPA_CURRICULUM = [
         "label": "轻声与重音环境（第 2 步）"
       },
       {
+        "page": "tone-sandhi",
+        "label": "第三声、一、不的变调（第 3 步）"
+      },
+      {
         "page": "mandarin",
         "label": "拼音与 IPA（声调入门）"
       }
