@@ -114,7 +114,7 @@ const NeutralTone = (() => {
       <h2 id="nt-s5">5. 检查理解</h2>
       ${quizIds.map(id => quiz(id)).join('')}
       <div class="footer-actions"><button class="btn light" onclick="go('tone-values','t3')">回去看「四个调类与调值」 →</button></div>
-      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。十一<b>段尚未单独试听</b>；时长与分布由 <code>tools/neutral_check.py</code> 复算，不是独立专家听审，也没有第二位说话人。</p>
+      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。十一<b>段已由使用者试听并确认可用（2026-12-14）</b>，但不是独立专家听审，也没有第二位说话人；时长与分布由 <code>tools/neutral_check.py</code> 复算。</p>
       ${completion('neutral-tone')}`,
       [['nt-s1', '01 · 轻声是什么'], ['nt-s2', '02 · 头 的两读'], ['nt-s3', '03 · 规律多硬'], ['nt-s4', '04 · 边界'], ['nt-s5', '05 · 检查理解']])
   };

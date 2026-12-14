@@ -306,8 +306,8 @@ console.log('ok');"""
         rendered = page[page.index('render:'):]
         self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
         self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
-        for needed in ('不是独立专家听审', '尚未单独试听'):
-            self.assertIn(needed, page, needed)
+        self.assertIn('不是独立专家听审', page)
+        self.assertNotIn('尚未单独试听', page)
         catalog = json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))
         for key in ('cmn-zi3', 'cmn-tou2', 'cmn-zhuo1zi', 'cmn-yi3zi', 'cmn-mu4tou',
                     'cmn-shi2tou', 'cmn-zhen3tou', 'cmn-ma3tou2', 'cmn-jing4tou2',

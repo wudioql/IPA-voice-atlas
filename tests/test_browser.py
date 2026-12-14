@@ -440,9 +440,9 @@ class BrowserChecks(unittest.TestCase):
         # for refusing to, so no bare 3-4 digit frequency figure may appear.
         self.assertNotRegex(text, r'\d{3,4}\s*Hz')
         self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
-        # Not yet auditioned by the user; must say so and not claim expert review.
-        self.assertIn('尚未单独试听', text)
+        # Auditioned by the user on 2026-12-14; still not an expert review.
         self.assertIn('不是独立专家听审', text)
+        self.assertNotIn('尚未单独试听', text)
         for i in range(11):
             clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
             p.wait_for_function(
