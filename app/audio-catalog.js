@@ -665,6 +665,105 @@ window.IPA_AUDIO_CATALOG = {
       "detail": "jiu4 / 第四声；这里的 u 是 iou 的省写，不是 ü",
       "language": "cmn",
       "verification": "与上游 96k 原件逐字节一致（未转码）；拼写与分布核查（见 #u-umlaut 与 R-055）"
+    },
+    "cmn-zi3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-zi3.mp3",
+      "sha256": "62c1d6b7d72da103f10848ee819a1a62dadbdab178ebcda1d018a13f84bc4e47",
+      "label": "子",
+      "detail": "zi3 / 第三声；单字（轻声对照）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #neutral-tone 的时长对照（0.55 s）"
+    },
+    "cmn-tou2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-tou2.mp3",
+      "sha256": "c45e07cd5600a90003d2dbc467a7bdce1c9cd19861d8a900038ace4a79f431dc",
+      "label": "头",
+      "detail": "tou2 / 第二声；单字（轻声对照）",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #neutral-tone 的时长对照（0.42 s）"
+    },
+    "cmn-zhuo1zi": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-zhuo1zi.mp3",
+      "sha256": "5893e8101a1f606b4055c487bca4856877f16170f22a3c70cfcd6f6b06fa7b73",
+      "label": "桌子",
+      "detail": "zhuo1 zi / 轻声",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节轻声 0.18 s（tools/neutral_check.py）"
+    },
+    "cmn-yi3zi": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-yi3zi.mp3",
+      "sha256": "66d3385071fa4362d726bb41dfefaca2dd04f5fccd4cf834370de0812a11ec67",
+      "label": "椅子",
+      "detail": "yi3 zi / 轻声",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节轻声 0.23 s（tools/neutral_check.py）"
+    },
+    "cmn-mu4tou": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-mu4tou.mp3",
+      "sha256": "8078d62d207d018106274ed9e2f8afdba041fd84625e245a932cd9f3f333751e",
+      "label": "木头",
+      "detail": "mu4 tou / 轻声",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节轻声 0.19 s（tools/neutral_check.py）"
+    },
+    "cmn-shi2tou": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-shi2tou.mp3",
+      "sha256": "f92331c7216a4d56113c6e790c275718404a44a3e673cf262924313d9a3c6b34",
+      "label": "石头",
+      "detail": "shi2 tou / 轻声",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节轻声 0.21 s（tools/neutral_check.py）"
+    },
+    "cmn-zhen3tou": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-zhen3tou.mp3",
+      "sha256": "36f84a7eacfc6476dcf356271608f2f6e51cc237e2c0299e53364f80517fcbe9",
+      "label": "枕头",
+      "detail": "zhen3 tou / 轻声",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节轻声 0.19 s（tools/neutral_check.py）"
+    },
+    "cmn-ma3tou2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-ma3tou2.mp3",
+      "sha256": "f65a6a36c292ac0b89f1acc74e477d973c4bdd41b1dc6b4d3c1894c6deb0be69",
+      "label": "码头",
+      "detail": "ma3 tou2 / 本调 tóu",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节本调 0.41 s（tools/neutral_check.py）"
+    },
+    "cmn-jing4tou2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-jing4tou2.mp3",
+      "sha256": "e4bdda0f751f50bbc8b32b22852cc957629d6f0218c00ec09be6e8523990820b",
+      "label": "镜头",
+      "detail": "jing4 tou2 / 本调 tóu",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节本调 0.40 s（tools/neutral_check.py）"
+    },
+    "cmn-mei2tou2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-mei2tou2.mp3",
+      "sha256": "334724470511704b73158aba517eb33f3022b2aa91dcb7fccc48b1954a9d0266",
+      "label": "眉头",
+      "detail": "mei2 tou2 / 本调 tóu",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节本调 0.45 s（tools/neutral_check.py）"
+    },
+    "cmn-kai1tou2": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-kai1tou2.mp3",
+      "sha256": "065899ed80e44fe7fd355d3874926ce4dfca35a0ef0890300a9390d978cd483e",
+      "label": "开头",
+      "detail": "kai1 tou2 / 本调 tóu",
+      "language": "cmn",
+      "verification": "与上游 96k 原件逐字节一致（未转码）；词；第二音节本调 0.49 s（tools/neutral_check.py）"
     }
   }
 };

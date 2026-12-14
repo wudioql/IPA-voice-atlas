@@ -12,6 +12,7 @@ const units = {
   'mandarin':    { module: 'ZH1',  body: mandarinLesson, anchor: 'mandarinTone' },
   'zh-finals':   { module: 'ZH2',  body: zhFinals },
   'tone-values': { module: 'ZH3',  body: ToneValues.render, title: '四个调类与调值' },
+  'neutral-tone': { module: 'ZH3', body: NeutralTone.render, title: '轻声与重音环境' },
   'pinyin-i':   { module: 'ZH2',  body: PinyinI.render, title: '不同的拼音 i' },
   'nasal-coda': { module: 'ZH2',  body: NasalCoda.render, title: '鼻音韵尾 -n 与 -ng' },
   'u-umlaut':   { module: 'ZH2',  body: UUmlaut.render, title: 'ü 的省写与拼写规则' },
@@ -237,7 +238,7 @@ const ABILITIES = [
   { id: 'tone-values', anchor: 'toneTable', module: 'ZH3', title: '看懂普通话四声的五度标记',
     task: '读 55 / 35 / 214 / 51，对照四段录音的实测走向。',
     material: 'Yue Tan tang 四声，96 kHz 原件（CC BY-SA 3.0 US）',
-    limit: '只讲单字调值与相对音高；变调、轻声与语流实现另属一步。' },
+    limit: '只讲单字调值与相对音高；轻声见「轻声与重音环境」，变调与语流实现另属一步。' },
   { id: 'mandarin', anchor: 'mandarinTone', module: 'ZH1', title: '辨认普通话 tang 的 1 / 2 / 3 / 4 声',
     task: '先听单音节，再选声调或不确定；答后可对照四条录音。',
     material: 'Yue Tan 孤立字音 4 条，96 kHz 原件（CC BY-SA 3.0 US）',
@@ -282,6 +283,9 @@ nc3:{title:'在粤语或某些方言里，-n 与 -ng 的关系是？',options:['
 uu1:{title:'“居 jū”拼写里的字母 u，实际表示的韵母是？',options:['就是 [u]，和 wu 的韵腹相同','ü（高前圆唇）——j/q/x 后省写两点','iou 的省写'],correct:1,explain:'j / q / x 后面不能接真正的 [u]；这里的 u 是 ü 省去两点。同类：qu、xu、yu。'},
 uu2:{title:'“就 jiù”拼写里的 u 是哪一类？',options:['ü，和 jū 的 u 相同','iou 的省写，不是 ü 也不是单独的 [u]','和 wu 的 u 相同'],correct:1,explain:'jiu 是 jiou 的省写，这个 u 来自 ou 里的 o；它和 ju 里的 ü 长得一样但来源不同。'},
 uu3:{title:'为什么 lù 路 / lǜ 绿 要保留两点，而 jū 居 却省掉？',options:['随机约定，没有规律','l / n 后 u 与 ü 都能出现，要靠两点区分；j/q/x 后不会出现真正的 [u]，省了不会歧义','因为第四声要写两点'],correct:1,explain:'省写只看前面的声母。l / n 后面 u 和 ü 都出现（lù/lǜ、nù/nǚ），必须保留两点；j/q/x 后只有 ü 系列，省写不会产生歧义。'}, 
+nt1:{title:'「轻声」应该怎么理解？',options:['第五个声调，有自己固定的调值','音节在词尾不重读位置上的弱化实现：变短、变轻，音高随前字变化','只是把原来的声调读得小声一点'],correct:1,explain:'轻声不是第五个调类，而是音节在不重读位置上的实现。它和原来的四声没有一对一的调值关系，音高主要由前一个字决定。'},
+nt2:{title:'下面哪一条符合本页的测量结果？',options:['词里的轻声都比单读短：127 个「X子」词全部如此','轻声和单读的时长没有区别','轻声一定比单读长'],correct:0,explain:'127 个第二音节标注为轻声的「X子」词，第二音节全部短于单读的「子」（0.55 秒），中位 0.18 秒；换 18 组参数结论不变。'},
+nt3:{title:'为什么本页不给轻声音高的数字？',options:['因为轻声没有音高','因为换分析参数后音高中位数会移动 4–19 赫兹，第四声后 36 个里只有 15 个测得出基频','因为工具测不了普通话的声调'],correct:1,explain:'轻声音高确实存在，也随前字变化；但换参数后组中位数会移动 4–19 赫兹，而且第四声后约六成音节测不出基频。测不准的量不印数字。'},
 q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
 const answerNote = {};
 function quiz(id){
