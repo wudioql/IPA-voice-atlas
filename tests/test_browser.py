@@ -468,8 +468,9 @@ class BrowserChecks(unittest.TestCase):
         text = article.inner_text()
         for needed in ('197', '3.6%', '170/197', '949', '934', '19.8%', '23.0%', '326/327',
                        '17/17', '18/18', '21/21', '35/35', '没有给赫兹数字',
-                       '0.25 秒', '0.28 秒', '按使用者的要求', '尚未单独试听', '不是独立专家听审'):
+                       '0.25 秒', '0.28 秒', '按使用者的要求', '已由使用者试听并确认可用（2026-12-14）', '不是独立专家听审'):
             self.assertIn(needed, text, needed)
+        self.assertNotIn('尚未单独试听', text)
         # No Hz figures may be printed on this page. "Hz" appears only in the
         # sentence that refuses to print them, without a number attached.
         self.assertNotRegex(text, r'\d{3,4}\s*Hz')

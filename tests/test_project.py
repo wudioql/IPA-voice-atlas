@@ -339,8 +339,9 @@ console.log('ok');"""
         page = (ROOT / 'app' / 'tone-sandhi.js').read_text(encoding='utf-8')
         for needed in ('3.6%', '170/197', '934', '19.8%', '23.0%', '326/327',
                        '17/17', '18/18', '21/21', '35/35',
-                       '没有给赫兹数字', '0.25 秒', '尚未单独试听', '不是独立专家听审'):
+                       '没有给赫兹数字', '0.25 秒', '不是独立专家听审'):
             self.assertIn(needed, page, needed)
+        self.assertNotIn('尚未单独试听', page)
         rendered = page[page.index('render:'):]
         self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
         self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
@@ -360,7 +361,7 @@ console.log('ok');"""
         self.assertTrue(path.exists())
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), catalog['assets']['cmn-bu4']['sha256'])
         page = (ROOT / 'app' / 'tone-sandhi.js').read_text(encoding='utf-8')
-        for needed in ('0.25 秒', '0.28 秒', '按使用者的要求'):
+        for needed in ('0.25 秒', '0.28 秒', '按使用者的要求', '已由使用者试听并确认可用（2026-12-14）'):
             self.assertIn(needed, page, needed)
         words = json.loads((ROOT / 'tools' / 'sandhi_words.json').read_text(encoding='utf-8'))
         self.assertEqual(len(words['t3_t3']), 197)
@@ -451,12 +452,13 @@ console.log('ok');"""
             row=audit.audibility(ROOT/'app'/'audio'/asset['file'],exe)
             if row and row['audible'] < 0.28:
                 short.append((key,round(row['audible'],2)))
-        # One deliberate exception, requested by the user for their own ear check:
-        # cmn-不.mp3 is 0.25 s audible, under the 0.28 s floor calibrated on the
-        # withdrawn ma2. It is on the page marked as un-auditioned pending the user's
-        # verdict; every other Mandarin clip still has to pass the floor.
+        # One deliberate exception, passed by the user's ear (R-061): cmn-不.mp3 is
+        # 0.25 s audible, under the 0.28 s floor calibrated on the withdrawn ma2. The
+        # floor itself is not relaxed: every other Mandarin clip still has to pass it.
         self.assertIn('cmn-bu4', catalog['assets'])
-        self.assertIn('尚未单独试听', (ROOT/'app'/'tone-sandhi.js').read_text(encoding='utf-8'))
+        page = (ROOT/'app'/'tone-sandhi.js').read_text(encoding='utf-8')
+        self.assertIn('已由使用者试听并确认可用（2026-12-14）', page)
+        self.assertNotIn('尚未单独试听', page)
         self.assertEqual(sorted(k for k,_ in short), ['cmn-bu4'], short)
         self.assertLess(dict(short)['cmn-bu4'], 0.28)
         self.assertLessEqual(len(short),1)

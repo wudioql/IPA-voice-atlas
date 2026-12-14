@@ -781,7 +781,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "不",
       "detail": "不 bù / 第四声（单字，本调）",
       "language": "cmn",
-      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #tone-sandhi 的本调对照；可听部分 0.25 秒，低于自动门槛 0.28 秒，按使用者要求放回页面供试听"
+      "verification": "与上游 96k 原件逐字节一致（未转码）；单字朗读，用于 #tone-sandhi 的本调对照；可听部分 0.25 秒，低于自动门槛 0.28 秒，按使用者要求放回页面，使用者 2026-12-14 听完后确认可用（R-061）"
     },
     "cmn-hao3jiu3": {
       "collection": "swac-yue-tan-cmn",
