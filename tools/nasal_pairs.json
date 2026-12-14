@@ -1,0 +1,593 @@
+{
+ "note": "same syllable + same tone, only the nasal coda differs; generated from the upstream audio-cmn character list with pypinyin (Style.TONE3), see R-053",
+ "pairs": [
+  {
+   "syllable": "ban",
+   "tone": 1,
+   "n": "扳",
+   "ng": "帮"
+  },
+  {
+   "syllable": "ban",
+   "tone": 3,
+   "n": "板",
+   "ng": "绑"
+  },
+  {
+   "syllable": "ban",
+   "tone": 4,
+   "n": "伴",
+   "ng": "棒"
+  },
+  {
+   "syllable": "ben",
+   "tone": 1,
+   "n": "奔",
+   "ng": "绷"
+  },
+  {
+   "syllable": "ben",
+   "tone": 4,
+   "n": "笨",
+   "ng": "蹦"
+  },
+  {
+   "syllable": "can",
+   "tone": 1,
+   "n": "餐",
+   "ng": "舱"
+  },
+  {
+   "syllable": "can",
+   "tone": 2,
+   "n": "残",
+   "ng": "藏"
+  },
+  {
+   "syllable": "chan",
+   "tone": 2,
+   "n": "缠",
+   "ng": "偿"
+  },
+  {
+   "syllable": "chan",
+   "tone": 3,
+   "n": "产",
+   "ng": "场"
+  },
+  {
+   "syllable": "chan",
+   "tone": 4,
+   "n": "颤",
+   "ng": "唱"
+  },
+  {
+   "syllable": "chen",
+   "tone": 2,
+   "n": "沉",
+   "ng": "乘"
+  },
+  {
+   "syllable": "chen",
+   "tone": 4,
+   "n": "趁",
+   "ng": "秤"
+  },
+  {
+   "syllable": "chuan",
+   "tone": 1,
+   "n": "穿",
+   "ng": "疮"
+  },
+  {
+   "syllable": "chuan",
+   "tone": 2,
+   "n": "传",
+   "ng": "幢"
+  },
+  {
+   "syllable": "chuan",
+   "tone": 3,
+   "n": "喘",
+   "ng": "闯"
+  },
+  {
+   "syllable": "chuan",
+   "tone": 4,
+   "n": "串",
+   "ng": "创"
+  },
+  {
+   "syllable": "dan",
+   "tone": 1,
+   "n": "丹",
+   "ng": "当"
+  },
+  {
+   "syllable": "dan",
+   "tone": 3,
+   "n": "胆",
+   "ng": "党"
+  },
+  {
+   "syllable": "dan",
+   "tone": 4,
+   "n": "但",
+   "ng": "荡"
+  },
+  {
+   "syllable": "fan",
+   "tone": 1,
+   "n": "帆",
+   "ng": "方"
+  },
+  {
+   "syllable": "fan",
+   "tone": 2,
+   "n": "凡",
+   "ng": "防"
+  },
+  {
+   "syllable": "fan",
+   "tone": 3,
+   "n": "反",
+   "ng": "纺"
+  },
+  {
+   "syllable": "fan",
+   "tone": 4,
+   "n": "泛",
+   "ng": "放"
+  },
+  {
+   "syllable": "fen",
+   "tone": 1,
+   "n": "分",
+   "ng": "封"
+  },
+  {
+   "syllable": "fen",
+   "tone": 2,
+   "n": "坟",
+   "ng": "逢"
+  },
+  {
+   "syllable": "fen",
+   "tone": 4,
+   "n": "份",
+   "ng": "缝"
+  },
+  {
+   "syllable": "gan",
+   "tone": 1,
+   "n": "杆",
+   "ng": "刚"
+  },
+  {
+   "syllable": "gan",
+   "tone": 3,
+   "n": "感",
+   "ng": "港"
+  },
+  {
+   "syllable": "gen",
+   "tone": 1,
+   "n": "根",
+   "ng": "耕"
+  },
+  {
+   "syllable": "guan",
+   "tone": 1,
+   "n": "关",
+   "ng": "光"
+  },
+  {
+   "syllable": "guan",
+   "tone": 3,
+   "n": "管",
+   "ng": "广"
+  },
+  {
+   "syllable": "guan",
+   "tone": 4,
+   "n": "惯",
+   "ng": "逛"
+  },
+  {
+   "syllable": "huan",
+   "tone": 2,
+   "n": "环",
+   "ng": "黄"
+  },
+  {
+   "syllable": "huan",
+   "tone": 3,
+   "n": "缓",
+   "ng": "晃"
+  },
+  {
+   "syllable": "jian",
+   "tone": 1,
+   "n": "兼",
+   "ng": "僵"
+  },
+  {
+   "syllable": "jian",
+   "tone": 3,
+   "n": "减",
+   "ng": "奖"
+  },
+  {
+   "syllable": "jian",
+   "tone": 4,
+   "n": "件",
+   "ng": "酱"
+  },
+  {
+   "syllable": "jin",
+   "tone": 1,
+   "n": "斤",
+   "ng": "惊"
+  },
+  {
+   "syllable": "jin",
+   "tone": 3,
+   "n": "仅",
+   "ng": "井"
+  },
+  {
+   "syllable": "jin",
+   "tone": 4,
+   "n": "劲",
+   "ng": "净"
+  },
+  {
+   "syllable": "kan",
+   "tone": 4,
+   "n": "看",
+   "ng": "炕"
+  },
+  {
+   "syllable": "kuan",
+   "tone": 1,
+   "n": "宽",
+   "ng": "框"
+  },
+  {
+   "syllable": "lan",
+   "tone": 2,
+   "n": "拦",
+   "ng": "狼"
+  },
+  {
+   "syllable": "lan",
+   "tone": 4,
+   "n": "烂",
+   "ng": "浪"
+  },
+  {
+   "syllable": "lian",
+   "tone": 2,
+   "n": "帘",
+   "ng": "凉"
+  },
+  {
+   "syllable": "lian",
+   "tone": 3,
+   "n": "脸",
+   "ng": "两"
+  },
+  {
+   "syllable": "lian",
+   "tone": 4,
+   "n": "恋",
+   "ng": "亮"
+  },
+  {
+   "syllable": "lin",
+   "tone": 2,
+   "n": "临",
+   "ng": "灵"
+  },
+  {
+   "syllable": "man",
+   "tone": 2,
+   "n": "瞒",
+   "ng": "忙"
+  },
+  {
+   "syllable": "men",
+   "tone": 2,
+   "n": "门",
+   "ng": "蒙"
+  },
+  {
+   "syllable": "men",
+   "tone": 4,
+   "n": "闷",
+   "ng": "梦"
+  },
+  {
+   "syllable": "nian",
+   "tone": 2,
+   "n": "年",
+   "ng": "娘"
+  },
+  {
+   "syllable": "nian",
+   "tone": 4,
+   "n": "念",
+   "ng": "酿"
+  },
+  {
+   "syllable": "nin",
+   "tone": 2,
+   "n": "您",
+   "ng": "拧"
+  },
+  {
+   "syllable": "pan",
+   "tone": 2,
+   "n": "盘",
+   "ng": "旁"
+  },
+  {
+   "syllable": "pan",
+   "tone": 4,
+   "n": "畔",
+   "ng": "胖"
+  },
+  {
+   "syllable": "pen",
+   "tone": 2,
+   "n": "盆",
+   "ng": "棚"
+  },
+  {
+   "syllable": "pin",
+   "tone": 2,
+   "n": "贫",
+   "ng": "凭"
+  },
+  {
+   "syllable": "qian",
+   "tone": 1,
+   "n": "千",
+   "ng": "枪"
+  },
+  {
+   "syllable": "qian",
+   "tone": 2,
+   "n": "前",
+   "ng": "墙"
+  },
+  {
+   "syllable": "qian",
+   "tone": 3,
+   "n": "浅",
+   "ng": "抢"
+  },
+  {
+   "syllable": "qin",
+   "tone": 1,
+   "n": "亲",
+   "ng": "氢"
+  },
+  {
+   "syllable": "qin",
+   "tone": 2,
+   "n": "勤",
+   "ng": "情"
+  },
+  {
+   "syllable": "ran",
+   "tone": 3,
+   "n": "染",
+   "ng": "嚷"
+  },
+  {
+   "syllable": "ren",
+   "tone": 2,
+   "n": "人",
+   "ng": "仍"
+  },
+  {
+   "syllable": "shan",
+   "tone": 1,
+   "n": "删",
+   "ng": "伤"
+  },
+  {
+   "syllable": "shan",
+   "tone": 3,
+   "n": "闪",
+   "ng": "赏"
+  },
+  {
+   "syllable": "shan",
+   "tone": 4,
+   "n": "善",
+   "ng": "上"
+  },
+  {
+   "syllable": "shen",
+   "tone": 1,
+   "n": "伸",
+   "ng": "升"
+  },
+  {
+   "syllable": "shen",
+   "tone": 3,
+   "n": "审",
+   "ng": "省"
+  },
+  {
+   "syllable": "shen",
+   "tone": 4,
+   "n": "渗",
+   "ng": "剩"
+  },
+  {
+   "syllable": "shuan",
+   "tone": 1,
+   "n": "拴",
+   "ng": "双"
+  },
+  {
+   "syllable": "tan",
+   "tone": 1,
+   "n": "摊",
+   "ng": "汤"
+  },
+  {
+   "syllable": "tan",
+   "tone": 2,
+   "n": "坛",
+   "ng": "塘"
+  },
+  {
+   "syllable": "tan",
+   "tone": 4,
+   "n": "叹",
+   "ng": "烫"
+  },
+  {
+   "syllable": "wan",
+   "tone": 2,
+   "n": "丸",
+   "ng": "亡"
+  },
+  {
+   "syllable": "wan",
+   "tone": 3,
+   "n": "挽",
+   "ng": "往"
+  },
+  {
+   "syllable": "wan",
+   "tone": 4,
+   "n": "万",
+   "ng": "忘"
+  },
+  {
+   "syllable": "wen",
+   "tone": 1,
+   "n": "温",
+   "ng": "嗡"
+  },
+  {
+   "syllable": "xian",
+   "tone": 1,
+   "n": "先",
+   "ng": "乡"
+  },
+  {
+   "syllable": "xian",
+   "tone": 3,
+   "n": "显",
+   "ng": "响"
+  },
+  {
+   "syllable": "xian",
+   "tone": 4,
+   "n": "县",
+   "ng": "像"
+  },
+  {
+   "syllable": "xin",
+   "tone": 1,
+   "n": "心",
+   "ng": "兴"
+  },
+  {
+   "syllable": "xin",
+   "tone": 4,
+   "n": "信",
+   "ng": "姓"
+  },
+  {
+   "syllable": "yan",
+   "tone": 2,
+   "n": "严",
+   "ng": "扬"
+  },
+  {
+   "syllable": "yan",
+   "tone": 3,
+   "n": "掩",
+   "ng": "养"
+  },
+  {
+   "syllable": "yan",
+   "tone": 4,
+   "n": "咽",
+   "ng": "样"
+  },
+  {
+   "syllable": "yin",
+   "tone": 1,
+   "n": "因",
+   "ng": "应"
+  },
+  {
+   "syllable": "yin",
+   "tone": 2,
+   "n": "银",
+   "ng": "营"
+  },
+  {
+   "syllable": "yin",
+   "tone": 4,
+   "n": "印",
+   "ng": "映"
+  },
+  {
+   "syllable": "zan",
+   "tone": 4,
+   "n": "暂",
+   "ng": "脏"
+  },
+  {
+   "syllable": "zhan",
+   "tone": 1,
+   "n": "沾",
+   "ng": "张"
+  },
+  {
+   "syllable": "zhan",
+   "tone": 3,
+   "n": "斩",
+   "ng": "掌"
+  },
+  {
+   "syllable": "zhan",
+   "tone": 4,
+   "n": "占",
+   "ng": "丈"
+  },
+  {
+   "syllable": "zhen",
+   "tone": 1,
+   "n": "真",
+   "ng": "争"
+  },
+  {
+   "syllable": "zhen",
+   "tone": 4,
+   "n": "振",
+   "ng": "正"
+  },
+  {
+   "syllable": "zhuan",
+   "tone": 1,
+   "n": "专",
+   "ng": "庄"
+  },
+  {
+   "syllable": "zhuan",
+   "tone": 4,
+   "n": "赚",
+   "ng": "壮"
+  }
+ ]
+}
