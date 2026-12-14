@@ -268,8 +268,9 @@ console.log('ok');"""
         # This page is a spelling lesson: the rendered text must not print Hz numbers.
         rendered=page[page.index('render:'):]
         self.assertNotRegex(rendered,r'\d{3,4}\s*Hz')
-        for needed in ('没有给共振峰数字','尚未单独试听'):
+        for needed in ('没有给共振峰数字','不是独立专家听审'):
             self.assertIn(needed,page,needed)
+        self.assertNotIn('尚未单独试听',page)
         catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
         for key in ('cmn-lu4','cmn-lv4','cmn-nv3','cmn-ju1','cmn-qu4','cmn-xu1','cmn-yu2',
                     'cmn-yue4','cmn-yuan2','cmn-yun2','cmn-jiu4'):
@@ -290,8 +291,9 @@ console.log('ok');"""
         # value on purpose, so a whole-file regex would flag the evidence itself.
         rendered=page[page.index('render:'):]
         self.assertNotRegex(rendered,r'\d{3,4}\s*Hz')
-        for needed in ('[ɿ]','[ʅ]','分布','没有给共振峰数字','尚未单独试听'):
+        for needed in ('[ɿ]','[ʅ]','分布','没有给共振峰数字','不是独立专家听审'):
             self.assertIn(needed,page,needed)
+        self.assertNotIn('尚未单独试听',page)
         catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
         for key in ('cmn-zi4','cmn-ci2','cmn-si4','cmn-zhi1','cmn-chi1','cmn-shi1'):
             asset=catalog['assets'][key]

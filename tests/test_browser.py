@@ -433,9 +433,12 @@ class BrowserChecks(unittest.TestCase):
                                  'cmn-yun2.mp3', 'cmn-nv3.mp3', 'cmn-ju1.mp3', 'cmn-qu4.mp3',
                                  'cmn-xu1.mp3', 'cmn-yu2.mp3', 'cmn-jiu4.mp3'])
         text = article.inner_text()
-        for needed in ('路 lù', '绿 lǜ', '114', '89', '25', '没有给共振峰数字', '尚未单独试听',
+        for needed in ('路 lù', '绿 lǜ', '114', '89', '25', '没有给共振峰数字',
                        'jiu', 'iou'):
             self.assertIn(needed, text, needed)
+        # Auditioned by the user on 2026-12-13; still not an expert review.
+        self.assertIn('不是独立专家听审', text)
+        self.assertNotIn('尚未单独试听', text)
         # The two points: 绿 keeps them, 居 drops them. The page must say why.
         self.assertIn('两点', text)
         # A spelling lesson must not drift into publishing formant numbers.
@@ -461,7 +464,8 @@ class BrowserChecks(unittest.TestCase):
             self.assertIn(needed, text, needed)
         # The page must own the gap rather than invent formant numbers.
         self.assertIn('没有给共振峰数字', text)
-        self.assertIn('尚未单独试听', text)
+        self.assertIn('不是独立专家听审', text)
+        self.assertNotIn('尚未单独试听', text)
         # No bare Hz claims about vowel quality anywhere on this page.
         self.assertNotRegex(text, r'\d{3,4}\s*Hz')
         for i in range(6):

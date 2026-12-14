@@ -106,7 +106,7 @@ const UUmlaut = (() => {
       <h2 id="u5">5. 检查理解</h2>
       ${quizIds.map(id => quiz(id)).join('')}
       <div class="footer-actions"><button class="btn light" onclick="go('pinyin-i','p1')">回去看「不同的拼音 i」 →</button></div>
-      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。十一<b>段尚未单独试听</b>；拼写与分布由 <code>tools/u_umlaut_check.py</code> 复算，不是声学测量。</p>
+      <p class="source">录音：Yue Tan，<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>，CC BY-SA 3.0 US，96 kHz 原件，仅改名未转码。十一段已由使用者试听并确认可用（2026-12-13），但<b>不是独立专家听审</b>，也没有第二位说话人；拼写与分布由 <code>tools/u_umlaut_check.py</code> 复算，不是声学测量。</p>
       ${completion('u-umlaut')}`,
       [['u1', '01 · u 与 ü'], ['u2', '02 · 两点省写'], ['u3', '03 · 拼写陷阱'], ['u4', '04 · 规律多硬'], ['u5', '05 · 检查理解']])
   };
