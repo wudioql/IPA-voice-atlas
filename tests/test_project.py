@@ -162,7 +162,9 @@ console.log('ok');"""
         self.assertNotIn('syllabs-chenwang',catalog['collections'])
         for key in list(catalog['assets']):
             self.assertNotIn('chen',key)
-            self.assertFalse(key.startswith('cmn-ma'),f'old ma asset still indexed: {key}')
+            # The withdrawn ma set was exactly cmn-ma2/3/4; 码头 (cmn-ma3tou2)
+            # is a different word added in v35 and must not be caught by a prefix rule.
+            self.assertNotIn(key,{'cmn-ma2','cmn-ma3','cmn-ma4'},f'old ma asset still indexed: {key}')
 
     def test_mandarin_page_states_why_there_is_one_speaker(self):
         page=(ROOT/'app'/'app.js').read_text(encoding='utf-8')
@@ -277,6 +279,42 @@ console.log('ok');"""
             asset=catalog['assets'][key]
             path=ROOT/'app'/'audio'/asset['file']
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),asset['sha256'],key)
+
+    def test_neutral_tone_numbers_match_the_repo_tool(self):
+        """#neutral-tone publishes durations and distribution counts from tools/neutral_check.py."""
+        try:
+            import numpy  # noqa: F401
+            import imageio_ffmpeg  # noqa: F401
+        except Exception:
+            self.skipTest('ffmpeg/numpy not installed here')
+        if not Path('/tmp/cmn/96k/hsk').is_dir():
+            self.skipTest('upstream word list not unpacked here')
+        sys.path.insert(0, str(ROOT / 'tools'))
+        import audit_audio as audit
+        if not audit.ffmpeg():
+            self.skipTest('ffmpeg not installed here')
+        r = subprocess.run([sys.executable, '-B', 'tools/neutral_check.py'], cwd=ROOT,
+                           text=True, capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('127/127', r.stdout)
+        self.assertIn('overlap between the two 头 sets: False', r.stdout)
+        page = (ROOT / 'app' / 'neutral-tone.js').read_text(encoding='utf-8')
+        for needed in ('127 / 127', '0.18', '0.55', '<b>16</b> 个轻声词',
+                       '<b>18</b> 个本调', '没有给轻声音高的数字'):
+            self.assertIn(needed, page, needed)
+        # No pitch numbers on the page: rendered text must not print Hz values.
+        rendered = page[page.index('render:'):]
+        self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
+        for needed in ('不是独立专家听审', '尚未单独试听'):
+            self.assertIn(needed, page, needed)
+        catalog = json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))
+        for key in ('cmn-zi3', 'cmn-tou2', 'cmn-zhuo1zi', 'cmn-yi3zi', 'cmn-mu4tou',
+                    'cmn-shi2tou', 'cmn-zhen3tou', 'cmn-ma3tou2', 'cmn-jing4tou2',
+                    'cmn-mei2tou2', 'cmn-kai1tou2'):
+            asset = catalog['assets'][key]
+            path = ROOT / 'app' / 'audio' / asset['file']
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset['sha256'], key)
 
     def test_pinyin_i_page_makes_no_formant_claims(self):
         """The measurement was tried and was not trustworthy; the page must say so.

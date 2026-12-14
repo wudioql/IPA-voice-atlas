@@ -10,7 +10,8 @@ const QUIZ_SLOTS = {
   zf1: 1, zf2: 2, zf3: 0,
   jr1: 2, jr2: 0, jr3: 1,
   er1: 0, er2: 2, er3: 1, er4: 0,
-  xc1: 1, xc2: 2
+  xc1: 1, xc2: 2,
+  nt1: 1, nt2: 2, nt3: 0
 };
 // Three-question module diagnostics use each slot once, so no slot is a free pass.
 const MODULE_SLOTS = {

@@ -167,8 +167,8 @@ class BrowserChecks(unittest.TestCase):
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        # Twelve short lessons now: zh carries pinyin-i, u-umlaut, nasal-coda and tone-values.
-        self.assertEqual(home.locator('a.lesson-link').count(), 12)
+        # Thirteen short lessons now: zh carries pinyin-i, u-umlaut, nasal-coda, tone-values and neutral-tone.
+        self.assertEqual(home.locator('a.lesson-link').count(), 13)
         self.assertEqual(len(pairs), 4)
         for track, (first, second) in pairs.items():
             for route, target in [(first, second), (second, 'track-'+track)]:
@@ -184,7 +184,7 @@ class BrowserChecks(unittest.TestCase):
                 p.evaluate("go('welcome')")
         # zh has two extra lessons beyond the two on the home page; the home list
         # only shows the first two per track, so reach them through the sidebar.
-        for extra in ('pinyin-i', 'u-umlaut', 'nasal-coda', 'tone-values'):
+        for extra in ('pinyin-i', 'u-umlaut', 'nasal-coda', 'tone-values', 'neutral-tone'):
             p.evaluate('r => go(r)', extra)
             p.wait_for_function('r => page === r', arg=extra)
             p.get_by_text('标记本节完成',exact=True).tap()
@@ -198,8 +198,8 @@ class BrowserChecks(unittest.TestCase):
         p.locator('#nav').get_by_text('课程概览').tap()
         p.reload()
         p.get_by_text('进度已载入').wait_for()
-        # 15 markable units now (12 + pinyin-i + u-umlaut + nasal-coda + tone-values).
-        self.assertIn('15 / 15',p.locator('#completionCount').inner_text())
+        # 16 markable units now (12 + pinyin-i + u-umlaut + nasal-coda + tone-values + neutral-tone).
+        self.assertIn('16 / 16',p.locator('#completionCount').inner_text())
         p.locator('#resume').tap()
         self.assertTrue(p.url.endswith('#contrast'))
 
@@ -417,6 +417,33 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('不是独立专家听审', text)
         self.assertNotIn('尚未单独试听', text)
         for i in range(8):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_neutral_tone_page_publishes_duration_not_pitch(self):
+        """ZH3 step 2: neutral tone — duration is published, pitch numbers are not."""
+        p = self.open('neutral-tone')
+        article = p.locator('article.lesson')
+        self.assertIn('轻声与重音环境', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 11)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(11)]
+        self.assertEqual(names, ['cmn-zi3.mp3', 'cmn-tou2.mp3', 'cmn-zhuo1zi.mp3', 'cmn-yi3zi.mp3',
+                                 'cmn-shi2tou.mp3', 'cmn-mei2tou2.mp3', 'cmn-zhen3tou.mp3',
+                                 'cmn-jing4tou2.mp3', 'cmn-mu4tou.mp3', 'cmn-ma3tou2.mp3',
+                                 'cmn-kai1tou2.mp3'])
+        text = article.inner_text()
+        for needed in ('127 / 127', '0.18', '0.55', '16', '18', '没有给轻声音高的数字', '不重叠'):
+            self.assertIn(needed, text, needed)
+        # This page must not print pitch numbers; 赫兹 appears only as the reason
+        # for refusing to, so no bare 3-4 digit frequency figure may appear.
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
+        # Not yet auditioned by the user; must say so and not claim expert review.
+        self.assertIn('尚未单独试听', text)
+        self.assertIn('不是独立专家听审', text)
+        for i in range(11):
             clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
             p.wait_for_function(
                 f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
