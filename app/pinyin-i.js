@@ -52,10 +52,10 @@ const PinyinI = (() => {
 
   return {
     quizIds,
-    render: () => layout(`<div class="eyebrow">LESSON · ZH2 · 韵母</div>
-      <h1>不同的拼音 i</h1>
-      <p class="lead">拼音写出来是一个字母 i，读出来至少是三种不同的元音。</p>
-      <div class="callout">本节目标：分清 -i 出现的三种环境，知道前两种在 IPA 里没有统一写法，并且能用“分布”而不是“感觉”判断是哪一种。本页不教发音，也不要求跟读。</div>
+    render: () => layout(`<div class="eyebrow">普通话参照 · 选读 IPA 记号</div>
+      <h1>拼音 i 的 IPA 记法示例</h1>
+      <p class="lead">用熟悉拼写区分 [i] 与两个舌尖元音的 IPA 描述和记号约定。</p>
+      <div class="callout"><b>可跳过，不属于主线拼写课：</b>本页用拼音作语言参照，说明相同字母可对应不同语音分析；不要求学习拼写规则，也不以文字练习代替听辨或发音。</div>
 
       <h2 id="p1">1. 同一个字母，三种环境</h2>
       <p>拼音用 -i 记录三类完全不同的元音。第一类只出现在 <b>z / c / s</b> 之后（zi、ci、si），第二类只出现在 <b>zh / ch / sh / r</b> 之后（zhi、chi、shi、ri），第三类出现在 <b>b / p / m / d / t / n / l / j / q / x</b> 等之后（bi、di、ji）。</p>

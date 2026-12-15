@@ -1,88 +1,320 @@
 #!/usr/bin/env python3
-"""Generate website curriculum outline from the audited dependency graph.
-Titles/dependencies come from the research Markdown; the blueprint below is a teaching outline, not completed lessons.
-"""
-import json,sys
-from pathlib import Path
-sys.path.insert(0,str(Path(__file__).parent))
-from audit_graph import parse,audit,DOC
-PROJECT=Path(__file__).resolve().parents[1]
-ROOT=PROJECT/'app'
-def write_or_check(path, content):
- if '--check' in sys.argv:
-  if not path.exists() or path.read_text(encoding='utf-8') != content:
-   raise SystemExit(f'FAIL: generated file out of date: {path.relative_to(PROJECT)}')
- else:
-  path.write_text(content, encoding='utf-8')
+"""Generate the current IPA-first curriculum map and readable course framework.
 
-# 每个主题列清楚候选页面、可复用的真实试点页面及所属路径；候选页不视为已经制作。
-plan={
-'F1':('共同基础',['音位与语音','斜线和方括号','同一音位的语境变体','符号认读与随堂检查'],[['intro','声音与符号']]),
-'F2':('共同基础',['宽式与窄式转写','音位变体与条件','附加符号和精细程度','比较不同教材的转写'],[['intro','声音与符号（相关基础）']]),
-'F3':('共同基础',['音节结构与声韵母','元音、辅音与音节核','日语音拍和音节','四语言节奏单位比较'],[['zh-finals','普通话音节结构'],['ja-rhythm','日语音拍']]),
-'V1':('元音基础',['元音图的高低与前后','圆唇与不圆唇','三个元音示范','符号识别与初步听辨'],[['vowel-map','元音图基础'],['practice','元音听辨练习']]),
-'V2':('元音基础',['主要单元音的邻近关系','高前元音 /i/ 与 /ɪ/','四语言元音比较','词例听辨与局限'],[['vowels','美式英语 /i/ 与 /ɪ/']]),
-'V3':('元音基础',['复元音与滑音','拼音韵母中的介音','英语双元音的分析','粤语韵母与日语连续元音'],[['zh-finals','普通话韵母与音节（部分）']]),
-'C1':('辅音基础',['发音部位','发音方式','辅音与元音的区别','跨语言符号定位'],[['consonants','辅音基础']]),
-'C2':('辅音基础',['清浊与送气','塞音及除阻','普通话和粤语 b/p','英语、日语的语境比较'],[['consonants','清浊与送气']]),
-'C3':('辅音基础',['摩擦音','塞擦音','普通话 x 与日语 し','英语和粤语对应与差异'],[['japanese','日语假名与 IPA（部分）']]),
-'C4':('辅音基础',['鼻音及其部位','近音与边音','日语闪音与英语 r','音节位置和语境变体'],[['coda','粤语韵尾'],['japanese','日语假名与 IPA（部分）']]),
-'S1':('韵律与记号',['长度与音节','重音与弱读','日语音拍、长音和促音','粤语韵尾与时长'],[['ja-rhythm','日语音拍与长度'],['en-stress','英语重音与 r 色彩']]),
-'S2':('韵律与记号',['声调、调类和调值','普通话四声与语流','粤语六调与入声','日语音调与英语重音的边界'],[['yue','粤语声调与入声'],['contrast','四语言对照']]),
-'S3':('韵律与记号',['送气符号 ʰ','鼻化与音节性','无可听除阻与长度记号','组合记号和宽窄层级'],[['consonants','辅音基础（送气）'],['coda','粤语韵尾（除阻）']]),
-'ZH1':('普通话',['拼音与 IPA 的分工','声母清浊与送气','塞音、擦音、塞擦音系列','拼写与音值的条件差异'],[['mandarin','拼音与 IPA']]),
-'ZH2':('普通话',['韵母中的介音、韵腹、韵尾','不同的拼音 i','ü 的省写和韵母拼写规则','鼻音韵尾与语境'],[['pinyin-i','不同的拼音 i（第 2 步）'],['u-umlaut','ü 的省写与拼写规则（第 3 步）'],['nasal-coda','鼻音韵尾 -n 与 -ng（第 4 步）'],['zh-finals','韵母与音节结构'],['mandarin','拼音与 IPA（部分）']]),
-'ZH3':('普通话',['四声调类与调值','轻声与重音环境','第三声、一、不的变调','单字与自然语流比较'],[['tone-values','四个调类与调值（第 1 步）'],['neutral-tone','轻声与重音环境（第 2 步）'],['tone-sandhi','第三声、一、不的变调（第 3 步）'],['word-flow','单字与自然语流比较（第 4 步）'],['mandarin','拼音与 IPA（声调入门）']]),
-'ZH4':('普通话',['儿化及 r 色彩的描述','音位与具体语境变体','标准口音与区域差异','不同转写与分析方法'],[]),
-'ZH5':('普通话',['声母韵母综合识别','声调与语流分开练习','与日英粤的对照桥梁','多说话人与语境听辨'],[]),
-'JA1':('日语',['五十音与语音','特殊假名的 IPA 对照','元音和清化入门','音节与音拍'],[['japanese','假名与 IPA'],['ja-rhythm','音拍与长度']]),
-'JA2':('日语',['长音与促音','拍鼻音的语境变化','元音清化','音拍词例听辨与变体'],[['ja-rhythm','音拍、长度与鼻音']]),
-'JA3':('日语',['词汇高低音调','音拍和音调核','不同音调系统的比较','东京参照与地区差异'],[['ja-rhythm','音拍课的音调入门']]),
-'JA4':('日语',['连续语流与元音清化','拍鼻音和语境同化','不同说话人与词例','综合认读和听辨'],[]),
-'EN1':('美式英语',['元音和词典 IPA 约定','/i/ 与 /ɪ/ 对照','r 色彩元音 /ɝ/ 与 /ɚ/','辅音、词例和音频对比'],[['vowels','/i/ 与 /ɪ/'],['en-stress','重音与 r 色彩']]),
-'EN2':('美式英语',['词重音和音节','非重读元音与弱读','连读与常见语流变体','口音及词典记号差异'],[['en-stress','重音与 r 色彩']]),
-'EN3':('美式英语',['辅音音位与词典记法','清浊、送气及语境','r、l、鼻音及闪音','与普通话日语粤语对照'],[['consonants','辅音基础（通用入门）']]),
-'EN4':('美式英语',['连读与弱读','语境中辅音与元音变化','多口音词例与限制','从认读到自然语流听辨'],[]),
-'YUE1':('粤语',['粤拼与 IPA 的分工','声母与音节结构','韵母和韵尾','调号与拼写规则'],[['yue','声调与入声'],['coda','韵尾与音节结构']]),
-'YUE2':('粤语',['调号、调值和音高轮廓','六调的词例对照','入声与 1、3、6','分组听辨与限制'],[['yue','粤语声调与入声']]),
-'YUE3':('粤语',['aa/a 与元音系统','复元音及韵母','鼻音韵尾','塞音韵尾与听辨'],[['coda','粤语韵尾听辨']]),
-'YUE4':('粤语',['语音合流和个体差异','港穗参照及其边界','与普通话、日语、英语对照','多语境和多说话人素材'],[['contrast','四语言对照（入门）']]),
-'X1':('综合查阅',['完整 IPA 图表阅读','常用符号索引','少见音查阅','四语言主题对照'],[['contrast','四语言对照（入门）']]),
+Stable module IDs, titles, and prerequisites come from the research Markdown.
+This script supplies grouping, scoped lesson outlines, live routes, and archive links.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from audit_graph import DOC, audit, parse  # noqa: E402
+
+PROJECT = Path(__file__).resolve().parents[1]
+APP = PROJECT / 'app'
+FRAMEWORK = PROJECT / 'docs' / 'plan' / '课程总框架与制作路线.md'
+
+# The IPA core is the continuous course. Every linked core route is a text lesson
+# with recognition checks; none claims listening, pronunciation, or mastery.
+# Language tracks are optional examples of the same IPA concepts, never gatekeepers.
+PLAN = {
+    'F1': {
+        'group': 'IPA 核心 · 转写与结构',
+        'outline': ['拼写、音位与语音三个层级', '斜线 / / 与方括号 [ ]', '宽式标记的用途与边界', '转写层级认读检查'],
+        'links': [('ipa-F1', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'F2': {
+        'group': 'IPA 核心 · 转写与结构',
+        'outline': ['宽式与窄式的目标', '音位对立与语音变体', '选择与问题相称的精度', '标注语言、口音与约定'],
+        'links': [('ipa-F2', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'F3': {
+        'group': 'IPA 核心 · 转写与结构',
+        'outline': ['音段与符号序列', '音节起始、音节核与韵尾', '音节性辅音与边界记号', '音节与音拍的选读比较'],
+        'links': [('ipa-F3', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'V1': {
+        'group': 'IPA 核心 · 元音',
+        'outline': ['阅读元音图的高低与前后', '圆唇与不圆唇', '使用 [i]、[y]、[u] 建立定位锚点', '图表位置与实际音值的边界'],
+        'links': [('ipa-V1', '打开 IPA 主线课'), ('vowel-map', '元音图旧版补充页'), ('practice', '既有元音单音练习')],
+        'status': 'text-pilot',
+    },
+    'V2': {
+        'group': 'IPA 核心 · 元音',
+        'outline': ['常见前、央、后元音符号', '用图表比较邻近类别', '词典式元音记号的口音约定', '符号、音质与拼写的区别'],
+        'links': [('ipa-V2', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'V3': {
+        'group': 'IPA 核心 · 元音',
+        'outline': ['双元音与音质移动', '滑音 [j]、[w] 的音节功能', '非音节与音节性记号', '语言韵母仅作选读符号例子'],
+        'links': [('ipa-V3', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'C1': {
+        'group': 'IPA 核心 · 辅音',
+        'outline': ['按发音部位定位', '按发音方式定位', '识别清浊配对与空格', '组合特征描述常见辅音'],
+        'links': [('ipa-C1', '打开 IPA 主线课'), ('consonants', '既有辅音试点补充页')],
+        'status': 'text-pilot',
+    },
+    'C2': {
+        'group': 'IPA 核心 · 辅音',
+        'outline': ['清浊与声带振动', '塞音与释放', '送气附加符号 ʰ', '拼音 b/p 仅作选读特征锚点'],
+        'links': [('ipa-C2', '打开 IPA 主线课'), ('consonants', '既有辅音试点补充页')],
+        'status': 'text-pilot',
+    },
+    'C3': {
+        'group': 'IPA 核心 · 辅音',
+        'outline': ['擦音与持续摩擦', '塞擦音的闭塞—摩擦组合', '连结线与音段边界', '拼音、假名仅作选读比较'],
+        'links': [('ipa-C3', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'C4': {
+        'group': 'IPA 核心 · 辅音',
+        'outline': ['鼻音及其发音部位', '近音与边音', '闪音/拍音与颤音', '依部位和方式读取符号'],
+        'links': [('ipa-C4', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'S1': {
+        'group': 'IPA 核心 · 韵律与附加符号',
+        'outline': ['长度符号与分析层级', '主次重音标记', '音节边界符号', '重音、声调与时长的区分'],
+        'links': [('ipa-S1', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'S2': {
+        'group': 'IPA 核心 · 韵律与附加符号',
+        'outline': ['五级声调字母', '组合表示相对音高轮廓', '转写记号与频率测量的区别', '声调、语调、音拍音调与重音的范围'],
+        'links': [('ipa-S2', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'S3': {
+        'group': 'IPA 核心 · 韵律与附加符号',
+        'outline': ['送气、鼻化与清化记号', '音节性与非音节性记号', '附加符号与基本符号的关系', '按需控制转写精度'],
+        'links': [('ipa-S3', '打开 IPA 主线课')], 'status': 'text-pilot',
+    },
+    'X1': {
+        'group': 'IPA 核心 · 组合阅读与查表',
+        'outline': ['按层级读取组合转写', '定位音段和附加符号', '使用代表性符号索引', '回查国际语音学协会完整图表'],
+        'links': [('ipa-X1', '打开 IPA 主线课'), ('contrast', '既有跨语言对照补充页')],
+        'status': 'text-pilot',
+    },
+    'ZH1': {
+        'group': '普通话参照 · 选读',
+        'outline': ['拼音字母与 IPA 符号不是一套系统', '送气与清浊的特征对照', '普通话例子如何标注分析层级', 'tang 单字练习的材料边界'],
+        'links': [('mandarin', '普通话 IPA 对照与既有听辨')], 'status': 'reference-pilot',
+    },
+    'ZH2': {
+        'group': '普通话参照 · 选读',
+        'outline': ['拼音 i 的 IPA 转写例证', '[n] 与 [ŋ] 的部位例证', '同一拼写可对应不同语音分析', '记法随分析与口音而注明'],
+        'links': [('pinyin-i', '拼音 i 的 IPA 记号参照'), ('nasal-coda', '-n / -ng 鼻音符号参照')],
+        'status': 'reference-pilot',
+    },
+    'ZH3': {
+        'group': '普通话参照 · 选读',
+        'outline': ['IPA 声调字母与普通话调号的关系', '相对音高记号与测量数值的边界', '具体说话人示例的适用范围', '不复教轻声或变调规则'],
+        'links': [('tone-values', '普通话声调符号与听辨示例')], 'status': 'reference-pilot',
+    },
+    'ZH4': {
+        'group': '普通话参照 · 选读',
+        'outline': ['口音与语境如何影响语音实现', '音位与语音转写选择', '标注转写约定和适用范围', '仅在回答 IPA 问题时引入语言细节'],
+        'links': [], 'status': 'planned',
+    },
+    'ZH5': {
+        'group': '普通话参照 · 选读',
+        'outline': ['在实际标注中读取 IPA 音段', '区分拼写、声调标记与语音符号', '整合元音、辅音与韵律标记', '遇到未知细节时回查来源'],
+        'links': [], 'status': 'planned',
+    },
+    'JA1': {
+        'group': '日语参照 · 选读',
+        'outline': ['假名、罗马字与 IPA 的区别', '[ɕ]、[tɕ] 等符号定位', '日语元音符号与转写约定', '音节与音拍作为不同分析单位'],
+        'links': [('japanese', '日语假名与 IPA 示例')], 'status': 'reference-pilot',
+    },
+    'JA2': {
+        'group': '日语参照 · 选读',
+        'outline': ['音拍与音节边界的比较', '长音和促音的长度记号参照', '拍鼻音的语境实现示例', '固定词例练习的适用限制'],
+        'links': [('ja-rhythm', '音拍与长度选读练习')], 'status': 'reference-pilot',
+    },
+    'JA3': {
+        'group': '日语参照 · 选读',
+        'outline': ['阅读日语高低音调记号', '音调核与音拍位置', '与 IPA 声调字母的区别', '地区系统与词典约定'],
+        'links': [], 'status': 'planned',
+    },
+    'JA4': {
+        'group': '日语参照 · 选读',
+        'outline': ['语境变体与转写层级', '元音清化的描述范围', '标明地区与说话人', '区分识读练习与迁移证据'],
+        'links': [], 'status': 'planned',
+    },
+    'EN1': {
+        'group': '通用美式英语参照 · 选读',
+        'outline': ['美式词典 IPA 的常见元音记号', '/i/ 与 /ɪ/ 的符号对照', '词例音频与孤立元音的区别', '其他词典约定的说明方式'],
+        'links': [('vowels', '美式英语 /i/ 与 /ɪ/ 词例')], 'status': 'reference-pilot',
+    },
+    'EN2': {
+        'group': '通用美式英语参照 · 选读',
+        'outline': ['主次重音符号的阅读', '弱读元音与 /ə/ 的关系', '/ɝ/、/ɚ/ 词典式记号', '口音和词典约定的边界'],
+        'links': [('en-stress', '重音与 r 色彩选读页')], 'status': 'reference-pilot',
+    },
+    'EN3': {
+        'group': '通用美式英语参照 · 选读',
+        'outline': ['用辅音特征描述美式英语例子', '音位分类与语境实现', '说明词典宽式转写', '避免把单一口音推广到英语整体'],
+        'links': [], 'status': 'planned',
+    },
+    'EN4': {
+        'group': '通用美式英语参照 · 选读',
+        'outline': ['标注语流变体的适用范围', '区分重音、弱读与音段变化', '报告口音和语境', '不从单一词例推断跨说话人迁移'],
+        'links': [], 'status': 'planned',
+    },
+    'YUE1': {
+        'group': '粤语参照 · 选读',
+        'outline': ['粤拼与 IPA 的不同用途', '从音节结构定位音段', '发音部位和方式的符号对应', '不把调号当作 IPA 声调字母'],
+        'links': [('coda', '粤语韵尾与音节结构示例')], 'status': 'reference-pilot',
+    },
+    'YUE2': {
+        'group': '粤语参照 · 选读',
+        'outline': ['粤拼调号与声调转写的区别', 'IPA 声调字母作为阅读参照', '入声韵尾与音段符号', '固定录音练习的口音边界'],
+        'links': [('yue', '粤语声调符号与既有练习')], 'status': 'reference-pilot',
+    },
+    'YUE3': {
+        'group': '粤语参照 · 选读',
+        'outline': ['元音符号与转写约定', '鼻音韵尾部位对照', '塞音韵尾符号示例', '与普通话参照分开描述'],
+        'links': [('coda', '粤语韵尾与音节结构示例')], 'status': 'reference-pilot',
+    },
+    'YUE4': {
+        'group': '粤语参照 · 选读',
+        'outline': ['变体与音位分析边界', '标注香港粤语等参照范围', '同一 IPA 符号不保证音值完全相同', '跨语言比较与综合查表'],
+        'links': [('contrast', '既有跨语言对照补充页')], 'status': 'reference-pilot',
+    },
 }
-graph=parse(DOC.read_text(encoding='utf-8'));assert not audit(graph);assert set(graph)==set(plan),(set(graph)-set(plan),set(plan)-set(graph))
-# 顺序故意按先共同后普通话、日语、英语、粤语排列，不改变依赖图。
-entries=[]
-for id,(group,outline,links) in plan.items():
- n=graph[id];entries.append(dict(id=id,title=n['title'],group=group,deps=n['deps'],outline=outline,links=[dict(page=p,label=l) for p,l in links],status=('related' if id in {'F2','F3','V3','C3','C4','S1','S2','S3','YUE4','X1','ZH3','JA3','EN3'} else 'partial' if links else 'planned')))
-js='// Generated by tools/build_curriculum.py; do not edit directly.\nwindow.IPA_CURRICULUM = '+json.dumps(entries,ensure_ascii=False,indent=2)+';\n'
-write_or_check(ROOT/'curriculum-data.js',js)
-print(f'PASS: generated {len(entries)} modules, {sum(len(e["deps"]) for e in entries)} prerequisite edges; no module claims complete')
-# 人可读的 Markdown 版本与网站数据同源，便于检查和维护。
-out=PROJECT/'docs'/'plan'/'课程总框架与制作路线.md'
-md=['# IPA 课程总框架与制作路线','',
-'状态：**课程蓝图，不是完整课程已完成**。此文由课程结构生成脚本输出；研究文档的依赖表为先修真源。','',
-'## 使用原则','',
-'- 顺序为共同基础 → 普通话 → 日语 → 通用美式英语 → 粤语 → 综合查阅；实际允许并行和自主跳过，普通话为主要熟悉参照。',
-'- 模块内的四项是预计拆页或页面内容的大纲，不代表已发布；内容深度和拆分须经逐单元研究。',
-'- 所有先修仅为粗粒度建议，未验证为最小教学依赖；不可把跳过写成通过，文字题不代表听辨能力。',
-'- 已有试点仅表示可访问部分相关内容，“仅有相关内容”更不等同此模块已制作。音频依页面实际状况与素材登记为准。',
-f'- {len(entries)} 个模块、{sum(len(e["deps"]) for e in entries)} 条建议先修边只经过结构检查，不代表逐 IPA 符号、口音或各语言词例已经完整核对。','',
-'## 推荐建设顺序','',
-'1. 建立共同基础、语音分类与各语言完整主题蓝图；保留分支选择及自由跳过。',
-'2. 四语言并行完善音节与符号对应，再推进各自的音素、韵律、常见语音变体；不以语言出场顺序作为硬性解锁。',
-'3. 每个模块先查证资料，再做讲解、认读题和经来源与许可核验的真实音频；不可用音频显式标注缺失。',
-'4. 整合复习、跨语言对照、覆盖核对和真实设备试用；少见 IPA 符号以可查阅为目标。','',
-'## 分模块内容与推荐先修','']
-for group in ['共同基础','元音基础','辅音基础','韵律与记号','普通话','日语','美式英语','粤语','综合查阅']:
- md += ['### '+group,'']
- for n in [x for x in entries if x['group']==group]:
-  st={'partial':'已有试点，模块未完整','related':'仅有相关内容','planned':'待制作'}[n['status']]
-  md += ['#### '+n['id']+' '+n['title'],'','- 状态：'+st+'。','- 推荐先修：'+('、'.join(n['deps']) if n['deps'] else '无')+'。','- 拟拆页面／内容：']
-  md += ['  '+str(i)+'）'+t for i,t in enumerate(n['outline'],1)]
-  md += ['- 已开放关联页面：'+('；'.join(l['label']+'（'+l['page']+'）' for l in n['links']) if n['links'] else '暂无')+'。','']
-md += ['## 验收边界','',
-'- 已发布页面、文字练习和音频是三种不同状态；每个模块必须分别核查，不通过相关链接数量估算完成率。',
-'- 录音必须记录语言、口音、作者、原始链接、许可、文件版本、播放状态与听审状态；自动播放测试不等于主观听审。',
-'- 用户反馈 beat／bit 和新增音频在其设备正常播放；制作环境曾遇到外链限流，但不应把该环境情况泛化为用户播放失败。','']
-write_or_check(out,'\n'.join(md))
-print('PASS: Markdown framework generated:',out)
+
+# Kept outside the active module graph. These routes, audio and stored IDs remain
+# available for historical review; they are not current IPA learning objectives.
+HISTORY = [
+    {'track': 'zh', 'page': 'zh-finals', 'title': '韵母与音节结构',
+     'scope': '旧版拼写与普通话音节专题；保留原页、既有内容和历史记录。'},
+    {'track': 'zh', 'page': 'u-umlaut', 'title': 'ü 的省写与拼写规则',
+     'scope': '旧版拼写规则专题；只作为历史参考，不列入 IPA 主线。'},
+    {'track': 'zh', 'page': 'neutral-tone', 'title': '轻声与重音环境',
+     'scope': '旧版普通话轻声专题；保留原音频和来源说明，不列为主线目标。'},
+    {'track': 'zh', 'page': 'tone-sandhi', 'title': '第三声、一、不的变调',
+     'scope': '旧版普通话变调专题；保留原页面、来源和测量记录。'},
+    {'track': 'zh', 'page': 'word-flow', 'title': '单字与自然语流比较',
+     'scope': '旧版语流专题；保留原材料和适用边界，非当前主线。'},
+]
+
+STATUS_LABELS = {
+    'text-pilot': '文字主线课已开放（未含系统听辨）',
+    'reference-pilot': '选读示例已开放（不代表模块完整）',
+    'planned': '待制作（当前仅有大纲）',
+}
+
+
+def write_or_check(path, content):
+    content = content.rstrip() + '\n'
+    if '--check' in sys.argv:
+        if not path.exists() or path.read_text(encoding='utf-8') != content:
+            raise SystemExit(f'FAIL: generated file out of date: {path.relative_to(PROJECT)}')
+    else:
+        path.write_text(content, encoding='utf-8')
+
+
+def make_entries(graph):
+    if set(graph) != set(PLAN):
+        raise SystemExit(f'FAIL: plan/source IDs differ: {set(graph) ^ set(PLAN)}')
+    entries = []
+    for node_id, spec in PLAN.items():
+        node = graph[node_id]
+        status = spec['status']
+        if status not in STATUS_LABELS:
+            raise SystemExit(f'FAIL: {node_id} has unknown status {status}')
+        if status == 'text-pilot' and (node['kind'] != 'core' or not any(p == 'ipa-' + node_id for p, _ in spec['links'])):
+            raise SystemExit(f'FAIL: {node_id} text-pilot needs its IPA core route')
+        if status == 'reference-pilot' and (node['kind'] != 'reference' or not spec['links']):
+            raise SystemExit(f'FAIL: {node_id} reference-pilot needs an optional reference route')
+        if status == 'planned' and spec['links']:
+            raise SystemExit(f'FAIL: {node_id} planned module cannot claim a live route')
+        entries.append({
+            'id': node_id,
+            'title': node['title'],
+            'kind': node['kind'],
+            'track': node['track'],
+            'group': spec['group'],
+            'deps': node['deps'],
+            'outline': spec['outline'],
+            'links': [{'page': page, 'label': label} for page, label in spec['links']],
+            'status': status,
+            'statusLabel': STATUS_LABELS[status],
+        })
+    return entries
+
+
+def build_markdown(entries, graph):
+    core = [entry for entry in entries if entry['kind'] == 'core']
+    refs = [entry for entry in entries if entry['kind'] == 'reference']
+    groups = list(dict.fromkeys(entry['group'] for entry in entries))
+    edge_count = sum(len(node['deps']) for node in graph.values())
+    lines = [
+        '# IPA 主线与四语言选读参照：课程总框架与制作路线', '',
+        '> **课程框架（生成视图）。** IPA 符号识读、语音描述、转写层级与查表是主线；普通话、日语、通用美式英语、粤语只作可跳过的语言参照。模块 ID 稳定；依赖只作理解提示，不锁页面。', '',
+        '本文件由模块依赖真源与 `tools/build_curriculum.py` 生成。逐模块标签只表示课程入口/内容的发布状态，不是项目总体测试状态；整体实现、验证结果和待办只见 `docs/STATUS.md`。', '',
+        f'本版包含 **{len(core)} 个 IPA 核心模块**、**{len(refs)} 个语言参照模块**，共 {len(entries)} 个稳定 ID；结构审计读取 {edge_count} 条建议先修边。核心页面目前以文字讲解与认读练习为主，不表示完整听辨或掌握认证。', '',
+        '## 主线学习顺序', '',
+        'F1 转写层级 → F2 宽窄转写与变体 → F3 音段与音节；然后按需进入 V1–V3 元音、C1–C4 辅音、S1–S3 韵律与附加符号，最后用 X1 组合阅读并查表。先修不是解锁条件；学习者可按当前问题直接查阅。', '',
+        '## 当前制作与验证准则', '',
+        '- 以 IPA 概念和符号为教学目标；语言例子必须解释符号、音段、特征、转写层级或分析差异，不另行教授拼写规则、轻声、普通话变调等语言课程内容。',
+        '- 每个模块明确学习目标、符号/术语、例证、分析范围、常见混淆和认读检查；图表查阅能力与记忆量分开处理。',
+        '- 说明语言、口音、宽式/窄式与词典约定；区分拼写、音位、语音、音节和音拍；不得把相似符号或跨语言拼写说成完全等值。',
+        '- 课程页面、音频练习、听辨证据和自主完成是不同状态。文字检查不是听辨；页面访问、答对一次或自我标记都不认证掌握。',
+        '- 新增音源或说话人须先获用户明确同意，再逐项核对作者、原始来源、确切许可、口音、文件哈希与可播放性；本轮只复用已有素材，不添加音频。',
+        '- 默认不做全库声学分析。只有明确教学问题确实依赖测量且已有授权、方法和可复现数据时，才检查最小必要样本；不将单说话人样本外推为语言普遍规则。',
+        '- 保留既有 0.28 秒普通话可听门槛，`cmn-bu4` 是唯一由用户耳听放行的例外；门槛本身不放宽。历史页面及试听结论不因课程重排而改写。',
+        '- 个人进度 JSON 不读取、不写入、不用于测试；测试只用临时隔离数据。旧完成记录、诊断、自主跳过与练习键名不迁移、不合并、不重置。',
+        '', '## 分组大纲与实际入口', '',
+    ]
+    for group in groups:
+        lines.extend([f'### {group}', ''])
+        for entry in [item for item in entries if item['group'] == group]:
+            lines.extend([
+                f"#### {entry['id']} · {entry['title']}", '',
+                f"- 类型：{'IPA 核心' if entry['kind'] == 'core' else '语言参照（选读）'}。",
+                f"- 状态：{entry['statusLabel']}。",
+                f"- 建议先修：{'、'.join(entry['deps']) if entry['deps'] else '无'}（可跳过）。",
+                '- 计划范围：' + '；'.join(entry['outline']) + '。',
+                '- 现有入口：' + ('；'.join(f"{link['label']}（`{link['page']}`）" for link in entry['links']) if entry['links'] else '暂无。'),
+                '',
+            ])
+    lines.extend([
+        '## 普通话旧版专题：历史参考，非当前主线', '',
+        '以下页面和 route ID 保留原内容、既有音频/来源、试听说明与历史记录，供回看；不出现在 IPA 主线目标、默认首页课程和当前模块依赖中。重排目录不重置或迁移完成记录。', '',
+        '| 页面 ID | 历史主题 | 处置 |', '|---|---|---|',
+    ])
+    for item in HISTORY:
+        lines.append(f"| `{item['page']}` | {item['title']} | {item['scope']} |")
+    lines.extend([
+        '', '## 生成与结构检查', '',
+        '- 模块 ID、标题、建议先修以 `docs/research/四语言知识结构与学习依赖.md` 为唯一真源；分组、大纲、可用页面关联与历史入口由 `tools/build_curriculum.py` 维护。',
+        '- 运行 `python3 tools/audit_graph.py --self-test` 检查唯一 ID、已定义先修、无循环，并验证 IPA 核心不会依赖语言参照、语言参照不会互相跨语言依赖。',
+        '- 运行 `python3 tools/build_curriculum.py` 生成 `app/curriculum-data.js` 与本文件；`python3 tools/build_curriculum.py --check` 只检查产物一致性。',
+        '- 结构正确不代表每个 IPA 符号/音值已专家审校；大纲、文字题和图表索引也不等于完整听辨课程。', '',
+    ])
+    return '\n'.join(lines)
+
+
+def main():
+    graph = parse(DOC.read_text(encoding='utf-8'))
+    issues = audit(graph)
+    if issues:
+        raise SystemExit('FAIL: dependency graph: ' + '; '.join(issues))
+    entries = make_entries(graph)
+    js = (
+        '// Generated by tools/build_curriculum.py; do not edit directly.\n'
+        'window.IPA_CURRICULUM = ' + json.dumps(entries, ensure_ascii=False, indent=2) + ';\n'
+        'window.IPA_CURRICULUM_HISTORY = ' + json.dumps(HISTORY, ensure_ascii=False, indent=2) + ';\n'
+    )
+    write_or_check(APP / 'curriculum-data.js', js)
+    write_or_check(FRAMEWORK, build_markdown(entries, graph))
+    core_count = sum(entry['kind'] == 'core' for entry in entries)
+    ref_count = len(entries) - core_count
+    print(
+        f'PASS: {len(entries)} stable modules ({core_count} IPA core, {ref_count} language references), '
+        f'{sum(len(node["deps"]) for node in graph.values())} prerequisite edges, '
+        f'{len(HISTORY)} historical Mandarin routes; generated curriculum data and framework'
+    )
+
+
+if __name__ == '__main__':
+    main()

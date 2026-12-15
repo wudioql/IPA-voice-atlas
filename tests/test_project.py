@@ -25,24 +25,73 @@ class ProjectChecks(unittest.TestCase):
         run(sys.executable, '-B', 'tools/build_curriculum.py', '--check')
 
     def test_curriculum_integrity(self):
+        import re
         text = (APP/'curriculum-data.js').read_text(encoding='utf-8')
-        data = json.loads(text.split('window.IPA_CURRICULUM = ', 1)[1].rstrip().removesuffix(';'))
-        ids = [x['id'] for x in data]
-        self.assertEqual(len(ids), len(set(ids)))
-        self.assertTrue(all(d in ids for x in data for d in x['deps']))
-        self.assertTrue(all(x['status'] in ('partial','related','planned') for x in data))
-        self.assertTrue(all(bool(x['links']) == (x['status'] != 'planned') for x in data))
-        for x in data:
-            self.assertTrue(x['outline'], x['id'])
-            for link in x['links']:
-                self.assertIn("'"+link['page']+"'", (APP/'app.js').read_text(encoding='utf-8'), (x['id'], link))
 
-    def test_concept_cluster_map_covers_all_modules_and_renders_detail(self):
+        def assignment(name):
+            match = re.search(r'window\.' + name + r'\s*=\s*(\[.*?\]);', text, re.S)
+            self.assertIsNotNone(match, f'missing generated assignment {name}')
+            return json.loads(match.group(1))
+
+        data = assignment('IPA_CURRICULUM')
+        history = assignment('IPA_CURRICULUM_HISTORY')
+        ids = [x['id'] for x in data]
+        core_ids = {f'{prefix}{number}' for prefix, count in [('F', 3), ('V', 3), ('C', 4), ('S', 3), ('X', 1)] for number in range(1, count + 1)}
+        reference_ids = {f'{prefix}{number}' for prefix, count in [('ZH', 5), ('JA', 4), ('EN', 4), ('YUE', 4)] for number in range(1, count + 1)}
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(set(ids), core_ids | reference_ids)
+        self.assertEqual({x['id'] for x in data if x['kind'] == 'core'}, core_ids)
+        self.assertEqual({x['id'] for x in data if x['kind'] == 'reference'}, reference_ids)
+        self.assertTrue(all(d in ids for x in data for d in x['deps']))
+        self.assertTrue(all(x['status'] in ('text-pilot', 'reference-pilot', 'planned') for x in data))
+        self.assertTrue(all(bool(x['links']) == (x['status'] != 'planned') for x in data))
+        app = (APP/'app.js').read_text(encoding='utf-8')
+        routes = {x['id']: x for x in data}
+        for module in data:
+            self.assertTrue(module['outline'], module['id'])
+            for link in module['links']:
+                if link['page'].startswith('ipa-'):
+                    self.assertIn(link['page'][4:], routes)
+                    self.assertIn('ipaCourseLesson(module.id)', app)
+                else:
+                    self.assertIn("'"+link['page']+"'", app, (module['id'], link))
+        history_ids = {item['page'] for item in history}
+        self.assertEqual(history_ids, {'zh-finals', 'u-umlaut', 'neutral-tone', 'tone-sandhi', 'word-flow'})
+        for route in history_ids:
+            self.assertIn("'"+route+"'", app)
+
+    def test_concept_clusters_cover_core_and_render_reference_boundaries(self):
         node=shutil.which('node')
         if not node: self.skipTest('node is not installed')
-        harness="""const fs=require('fs'),vm=require('vm');const c={window:{},header:()=>'',esc:x=>String(x),TRACKS:{},curriculumGroups:[],lessons:[],ready:{},layout:x=>x};vm.createContext(c);vm.runInContext(fs.readFileSync('app/curriculum-data.js','utf8'),c);vm.runInContext(fs.readFileSync('app/curriculum-ui.js','utf8'),c);const ids=c.window.IPA_CURRICULUM.map(x=>x.id),clusters=c.window.IPA_CONCEPT_CLUSTERS;for(const x of clusters){if(!x.title||!x.goal||!x.steps||!x.pitfall||!x.evidence||!x.ids.length)throw Error('incomplete cluster '+x.title);for(const id of x.ids)if(!ids.includes(id))throw Error('unknown module '+id)}for(const id of ids){if(!clusters.some(x=>x.ids.includes(id)))throw Error('module has no concept branch: '+id);if(!c.curriculumDetail(id).includes('所属概念簇'))throw Error('detail omits branches: '+id)}console.log(JSON.stringify({modules:ids.length,clusters:clusters.length}));"""
+        harness="""const fs=require('fs'),vm=require('vm');const c={window:{},header:()=>'',esc:x=>String(x),TRACKS:{},curriculumGroups:[],lessons:[],ready:{},layout:x=>x};vm.createContext(c);vm.runInContext(fs.readFileSync('app/curriculum-data.js','utf8'),c);vm.runInContext(fs.readFileSync('app/curriculum-ui.js','utf8'),c);const modules=c.window.IPA_CURRICULUM,clusters=c.window.IPA_CONCEPT_CLUSTERS,core=modules.filter(x=>x.kind==='core').map(x=>x.id),refs=modules.filter(x=>x.kind==='reference').map(x=>x.id),covered=new Set();for(const x of clusters){if(!x.title||!x.goal||!x.steps||!x.pitfall||!x.evidence||!x.ids.length)throw Error('incomplete cluster '+x.title);for(const id of x.ids){if(!core.includes(id))throw Error('non-core module in IPA cluster: '+id);covered.add(id)}}for(const id of core){if(!covered.has(id))throw Error('core module has no concept branch: '+id);if(!c.curriculumDetail(id).includes('所属 IPA 概念簇'))throw Error('core detail omits concept branch: '+id)}for(const id of refs){if(covered.has(id))throw Error('reference placed in core cluster: '+id);if(!c.curriculumDetail(id).includes('语言参照边界'))throw Error('reference detail omits scope: '+id)}console.log(JSON.stringify({core:core.length,references:refs.length,clusters:clusters.length}));"""
         result=run(node,'-e',harness)
-        self.assertIn('"modules":31',result.stdout)
+        self.assertIn('"core":14',result.stdout)
+        self.assertIn('"references":17',result.stdout)
+
+    def test_ipa_core_questions_are_registered_renderable_and_balanced(self):
+        node = shutil.which('node')
+        if not node: self.skipTest('node is not installed')
+        harness = r"""const fs=require('fs'),vm=require('vm'),c={window:{}};vm.createContext(c);
+vm.runInContext(fs.readFileSync('app/curriculum-data.js','utf8'),c);
+vm.runInContext(fs.readFileSync('app/ipa-course.js','utf8'),c);
+vm.runInContext(fs.readFileSync('app/quiz-layout.js','utf8'),c);
+const source=fs.readFileSync('app/app.js','utf8');
+const registration='Object.assign(qs, window.IPA_COURSE_QUESTIONS || {});';
+if(!source.includes(registration))throw Error('IPA questions are not merged into the shared quiz registry');
+vm.runInContext('const qs={}; Object.assign(qs, window.IPA_COURSE_QUESTIONS || {}); function quiz(id){if(!qs[id])throw Error("unregistered question "+id);return "<section>"+id+"</section>"} function layout(html){return html} function completion(id){return "completion:"+id}',c);
+const modules=c.window.IPA_COURSE_MODULES,graph=c.window.IPA_CURRICULUM.filter(x=>x.kind==='core'),slots=vm.runInContext('QUIZ_SLOTS',c),ids=modules.map(x=>x.id),qids=modules.flatMap(x=>x.questions);
+if(modules.length!==14||new Set(ids).size!==14)throw Error('expected 14 unique course modules');
+if(JSON.stringify(ids)!==JSON.stringify(graph.map(x=>x.id)))throw Error('course pages drift from generated core module order');
+if(new Set(qids).size!==28||qids.length!==28)throw Error('expected two unique checks per module');
+for(const m of modules){if(!m.title||!m.objective||!m.summary||!m.toc.length||!m.html)throw Error('incomplete module '+m.id);for(const q of m.questions){if(!Object.hasOwn(slots,q))throw Error('missing option position '+q);const html=vm.runInContext('ipaCourseLesson('+JSON.stringify(m.id)+')',c);if(!html.includes(q))throw Error('lesson does not render '+q)}}
+for(const [id,q] of Object.entries(c.window.IPA_COURSE_QUESTIONS)){if(!q.title||q.options.length!==3||!Number.isInteger(q.correct)||q.correct<0||q.correct>=q.options.length||!q.explain)throw Error('invalid question '+id)}
+if(Object.keys(c.window.IPA_COURSE_QUESTIONS).length!==28)throw Error('orphan question data');
+console.log(JSON.stringify({modules:modules.length,questions:qids.length}));"""
+        result = run(node, '-e', harness)
+        self.assertIn('"modules":14', result.stdout)
+        self.assertIn('"questions":28', result.stdout)
+        index = (APP/'index.html').read_text(encoding='utf-8')
+        self.assertLess(index.index('ipa-course.js'), index.index('app.js'))
 
     def test_audio_checksums(self):
         catalog=json.loads((APP/'audio'/'catalog.json').read_text(encoding='utf-8'))
@@ -77,9 +126,10 @@ class ProjectChecks(unittest.TestCase):
         self.assertEqual(set(slots), {0, 1, 2})
         # Every question the app actually mounts needs a registered display slot.
         app = (APP/'app.js').read_text(encoding='utf-8') + ''.join(
-            (APP/name).read_text(encoding='utf-8') for name in ('coda.js', 'languages.js', 'batch.js'))
+            (APP/name).read_text(encoding='utf-8') for name in ('coda.js', 'languages.js', 'batch.js', 'ipa-course.js'))
         asked = set(re.findall(r"quiz\('([a-z0-9]+)'\)", app))
-        registered = set(re.findall(r'\b([a-z0-9]+)\s*:\s*[0-2]\b', block('QUIZ_SLOTS')))
+        asked.update(re.findall(r'\b(ipa(?:F[1-3]|V[1-3]|C[1-4]|S[1-3]|X1)[ab])\b', (APP/'ipa-course.js').read_text(encoding='utf-8')))
+        registered = set(re.findall(r'\b([A-Za-z][A-Za-z0-9]*)\s*:\s*[0-2]\b', block('QUIZ_SLOTS')))
         self.assertTrue(asked)
         self.assertFalse(asked - registered, f'未登记显示位：{sorted(asked - registered)}')
         # Each three-question module diagnostic uses all three slots once.

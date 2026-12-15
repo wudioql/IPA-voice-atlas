@@ -353,3 +353,47 @@ audio[hidden] { display: none }
 .tone-head .subtle { font-variant-numeric: tabular-nums; letter-spacing: .08em }
 .tone-row audio { width: 100% }
 .tone-row p { margin: 8px 0 0 }
+
+/* Current IPA-first course map and optional language-reference entry points. */
+.core-course {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f3f7f1;
+}
+.core-course > p { max-width: 70ch; color: var(--muted); margin-top: 8px; font-size: 14px }
+.core-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 17px;
+}
+.core-card {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid #d7e2d6;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+}
+.core-card:hover { border-color: var(--green); box-shadow: 0 3px 14px #183e2610 }
+.core-card:focus-visible { outline-offset: 2px }
+.core-id { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .06em }
+.core-title { font-size: 15px; line-height: 1.45; font-weight: 700 }
+.core-goal { color: var(--muted); font-size: 12.5px; line-height: 1.55 }
+.language p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 2px 0 7px }
+.language .lesson-link { color: var(--green); font-weight: 650 }
+.legacy-archive { margin-top: 18px; padding: 14px 18px; border: 1px solid #d7dfd5; border-radius: 12px; background: #fafbf8 }
+.historical-banner { margin: 0 0 20px }
+.old-sixteen { border-top: 1px solid var(--line); padding-top: 14px }
+@media (max-width: 1050px) { .core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (max-width: 880px) { .core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 620px) {
+  .core-course { padding: 16px }
+  .core-grid { grid-template-columns: minmax(0, 1fr); gap: 9px }
+  .core-card { padding: 12px 14px }
+}
