@@ -1,5 +1,6 @@
 """Optional Chromium smoke tests. No actual progress file is read or written."""
 import json, os, shutil, socket, subprocess, sys, tempfile, time, unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
 try:
@@ -155,37 +156,62 @@ class BrowserChecks(unittest.TestCase):
         self.assertLess(len(event.value.post_data_buffer), 1000)
         self.assertEqual(self.saved(p)['listeningAttempts'], rows)
 
-    def test_home_tracks_completion_and_resume(self):
-        pairs = {'zh': ('mandarin','zh-finals'), 'ja': ('japanese','ja-rhythm'),
-                 'en': ('vowels','en-stress'), 'yue': ('yue','coda')}
-        self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':{},
+    def test_home_prioritizes_ipa_core_and_preserves_optional_history(self):
+        legacy = {
+            'zh-finals': True, 'u-umlaut': True, 'neutral-tone': True,
+            'tone-sandhi': True, 'word-flow': True, 'mandarin': True,
+        }
+        self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':legacy,
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        self.assertEqual(home.locator('a.lesson-link').count(), 8)
-        for track, (first, second) in pairs.items():
-            for route, target in [(first, second), (second, 'track-'+track)]:
-                home.locator(f'a[href="#{route}"]').tap()
-                p.wait_for_function('route => page === route', arg=route)
-                p.get_by_text('标记本节完成',exact=True).tap()
-                self.assertEqual(self.saved(p)['last'], route)
-                p.locator('.next-unit').tap()
-                p.wait_for_function('route => page === route', arg=target)
-                p.evaluate("go('welcome')")
-                p.locator('#resume').tap()
-                p.wait_for_function('route => page === route', arg=route)
-                p.evaluate("go('welcome')")
-        for route in ['intro','consonants','contrast']:
-            p.evaluate('r=>go(r)', route)
-            p.get_by_text('标记本节完成',exact=True).tap()
-            self.saved(p)
-        p.locator('#menuBtn').tap()
-        p.locator('#nav').get_by_text('课程概览').tap()
-        p.reload()
-        p.get_by_text('进度已载入').wait_for()
-        self.assertIn('11 / 11',p.locator('#completionCount').inner_text())
-        p.locator('#resume').tap()
-        self.assertTrue(p.url.endswith('#contrast'))
+        self.assertEqual(home.locator('a.lesson-link').count(), 4)
+        self.assertEqual({home.locator('a.lesson-link').nth(i).get_attribute('data-route') for i in range(4)},
+                         {'track-zh', 'track-ja', 'track-en', 'track-yue'})
+        self.assertEqual(p.locator('a.core-card').count(), 14)
+        self.assertIn('0 / 14', p.locator('#completionCount').inner_text())
+        self.assertIn('开始 IPA 主线', p.locator('#recommended').inner_text())
+
+        p.locator('a.core-card[href="#ipa-F1"]').tap()
+        p.wait_for_function("page === 'ipa-F1'")
+        self.assertIn('IPA 主线 · F1', p.locator('#content').inner_text())
+        p.get_by_text('标记本节完成', exact=True).tap()
+        saved = self.saved(p)
+        self.assertTrue(saved['completed']['ipa-F1'])
+        self.assertTrue(saved['completed']['zh-finals'])
+        self.assertTrue(saved['completed']['u-umlaut'])
+        self.assertEqual(p.locator('#completionCount').count(), 0)  # progress summary lives on home
+        p.locator('.next-unit').tap()
+        p.wait_for_function("page === 'ipa-F2'")
+        p.get_by_text('标记本节完成', exact=True).tap()
+        saved = self.saved(p)
+        self.assertTrue(saved['completed']['ipa-F2'])
+        self.assertEqual(saved['completed']['zh-finals'], True)
+
+        p.evaluate("go('welcome')")
+        p.wait_for_function("page === 'welcome'")
+        self.assertIn('2 / 14', p.locator('#completionCount').inner_text())
+        p.locator('a.lesson-link[data-route="track-zh"]').tap()
+        p.wait_for_function("page === 'track-zh'")
+        self.assertIn('普通话 · IPA 参照', p.locator('#content h1').inner_text())
+        self.assertEqual(p.locator('.cards .course-card').count(), 4)
+        self.assertIn('pinyin-i', p.locator('#content').inner_text())
+        self.assertIn('nasal-coda', p.locator('#content').inner_text())
+        p.locator('.legacy-archive summary').click()
+        for route in ('zh-finals', 'u-umlaut', 'neutral-tone', 'tone-sandhi', 'word-flow'):
+            self.assertEqual(p.locator(f'.legacy-archive a[href="#{route}"]').count(), 1)
+
+        p.evaluate("go('zh-finals')")
+        p.wait_for_function("page === 'zh-finals'")
+        self.assertTrue(p.locator('.historical-banner').is_visible())
+        saved = self.saved(p)
+        for route in legacy:
+            self.assertTrue(saved['completed'][route], route)
+        self.assertTrue(saved['completed']['ipa-F1'])
+        self.assertTrue(saved['completed']['ipa-F2'])
+        p.evaluate("go('ipa-X1')")
+        p.wait_for_function("page === 'ipa-X1'")
+        self.assertIn('查完整图表', p.locator('#content').inner_text())
 
     def test_deep_link_skip_reload_and_history(self):
         for route in ['vowels','consonants']:
@@ -239,6 +265,403 @@ class BrowserChecks(unittest.TestCase):
         p.keyboard.press('Enter')
         self.saved(p)
         self.assertTrue(p.evaluate("!!document.activeElement.closest('#qzh1')"))
+
+    def test_resume_returns_to_the_practice_card(self):
+        """Home resume must open the listening card, not the top of the page."""
+        cases = [('mandarin','mandarinTone'), ('ja-rhythm','jaMora'),
+                 ('vowels','enPractice'), ('yue','rising')]
+        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},
+                                         'foundation':{'status':'skipped'}}),encoding='utf-8')
+        for route, anchor in cases:
+            with self.subTest(route=route):
+                p = self.open(route)
+                p.get_by_text('标记本节完成', exact=True).tap()
+                saved = self.saved(p)
+                self.assertEqual(saved['last'], route)
+                self.assertEqual(saved['lastSection'], anchor)
+                # Legacy values from before this fix must keep working.
+                for legacy in ({}, {'section': anchor}, {'section': '语音与符号'}):
+                    old = {'version':1,'answers':{},'completed':{},'last':route,
+                           'foundation':{'status':'skipped'},
+                           'lastSection':legacy.get('section','')}
+                    self.data.write_text(json.dumps(old),encoding='utf-8')
+                    p2 = self.open()
+                    p2.locator('#resume').tap()
+                    p2.wait_for_function('route => page === route', arg=route)
+                    box = p2.locator(f'#{anchor}').bounding_box()
+                    self.assertTrue(0 <= box['y'] < 844, (route, legacy, box))
+                    p2.close()
+                p.close()
+
+    def test_backup_download_contains_no_patch_token(self):
+        p = self.open('mandarin')
+        p.locator('#qzh1 .opt').first.tap()
+        self.saved(p)
+        p.evaluate("go('welcome')")
+        p.wait_for_function("page === 'welcome'")
+        with p.expect_download() as event:
+            p.get_by_text('下载进度备份', exact=True).tap()
+        draft = json.loads(event.value.path().read_text(encoding='utf-8'))
+        self.assertIn('answers', draft)
+        self.assertIn('qzh1', draft['answers'])
+        self.assertNotIn('_lastPatch', draft)
+
+    def test_first_option_no_longer_wins_most_questions(self):
+        """Stored answers keep the canonical option, not the letter that was shown."""
+        p = self.open('mandarin')
+        q = p.locator('#qzh1')
+        buttons = q.locator('button.opt:not(.minor)')
+        self.assertEqual(buttons.count(), 3)
+        labels = [buttons.nth(i).inner_text() for i in range(3)]
+        self.assertEqual(len(set(label[4:] for label in labels)), 3)
+        first = buttons.first
+        first.tap()
+        answer = self.saved(p)['answers']['qzh1']
+        self.assertIn('shown', answer)
+        self.assertEqual(answer['text'], labels[0][4:])
+        # Clicking a different option later must not overwrite the first answer.
+        p.locator('#qzh1 button.opt').nth(1).tap()
+        data = self.saved(p)
+        self.assertEqual(data['answers']['qzh1'], answer)
+        self.assertEqual(len(data['answerTries']), 1)
+        self.assertEqual(data['answerTries'][0]['q'], 'qzh1')
+
+    def test_unsure_is_not_a_wrong_answer(self):
+        p = self.open('intro')
+        q = p.locator('#q1')
+        q.get_by_text('不确定', exact=True).tap()
+        saved = self.saved(p)['answers']['q1']
+        self.assertIsNone(saved['correct'])
+        self.assertEqual(saved['text'], '不确定')
+        self.assertIn('已标记不确定', q.inner_text())
+
+    def test_ability_index_links_to_existing_practice(self):
+        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},
+                                         'foundation':{'status':'skipped'}}),encoding='utf-8')
+        p = self.open('abilities')
+        cards = p.locator('.ability')
+        # Five entries: the new ZH3 tone-value lesson was added next to the four skills.
+        self.assertEqual(cards.count(), 5)
+        self.assertIn('tone-values', p.locator('.ability a.btn').first.get_attribute('onclick') or '')
+        for i, anchor in enumerate(["toneTable","mandarinTone","jaMora","enPractice","rising"]):
+            card = cards.nth(i)
+            self.assertIn('边界', card.inner_text())
+            card.locator('a.btn').first.tap()
+            box = p.locator(f'#{anchor}').bounding_box()
+            self.assertTrue(0 <= box['y'] < 844, anchor)
+            p.evaluate("go('abilities')")
+            p.wait_for_function("page === 'abilities'")
+        # The page is an index, not a new claim of completion.
+        self.assertIn('不是完成度', p.locator('.callout').first.inner_text())
+        self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'))
+
+    def test_every_catalog_clip_decodes_in_the_browser(self):
+        """A catalog entry that no browser can decode is a broken lesson."""
+        p = self.open('')
+        assets = p.evaluate('Object.values(window.IPA_AUDIO_CATALOG.assets).map(a => "audio/" + a.file)')
+        # 43 after the withdrawn second-speaker set (3) and the retired ma set (3)
+        # were removed and the four-tone tang set (4 above the old ma 3) was added.
+        self.assertGreaterEqual(len(assets), 43)
+        result = p.evaluate("""async (urls) => {
+          const out = [];
+          for (const url of urls) {
+            try {
+              const response = await fetch(url);
+              if (!response.ok) { out.push([url, 'HTTP ' + response.status]); continue; }
+              const buffer = await response.arrayBuffer();
+              const context = new OfflineAudioContext(1, 44100, 44100);
+              const audio = await context.decodeAudioData(buffer.slice(0));
+              out.push([url, audio.duration > 0.05 ? 'ok' : 'too short']);
+            } catch (error) { out.push([url, 'ERR ' + String(error).slice(0, 40)]); }
+          }
+          return out;
+        }""", assets)
+        bad = [row for row in result if row[1] != 'ok']
+        self.assertEqual(bad, [], bad[:5])
+
+    def test_mandarin_practice_uses_the_four_tone_tang_set(self):
+        """One speaker, four tones, and a tone-1 answer must be recordable."""
+        p = self.open('mandarin')
+        panel = p.locator('#mandarinTone')
+        src = panel.locator('audio').first.get_attribute('src')
+        self.assertIn('swac-yue-tan-cmn/cmn-tang', src)
+        # Four choices plus "unsure": tone 1 is offered now, not just 2/3/4.
+        self.assertEqual(panel.locator('[data-tone="1"]').count(), 1)
+        self.assertEqual(panel.locator('[data-tone]').count(), 5)
+        self.assertNotIn('说话人', panel.inner_text())
+        panel.locator('.play-clip').click()
+        p.wait_for_function("document.querySelector('#mandarinTone audio').ended")
+        target = p.evaluate('state.mandarinPractice.target')
+        panel.locator(f'[data-tone="{target}"]').click()
+        p.wait_for_function("state.mandarinPractice.step === 'feedback'")
+        row = self.saved(p)['listeningAttempts'][-1]
+        self.assertEqual((row['kind'], row['target'], row['correct']),
+                         ('mandarin-tang-tone-v4', target, True))
+        panel.inner_text()  # feedback rendered
+        panel.get_by_text('记一行', exact=True).click()
+        panel.get_by_text('留下这一行', exact=True).click()
+        p.wait_for_function("state.mandarinPractice.step === 'summary'")
+        summary = panel.inner_text()
+        # A correct first answer should not print the same label twice.
+        self.assertIn('与录音标注一致', summary)
+        self.assertNotIn('录音标注为', summary)
+
+    def test_nasal_coda_page_pairs_share_a_tone(self):
+        """The pairs must differ only in the coda - same syllable, same tone."""
+        p = self.open('nasal-coda')
+        article = p.locator('article.lesson')
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 8)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(8)]
+        self.assertEqual(names, ['cmn-ban1.mp3', 'cmn-bang1.mp3', 'cmn-zhen1.mp3', 'cmn-zheng1.mp3',
+                                 'cmn-yin2.mp3', 'cmn-ying2.mp3', 'cmn-guan1.mp3', 'cmn-guang1.mp3'])
+        # tone digit must match inside each pair
+        for a, b in zip(names[0::2], names[1::2]):
+            self.assertEqual(a[-5], b[-5], (a, b))
+        text = article.inner_text()
+        # The page must separate the reliable measure from the unreliable one.
+        self.assertIn('81 / 92', text)
+        self.assertIn('47 / 92', text)
+        self.assertIn('不可靠', text)
+        self.assertIn('试听', text)
+        self.assertIn('不是独立专家听审', text)
+        self.assertNotIn('尚未单独试听', text)
+        for i in range(8):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_neutral_tone_page_publishes_duration_not_pitch(self):
+        """ZH3 step 2: neutral tone — duration is published, pitch numbers are not."""
+        p = self.open('neutral-tone')
+        article = p.locator('article.lesson')
+        self.assertIn('轻声与重音环境', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 11)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(11)]
+        self.assertEqual(names, ['cmn-zi3.mp3', 'cmn-tou2.mp3', 'cmn-zhuo1zi.mp3', 'cmn-yi3zi.mp3',
+                                 'cmn-shi2tou.mp3', 'cmn-mei2tou2.mp3', 'cmn-zhen3tou.mp3',
+                                 'cmn-jing4tou2.mp3', 'cmn-mu4tou.mp3', 'cmn-ma3tou2.mp3',
+                                 'cmn-kai1tou2.mp3'])
+        text = article.inner_text()
+        for needed in ('127 / 127', '0.18', '0.55', '16', '18', '没有给轻声音高的数字', '不重叠'):
+            self.assertIn(needed, text, needed)
+        # This page must not print pitch numbers; 赫兹 appears only as the reason
+        # for refusing to, so no bare 3-4 digit frequency figure may appear.
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
+        # Auditioned by the user on 2026-12-14; still not an expert review.
+        self.assertIn('不是独立专家听审', text)
+        self.assertNotIn('尚未单独试听', text)
+        for i in range(11):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_tone_sandhi_page_pairs_first_syllables_without_hz(self):
+        """ZH3 step 3: sandhi — dip counts and directions, no Hz figures."""
+        p = self.open('tone-sandhi')
+        article = p.locator('article.lesson')
+        self.assertIn('第三声、一、不的变调', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 20)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(20)]
+        self.assertEqual(names, [
+            'cmn-hao3jiu3.mp3', 'cmn-hao3kan4.mp3', 'cmn-shui3guo3.mp3', 'cmn-shui3ping2.mp3',
+            'cmn-gu3dian3.mp3', 'cmn-gu3dai4.mp3',
+            'cmn-yi1.mp3',
+            'cmn-yi1ding4.mp3', 'cmn-yi1ban1.mp3', 'cmn-yi1yang4.mp3', 'cmn-yi1zhi2.mp3',
+            'cmn-yi1gong4.mp3', 'cmn-yi1qi3.mp3',
+            'cmn-bu4.mp3',
+            'cmn-bu4shi4.mp3', 'cmn-bu4tong2.mp3', 'cmn-bu4dui4.mp3', 'cmn-bu4ru2.mp3',
+            'cmn-bu4guo4.mp3', 'cmn-bu4shao3.mp3'])
+        text = article.inner_text()
+        for needed in ('197', '3.6%', '170/197', '949', '934', '19.8%', '23.0%', '326/327',
+                       '17/17', '18/18', '21/21', '35/35', '没有给赫兹数字',
+                       '0.25 秒', '0.28 秒', '按使用者的要求', '已由使用者试听并确认可用（2026-12-14）', '不是独立专家听审'):
+            self.assertIn(needed, text, needed)
+        self.assertNotIn('尚未单独试听', text)
+        # No Hz figures may be printed on this page. "Hz" appears only in the
+        # sentence that refuses to print them, without a number attached.
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
+        for i in range(20):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_word_flow_page_compares_same_char_alone_and_in_word(self):
+        """ZH3 step 4: single character vs. word-initial — dip, come-back, duration."""
+        p = self.open('word-flow')
+        article = p.locator('article.lesson')
+        self.assertIn('单字与自然语流比较', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 9)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(9)]
+        self.assertEqual(names, [
+            'cmn-hao3.mp3', 'cmn-hao3jiu3.mp3', 'cmn-hao3kan4.mp3',
+            'cmn-shui3.mp3', 'cmn-shui3guo3.mp3', 'cmn-shui3ping2.mp3',
+            'cmn-gu3.mp3', 'cmn-gu3dian3.mp3', 'cmn-gu3dai4.mp3'])
+        text = article.inner_text()
+        for needed in ('20.4%', '1.07', '312/334', '19.8%', '0.12', '147/949',
+                       '723/750', '96.4%', '0.66', '0.96–1.18', '0.10–0.15', '96.1–96.8%',
+                       '没有句子录音', '没有给赫兹数字', '已由你试听并确认可用', '不是独立专家听审'):
+            self.assertIn(needed, text, needed)
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
+        for i in range(9):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_u_umlaut_page_counts_written_u_without_claiming_sound(self):
+        """ZH2 step 3: a spelling lesson. It must not print acoustic numbers."""
+        p = self.open('u-umlaut')
+        article = p.locator('article.lesson')
+        self.assertIn('ü 的省写与拼写规则', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 11)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(11)]
+        self.assertEqual(names, ['cmn-lu4.mp3', 'cmn-lv4.mp3', 'cmn-yue4.mp3', 'cmn-yuan2.mp3',
+                                 'cmn-yun2.mp3', 'cmn-nv3.mp3', 'cmn-ju1.mp3', 'cmn-qu4.mp3',
+                                 'cmn-xu1.mp3', 'cmn-yu2.mp3', 'cmn-jiu4.mp3'])
+        text = article.inner_text()
+        for needed in ('路 lù', '绿 lǜ', '114', '89', '25', '没有给共振峰数字',
+                       'jiu', 'iou'):
+            self.assertIn(needed, text, needed)
+        # Auditioned by the user on 2026-12-13; still not an expert review.
+        self.assertIn('不是独立专家听审', text)
+        self.assertNotIn('尚未单独试听', text)
+        # The two points: 绿 keeps them, 居 drops them. The page must say why.
+        self.assertIn('两点', text)
+        # A spelling lesson must not drift into publishing formant numbers.
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        for i in range(11):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_pinyin_i_page_separates_three_vowels_without_fake_numbers(self):
+        """ZH2 step 2: the collision is the lesson; unmeasurable claims are not."""
+        p = self.open('pinyin-i')
+        article = p.locator('article.lesson')
+        self.assertIn('不同的拼音 i', article.locator('h1').inner_text())
+        clips = article.locator('audio')
+        self.assertEqual(clips.count(), 6)
+        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(6)]
+        self.assertEqual(names, ['cmn-zi4.mp3', 'cmn-ci2.mp3', 'cmn-si4.mp3',
+                                 'cmn-zhi1.mp3', 'cmn-chi1.mp3', 'cmn-shi1.mp3'])
+        text = article.inner_text()
+        # The three environments and both competing symbol traditions.
+        for needed in ('z / c / s', 'zh / ch / sh / r', '[ɿ]', '[ʅ]', '分布'):
+            self.assertIn(needed, text, needed)
+        # The page must own the gap rather than invent formant numbers.
+        self.assertIn('没有给共振峰数字', text)
+        self.assertIn('不是独立专家听审', text)
+        self.assertNotIn('尚未单独试听', text)
+        # No bare Hz claims about vowel quality anywhere on this page.
+        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
+        for i in range(6):
+            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+
+    def test_tone_values_page_teaches_relative_pitch_with_measured_clips(self):
+        """ZH3 step 1 must not present 55/35/214/51 as absolute hertz."""
+        p = self.open('tone-values')
+        article = p.locator('article.lesson')
+        srcs = article.locator('audio')
+        self.assertEqual(srcs.count(), 4)
+        self.assertEqual([srcs.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(4)],
+                         [f'cmn-tang{t}.mp3' for t in (1, 2, 3, 4)])
+        text = article.inner_text()
+        for canonical in ('55', '35', '214', '51'):
+            self.assertIn(canonical, text)
+        # The page must say the numbers are relative, and must admit the two
+        # places where the measurement is genuinely unreliable.
+        self.assertIn('相对', text)
+        self.assertIn('嘎裂', text)
+        self.assertIn('等分五层', text)
+        self.assertIn('不等于“读得标准”', text)
+        # Every clip plays to its end.
+        for i in range(4):
+            srcs.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
+            p.wait_for_function(
+                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
+        # The measured band folding must match the conventional values, not be off by one.
+        rows = article.locator('.tone-row .small')
+        folded = [rows.nth(i).inner_text() for i in range(4)]
+        for i, want in enumerate(('5–5–5', '3–3–5', '3–2–4', '5–3–1')):
+            self.assertIn(want, folded[i], folded)
+
+    def test_old_ma_records_are_kept_but_not_counted(self):
+        """Changing the syllable must not reset progress, and must not merge scores."""
+        p = self.open('mandarin')
+        p.evaluate("""() => {
+          state.listeningAttempts = (state.listeningAttempts || []).concat([
+            {kind:'mandarin-ma-tone-v3', round:'old-a', speaker:'a', target:2, choice:2,
+             attempt:'first', phase:'practice', afterDemo:false, correct:true, at:Date.now()},
+            {kind:'mandarin-ma-tone-v3', round:'old-b', speaker:'b', target:3, choice:4,
+             attempt:'first', phase:'practice', afterDemo:false, correct:false, at:new Date().toISOString()}
+          ]);
+          save('mandarin', 0);
+        }""")
+        p.wait_for_selector('#saveStatus[data-state="saved"]', timeout=8000)
+        p.reload()
+        p.locator('#mandarinTone').wait_for()
+        panel = p.locator('#mandarinTone')
+        panel.locator('.play-clip').click()
+        p.wait_for_function("document.querySelector('#mandarinTone audio').ended")
+        target = p.evaluate('state.mandarinPractice.target')
+        panel.locator(f'[data-tone="{target}"]').click()
+        panel.get_by_text('记一行', exact=True).click()
+        panel.get_by_text('留下这一行', exact=True).click()
+        p.wait_for_function("state.mandarinPractice.step === 'summary'")
+        text = panel.inner_text()
+        # The old Yue Tan record is mentioned as history...
+        self.assertIn('此前用 ma 的练习留下 1 条', text)
+        # ...and the withdrawn speaker-B row is neither counted nor shown as one.
+        self.assertIn('音节换了，分数也分开算', text)
+
+    def test_speaker_page_explains_one_speaker_and_all_tang_clips_play(self):
+        p = self.open('speaker-b')
+        srcs = p.eval_on_selector_all('audio', 'els => els.map(a => a.getAttribute("src"))')
+        self.assertEqual(srcs, [f'audio/collections/swac-yue-tan-cmn/cmn-tang{t}.mp3' for t in (1,2,3,4)])
+        # Every shipped clip must actually play to the end, not just exist.
+        played = p.evaluate("""async () => {
+          const out = [];
+          for (const a of document.querySelectorAll('audio')) {
+            a.currentTime = 0;
+            await a.play();
+            await new Promise(r => { a.onended = r; });
+            out.push([a.src.split('/').pop(), +a.duration.toFixed(2)]);
+          }
+          return out;
+        }""")
+        self.assertEqual([round(x[1]) for x in played], [1, 1, 1, 1], played)
+        body = p.locator('article.lesson, #content').first.inner_text()
+        self.assertIn('为什么现在没有第二位说话人', body)
+        self.assertIn('没有单独的“妈”', body)
+        self.assertIn('162 → 185 Hz', body)
+        self.assertNotIn('要你听的只有三段', body)
+
+    def test_clarity_tap_is_saved_but_never_marks_completion(self):
+        p = self.open('mandarin')
+        box = p.locator('.clarity')
+        self.assertEqual(box.count(), 1)
+        box.get_by_role('button', name='卡住了').tap()
+        data = self.saved(p)
+        self.assertEqual(data['clarity']['mandarin']['value'], 'clarity-stuck')
+        self.assertFalse(data.get('completed', {}).get('mandarin'))
+        self.assertIn('不计错', box.inner_text())
+        p.reload()
+        p.get_by_text('进度已载入').wait_for()
+        box = p.locator('.clarity')
+        self.assertEqual(box.get_by_role('button', name='卡住了').get_attribute('aria-pressed'), 'true')
+        box.get_by_role('button', name='清楚').tap()
+        data = self.saved(p)
+        self.assertEqual(data['clarity']['mandarin'], {**data['clarity']['mandarin'], 'value': 'clarity-clear', 'prior': 'clarity-stuck'})
+        self.assertFalse(data.get('completed', {}).get('mandarin'))
 
     def test_rising_tones_resume_redo_new_syllable_and_note(self):
         for w,h in [(1280,800),(390,844)]:
@@ -321,6 +744,118 @@ class BrowserChecks(unittest.TestCase):
                 self.assertIn('已标记完成', panel.inner_text())
                 p.close()
 
+    def test_yue_revisit_is_gated_by_time_and_never_scored_as_transfer(self):
+        """A revisit can only start after 24 h and only uses the same four clips."""
+        rows = [{'kind':'cantonese-rising-v1','round':'r1','syllable':'fu','target':2,
+                 'choice':5,'attempt':'first','correct':False,'phase':'practice',
+                 'at':'2026-12-01T00:00:00Z'},
+                {'kind':'cantonese-rising-v1','round':'r1','syllable':'si','target':5,
+                 'choice':5,'attempt':'first','correct':True,'phase':'practice',
+                 'at':'2026-12-01T00:05:00Z'}]
+        old = {'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'},
+               'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
+                                 'syllable':'si','target':5,'note':''},
+               'listeningAttempts':rows}
+        self.data.write_text(json.dumps(old),encoding='utf-8')
+        p = self.open('yue')
+        panel = p.locator('#rising')
+        panel.get_by_text('开始回访 · 同一组录音', exact=True).click()
+        p.wait_for_function("state.risingPractice.phase === 'revisit'")
+        self.assertIn('隔天回访', panel.inner_text())
+        self.assertIn('不是新材料迁移', panel.inner_text())
+        # No comparison during the revisit: it would hand out the answer.
+        self.assertEqual(panel.get_by_text('直接听对照', exact=True).count(), 0)
+        self.assertIn('回访时不给对照', panel.inner_text())
+        player = panel.locator('.play-clip')
+        clip = panel.locator('audio').get_attribute('src')
+        target = 2 if 'fu2' in clip else 5
+        player.click()
+        p.wait_for_function("document.querySelector('#rising audio').ended")
+        panel.locator(f'[data-tone=\"{target}\"]').click()
+        saved = self.saved(p)
+        revisit = saved['listeningAttempts'][-1]
+        self.assertEqual(revisit['phase'],'revisit')
+        self.assertEqual((revisit['syllable'],revisit['correct']),('fu',True))
+        panel.get_by_text('换个音节', exact=False).click()
+        self.assertIn('si',panel.locator('audio').get_attribute('src'))
+        player.click()
+        p.wait_for_function("document.querySelector('#rising audio').ended")
+        si_target = 2 if 'si2' in panel.locator('audio').get_attribute('src') else 5
+        panel.locator(f'[data-tone=\"{si_target}\"]').click()
+        p.wait_for_function("state.risingPractice.step === 'feedback'")
+        # A revisit round goes straight to the summary, not to the note form.
+        panel.get_by_text('看回访记录', exact=True).click()
+        self.assertIn('这一轮回访的记录', panel.inner_text())
+        self.assertEqual(p.evaluate('state.risingPractice.step'),'summary')
+        # Recent revisit: the gate must not offer a second one immediately.
+        panel.get_by_text('回到常规练习', exact=True).click()
+        self.assertIn('听到的是第几调', panel.inner_text())
+        self.assertNotIn('回访', p.locator('.rising-header').inner_text())
+
+    def test_yue_heldout_round_uses_new_clips_and_stays_separate(self):
+        """The held-out round plays only untaught syllables and never merges scores."""
+        rows = [{'kind':'cantonese-rising-v1','round':'r1','syllable':'fu','target':2,
+                 'choice':2,'attempt':'first','correct':True,'phase':'practice',
+                 'at':'2026-12-13T00:00:00Z'}]
+        old = {'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'},
+               'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
+                                 'syllable':'si','target':5,'note':''},
+               'listeningAttempts':rows}
+        self.data.write_text(json.dumps(old),encoding='utf-8')
+        p = self.open('yue')
+        panel = p.locator('#rising')
+        panel.get_by_text('换一组没练过的录音', exact=True).click()
+        p.wait_for_function("state.risingPractice.phase === 'heldout'")
+        first = p.evaluate('state.risingPractice.syllable')
+        self.assertIn(first, ['jaa','kaai','waau','siu'])
+        self.assertNotIn('直接听对照', panel.inner_text())
+        self.assertIn('此前没在练习里出现', panel.inner_text())
+        heard = []
+        for _ in range(4):
+            if p.evaluate('state.risingPractice.step') != 'listen':
+                break
+            heard.append(p.evaluate('state.risingPractice.syllable'))
+            panel.locator('.play-clip').click()
+            p.wait_for_function("document.querySelector('#rising audio').ended")
+            panel.locator('[data-tone="2"]').click()
+            p.wait_for_function("state.risingPractice.step === 'feedback'")
+            self.assertIn('这一组是新录音', panel.inner_text())
+            panel.locator('[data-action="next"]').click()
+            p.wait_for_timeout(120)
+        self.assertEqual(heard, ['jaa','kaai','waau','siu'])
+        # Every clip must come from the new set, never from fu/si.
+        self.assertIn('换材料的结果', panel.inner_text())
+        saved = self.saved(p)
+        held = [a for a in saved['listeningAttempts'] if a.get('phase') == 'heldout']
+        self.assertEqual([a['syllable'] for a in held], ['jaa','kaai','waau','siu'])
+        self.assertTrue(all(a['kind'] == 'cantonese-rising-v1' for a in held))
+        self.assertIn('不是掌握率', panel.inner_text())
+        # Return to practice: a fresh practice round, not another held-out run.
+        panel.get_by_text('回到常规练习', exact=True).click()
+        # A fresh round carries no phase field, which is read as practice everywhere.
+        self.assertIn(p.evaluate('state.risingPractice.phase'),(None,'practice'))
+        # On a later summary the gate points at the existing record instead of
+        # offering the same four clips again.
+        p.evaluate("state.risingPractice.step='summary'; Rising.mount()")
+        self.assertIn('已经有换材料的记录', panel.inner_text())
+
+    def test_yue_revisit_stays_closed_before_24_hours(self):
+        minutes_ago = datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+        rows = [{'kind':'cantonese-rising-v1','round':'r1','syllable':'fu','target':2,
+                 'choice':2,'attempt':'first','correct':True,'phase':'practice','at':minutes_ago}]
+        # A round completed today must not read as a 24 h revisit either.
+        fresh = {'kind':'cantonese-rising-v1','round':'r2','syllable':'si','target':5,
+                 'choice':5,'attempt':'first','correct':True,'phase':'practice','at':minutes_ago}
+        old = {'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'},
+               'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
+                                 'syllable':'si','target':5,'note':''},
+               'listeningAttempts':rows+[fresh]}
+        self.data.write_text(json.dumps(old),encoding='utf-8')
+        p = self.open('yue')
+        panel = p.locator('#rising')
+        self.assertEqual(panel.get_by_text('开始回访 · 同一组录音', exact=True).count(), 0)
+        self.assertIn('小时后才谈得上隔天回访', panel.inner_text())
+
     def test_rising_audio_failure_skip_and_reference(self):
         p = self.open('yue')
         p.route('**/audio/collections/jyutnet-kt/yue-*.opus', lambda r:r.abort())
@@ -363,15 +898,15 @@ class BrowserChecks(unittest.TestCase):
                 q = p.locator('#mandarinTone')
             audio = q.locator('audio').first
             src = audio.get_attribute('src')
-            target = int(src.rsplit('ma',1)[1].split('.',1)[0])
+            target = int(src.rsplit('tang',1)[1].split('.',1)[0])
             q.locator('.play-clip').click()
             p.wait_for_function('document.querySelector("#mandarinTone audio").ended')
-            wrong = next(t for t in (2,3,4) if t != target)
+            wrong = next(t for t in (1,2,3,4) if t != target)
             q.locator(f'[data-tone="{wrong}"]').click()
             first = self.saved(p)
             self.assertEqual(first['listeningAttempts'][-1]['target'],target)
             self.assertFalse(first['listeningAttempts'][-1]['correct'])
-            self.assertEqual(q.locator('audio').count(),3)
+            self.assertEqual(q.locator('audio').count(),4)
             self.assertIn('本题是',q.inner_text())
             q.locator('[data-action="retry"]').click()
             self.assertEqual(q.locator('audio').get_attribute('src'),src)
@@ -400,11 +935,11 @@ class BrowserChecks(unittest.TestCase):
 
     def test_mandarin_audio_failure_skip_does_not_score(self):
         p = self.open('mandarin')
-        p.route('**/audio/collections/swac-yue-tan-cmn/cmn-ma*.mp3',lambda r:r.abort())
+        p.route('**/audio/collections/swac-yue-tan-cmn/cmn-tang*.mp3',lambda r:r.abort())
         q=p.locator('#mandarinTone')
         q.locator('.play-clip').click()
         p.get_by_text('音频无法播放；重试或跳过，不计对错。').wait_for()
-        self.assertTrue(q.locator('[data-tone="2"]').is_disabled())
+        self.assertTrue(q.locator('[data-tone="1"]').is_disabled())
         q.locator('[data-action="next"]').click()
         q.locator('[data-action="omit"]').click()
         saved=self.saved(p)
@@ -519,6 +1054,20 @@ class BrowserChecks(unittest.TestCase):
                     self.assertEqual(page.locator('#plan-goals + ol li').count(),len(module['outline']))
                     self.assertEqual(page.locator(f'#nav details[data-module="{module["id"]}"] [aria-current="page"]').count(),1)
                     self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1'))
+                core = page.evaluate('window.IPA_COURSE_MODULES')
+                self.assertEqual(len(core), 14)
+                for module in core:
+                    route = 'ipa-' + module['id']
+                    page.evaluate('r => go(r)', route)
+                    page.wait_for_function('r => page === r', arg=route)
+                    self.assertEqual(page.locator('#content h1').inner_text(), module['title'])
+                    self.assertEqual(len(module['questions']), 2)
+                    for question in module['questions']:
+                        self.assertEqual(page.locator(f'#{question} button.opt').count(), 4, question)
+                page.evaluate("go('ipa-F1')")
+                page.locator('#ipaF1a button.opt:not(.minor)').first.click()
+                saved_core = self.saved(page)
+                self.assertIn('ipaF1a', saved_core['answers'])
                 page.goto(self.url+'/#vowels',wait_until='domcontentloaded')
                 q=page.locator('#enPractice')
                 audio=q.locator('audio').first

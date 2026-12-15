@@ -5,8 +5,8 @@ let loaded = false;
 const progress = (() => {
   const url = '/api/progress';
   const fields = ['answers', 'completed', 'last', 'lastSection', 'foundation',
-                  'branchAccess', 'moduleDiagnostics', 'risingPractice', 'mandarinPractice', 'japanesePractice', 'englishVowelPractice'];
-  const histories = ['listeningAttempts', 'diagnosticAttempts'];
+                  'branchAccess', 'moduleDiagnostics', 'risingPractice', 'mandarinPractice', 'japanesePractice', 'englishVowelPractice', 'clarity'];
+  const histories = ['listeningAttempts', 'diagnosticAttempts', 'answerTries'];
   const warnBytes = 160_000;
   let tag, acknowledged, pending;
   let reading = false, writing = false, changed = false, stopped = false;
@@ -172,5 +172,5 @@ const progress = (() => {
     event.returnValue = true;
   }
   window.addEventListener('beforeunload', warnBeforeLeaving);
-  return { load, save };
+  return { load, save, download };
 })();

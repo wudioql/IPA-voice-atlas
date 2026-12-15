@@ -1,6 +1,45 @@
-// 四语言课程页与平行路线：未核验音频的单元不冒充听辨。
-const TRACKS={zh:{label:'普通话',tag:'基准',intro:'以标准普通话为主要熟悉参照，建立拼音、声音和 IPA 之间的桥梁。',lessons:[['mandarin','拼音与 IPA','送气、不同的 i、ü、调类'],['zh-finals','韵母与音节','声母、韵腹、介音和韵尾']],audio:'拼音与 IPA 页已有 ma2／ma3／ma4 孤立字音练习；用户试听确认可用于个人学习，尚无独立专家听审。韵母与音节页仍是文字课。',next:'声调变调、儿化、不同口音与自然语流'},ja:{label:'日语',tag:'平行专题',intro:'以东京日语为入门参照，将熟悉的假名连接到语音和音拍。',lessons:[['japanese','假名与 IPA','特殊假名与元音、音拍入门'],['ja-rhythm','音拍与长度','拨音、促音、长音及节奏']],audio:'音拍课包含四段真人词例和听后数拍练习；假名单元仍以文字为主。录音未独立专家听审。',next:'高低音调、清化、自然语流与更多假名'},en:{label:'美式英语',tag:'平行专题',intro:'以通用美式常见词典记法为参照，区分词典符号与实际语音。',lessons:[['vowels','/i/ 与 /ɪ/','元音音质与最小对立'],['en-stress','重音与 r 色彩','/ə/、/ɝ/、/ɚ/ 及词典差异']],audio:'元音课含 sheep/ship、seat/sit 四段真人词例及听辨；重音课含 bird 与 teacher 示范；beat/bit 外链用户已反馈播放正常，其他网络环境可能不同。',next:'更多元音、辅音、连读及可靠听辨'},yue:{label:'粤语',tag:'平行专题',intro:'以香港粤语为入门参照，连接粤拼、声调和音节结构。',lessons:[['yue','声调与入声','2 / 5 调听辨、六调与入声'],['coda','韵尾听辨','鼻音、塞音与音节结构']],audio:'已有单人固定录音练习，未经独立专家听审；尚不代表多说话人听辨。',next:'粤语元音、声母、词汇与自然语流'}};
-function trackPage(id){let t=TRACKS[id];return `<article class="lesson"><div class="eyebrow">四语言学习路径 · ${t.tag}</div><h1>${t.label}</h1><p class="lead">${t.intro}</p><div class="callout">路径按建议顺序展示，不强制逐项学习；已有基础可自主跳过，不等于通过诊断或已掌握。</div><h2>已开放的试点短课</h2><div class="cards">${t.lessons.map(([key,title,desc],i)=>card(key,('0'+(i+1)).slice(-2),'↗',title,desc,'短单元','')).join('')}</div><h2>本语言完整模块框架</h2><p>先浏览整个主题范围；模块大纲并不等于内容已全部制作。</p><div class="footer-actions">${window.IPA_CURRICULUM.filter(n=>n.group===({zh:'普通话',ja:'日语',en:'美式英语',yue:'粤语'}[id])).map(n=>planButton(n.id,n.id+' '+n.title)).join('')}</div><h2>音频状态</h2><p>${t.audio}</p><h2>后续规划 · 尚未制作</h2><p>${t.next}。</p><p class="source">四种语言采用相同的模块形式，并行建设；当前内容与音频进度尚不均衡，具体以本页状态为准。</p><button class="btn light" onclick="go('welcome')">返回四语言总览 →</button></article>`}
+// Four optional language-reference entrances. They illustrate IPA in context;
+// they are not parallel language courses and never gate the IPA core.
+const TRACKS={
+  zh:{label:'普通话',tag:'IPA 选读参照',intro:'用熟悉的普通话例子说明 IPA 符号与转写层级；不复教拼写规则、轻声或变调。',lessons:[
+    ['mandarin','普通话与 IPA','拼写、语音特征与已有 tang 听辨'],
+    ['pinyin-i','拼音 i 的 IPA 记号','[i] 与舌尖元音的转写参照'],
+    ['nasal-coda','鼻音韵尾 IPA 参照','[n] 与 [ŋ] 的部位对照'],
+    ['tone-values','普通话声调符号示例','相对音高记号与既有录音']
+  ],audio:'仅复用已经登记的普通话素材。相关页面保留原来源、试听记录和测量边界；没有新增音源或说话人，单说话人练习不代表普遍口音。',next:'普通话的口音与语境转写参照仍待制作'},
+  ja:{label:'日语',tag:'IPA 选读参照',intro:'用东京日语或页面注明的词例解释 IPA、音节与音拍的不同分析；不要求重学假名。',lessons:[
+    ['japanese','假名与 IPA 示例','假名、罗马字和语音符号'],
+    ['ja-rhythm','音拍与长度选读','长音、促音、拍鼻音的参照']
+  ],audio:'音拍页复用既有四段词例并注明许可与说话者限制；假名单元以文字为主。没有新增音源或说话人。',next:'高低音调与更多语境参照仍待制作'},
+  en:{label:'通用美式英语',tag:'IPA 选读参照',intro:'以通用美式英语的常见词典约定作 IPA 例子；说明记法与口音范围。',lessons:[
+    ['vowels','/i/ 与 /ɪ/ 词例','元音符号与整词对照'],
+    ['en-stress','重音与 r 色彩','词典记号和具体词例']
+  ],audio:'只复用原有英语词例和登记来源；整词音频不等于孤立音素听辨，网络可用性依环境而异。没有新增音源或说话人。',next:'更多元音、辅音与口音参照仍待制作'},
+  yue:{label:'粤语',tag:'IPA 选读参照',intro:'用页面标注的香港粤语例子说明声调记号、音节和韵尾；不把粤拼当作 IPA。',lessons:[
+    ['yue','声调符号与既有练习','粤拼调号与音高记号的差异'],
+    ['coda','韵尾与音节结构','鼻音、塞音和符号定位']
+  ],audio:'已有练习使用固定的登记录音，未经过独立专家听审且不代表多说话人迁移。没有新增音源或说话人。',next:'粤语元音、声母与变体参照仍待制作'}
+};
+function trackPage(id){
+  const track=TRACKS[id];
+  if(!track)return '<h1>语言参照入口不存在</h1>';
+  const modules=window.IPA_CURRICULUM.filter(module=>module.track===id);
+  const history=(window.IPA_CURRICULUM_HISTORY||[]).filter(item=>item.track===id);
+  return `<article class="lesson"><div class="eyebrow">四语言选读参照 · ${track.tag}</div>
+    <h1>${track.label} · IPA 参照</h1><p class="lead">${track.intro}</p>
+    <div class="callout"><b>可完全跳过：</b>这是 IPA 主线之外的语言例证入口，不是语言课程，也不构成 IPA 主线先修。页面里的完成、诊断、听辨状态仍各自独立。</div>
+    <h2>已有选读页面</h2><div class="cards">${track.lessons.map(([route,title,desc],index)=>card(route,String(index+1).padStart(2,'0'),'↗',title,desc,'选读','')).join('')}</div>
+    <h2>该语言的 IPA 参照模块</h2><p>模块大纲是规划范围；只有标明已有页面的项目可以直接进入。</p>
+    <div class="footer-actions">${modules.map(module=>planButton(module.id,`${module.id} ${module.title} · ${planBadge(module)}`)).join('')}</div>
+    <h2>音频与证据边界</h2><p>${track.audio}</p>
+    ${history.length?`<details class="directory-group legacy-archive"><summary>历史普通话专题（非当前主线）</summary>
+      <p>保留旧页面、课程 ID、音频来源、试听说明和进度记录；不作为 IPA 课程的当前学习目标。</p>
+      ${history.map(item=>`<div class="dir-item"><span>历史</span><div><b>${esc(item.title)}</b><br><span class="subtle">${esc(item.scope)}</span></div><small><a href="#${item.page}" onclick="go('${item.page}');return false">查看历史页 ↗</a></small></div>`).join('')}
+    </details>`:''}
+    <h2>尚待制作的参照内容</h2><p>${track.next}。不会为了填满路径而添加没有明确 IPA 教学用途的专题。</p>
+    <p class="source">四种语言入口均保留并可独立进入；它们是 IPA 应用参照，不表示四条语言课程进度相等或必须逐条完成。</p>
+    <button class="btn light" onclick="go('directory')">返回 IPA 总目录 →</button></article>`;
+}
 function addBatchQuestions(){Object.assign(qs,{
  zf1:{title:'拼音 guī 中的 ui 与哪种韵母书写形式相关？',options:['uei','iou','ün'],correct:0,explain:'有声母时，uei 通常简写为 ui；这是拼写关系，不是逐字母 IPA。'},
  zf2:{title:'guān 的韵母中，哪个部分可看作介音成分？',options:['u','g','调号'],correct:0,explain:'guān 可分为声母 g 与韵母 uan；u 表示介音成分，具体实现需结合语境。'},

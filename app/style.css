@@ -135,10 +135,22 @@ button:disabled, input:disabled { cursor: not-allowed }
 .path-arrow { margin-left: auto; font-weight: normal; color: var(--muted) }
 .lesson-link { border-top: 1px solid #e7ede5; font-size: 14px; color: #283e33 }
 .lesson-link svg { flex: none; color: var(--green) }
+.lesson-more { justify-content: flex-end; min-height: 34px; margin-top: -4px; border-top: 0; font-size: 12.5px; color: var(--green) }
+.lesson-more:hover { text-decoration: underline }
 .reference-links, .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.ability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 }
+.ability { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px }
+.ability-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px }
+.ability p { margin: 6px 0; color: #41554a; line-height: 1.75 }
+.ability .tag { flex: none; white-space: nowrap; border-radius: 20px; background: var(--soft); color: var(--green); padding: 3px 9px; font-size: 12px; font-weight: 700 }
+.ability .footer-actions { margin-top: 12px; align-items: center }
+@media (max-width: 880px) { .ability-list { grid-template-columns: minmax(0, 1fr) } }
 .reference-links { margin-top: 14px }
 .reference-links a { text-decoration: none; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 9px 15px }
 .reference-links a:hover { border-color: var(--green) }
+.backup-line { margin-top: 18px; max-width: 44em; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center }
+.backup-line > span { flex: 1 1 15em }
+.btn.small { min-height: 36px; padding: 6px 13px; font-size: 13px }
 .checks { margin-top: 20px; font-size: 14px }
 .checks summary, .directory-group summary, .lesson summary { font-weight: 600; color: var(--green); padding: 7px 0 }
 .summary-progress { padding-top: 24px; border-top: 1px solid var(--line) }
@@ -182,6 +194,12 @@ button:disabled, input:disabled { cursor: not-allowed }
 .outline .side-label { margin: 0 0 8px }
 .outline a { display: block; text-decoration: none; color: var(--muted); font-size: 14px; padding: 7px 0 }
 .outline a:hover { color: var(--green); text-decoration: underline }
+.clarity { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 2px }
+.clarity .side-label { margin: 10px 0 7px }
+.clarity-btn { display: block; width: 100%; text-align: left; min-height: 38px; margin: 5px 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #3d5549; font-size: 13px; cursor: pointer }
+.clarity-btn:hover { border-color: #8fb096 }
+.clarity-btn.selected { border-color: var(--green); background: var(--soft); color: var(--green); font-weight: 650 }
+.clarity-saved { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.6 }
 .callout { padding: 16px 18px; margin: 20px 0; background: #eef5ef; color: #385444; border-left: 3px solid #75a684; border-radius: 0 9px 9px 0; line-height: 1.85; font-size: 14px }
 .callout.warn { background: #fcf6ec; color: #704d2a; border-left-color: #c69753 }
 .callout .footer-actions { margin-top: 12px }
@@ -200,6 +218,8 @@ button:disabled, input:disabled { cursor: not-allowed }
 .opt { display: block; width: 100%; text-align: left; background: white; border: 1px solid #cbd8ce; border-radius: 8px; padding: 12px 14px; margin: 8px 0; color: #384c40; cursor: pointer; line-height: 1.65 }
 .opt:hover:not(:disabled) { border-color: #7fa48a; background: #f6faf6 }
 .opt.selected { border-color: #4a7d58; background: #e5f1e6 }
+.opt.minor { width: auto; padding: 8px 14px; margin-top: 4px; color: var(--muted); border-style: dashed; font-size: 14px }
+.retry-note { margin: 10px 0 0; color: #765213 }
 .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 9px; background: #eaf4eb; color: #33583f; font-size: 14px; line-height: 1.8 }
 .feedback.wrong { background: #fbf2e9; color: #804626 }
 
@@ -212,6 +232,10 @@ button:disabled, input:disabled { cursor: not-allowed }
   .outline { position: static; order: -1; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 10px; display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0 }
   .outline .side-label { width: 100%; margin-bottom: 0 }
   .outline a { font-size: 13px; padding: 6px 0 }
+  .clarity { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; width: 100%; margin-top: 8px; border-top: 0; padding-top: 0 }
+  .clarity .side-label { width: auto; margin: 0 }
+  .clarity-btn { display: inline-block; width: auto; min-height: 34px; margin: 0; padding: 4px 12px }
+  .clarity-saved { width: 100%; margin: 0 }
 }
 @media (max-width: 880px) {
   .sidebar { visibility: hidden; width: min(308px, 86vw); padding-top: 16px }
@@ -302,6 +326,10 @@ audio[hidden] { display: none }
 .rising .rising-hint { font-size: 14px; border-left: 3px solid #93b09a; padding-left: 14px }
 #risingNote { width: 100%; border-radius: 8px; padding: 10px; font-size: 16px; border: 1px solid #89a590; margin: 6px 0 }
 .rising .round-results { padding-left: 0; list-style: none; margin: 14px 0 }
+.rising .round-results li { margin: 0 0 8px; line-height: 1.7 }
+.rising .practice-more { margin: 16px 0 4px; padding: 14px 16px; border: 1px dashed #b9cdbd; border-radius: 10px; background: #fff }
+.rising .practice-more b { display: block; margin-bottom: 4px; color: #234c38 }
+.rising .practice-more p { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.7 }
 @media (max-width: 620px) {
   .rising { padding: 16px }
   .rising h2 { font-size: 20px }
@@ -316,3 +344,56 @@ audio[hidden] { display: none }
 /* Middle-layer knowledge branches in the curriculum map. */
 .cluster-card{border:1px solid var(--line,#dce3e8);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--surface,#fff)}
 .cluster-card h3{margin:0 0 10px;font-size:1.08rem}.cluster-card p{margin:7px 0;line-height:1.55}.cluster-card p:last-child{padding-top:6px;border-top:1px solid var(--line,#dce3e8)}.cluster-card a{display:inline-block;margin:2px 5px 2px 0}
+
+/* ZH3: four tone rows with a clip each. Single column at every width: the
+   measurements need to stay next to the audio, not wrap into a table. */
+.tone-table { display: grid; gap: 12px; margin: 18px 0 }
+.tone-row { padding: 14px; border-radius: 14px; background: var(--soft) }
+.tone-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px }
+.tone-head .subtle { font-variant-numeric: tabular-nums; letter-spacing: .08em }
+.tone-row audio { width: 100% }
+.tone-row p { margin: 8px 0 0 }
+
+/* Current IPA-first course map and optional language-reference entry points. */
+.core-course {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f3f7f1;
+}
+.core-course > p { max-width: 70ch; color: var(--muted); margin-top: 8px; font-size: 14px }
+.core-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 17px;
+}
+.core-card {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid #d7e2d6;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+}
+.core-card:hover { border-color: var(--green); box-shadow: 0 3px 14px #183e2610 }
+.core-card:focus-visible { outline-offset: 2px }
+.core-id { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .06em }
+.core-title { font-size: 15px; line-height: 1.45; font-weight: 700 }
+.core-goal { color: var(--muted); font-size: 12.5px; line-height: 1.55 }
+.language p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 2px 0 7px }
+.language .lesson-link { color: var(--green); font-weight: 650 }
+.legacy-archive { margin-top: 18px; padding: 14px 18px; border: 1px solid #d7dfd5; border-radius: 12px; background: #fafbf8 }
+.historical-banner { margin: 0 0 20px }
+.old-sixteen { border-top: 1px solid var(--line); padding-top: 14px }
+@media (max-width: 1050px) { .core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (max-width: 880px) { .core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 620px) {
+  .core-course { padding: 16px }
+  .core-grid { grid-template-columns: minmax(0, 1fr); gap: 9px }
+  .core-card { padding: 12px 14px }
+}

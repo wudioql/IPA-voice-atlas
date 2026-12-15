@@ -1,24 +1,27 @@
 # 架构与部署边界
 
-## 当前结构
+## 应用结构与课程数据流
 
-`app/server.py` 使用 Python 标准库，提供 `app/` 静态文件和同源 `GET /api/progress`、条件式 `PATCH /api/progress`，新安装时可用初次 `POST` 创建。GET 返回 ETag；PATCH 要求 `If-Match`，仅应用 `set` 字段和 `append` 历史列表，并以临时文件、fsync 和 `os.replace` 保存。最近一次相同修订与请求摘要可原样重试而不重复追加；旧修订返回冲突，客户端须人工处理而不覆盖。读取兼容现有 v1 数据。锁只在单进程内生效；服务器仍以整份 JSON 读写，不是数据库，也不支持多进程对同一文件并发写。静态 GET/HEAD 被禁止直接读取 `app/data`；但 API 本身**无认证**、没有 CSRF 保护或用户隔离，因此本功能不是公开安全系统。
+- `app/server.py` 使用 Python 标准库提供静态应用和同源 `/api/progress`。前端是经典脚本、共享全局运行上下文；脚本加载顺序由 `app/index.html` 决定。
+- 稳定模块 ID、标题和建议先修来自 `docs/research/四语言知识结构与学习依赖.md`；模块分组、大纲、页面关联和模块发布标签由 `PLAN` in `tools/build_curriculum.py` 维护。
+- `tools/build_curriculum.py` 生成 `app/curriculum-data.js` 与 `docs/plan/课程总框架与制作路线.md`。前者供 `app/curriculum-ui.js` 和 `app/app.js` 显示目录、模块页和历史入口；生成文件不直接编辑。
+- `app/ipa-course.js` 保存 IPA 主线课文与认读题；`app/app.js` 注册主线路由，并将题目接入共享测验系统。语言参照页面由现有语言脚本提供；选读不作为主线解锁条件。
+- 五个旧普通话专题使用原 route ID，保留页面、音频、来源和进度记录；目录及页面将其标为历史参考，课程重排不迁移或重置记录。过程与来源细节见 `docs/research/progress.md` 和音频登记，不在架构文档重复维护。
+- 整体实现/测试状态只记在 `docs/STATUS.md`；此处只说明系统组成与数据流。
 
-`app/app.js` 提供 hash 路由、导航、首页、完成标记与共享进度；`app/progress.js` 管理带修订的客户端队列、延迟读取禁写、冲突和重试状态；`app/listening.js` 提供隐藏原生时长的盲听播放控件；`app/rising.js` 是既有粤语页中的 fu→si 2/5 听辨状态机；`app/mandarin.js`、`app/japanese-mora.js`、`app/english-vowels.js` 分别为普通话、日语、英语既有页中的可续学听辨闭环；状态字段 `mandarinPractice`、`japanesePractice`、`englishVowelPractice` 均走同一条件增量 API。课程解释、来源限制和声音有效范围均保留在页面；固定素材的工程解码/用户对普通话样本的实际试听不等于独立专家认证。`module-bank.js` 为诊断题；`languages.js`、`batch.js`、`coda.js`、`english-audio.js` 提供既有试点课程和练习。`curriculum-ui.js` 展示课程框架，`curriculum-data.js` 由工具生成。脚本全局共享运行上下文，加载顺序见 `app/index.html`；修改后应更新缓存版本并回归所有入口。
+## 进度 API、安全和持久化
 
-## 数据真源与生成关系
+`app/server.py` 提供同源 `GET /api/progress`、`PATCH /api/progress`，首次写入可用 `POST`。GET 返回 ETag；PATCH 要求 `If-Match`，只应用 `set` 字段和 `append` 历史列表，再用临时文件、fsync 和 `os.replace` 保存。相同修订与请求摘要可安全重试；旧修订返回冲突，客户端不自动覆盖。现有 v1 数据可读，锁仅在单进程内生效；存储仍为整份 JSON 文件，不是数据库，也不支持多进程并发写同一文件。
 
-1. `docs/research/四语言知识结构与学习依赖.md`：模块 ID、标题、推荐先修的真源。
-2. `tools/build_curriculum.py` 中的 `plan`：模块分组、拟拆内容与已开放页面关联。
-3. 工具生成 `app/curriculum-data.js` 和 `docs/plan/课程总框架与制作路线.md`。`--check` 校验两者与源保持一致；`tools/audit_graph.py --self-test` 检查重复、丢失与循环。
-4. `app/data/progress.json`：单用户运行数据，不是源文件，不提交、不用于测试。新增字段应向后兼容现有 `version: 1`，不能用重置代替迁移。历史 Astro 数据仅备份在独立文件中，勿混用。
+静态 GET/HEAD 禁止直接访问 `app/data`，但进度 API **没有身份认证、CSRF 防护或用户隔离**。服务仅适用于可信的单用户环境，不应直接暴露到不可信网络。GitHub Pages 只托管静态文件，不能运行当前 Python API 或提供项目内自动保存；公开部署需另行设计认证、访问控制、备份和迁移。
 
-## 安全与 GitHub Pages
+## 进度与兼容性约束
 
-服务监听所有接口用于预览；请只在可信环境中使用。拒绝 `data` 静态下载只阻断一条路径；同源进度 API 仍可以被任何能连接服务的人访问或更改。没有身份验证、用户隔离、速率限制或自动备份。
+- 真实个人进度文件 `app/data/progress.json`、`app/data/legacy-astro-progress.json` 等禁止读取、创建、覆盖、删除、提交或用于测试。测试仅使用临时隔离数据。
+- 保留稳定 route ID、模块 ID、历史进度键、ETag/条件写入、增量更新和历史追加语义；课程重排不重置或迁移历史记录。
+- 自主跳过、自主标记完成、诊断、认读题答对和听辨记录含义各异。文字题不证明听辨、发音或掌握；固定材料也不代表跨说话人迁移。
+- 历史普通话专题的具体教学范围、试听记录与测量说明保存在既有页面及研究日志，不由本架构文档复述。
 
-GitHub 可托管仓库，不等于直接支持当前应用的在线保存。GitHub Pages 只提供静态文件，不能执行 Python，也不能保存服务端进度；前端读取失败时不会正常提供持久保存。若需要公开部署，应先同用户确认身份和隐私需求，选择可信后端及存储，规划认证、访问控制、CSRF、备份、迁移、子路径和多设备，再做端到端验收。切勿把现有单用户 API 直接暴露公网。
+## 验证范围
 
-## 测试
-
-`tests/test_project.py` 只在临时复制的 app 中读写测试进度，校验 API、权限、生成一致性、音频哈希和 `.gitignore`；安装 Playwright/Chromium 后 `tests/test_browser.py` 另外以模拟 API 跑桌面／手机冒烟。测试不覆盖所有浏览器、物理触控、音频主观听审或音值的语言学准确性。
+项目测试使用临时 app 副本或模拟 API；`tests/test_project.py` 覆盖服务、课程生成、模块及题目接线、音频哈希与 `.gitignore`。安装 Playwright/Chromium 后，`tests/test_browser.py` 才会执行浏览器交互回归。具体最近运行结果与 SKIP 原因以 `docs/STATUS.md` 为准；单元测试不替代语言学审校、音频听审或真实设备验证。
