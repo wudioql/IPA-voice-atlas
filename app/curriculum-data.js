@@ -2,710 +2,340 @@
 window.IPA_CURRICULUM = [
   {
     "id": "F1",
-    "title": "音位与语音、/ / 和 [ ]",
-    "group": "共同基础",
+    "title": "IPA 记录的层级：音位与语音",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 转写与结构",
     "deps": [],
     "outline": [
-      "音位与语音",
-      "斜线和方括号",
-      "同一音位的语境变体",
-      "符号认读与随堂检查"
+      "拼写、音位与语音三个层级",
+      "斜线 / / 与方括号 [ ]",
+      "宽式标记的用途与边界",
+      "转写层级认读检查"
     ],
     "links": [
       {
-        "page": "intro",
-        "label": "声音与符号"
+        "page": "ipa-F1",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "partial"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "F2",
-    "title": "宽严转写与音变",
-    "group": "共同基础",
+    "title": "宽式、窄式与语境变体",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 转写与结构",
     "deps": [
       "F1"
     ],
     "outline": [
-      "宽式与窄式转写",
-      "音位变体与条件",
-      "附加符号和精细程度",
-      "比较不同教材的转写"
+      "宽式与窄式的目标",
+      "音位对立与语音变体",
+      "选择与问题相称的精度",
+      "标注语言、口音与约定"
     ],
     "links": [
       {
-        "page": "intro",
-        "label": "声音与符号（相关基础）"
+        "page": "ipa-F2",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "related"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "F3",
-    "title": "音节、音拍、辅音与元音",
-    "group": "共同基础",
+    "title": "音段、音节与边界",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 转写与结构",
     "deps": [
       "F1"
     ],
     "outline": [
-      "音节结构与声韵母",
-      "元音、辅音与音节核",
-      "日语音拍和音节",
-      "四语言节奏单位比较"
+      "音段与符号序列",
+      "音节起始、音节核与韵尾",
+      "音节性辅音与边界记号",
+      "音节与音拍的选读比较"
     ],
     "links": [
       {
-        "page": "zh-finals",
-        "label": "普通话音节结构"
-      },
-      {
-        "page": "ja-rhythm",
-        "label": "日语音拍"
+        "page": "ipa-F3",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "related"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "V1",
-    "title": "元音图：舌位高低前后、圆唇",
-    "group": "元音基础",
+    "title": "阅读 IPA 元音图",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 元音",
     "deps": [
       "F1"
     ],
     "outline": [
-      "元音图的高低与前后",
+      "阅读元音图的高低与前后",
       "圆唇与不圆唇",
-      "三个元音示范",
-      "符号识别与初步听辨"
+      "使用 [i]、[y]、[u] 建立定位锚点",
+      "图表位置与实际音值的边界"
     ],
     "links": [
       {
+        "page": "ipa-V1",
+        "label": "打开 IPA 主线课"
+      },
+      {
         "page": "vowel-map",
-        "label": "元音图基础"
+        "label": "元音图旧版补充页"
       },
       {
         "page": "practice",
-        "label": "元音听辨练习"
+        "label": "既有元音单音练习"
       }
     ],
-    "status": "partial"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "V2",
-    "title": "主要单元音及近邻",
-    "group": "元音基础",
+    "title": "常见单元音与邻近对照",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 元音",
     "deps": [
       "V1"
     ],
     "outline": [
-      "主要单元音的邻近关系",
-      "高前元音 /i/ 与 /ɪ/",
-      "四语言元音比较",
-      "词例听辨与局限"
+      "常见前、央、后元音符号",
+      "用图表比较邻近类别",
+      "词典式元音记号的口音约定",
+      "符号、音质与拼写的区别"
     ],
     "links": [
       {
-        "page": "vowels",
-        "label": "美式英语 /i/ 与 /ɪ/"
+        "page": "ipa-V2",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "partial"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "V3",
-    "title": "复元音、滑音与非音节性",
-    "group": "元音基础",
+    "title": "双元音、滑音与非音节性",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 元音",
     "deps": [
       "V1",
       "F3"
     ],
     "outline": [
-      "复元音与滑音",
-      "拼音韵母中的介音",
-      "英语双元音的分析",
-      "粤语韵母与日语连续元音"
+      "双元音与音质移动",
+      "滑音 [j]、[w] 的音节功能",
+      "非音节与音节性记号",
+      "语言韵母仅作选读符号例子"
     ],
     "links": [
       {
-        "page": "zh-finals",
-        "label": "普通话韵母与音节（部分）"
+        "page": "ipa-V3",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "related"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "C1",
-    "title": "辅音图：部位、方式",
-    "group": "辅音基础",
+    "title": "阅读 IPA 辅音表",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 辅音",
     "deps": [
       "F1"
     ],
     "outline": [
-      "发音部位",
-      "发音方式",
-      "辅音与元音的区别",
-      "跨语言符号定位"
+      "按发音部位定位",
+      "按发音方式定位",
+      "识别清浊配对与空格",
+      "组合特征描述常见辅音"
     ],
     "links": [
       {
+        "page": "ipa-C1",
+        "label": "打开 IPA 主线课"
+      },
+      {
         "page": "consonants",
-        "label": "辅音基础"
+        "label": "既有辅音试点补充页"
       }
     ],
-    "status": "partial"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "C2",
-    "title": "清浊与送气、塞音",
-    "group": "辅音基础",
+    "title": "清浊、送气与塞音",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 辅音",
     "deps": [
       "C1"
     ],
     "outline": [
-      "清浊与送气",
-      "塞音及除阻",
-      "普通话和粤语 b/p",
-      "英语、日语的语境比较"
+      "清浊与声带振动",
+      "塞音与释放",
+      "送气附加符号 ʰ",
+      "拼音 b/p 仅作选读特征锚点"
     ],
     "links": [
       {
+        "page": "ipa-C2",
+        "label": "打开 IPA 主线课"
+      },
+      {
         "page": "consonants",
-        "label": "清浊与送气"
+        "label": "既有辅音试点补充页"
       }
     ],
-    "status": "partial"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "C3",
     "title": "擦音与塞擦音",
-    "group": "辅音基础",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 辅音",
     "deps": [
       "C1"
     ],
     "outline": [
-      "摩擦音",
-      "塞擦音",
-      "普通话 x 与日语 し",
-      "英语和粤语对应与差异"
+      "擦音与持续摩擦",
+      "塞擦音的闭塞—摩擦组合",
+      "连结线与音段边界",
+      "拼音、假名仅作选读比较"
     ],
     "links": [
       {
-        "page": "japanese",
-        "label": "日语假名与 IPA（部分）"
+        "page": "ipa-C3",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "related"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "C4",
-    "title": "鼻音、近音、边音及闪音",
-    "group": "辅音基础",
+    "title": "鼻音、近音、边音、闪音与颤音",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 辅音",
     "deps": [
       "C1"
     ],
     "outline": [
-      "鼻音及其部位",
+      "鼻音及其发音部位",
       "近音与边音",
-      "日语闪音与英语 r",
-      "音节位置和语境变体"
+      "闪音/拍音与颤音",
+      "依部位和方式读取符号"
     ],
     "links": [
       {
-        "page": "coda",
-        "label": "粤语韵尾"
-      },
-      {
-        "page": "japanese",
-        "label": "日语假名与 IPA（部分）"
+        "page": "ipa-C4",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "related"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "S1",
-    "title": "重音、长度、音节边界",
-    "group": "韵律与记号",
+    "title": "长度、重音与音节边界",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 韵律与附加符号",
     "deps": [
       "F1",
       "F3"
     ],
     "outline": [
-      "长度与音节",
-      "重音与弱读",
-      "日语音拍、长音和促音",
-      "粤语韵尾与时长"
+      "长度符号与分析层级",
+      "主次重音标记",
+      "音节边界符号",
+      "重音、声调与时长的区分"
     ],
     "links": [
       {
-        "page": "ja-rhythm",
-        "label": "日语音拍与长度"
-      },
-      {
-        "page": "en-stress",
-        "label": "英语重音与 r 色彩"
+        "page": "ipa-S1",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "related"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "S2",
-    "title": "声调、调号、实际调值",
-    "group": "韵律与记号",
+    "title": "声调符号与音高标记",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 韵律与附加符号",
     "deps": [
       "F1",
       "F3"
     ],
     "outline": [
-      "声调、调类和调值",
-      "普通话四声与语流",
-      "粤语六调与入声",
-      "日语音调与英语重音的边界"
+      "五级声调字母",
+      "组合表示相对音高轮廓",
+      "转写记号与频率测量的区别",
+      "声调、语调、音拍音调与重音的范围"
     ],
     "links": [
       {
-        "page": "yue",
-        "label": "粤语声调与入声"
-      },
-      {
-        "page": "contrast",
-        "label": "四语言对照"
+        "page": "ipa-S2",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "related"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "S3",
-    "title": "附加符号、宽严级别",
-    "group": "韵律与记号",
+    "title": "常见附加符号",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 韵律与附加符号",
     "deps": [
       "F2",
       "C1"
     ],
     "outline": [
-      "送气符号 ʰ",
-      "鼻化与音节性",
-      "无可听除阻与长度记号",
-      "组合记号和宽窄层级"
+      "送气、鼻化与清化记号",
+      "音节性与非音节性记号",
+      "附加符号与基本符号的关系",
+      "按需控制转写精度"
     ],
     "links": [
       {
-        "page": "consonants",
-        "label": "辅音基础（送气）"
-      },
-      {
-        "page": "coda",
-        "label": "粤语韵尾（除阻）"
+        "page": "ipa-S3",
+        "label": "打开 IPA 主线课"
       }
     ],
-    "status": "related"
-  },
-  {
-    "id": "ZH1",
-    "title": "普通话声母与拼音",
-    "group": "普通话",
-    "deps": [
-      "C1",
-      "C2"
-    ],
-    "outline": [
-      "拼音与 IPA 的分工",
-      "声母清浊与送气",
-      "塞音、擦音、塞擦音系列",
-      "拼写与音值的条件差异"
-    ],
-    "links": [
-      {
-        "page": "mandarin",
-        "label": "拼音与 IPA"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "ZH2",
-    "title": "普通话韵母与音节结构",
-    "group": "普通话",
-    "deps": [
-      "ZH1",
-      "V1",
-      "F3"
-    ],
-    "outline": [
-      "韵母中的介音、韵腹、韵尾",
-      "不同的拼音 i",
-      "ü 的省写和韵母拼写规则",
-      "鼻音韵尾与语境"
-    ],
-    "links": [
-      {
-        "page": "pinyin-i",
-        "label": "不同的拼音 i（第 2 步）"
-      },
-      {
-        "page": "u-umlaut",
-        "label": "ü 的省写与拼写规则（第 3 步）"
-      },
-      {
-        "page": "nasal-coda",
-        "label": "鼻音韵尾 -n 与 -ng（第 4 步）"
-      },
-      {
-        "page": "zh-finals",
-        "label": "韵母与音节结构"
-      },
-      {
-        "page": "mandarin",
-        "label": "拼音与 IPA（部分）"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "ZH3",
-    "title": "普通话声调与语流",
-    "group": "普通话",
-    "deps": [
-      "ZH1",
-      "S2"
-    ],
-    "outline": [
-      "四声调类与调值",
-      "轻声与重音环境",
-      "第三声、一、不的变调",
-      "单字与自然语流比较"
-    ],
-    "links": [
-      {
-        "page": "tone-values",
-        "label": "四个调类与调值（第 1 步）"
-      },
-      {
-        "page": "neutral-tone",
-        "label": "轻声与重音环境（第 2 步）"
-      },
-      {
-        "page": "tone-sandhi",
-        "label": "第三声、一、不的变调（第 3 步）"
-      },
-      {
-        "page": "word-flow",
-        "label": "单字与自然语流比较（第 4 步）"
-      },
-      {
-        "page": "mandarin",
-        "label": "拼音与 IPA（声调入门）"
-      }
-    ],
-    "status": "related"
-  },
-  {
-    "id": "ZH4",
-    "title": "普通话语音变体与儿化",
-    "group": "普通话",
-    "deps": [
-      "ZH2",
-      "ZH3"
-    ],
-    "outline": [
-      "儿化及 r 色彩的描述",
-      "音位与具体语境变体",
-      "标准口音与区域差异",
-      "不同转写与分析方法"
-    ],
-    "links": [],
-    "status": "planned"
-  },
-  {
-    "id": "ZH5",
-    "title": "普通话综合对照与听辨",
-    "group": "普通话",
-    "deps": [
-      "ZH2",
-      "ZH3"
-    ],
-    "outline": [
-      "声母韵母综合识别",
-      "声调与语流分开练习",
-      "与日英粤的对照桥梁",
-      "多说话人与语境听辨"
-    ],
-    "links": [],
-    "status": "planned"
-  },
-  {
-    "id": "JA1",
-    "title": "日语五十音与音拍",
-    "group": "日语",
-    "deps": [
-      "F3",
-      "C1",
-      "V1"
-    ],
-    "outline": [
-      "五十音与语音",
-      "特殊假名的 IPA 对照",
-      "元音和清化入门",
-      "音节与音拍"
-    ],
-    "links": [
-      {
-        "page": "japanese",
-        "label": "假名与 IPA"
-      },
-      {
-        "page": "ja-rhythm",
-        "label": "音拍与长度"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "JA2",
-    "title": "拨音、促音、长音与清化",
-    "group": "日语",
-    "deps": [
-      "JA1",
-      "S1"
-    ],
-    "outline": [
-      "长音与促音",
-      "拍鼻音的语境变化",
-      "元音清化",
-      "音拍词例听辨与变体"
-    ],
-    "links": [
-      {
-        "page": "ja-rhythm",
-        "label": "音拍、长度与鼻音"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "JA3",
-    "title": "日语韵律与高低音调",
-    "group": "日语",
-    "deps": [
-      "JA1",
-      "S1",
-      "S2"
-    ],
-    "outline": [
-      "词汇高低音调",
-      "音拍和音调核",
-      "不同音调系统的比较",
-      "东京参照与地区差异"
-    ],
-    "links": [
-      {
-        "page": "ja-rhythm",
-        "label": "音拍课的音调入门"
-      }
-    ],
-    "status": "related"
-  },
-  {
-    "id": "JA4",
-    "title": "日语语音变体与综合听辨",
-    "group": "日语",
-    "deps": [
-      "JA2",
-      "JA3"
-    ],
-    "outline": [
-      "连续语流与元音清化",
-      "拍鼻音和语境同化",
-      "不同说话人与词例",
-      "综合认读和听辨"
-    ],
-    "links": [],
-    "status": "planned"
-  },
-  {
-    "id": "EN1",
-    "title": "美式元音、辅音与 r 色彩",
-    "group": "美式英语",
-    "deps": [
-      "V1",
-      "C1"
-    ],
-    "outline": [
-      "元音和词典 IPA 约定",
-      "/i/ 与 /ɪ/ 对照",
-      "r 色彩元音 /ɝ/ 与 /ɚ/",
-      "辅音、词例和音频对比"
-    ],
-    "links": [
-      {
-        "page": "vowels",
-        "label": "/i/ 与 /ɪ/"
-      },
-      {
-        "page": "en-stress",
-        "label": "重音与 r 色彩"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "EN2",
-    "title": "英语重音、弱读和常见变体",
-    "group": "美式英语",
-    "deps": [
-      "EN1",
-      "S1"
-    ],
-    "outline": [
-      "词重音和音节",
-      "非重读元音与弱读",
-      "连读与常见语流变体",
-      "口音及词典记号差异"
-    ],
-    "links": [
-      {
-        "page": "en-stress",
-        "label": "重音与 r 色彩"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "EN3",
-    "title": "美式英语辅音与音位变体",
-    "group": "美式英语",
-    "deps": [
-      "C2",
-      "C3",
-      "C4"
-    ],
-    "outline": [
-      "辅音音位与词典记法",
-      "清浊、送气及语境",
-      "r、l、鼻音及闪音",
-      "与普通话日语粤语对照"
-    ],
-    "links": [
-      {
-        "page": "consonants",
-        "label": "辅音基础（通用入门）"
-      }
-    ],
-    "status": "related"
-  },
-  {
-    "id": "EN4",
-    "title": "美式英语语流与综合听辨",
-    "group": "美式英语",
-    "deps": [
-      "EN2",
-      "EN3"
-    ],
-    "outline": [
-      "连读与弱读",
-      "语境中辅音与元音变化",
-      "多口音词例与限制",
-      "从认读到自然语流听辨"
-    ],
-    "links": [],
-    "status": "planned"
-  },
-  {
-    "id": "YUE1",
-    "title": "粤拼与音节结构",
-    "group": "粤语",
-    "deps": [
-      "F3",
-      "C1"
-    ],
-    "outline": [
-      "粤拼与 IPA 的分工",
-      "声母与音节结构",
-      "韵母和韵尾",
-      "调号与拼写规则"
-    ],
-    "links": [
-      {
-        "page": "yue",
-        "label": "声调与入声"
-      },
-      {
-        "page": "coda",
-        "label": "韵尾与音节结构"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "YUE2",
-    "title": "粤语声调、入声与编号",
-    "group": "粤语",
-    "deps": [
-      "YUE1",
-      "S2"
-    ],
-    "outline": [
-      "调号、调值和音高轮廓",
-      "六调的词例对照",
-      "入声与 1、3、6",
-      "分组听辨与限制"
-    ],
-    "links": [
-      {
-        "page": "yue",
-        "label": "粤语声调与入声"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "YUE3",
-    "title": "粤语元音、双元音与韵尾",
-    "group": "粤语",
-    "deps": [
-      "YUE1",
-      "V1",
-      "C1"
-    ],
-    "outline": [
-      "aa/a 与元音系统",
-      "复元音及韵母",
-      "鼻音韵尾",
-      "塞音韵尾与听辨"
-    ],
-    "links": [
-      {
-        "page": "coda",
-        "label": "粤语韵尾听辨"
-      }
-    ],
-    "status": "partial"
-  },
-  {
-    "id": "YUE4",
-    "title": "粤语语音变体与跨语言对照",
-    "group": "粤语",
-    "deps": [
-      "YUE2",
-      "YUE3"
-    ],
-    "outline": [
-      "语音合流和个体差异",
-      "港穗参照及其边界",
-      "与普通话、日语、英语对照",
-      "多语境和多说话人素材"
-    ],
-    "links": [
-      {
-        "page": "contrast",
-        "label": "四语言对照（入门）"
-      }
-    ],
-    "status": "related"
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
   },
   {
     "id": "X1",
-    "title": "完整 IPA 图表、少见音和综合查阅",
-    "group": "综合查阅",
+    "title": "组合阅读与 IPA 图表查阅",
+    "kind": "core",
+    "track": "core",
+    "group": "IPA 核心 · 组合阅读与查表",
     "deps": [
       "F2",
       "V1",
@@ -713,17 +343,458 @@ window.IPA_CURRICULUM = [
       "S3"
     ],
     "outline": [
-      "完整 IPA 图表阅读",
-      "常用符号索引",
-      "少见音查阅",
-      "四语言主题对照"
+      "按层级读取组合转写",
+      "定位音段和附加符号",
+      "使用代表性符号索引",
+      "回查国际语音学协会完整图表"
+    ],
+    "links": [
+      {
+        "page": "ipa-X1",
+        "label": "打开 IPA 主线课"
+      },
+      {
+        "page": "contrast",
+        "label": "既有跨语言对照补充页"
+      }
+    ],
+    "status": "text-pilot",
+    "statusLabel": "文字主线课已开放（未含系统听辨）"
+  },
+  {
+    "id": "ZH1",
+    "title": "普通话语音与 IPA 符号参照",
+    "kind": "reference",
+    "track": "zh",
+    "group": "普通话参照 · 选读",
+    "deps": [
+      "C1",
+      "C2"
+    ],
+    "outline": [
+      "拼音字母与 IPA 符号不是一套系统",
+      "送气与清浊的特征对照",
+      "普通话例子如何标注分析层级",
+      "tang 单字练习的材料边界"
+    ],
+    "links": [
+      {
+        "page": "mandarin",
+        "label": "普通话 IPA 对照与既有听辨"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "ZH2",
+    "title": "普通话拼写与元音转写参照",
+    "kind": "reference",
+    "track": "zh",
+    "group": "普通话参照 · 选读",
+    "deps": [
+      "ZH1",
+      "V1",
+      "F3"
+    ],
+    "outline": [
+      "拼音 i 的 IPA 转写例证",
+      "[n] 与 [ŋ] 的部位例证",
+      "同一拼写可对应不同语音分析",
+      "记法随分析与口音而注明"
+    ],
+    "links": [
+      {
+        "page": "pinyin-i",
+        "label": "拼音 i 的 IPA 记号参照"
+      },
+      {
+        "page": "nasal-coda",
+        "label": "-n / -ng 鼻音符号参照"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "ZH3",
+    "title": "普通话声调符号的 IPA 例证",
+    "kind": "reference",
+    "track": "zh",
+    "group": "普通话参照 · 选读",
+    "deps": [
+      "ZH1",
+      "S2"
+    ],
+    "outline": [
+      "IPA 声调字母与普通话调号的关系",
+      "相对音高记号与测量数值的边界",
+      "具体说话人示例的适用范围",
+      "不复教轻声或变调规则"
+    ],
+    "links": [
+      {
+        "page": "tone-values",
+        "label": "普通话声调符号与听辨示例"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "ZH4",
+    "title": "普通话口音与语境变体查阅",
+    "kind": "reference",
+    "track": "zh",
+    "group": "普通话参照 · 选读",
+    "deps": [
+      "ZH2",
+      "ZH3"
+    ],
+    "outline": [
+      "口音与语境如何影响语音实现",
+      "音位与语音转写选择",
+      "标注转写约定和适用范围",
+      "仅在回答 IPA 问题时引入语言细节"
+    ],
+    "links": [],
+    "status": "planned",
+    "statusLabel": "待制作（当前仅有大纲）"
+  },
+  {
+    "id": "ZH5",
+    "title": "普通话 IPA 转写综合阅读",
+    "kind": "reference",
+    "track": "zh",
+    "group": "普通话参照 · 选读",
+    "deps": [
+      "ZH2",
+      "ZH3"
+    ],
+    "outline": [
+      "在实际标注中读取 IPA 音段",
+      "区分拼写、声调标记与语音符号",
+      "整合元音、辅音与韵律标记",
+      "遇到未知细节时回查来源"
+    ],
+    "links": [],
+    "status": "planned",
+    "statusLabel": "待制作（当前仅有大纲）"
+  },
+  {
+    "id": "JA1",
+    "title": "日语假名与 IPA 符号参照",
+    "kind": "reference",
+    "track": "ja",
+    "group": "日语参照 · 选读",
+    "deps": [
+      "F3",
+      "C1",
+      "V1"
+    ],
+    "outline": [
+      "假名、罗马字与 IPA 的区别",
+      "[ɕ]、[tɕ] 等符号定位",
+      "日语元音符号与转写约定",
+      "音节与音拍作为不同分析单位"
+    ],
+    "links": [
+      {
+        "page": "japanese",
+        "label": "日语假名与 IPA 示例"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "JA2",
+    "title": "日语音拍与长度参照",
+    "kind": "reference",
+    "track": "ja",
+    "group": "日语参照 · 选读",
+    "deps": [
+      "JA1",
+      "S1"
+    ],
+    "outline": [
+      "音拍与音节边界的比较",
+      "长音和促音的长度记号参照",
+      "拍鼻音的语境实现示例",
+      "固定词例练习的适用限制"
+    ],
+    "links": [
+      {
+        "page": "ja-rhythm",
+        "label": "音拍与长度选读练习"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "JA3",
+    "title": "日语高低音调与 IPA 标记参照",
+    "kind": "reference",
+    "track": "ja",
+    "group": "日语参照 · 选读",
+    "deps": [
+      "JA1",
+      "S1",
+      "S2"
+    ],
+    "outline": [
+      "阅读日语高低音调记号",
+      "音调核与音拍位置",
+      "与 IPA 声调字母的区别",
+      "地区系统与词典约定"
+    ],
+    "links": [],
+    "status": "planned",
+    "statusLabel": "待制作（当前仅有大纲）"
+  },
+  {
+    "id": "JA4",
+    "title": "日语语境变体查阅",
+    "kind": "reference",
+    "track": "ja",
+    "group": "日语参照 · 选读",
+    "deps": [
+      "JA2",
+      "JA3"
+    ],
+    "outline": [
+      "语境变体与转写层级",
+      "元音清化的描述范围",
+      "标明地区与说话人",
+      "区分识读练习与迁移证据"
+    ],
+    "links": [],
+    "status": "planned",
+    "statusLabel": "待制作（当前仅有大纲）"
+  },
+  {
+    "id": "EN1",
+    "title": "通用美式英语元音与词典记号参照",
+    "kind": "reference",
+    "track": "en",
+    "group": "通用美式英语参照 · 选读",
+    "deps": [
+      "V1",
+      "C1"
+    ],
+    "outline": [
+      "美式词典 IPA 的常见元音记号",
+      "/i/ 与 /ɪ/ 的符号对照",
+      "词例音频与孤立元音的区别",
+      "其他词典约定的说明方式"
+    ],
+    "links": [
+      {
+        "page": "vowels",
+        "label": "美式英语 /i/ 与 /ɪ/ 词例"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "EN2",
+    "title": "英语重音、弱读与 r 色彩参照",
+    "kind": "reference",
+    "track": "en",
+    "group": "通用美式英语参照 · 选读",
+    "deps": [
+      "EN1",
+      "S1"
+    ],
+    "outline": [
+      "主次重音符号的阅读",
+      "弱读元音与 /ə/ 的关系",
+      "/ɝ/、/ɚ/ 词典式记号",
+      "口音和词典约定的边界"
+    ],
+    "links": [
+      {
+        "page": "en-stress",
+        "label": "重音与 r 色彩选读页"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "EN3",
+    "title": "美式英语辅音与语境参照",
+    "kind": "reference",
+    "track": "en",
+    "group": "通用美式英语参照 · 选读",
+    "deps": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "outline": [
+      "用辅音特征描述美式英语例子",
+      "音位分类与语境实现",
+      "说明词典宽式转写",
+      "避免把单一口音推广到英语整体"
+    ],
+    "links": [],
+    "status": "planned",
+    "statusLabel": "待制作（当前仅有大纲）"
+  },
+  {
+    "id": "EN4",
+    "title": "英语语流与口音查阅",
+    "kind": "reference",
+    "track": "en",
+    "group": "通用美式英语参照 · 选读",
+    "deps": [
+      "EN2",
+      "EN3"
+    ],
+    "outline": [
+      "标注语流变体的适用范围",
+      "区分重音、弱读与音段变化",
+      "报告口音和语境",
+      "不从单一词例推断跨说话人迁移"
+    ],
+    "links": [],
+    "status": "planned",
+    "statusLabel": "待制作（当前仅有大纲）"
+  },
+  {
+    "id": "YUE1",
+    "title": "粤拼与 IPA 的音节参照",
+    "kind": "reference",
+    "track": "yue",
+    "group": "粤语参照 · 选读",
+    "deps": [
+      "F3",
+      "C1"
+    ],
+    "outline": [
+      "粤拼与 IPA 的不同用途",
+      "从音节结构定位音段",
+      "发音部位和方式的符号对应",
+      "不把调号当作 IPA 声调字母"
+    ],
+    "links": [
+      {
+        "page": "coda",
+        "label": "粤语韵尾与音节结构示例"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "YUE2",
+    "title": "粤语声调符号与入声参照",
+    "kind": "reference",
+    "track": "yue",
+    "group": "粤语参照 · 选读",
+    "deps": [
+      "YUE1",
+      "S2"
+    ],
+    "outline": [
+      "粤拼调号与声调转写的区别",
+      "IPA 声调字母作为阅读参照",
+      "入声韵尾与音段符号",
+      "固定录音练习的口音边界"
+    ],
+    "links": [
+      {
+        "page": "yue",
+        "label": "粤语声调符号与既有练习"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "YUE3",
+    "title": "粤语元音与韵尾 IPA 参照",
+    "kind": "reference",
+    "track": "yue",
+    "group": "粤语参照 · 选读",
+    "deps": [
+      "YUE1",
+      "V1",
+      "C1"
+    ],
+    "outline": [
+      "元音符号与转写约定",
+      "鼻音韵尾部位对照",
+      "塞音韵尾符号示例",
+      "与普通话参照分开描述"
+    ],
+    "links": [
+      {
+        "page": "coda",
+        "label": "粤语韵尾与音节结构示例"
+      }
+    ],
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  },
+  {
+    "id": "YUE4",
+    "title": "粤语变体与跨语言对照",
+    "kind": "reference",
+    "track": "yue",
+    "group": "粤语参照 · 选读",
+    "deps": [
+      "YUE2",
+      "YUE3"
+    ],
+    "outline": [
+      "变体与音位分析边界",
+      "标注香港粤语等参照范围",
+      "同一 IPA 符号不保证音值完全相同",
+      "跨语言比较与综合查表"
     ],
     "links": [
       {
         "page": "contrast",
-        "label": "四语言对照（入门）"
+        "label": "既有跨语言对照补充页"
       }
     ],
-    "status": "related"
+    "status": "reference-pilot",
+    "statusLabel": "选读示例已开放（不代表模块完整）"
+  }
+];
+window.IPA_CURRICULUM_HISTORY = [
+  {
+    "track": "zh",
+    "page": "zh-finals",
+    "title": "韵母与音节结构",
+    "scope": "旧版拼写与普通话音节专题；保留原页、既有内容和历史记录。"
+  },
+  {
+    "track": "zh",
+    "page": "u-umlaut",
+    "title": "ü 的省写与拼写规则",
+    "scope": "旧版拼写规则专题；只作为历史参考，不列入 IPA 主线。"
+  },
+  {
+    "track": "zh",
+    "page": "neutral-tone",
+    "title": "轻声与重音环境",
+    "scope": "旧版普通话轻声专题；保留原音频和来源说明，不列为主线目标。"
+  },
+  {
+    "track": "zh",
+    "page": "tone-sandhi",
+    "title": "第三声、一、不的变调",
+    "scope": "旧版普通话变调专题；保留原页面、来源和测量记录。"
+  },
+  {
+    "track": "zh",
+    "page": "word-flow",
+    "title": "单字与自然语流比较",
+    "scope": "旧版语流专题；保留原材料和适用边界，非当前主线。"
   }
 ];

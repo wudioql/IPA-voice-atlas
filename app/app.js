@@ -2,22 +2,22 @@ const lessons=[['01','声音与符号','/ / 与 [ ]'],['02','从拼写到声音'
 const ready={'01':'intro','05':'vowels','07':'consonants','11':'mandarin','12':'japanese'};
 let page='welcome', pendingBranch=null;
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// The 13 existing study pages are distinct from the 31 planned modules.
-// TRACKS supplies the order, lesson names and language of the eight short courses.
+// Existing pilot pages and stable route IDs remain available beside the new IPA core.
+// TRACKS groups optional language-reference pages; it does not define a language-course main line.
 const units = {
   'intro':       { module: 'F1',   body: intro, title: '声音与符号', next: 'vowel-map' },
   'vowel-map':   { module: 'V1',   body: vowelMap, title: '元音图基础' },
   'practice':    { module: 'V1',   body: practice, title: '听辨小练习', listening: 'listen-quiz', anchor: 'listen-quiz' },
   'consonants':  { module: 'C2',   body: consonants, title: '辅音基础', next: 'welcome' },
   'mandarin':    { module: 'ZH1',  body: mandarinLesson, anchor: 'mandarinTone' },
-  'zh-finals':   { module: 'ZH2',  body: zhFinals },
-  'tone-values': { module: 'ZH3',  body: ToneValues.render, title: '四个调类与调值' },
-  'neutral-tone': { module: 'ZH3', body: NeutralTone.render, title: '轻声与重音环境' },
-  'tone-sandhi': { module: 'ZH3', body: ToneSandhi.render, title: '第三声、一、不的变调' },
-  'word-flow':   { module: 'ZH3', body: WordFlow.render, title: '单字与自然语流比较' },
-  'pinyin-i':   { module: 'ZH2',  body: PinyinI.render, title: '不同的拼音 i' },
-  'nasal-coda': { module: 'ZH2',  body: NasalCoda.render, title: '鼻音韵尾 -n 与 -ng' },
-  'u-umlaut':   { module: 'ZH2',  body: UUmlaut.render, title: 'ü 的省写与拼写规则' },
+  'zh-finals':   { body: zhFinals, title: '历史参考 · 韵母与音节结构', name: '历史普通话专题', next: 'track-zh', historical: true },
+  'tone-values': { module: 'ZH3', body: ToneValues.render, title: '普通话声调符号示例' },
+  'neutral-tone': { body: NeutralTone.render, title: '历史参考 · 轻声与重音环境', name: '历史普通话专题', next: 'track-zh', historical: true },
+  'tone-sandhi': { body: ToneSandhi.render, title: '历史参考 · 普通话变调', name: '历史普通话专题', next: 'track-zh', historical: true },
+  'word-flow':   { body: WordFlow.render, title: '历史参考 · 单字与词内语流', name: '历史普通话专题', next: 'track-zh', historical: true },
+  'pinyin-i':   { module: 'ZH2', body: PinyinI.render, title: '拼音 i 的 IPA 记号参照' },
+  'nasal-coda': { module: 'ZH2', body: NasalCoda.render, title: '普通话鼻音韵尾 IPA 参照' },
+  'u-umlaut':   { body: UUmlaut.render, title: '历史参考 · ü 的省写与拼写规则', name: '历史普通话专题', next: 'track-zh', historical: true },
   'japanese':    { module: 'JA1',  body: japaneseLesson },
   'ja-rhythm':   { module: 'JA2',  body: jaRhythm, listening: 'ja-listen', anchor: 'jaMora' },
   'vowels':      { module: 'EN1',  body: vowels, listening: 'en-listen', anchor: 'enPractice' },
@@ -26,12 +26,22 @@ const units = {
   'coda':        { module: 'YUE3', body: codaLesson, listening: 'coda-quiz', anchor: 'coda-quiz' },
   'contrast':    { module: 'X1',   body: contrastLesson, title: '四语言对照', next: 'welcome' }
 };
+for (const [index, module] of window.IPA_COURSE_MODULES.entries()) {
+  const route = 'ipa-' + module.id;
+  const next = window.IPA_COURSE_MODULES[index + 1];
+  units[route] = {
+    module: module.id, body: () => ipaCourseLesson(module.id),
+    title: module.title, name: module.title,
+    next: next ? 'ipa-' + next.id : 'directory', core: true
+  };
+}
 for (const [track, { label, lessons }] of Object.entries(TRACKS)) {
   lessons.forEach(([id, name], i) => Object.assign(units[id], {
     title: `${label} · ${name}`, name, next: lessons[i + 1]?.[0] || `track-${track}`
   }));
 }
 const markable = Object.keys(units).filter(id => units[id].next);
+const ipaCoreMarkable = window.IPA_COURSE_MODULES.map(module => 'ipa-' + module.id);
 const routes = {
   ...units,
   welcome: { title: '课程概览', body: welcome },
@@ -43,7 +53,7 @@ const routes = {
   locked: { title: '前置学习', body: locked }
 };
 for (const [id, track] of Object.entries(TRACKS)) {
-  routes[`track-${id}`] = { title: track.label + '路径', body: () => trackPage(id) };
+  routes[`track-${id}`] = { title: track.label + ' IPA 参照', body: () => trackPage(id) };
 }
 for (const m of window.IPA_MODULES) {
   routes[`module-${m.id}`] = { title: m.title + '诊断', body: () => moduleDiagnostic(m.id) };
@@ -119,12 +129,16 @@ let navContextId=null,lastNavPage=null;
 function nav(){
  const root=$('#nav'),savedScroll=root.scrollTop,openGroups=new Set([...root.querySelectorAll('details[data-group][open]')].map(x=>x.dataset.group)),openModules=new Set([...root.querySelectorAll('details[data-module][open]')].map(x=>x.dataset.module));
  const preferred=units[page]?.module;
+ const historyEntry=(window.IPA_CURRICULUM_HISTORY||[]).find(item=>item.page===page);
  if(page.startsWith('plan-'))navContextId=page.slice(5);else if(preferred){let old=planEntry(navContextId);if(!old||!old.links.some(l=>l.page===page))navContextId=preferred}else navContextId=null;
- const activeNode=planEntry(navContextId),groupToTrack={'普通话':'zh','日语':'ja','美式英语':'en','粤语':'yue'};
+ if(historyEntry){navContextId=null;openGroups.add('历史普通话专题')}
+ const activeNode=planEntry(navContextId),groupToTrack={'普通话参照 · 选读':'zh','日语参照 · 选读':'ja','通用美式英语参照 · 选读':'en','粤语参照 · 选读':'yue'};
  let activeGroup=activeNode?.group||Object.keys(groupToTrack).find(k=>'track-'+groupToTrack[k]===page);if(activeGroup)openGroups.add(activeGroup);if(activeNode)openModules.add(activeNode.id);
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
- let html='<div class="nav-heading">学习空间</div>'+navBtn('welcome','◫','课程概览')+navBtn('directory','☷','课程总目录')+'<div class="nav-heading">课程框架 · 展开查看</div>';
- html+=curriculumGroups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'路径'):''}${nodes.map(n=>`<details class="tree-module" data-module="${n.id}" ${openModules.has(n.id)?'open':''}><summary><span>${n.id}</span> ${esc(n.title)}</summary><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细课待制作</div>':''}</details>`).join('')}</details>`}).join('');
+ let html='<div class="nav-heading">学习空间</div>'+navBtn('welcome','◫','课程概览')+navBtn('directory','☷','课程总目录')+'<div class="nav-heading">IPA 主线与选读参照</div>';
+ html+=curriculumGroups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'入口'):''}${nodes.map(n=>`<details class="tree-module" data-module="${n.id}" ${openModules.has(n.id)?'open':''}><summary><span>${n.id}</span> ${esc(n.title)}</summary><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细内容待制作</div>':''}</details>`).join('')}</details>`}).join('');
+ const history=window.IPA_CURRICULUM_HISTORY||[];
+ if(history.length)html+=`<details class="tree-group" data-group="历史普通话专题" ${openGroups.has('历史普通话专题')?'open':''}><summary>历史普通话专题 <small>${history.length}</small></summary>${history.map(item=>navBtn(item.page,'↗',item.title)).join('')}</details>`;
  html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('abilities','◎','能力索引')+navBtn('speaker-b','◑','材料说明')+navBtn('about','ⓘ','关于试点与音频');
  root.innerHTML=html;root.scrollTop=savedScroll;
  if(lastNavPage!==page){let current=root.querySelector('[aria-current="page"]');if(current){let a=current.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.top<b.top)root.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)root.scrollTop+=a.bottom-b.bottom+8}lastNavPage=page}
@@ -148,14 +162,20 @@ function studyPrompt() {
   const last = Object.hasOwn(units, state.last) ? state.last : null;
   const unit = last ? units[last] : null;
   const yue = last === 'yue';
-  const title = last && !yue ? unit.title : '分清粤语的两个升调';
-  const subtitle = yue ? Rising.nextLabel() : last ? '从上次练习的位置继续，或在下方另选一节。' : '听一听 fu 和 si，比较粤拼第 2 调和第 5 调。';
-  const action = last ? `<button class="btn" id="resume" onclick="resume()">继续学习 <span aria-hidden="true">→</span></button>` :
-    `<button class="btn" id="recommended" onclick="go('yue','rising')">开始听辨 <span aria-hidden="true">→</span></button>`;
-  const link = last && !yue ? `<a href="#yue" onclick="go('yue','rising');return false">粤语 2 / 5 调听辨</a>` :
-    `<a href="#yue" onclick="go('yue','y2');return false">查阅六调表</a>`;
+  const title = last && !yue ? unit.title : yue ? '分清粤语的两个升调' : '从 IPA 转写层级开始';
+  const subtitle = unit?.historical
+    ? '这是保留的历史普通话专题，不属于当前 IPA 主线；你仍可从上次位置继续。'
+    : yue ? Rising.nextLabel()
+      : last ? '从上次练习的位置继续，或在下方另选一个 IPA 主线模块。'
+        : '先分清拼写、音位与具体语音；四种语言例子都可以跳过。';
+  const action = last
+    ? `<button class="btn" id="resume" onclick="resume()">继续上次位置 <span aria-hidden="true">→</span></button>`
+    : `<button class="btn" id="recommended" onclick="go('ipa-F1')">开始 IPA 主线 <span aria-hidden="true">→</span></button>`;
+  const link = last && !yue
+    ? `<a href="#ipa-F1" onclick="go('ipa-F1');return false">从 IPA 主线开始</a>`
+    : `<a href="#directory" onclick="go('directory');return false">浏览总目录</a>`;
   return `<section class="study-prompt">
-    <div><div class="eyebrow">${last ? '上次练习' : '推荐听辨 · 约 10 分钟'}</div>
+    <div><div class="eyebrow">${unit?.historical ? '历史参考 · 上次浏览' : last ? '上次练习' : '推荐学习 · IPA 主线'}</div>
       <h2>${esc(title)}</h2><p>${esc(subtitle)}</p>
       <div class="study-actions">${action}${link}</div>
     </div>${pitchArt()}
@@ -164,33 +184,36 @@ function studyPrompt() {
 // Resume by the practice card itself, not by a stored page name.
 function resume() {
   const last = Object.hasOwn(units, state.last) ? state.last : null;
-  if (!last) return go('yue', 'rising');
+  if (!last) return go('ipa-F1');
   go(last, resumeTarget(last, state.lastSection));
 }
 function shortLessons() {
   const symbols = { zh: 'pʰ', ja: 'し', en: 'ɪ', yue: '˧˥' };
-  return Object.entries(TRACKS).map(([id, track]) => `
-    <div class="language" data-language="${id}">
+  return Object.entries(TRACKS).map(([id, track]) => {
+    const count = window.IPA_CURRICULUM.filter(module => module.track === id).length;
+    return `<div class="language" data-language="${id}">
       <h3><a href="#track-${id}"><span class="lang-symbol" aria-hidden="true">${symbols[id]}</span>${track.label}<span class="path-arrow" aria-hidden="true">↗</span></a></h3>
-      ${track.lessons.map(([key, name]) => `<a class="lesson-link" href="#${key}" data-route="${key}">
-        <span>${name}${state.completed[key] ? ' <span class="check" aria-label="已标记完成">✓</span>' : ''}</span>
-        ${units[key].listening ? headphones() : ''}</a>${units[key].anchor ? `<a class="lesson-more" href="#${key}" data-route="${key}" onclick="go('${key}','${units[key].anchor}');return false">直接听辨 ↗</a>` : ''}`).join('')}
-    </div>`).join('');
+      <p>${esc(track.intro)}</p>
+      <a class="lesson-link" href="#track-${id}" data-route="track-${id}">查看 ${count} 个选读参照模块 →</a>
+    </div>`;
+  }).join('');
 }
 function welcome() {
-  const done = markable.filter(id => state.completed[id]).length;
-  return `<div class="home-heading"><h1>今天想练什么？</h1><a href="#directory">完整目录 ↗</a></div>
+  const done = ipaCoreMarkable.filter(id => state.completed[id]).length;
+  return `<div class="home-heading"><h1>学习 IPA：从符号与声音开始</h1><a href="#directory">完整目录 ↗</a></div>
     ${studyPrompt()}
-    <section class="home-section">
-      <div class="section-head"><h2>四语言短课</h2><span>${headphones()} 可听辨</span></div>
-      <p>以普通话为参照，各课可单独选修。带耳机标记的单元含真实录音听辨；「直接听辨」跳过课文，进入练习卡。</p>
+    ${ipaCourseMap()}
+    <section class="home-section language-references">
+      <div class="section-head"><h2>四语言选读参照</h2><span>可跳过 · 不构成主线先修</span></div>
+      <p>普通话、日语、通用美式英语和粤语用于说明 IPA 在具体系统中的用法；不是四门并列语言课程。</p>
       <div id="shortLessons">${shortLessons()}</div>
     </section>
     <section class="home-section">
-      <h2>基础与查阅</h2>
+      <h2>补充工具与既有试点</h2>
       <div class="reference-links">
         ${['intro','vowel-map','consonants','practice','contrast','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
         <a href="#speaker-b" data-route="speaker-b">为什么现在没有第二位说话人</a>
+        <a href="#track-zh" data-route="track-zh">普通话历史专题与选读入口</a>
       </div>
       <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span></p>
       <details class="checks"><summary>文字诊断 · 不测听辨</summary>
@@ -199,9 +222,9 @@ function welcome() {
       </details>
     </section>
     <section class="home-section summary-progress">
-      <div class="section-head"><h2>自主标记完成</h2><b id="completionCount">${done} / ${markable.length}</b></div>
-      <progress aria-label="自主完成的课数" value="${done}" max="${markable.length}"></progress>
-      <p>只计有完成按钮的课，不代表通过诊断或已掌握听辨。</p>
+      <div class="section-head"><h2>IPA 主线自主标记完成</h2><b id="completionCount">${done} / ${ipaCoreMarkable.length}</b></div>
+      <progress aria-label="IPA 主线自主完成的模块数" value="${done}" max="${ipaCoreMarkable.length}"></progress>
+      <p>只统计 14 个 IPA 核心模块的自主标记；旧专题和语言参照的历史记录仍保留，但不计入此主线比例。该标记不代表通过诊断或已掌握听辨。</p>
     </section>`;
 }
 // Four working units, stated as what the learner can do right now. This is an index
@@ -291,6 +314,9 @@ nt3:{title:'为什么本页不给轻声音高的数字？',options:['因为轻�
 ts1:{title:'两个第三声连在一起（如「好久 hǎojiǔ」），第一个音节在实际读音里通常变成什么？',options:['仍然是完整的第三声，先降后升','读得像第二声：只升不降','读得像第四声：直接下降'],correct:1,explain:'第三声在三声前变调，前一个字读得像第二声。调类没有变，查字典仍是第三声，变的是实际音高。本页 197 个 3+3 词的第一个音节中位谷深只有 3.6%，而 3+非3 是 19.8%。'},ts2:{title:'「一定 yídìng」里的「一」读得像第几声？',options:['第二声，因为后面是第四声','第一声，就是本调 yī','第四声，因为它在词首'],correct:0,explain:'「一」在后面是第四声时读得像第二声（一定 yídìng、一样 yíyàng、一共 yígòng）；后面是别的声调时读第四声（一般 yìbān、一直 yìzhí、一起 yìqǐ）。本页 17 个「一 + 4」词全部上升，18 个「一 + 1/2/3」词全部下降。'},ts3:{title:'「不同 bùtóng」里的「不」与「不是 búshì」里的「不」，第一个音节的音高在本页的测量里分别怎样？',options:['都上升，因为都是「不」','前者下降，后者上升','前者上升，后者下降'],correct:1,explain:'「不」后面是第四声时读得像第二声（不是 búshì，上升）；后面不是第四声时保持第四声（不同 bùtóng，下降）。本页 21 个「不 + 4」词全部上升，35 个「不 + 1/2/3」词全部下降。'},wf1:{title:'同一个第三声字单独读和在词首读，本页测到的差别主要是什么？',options:['单独读降得浅，词首降得深','两者都降到差不多深，但单独读之后会回升，词首基本不回升','词首完全不降'],correct:1,explain:'单字第三声谷深中位 20.4%、回升比例中位 1.07（312/334 超过 0.5）；词首（3+非3）谷深 19.8%、回升比例只有 0.12（147/949 超过 0.5）。降得一样深，差别在回升。'},wf2:{title:'「好」单读 0.56 秒，在「好看」里的第一音节约多长？',options:['差不多，也约 0.56 秒','约 0.36 秒：词里的音节普遍更短（723/750，中位比 0.66）','约 0.8 秒，更长'],correct:1,explain:'750 个可直接比较的词里 723 个（96.4%）词首比单读短，中位长度比 0.66；「好」0.56→0.36 秒。'},wf3:{title:'这一页的“自然语流”指的是什么？',options:['完整的句子录音','两字词里的读法——素材里没有句子录音，页面如实说明','快速朗读的句子'],correct:1,explain:'全部素材是单字和两字词；没有句子录音，页面在边界一节写明“自然语流只取到词内这一层”。'},
 q5:{title:'听音频：这个词中的元音属于哪一组？',options:['/i/，如 beat','/ɪ/，如 bit'],correct:1,explain:'示范词是 bit，常见美式宽式写作 /bɪt/。如果音频无法播放，不要猜；请先打开来源页面或稍后重试。'}};
 const answerNote = {};
+// IPA course checks are authored with the course content and merged into the
+// shared quiz registry after it exists, before the first route is rendered.
+Object.assign(qs, window.IPA_COURSE_QUESTIONS || {});
 function quiz(id){
   const q=qs[id],a=state.answers[id],order=quizOrder(id,q),note=answerNote[id];
   // Records written before layout-v1 stored the letter position; their option
@@ -371,7 +397,10 @@ function complete(id) {
 }
 function completion(id) {
   const { next } = units[id];
-  const label = next.startsWith('track-') || next === 'welcome' ? '返回' + routes[next].title : '继续：' + (units[next].name || units[next].title);
+  const nextRoute = units[next] || routes[next];
+  const label = next.startsWith('track-') || next === 'welcome' || next === 'directory'
+    ? '返回' + (nextRoute?.title || '课程总目录')
+    : '继续：' + (nextRoute?.name || nextRoute?.title || '课程总目录');
   return `<div class="footer-actions">
       <button class="btn" data-save data-complete onclick="complete('${id}')">${completionLabel(id)}</button>
       <button class="btn light next-unit" onclick="go('${next}')">${label} →</button>
@@ -472,7 +501,11 @@ function renderPage() {
   $('#breadcrumb').textContent = current.title;
   document.title = current.title + ' · 语音地图';
   pauseAudio($('#content'));
-  $('#content').innerHTML = current.body();
+  const historyEntry = (window.IPA_CURRICULUM_HISTORY || []).find(item => item.page === page);
+  const body = current.body();
+  $('#content').innerHTML = historyEntry
+    ? `<div class="callout warn historical-banner"><b>历史参考 · 非当前 IPA 主线</b><br>${esc(historyEntry.scope)}<br>此页、既有材料和原进度键保留；重排目录不改写其历史内容。</div>${body}`
+    : body;
   bindClips($('#content'));
   if (page === 'yue') Rising.mount();
   if (page === 'mandarin') MandarinTone.mount();

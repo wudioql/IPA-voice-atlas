@@ -13,7 +13,14 @@ const QUIZ_SLOTS = {
   xc1: 1, xc2: 2,
   nt1: 1, nt2: 2, nt3: 0,
   ts1: 1, ts2: 2, ts3: 0,
-  wf1: 2, wf2: 0, wf3: 1
+  wf1: 2, wf2: 0, wf3: 1,
+  ipaF1a: 0, ipaF1b: 1, ipaF2a: 1, ipaF2b: 0,
+  ipaF3a: 0, ipaF3b: 2, ipaV1a: 0, ipaV1b: 1,
+  ipaV2a: 2, ipaV2b: 0, ipaV3a: 1, ipaV3b: 0,
+  ipaC1a: 1, ipaC1b: 0, ipaC2a: 1, ipaC2b: 0,
+  ipaC3a: 0, ipaC3b: 1, ipaC4a: 2, ipaC4b: 2,
+  ipaS1a: 2, ipaS1b: 2, ipaS2a: 2, ipaS2b: 2,
+  ipaS3a: 1, ipaS3b: 2, ipaX1a: 1, ipaX1b: 2
 };
 // Three-question module diagnostics use each slot once, so no slot is a free pass.
 const MODULE_SLOTS = {

@@ -41,10 +41,10 @@ const NasalCoda = (() => {
 
   return {
     quizIds,
-    render: () => layout(`<div class="eyebrow">LESSON · ZH2 · 韵尾</div>
-      <h1>鼻音韵尾 -n 与 -ng</h1>
-      <p class="lead">同一个元音，后面接 -n 和接 -ng，听起来不一样——但差别不只在那个鼻音上。</p>
-      <div class="callout">本节目标：听出四组只差韵尾的同调对立；并且明白“元音本身也跟着变”这件事有多可靠。本页不要求跟读。</div>
+    render: () => layout(`<div class="eyebrow">普通话参照 · 选读 IPA 例证</div>
+      <h1>鼻音韵尾 [n] 与 [ŋ] 的部位参照</h1>
+      <p class="lead">用既有普通话词例观察两个鼻音 IPA 符号的发音部位和转写边界。</p>
+      <div class="callout"><b>选读示例，不属于 IPA 主线必修：</b>已有录音和统计只服务于本页限定例证。文字检查不代替听辨；测量结果不外推为跨口音规律。</div>
 
       <h2 id="n1">1. 对立在哪儿</h2>
       <p>标准普通话里，<b>-n</b> 与 <b>-ng</b> 是两个不同的鼻音韵尾，能区别词义：<b>班 bān</b> 与 <b>帮 bāng</b> 是两个字。发 -n 时舌尖抵住齿龈或上齿背，发 -ng 时舌根抵住软腭——阻挡的位置不同，这是最基本的区别。</p>

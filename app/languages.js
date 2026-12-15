@@ -12,12 +12,28 @@ function addLanguageQuestions(){Object.assign(qs,{
  qja4:{title:'日语 ん 与 IPA 的关系是什么？',options:['实际发音会随后续音和语境变化','在任何位置必定都是 [n]','总是英语的 /ɹ/'],correct:0,explain:'ん 的实现受语境影响，如唇音前可为 [m]；句末的实际发音也有变化。'},
  qja5:{title:'日语元音 う 和英语或普通话常见 [u]，哪种说法更稳妥？',options:['常用 [ɯ] 一类符号近似，不能简单当作同一个音','三种语言中必然完全相同','日语 う 一定是 [i]'],correct:0,explain:'日语 う 常用 [ɯ] 近似，具体音值、唇形与分析随说话人及记法而异。'}
 })}
-function mandarinLesson(){return layout(`<div class="eyebrow">普通话专题 · 拼音与 IPA</div><h1>从拼音走向 IPA</h1><p class="lead">你已经熟悉拼音：这节不从字母背起，而是看拼写与声音不一一对应的地方。</p><div class="callout">参照标准普通话；下列方括号是便于入门的近似语音记法，音值随口音、上下文和转写精细程度变化。本课加入 Yue Tan 的独立字音 ma2／ma3／ma4 练习；仅限这位录音者和这组三个例子。许可档案与文件 SHA-256 见音频来源说明。</div>
-<section class="quiz rising" id="mandarinTone" aria-labelledby="mandarinToneTitle"></section><div id="mandarinToneEnd"></div><p class="source">字音录音：Yue Tan · SWAC Caen，CC BY-SA 3.0 US；本地使用 audio-cmn 的 18k-abr 优化 MP3，署名、来源和处理说明见 <a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>。用户已试听确认可用于个人学习；尚无独立专家听审。</p><h2 id="zh1">1. 拼音是桥，不是 IPA</h2><p>拼音服务于普通话的拼写，IPA 服务于跨语言描述。相同字母不保证相同音值，也不能把拼音整词直接放进 IPA 方括号。先确定语言和口音，再看具体记号。</p>
-<h2 id="zh2">2. 清浊与送气</h2><div class="compare"><div class="compare-card"><span class="symbol">b / p</span><h3>拼音写法</h3><p>b、p 是不同声母，常见区别是送气，而不是英语式的 b／p 清浊对立。</p></div><div class="compare-card"><span class="symbol">[p] / [pʰ]</span><h3>一种 IPA 近似</h3><p>二者通常都是清音；[ʰ] 标示送气。d/t、g/k 也可做类似的入门比较。</p></div></div>${quiz('qzh1')}
-<h2 id="zh3">3. 相同字母，不同声音</h2><p><b>yi</b> 的 i 可联系 [i]；<b>zi／ci／si</b> 和 <b>zhi／chi／shi／ri</b> 的 i 不是简单的 [i]。这些“舌尖元音”在不同分析中也可写成带成音节符号的近音或摩擦音；本课先认识差异，不要求背诵某一种争议记法。</p><p>再看 <b>ju、qu、xu</b>：拼写里的 u 省去了 ü 的两点，属于 ü 系列，不能直接当成 wu 的元音。其他韵母、儿化与连读还需要逐项处理。</p>${quiz('qzh2')}${quiz('qzh3')}
-<h2 id="zh4">4. 声调：类别与语流</h2><p>教材常用五度调值概括四个调类；但调类与每一次实际音高曲线不是同一回事。以三声为例，在不同语境中可能以低调为主；连读还存在变调。不要仅凭单字的字典调值推断整个句子的实际调型。</p>${quiz('qzh4')}
-<h2 id="zh5">5. 下一步怎么连接？</h2><p>普通话音节里的 -n、-ng 可帮助理解鼻音韵尾；粤语还常见 -m 与 -p、-t、-k。跨语言对照是线索，不意味着对应音完全一样。</p><p class="source">练习录音限于独立 ma 字音，不能代表自然语流或迁移表现。参考：<a href="https://en.wikipedia.org/wiki/Standard_Chinese_phonology" target="_blank" rel="noopener">标准汉语语音与多种音系分析 ↗</a>；<a href="https://pinyin.info/rules/initials_finals.html" target="_blank" rel="noopener">拼音声韵组合 ↗</a>。本课为短单元，音频内容和声调标签尚待听核。</p>`,[['zh1','01 · 拼音与 IPA'],['zh2','02 · 送气'],['zh3','03 · 不同的 i 与 ü'],['zh4','04 · 语流中的声调'],['zh5','05 · 跨语言连接']])}
+function mandarinLesson(){return layout(`<div class="eyebrow">普通话参照 · 选读 IPA</div>
+<h1>普通话例子如何映射到 IPA</h1>
+<p class="lead">用你熟悉的声音作参照，观察 IPA 如何记录语音特征；不复习拼音正字法或普通话规则。</p>
+<div class="callout"><b>可跳过的语言参照：</b>本页的目标是读 IPA，不是学习拼音、普通话轻声或变调。音值随口音、语境与转写精细程度变化；[ ] 不保证列出所有细节。</div>
+<section class="quiz rising" id="mandarinTone" aria-labelledby="mandarinToneTitle"></section><div id="mandarinToneEnd"></div>
+<p class="source">既有四声听辨材料：Yue Tan · SWAC Caen，CC BY-SA 3.0 US；<code>tang</code>（汤、糖、躺、烫）96 kHz 原件。素材路径、署名、来源和哈希见<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频登记 ↗</a>。四段经用户试听确认可用于个人学习；不是独立专家听审，也不代表其他说话人。</p>
+<h2 id="zh1">1. 拼写字母不是 IPA 符号</h2>
+<p>拼音使用拉丁字母拼写普通话；IPA 用符号描述声音。相同字形不保证相同音值，不能把拼音整词直接放进方括号。读一个转写前，先确认它属于拼写、音位分析还是语音描述。</p>
+<h2 id="zh2">2. 送气与清浊是不同特征</h2>
+<p>普通话拼音 <b>b / p</b> 可作为理解送气记号的熟悉锚点：常见分析分别近似写作 <b>[p] / [pʰ]</b>。上标 <code>ʰ</code> 标示送气；它不是浊音记号，也不能从拉丁字母 b 推断 IPA [b]。</p>${quiz('qzh1')}
+<div class="callout">这只是用普通话例子说明 IPA 特征，不要求重新学习声母表。其他语言中相同拼写字母可能代表不同声音。</div>
+<h2 id="zh3">3. 三个选读 IPA 例子</h2>
+<ul>
+<li><b>拼音 i：</b>同一拼写可能对应不同分析和 IPA 记法。<a href="#pinyin-i" onclick="go('pinyin-i');return false">查看拼音 i 的 IPA 记号参照 ↗</a></li>
+<li><b>鼻音韵尾：</b><code>[n]</code> 和 <code>[ŋ]</code> 都是鼻音，但发音部位不同。<a href="#nasal-coda" onclick="go('nasal-coda');return false">查看 -n / -ng 符号参照 ↗</a></li>
+<li><b>声调标记：</b>IPA 声调字母表示转写者记录的相对音高关系，不是固定赫兹读数。<a href="#tone-values" onclick="go('tone-values');return false">查看声调符号示例 ↗</a></li>
+</ul>
+${quiz('qzh3')}
+<h2 id="zh4">4. 读例子的边界</h2>
+<p>本页的声音例子限于已登记的单字录音和既有试听结论。普通话拼写规则、轻声、连读变调和语流变化不是 IPA 主线目标；旧页面如需回看，请从目录的“历史普通话专题”进入。语言例子不反向决定 IPA 符号表，也不构成四语言比较的唯一标准。</p>
+<p class="source">不新增音源或说话人。具体文件许可、原始来源、处理方式和播放限制见<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频来源 ↗</a>；工程解码与用户试听不等于独立专家审听。</p>
+${completion('mandarin')}`,[['zh1','01 · 拼写与 IPA'],['zh2','02 · 送气与清浊'],['zh3','03 · 选读符号例子'],['zh4','04 · 使用边界']])}
 function japaneseLesson(){return layout(`<div class="eyebrow">日语专题 · 假名与 IPA</div><h1>从五十音看见实际声音</h1><p class="lead">不要求重学假名；从你熟悉的行列出发，认识音值和音拍。</p><div class="callout">以东京日语为入门参照；下面是常见的近似转写，不代表所有说话人或语境。本课暂为文字练习，日语录音素材尚未接入。</div>
 <h2 id="ja1">1. 假名、罗马字与 IPA</h2><p>假名是书写单位；罗马字是转写方案；IPA 描述语音。三者不能逐字替换。一个拗音可由两个假名书写，却只占一个音拍。</p><table class="table"><thead><tr><th>假名</th><th>常见罗马字</th><th>近似 IPA</th><th>观察重点</th></tr></thead><tbody><tr><td>し</td><td>shi</td><td>[ɕi]</td><td>不是直接按拉丁字母 sh + i 计算</td></tr><tr><td>ち</td><td>chi</td><td>[tɕi]</td><td>塞擦音</td></tr><tr><td>つ</td><td>tsu</td><td>[tsɯ]</td><td>词首也可以有 [ts]</td></tr><tr><td>ひ</td><td>hi</td><td>[çi]</td><td>与 は 的辅音音值不同</td></tr><tr><td>ふ</td><td>fu</td><td>[ɸɯ]</td><td>双唇摩擦音近似</td></tr><tr><td>ら</td><td>ra</td><td>[ɾa]</td><td>常见闪音近似</td></tr></tbody></table>${quiz('qja1')}
 <h2 id="ja2">2. 五个元音与 う</h2><p>五个元音常概括为 /a i u e o/；在较常见的语音近似中，う 可写 [ɯ]，具体音值、唇形有变化。英语、普通话的 u 与日语 う 可以比较，但别假设完全相同。部分环境中的 /i, u/ 可能清化，频率因语境与说话人而异。</p>${quiz('qja5')}

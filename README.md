@@ -1,57 +1,61 @@
-# 语音地图：四语言 IPA 学习项目
+# 语音地图：IPA 主线与四语言参照
 
-中文为主的交互式 IPA 学习网站雏形。以普通话为主要参照，按**普通话 → 日语 → 通用美式英语 → 粤语**组织平行学习路径。目标是认识音标、理解实际语音并练习听辨，不要求标准发音或默写。
+中文为主的交互式 IPA 学习项目。**主线**学习 IPA 符号、语音描述、转写层级、常见发音特征与查表；普通话、日语、通用美式英语和粤语只作为可跳过的语言参照，不是四门并行语言课程。
 
-> **状态：试点与课程框架，尚非完整课程。** 31 个模块大纲和现有短课可浏览；大纲中的待制作内容不等于已发布。普通话、日语、英语、粤语的实际音频与内容数量仍不均衡，逐符号覆盖和专家听审尚未完成。
+> 课程范围与制作边界见[现行 IPA 主线准则](docs/plan/IPA主线与课程完成路线.md)；模块交付状态、实际验证结果与剩余事项只维护在[当前状态](docs/STATUS.md)。
 
 ## 快速开始
 
-需要 Python 3.9 或以上，运行项目不需要 npm：
+需要 Python 3.9 或以上，项目运行不需要 npm：
 
 ```bash
 python3 app/server.py
 ```
 
-在本机浏览器打开 <http://localhost:8000>。端口可通过 `PORT` 环境变量修改（例如 `PORT=8001 python3 app/server.py`）。首页提供上次练习、推荐、四语言短课和查阅入口；左侧目录仍可展开领域、模块、大纲与已有短课；总目录显示规划和实际状态。粤语页面另有同人 fu→si 的 2/5 调听辨练习；它只用于限定音节的练习，不是粤语水平测验。
+本机浏览器打开 <http://localhost:8000>。端口可通过 `PORT` 环境变量修改，例如 `PORT=8001 python3 app/server.py`。首页首先显示 IPA 主线模块，再显示四个可跳过的语言参照入口；课程总目录可以直接进入主线、模块大纲或已有参照页面。
 
-服务默认监听 `0.0.0.0` 以支持远程开发预览，**没有登录或多用户隔离**，不要将它直接暴露到不可信网络或公网。`/api/progress` 仍是无身份认证的读写接口；拒绝静态访问 `app/data` 不等于实现了账户安全。
+服务默认监听 `0.0.0.0` 以支持开发预览，**没有登录或多用户隔离**，不要将它直接暴露到不可信网络或公网。`/api/progress` 是无身份认证的读写接口；禁止静态访问 `app/data` 不等于 API 安全。
 
-## 学习进度与备份
+## 课程设计
 
-- 网页通过同源 `GET /api/progress` 读取进度，并使用带 ETag 修订号的条件 `PATCH` 保存变更；服务器将 v1 兼容进度写入 `app/data/progress.json`。未授权覆盖、响应丢失重试及并发旧版本有明确冲突处理；这仍是单进程、单用户的整文件 JSON 存储，不是多设备同步或多进程数据库。清除浏览器数据通常不会清除此文件。
-- 没有账户、自动备份或跨设备同步；删除项目、清空容器或服务环境重置仍会丢失进度。请自行备份进度文件。
-- `app/data/` 下的 JSON 被 `.gitignore` 排除，**不要提交或公开学习记录**。首次全新运行时，服务会在首次保存时创建进度文件。`app/data/.gitkeep` 仅保留空目录。
-- 本次整理前的 Astro 小实验若存在独立进度，其备份为 `app/data/legacy-astro-progress.json`；与主试点数据不同，**不会自动合并或读取**。
+课程以 IPA 符号、语音特征、转写阅读和查表为主；四种语言仅作可跳过的应用参照。课程范围、先修边界与历史内容处置见[现行课程准则](docs/plan/IPA主线与课程完成路线.md)。文字题只检查概念与符号认读，不代表听辨、发音或掌握认证。当前课程交付与测试状态不在此重复，统一见[状态交接](docs/STATUS.md)。
+
+既有普通话拼写、轻声、变调和语流页面仍保留原 route 与历史记录，并在应用中标为历史参考；音频来源、许可、哈希和试听范围见[音频来源与许可](app/audio/来源与许可.md)。
+
+## 学习进度与隐私
+
+- 网页通过同源 `GET /api/progress` 读取进度，并以 ETag/`If-Match` 条件 `PATCH` 保存增量；服务器写入 v1 兼容的 `app/data/progress.json`。冲突、重试和历史追加有既有处理；这仍是单进程、单用户的整文件 JSON 存储，不是多用户数据库。
+- 没有账户、自动备份或跨设备同步；删除项目目录、容器重置或服务环境重建仍可能丢失进度。请自行备份。浏览器清理通常不会删除项目目录里的服务端文件。
+- `app/data/` 下个人 JSON 被 `.gitignore` 排除，**不要读取、覆盖、提交或用真实进度做测试**。本项目测试必须使用临时副本、模拟 API 或内存数据。`app/data/.gitkeep` 仅保留空目录。
+- 历史 Astro 进度（若用户持有）与主试点数据独立，不自动合并。
 
 ## 项目结构
 
 ```text
 ipa-voice-atlas/
-├── AGENTS.md                   # 交接规范：先读、分阶段研究、逐步记录、测试和限制
-├── README.md
-├── app/                        # 唯一运行中的试点；Python 服务 + 静态前端
-│   ├── index.html / style.css
-│   ├── app.js                  # 路由、导航、首页与共同基础
-│   ├── progress.js / listening.js / mandarin.js / japanese-mora.js
-│   ├── english-vowels.js / rising.js # 保存协议与限定听辨
-│   ├── curriculum-data.js      # 生成文件，勿直接修改
-│   ├── curriculum-ui.js        # 课程框架页面
-│   ├── module-bank.js          # 固定文字诊断题
-│   ├── languages.js / batch.js / coda.js / english-audio.js
-│   ├── audio/                  # 原始音频、校验值与来源许可
-│   ├── data/                   # 本地私有进度，默认不提交
-│   └── server.py               # 同源静态文件及进度 API
+├── AGENTS.md                         # 当前范围、数据安全和协作规则
+├── app/
+│   ├── index.html / style.css        # 应用入口与响应式样式
+│   ├── app.js                        # 路由、首页、导航、进度和公共交互
+│   ├── ipa-course.js                 # 14 个 IPA 核心文字课及认读题
+│   ├── curriculum-data.js            # 生成数据，勿直接编辑
+│   ├── curriculum-ui.js              # 主线目录、选读入口和历史区
+│   ├── batch.js / languages.js       # 四语言选读参照与现有专题页
+│   ├── progress.js / listening.js    # 既有进度 API 客户端与听辨控件
+│   ├── audio/                        # 既有音频、哈希、来源与许可
+│   ├── data/                         # 本地私有进度，不提交、不测试
+│   └── server.py                     # 同源静态文件及进度 API
 ├── docs/
-│   ├── STATUS.md               # 最新状态、缺口、下一步与测试边界
-│   ├── ARCHITECTURE.md         # 技术结构、数据与部署边界
-│   ├── RESEARCH_WORKFLOW.md    # 分阶段研究和登记要求
-│   ├── plan/                   # 持续维护的方案与生成的课程总框架
-│   └── research/               # 来源登记、依赖真源、覆盖核对与工作记录
-├── tools/                      # 依赖图审计与课程目录生成
-└── tests/                      # 不触碰真实进度的自动化检查
+│   ├── STATUS.md                     # 唯一当前状态与验证结果
+│   ├── ARCHITECTURE.md               # 架构、安全边界和部署限制
+│   ├── RESEARCH_WORKFLOW.md          # 来源、内容和验证流程
+│   ├── plan/IPA主线与课程完成路线.md # 当前有效课程制作准则
+│   └── research/                     # 依赖真源、来源登记和追加式工作记录
+├── tools/                             # 课程图审计、目录生成等工具
+└── tests/                             # 隔离数据的项目与浏览器测试
 ```
 
-## 检查与构建
+## 课程目录生成与测试
 
 ```bash
 python3 tools/audit_graph.py --self-test
@@ -59,20 +63,21 @@ python3 tools/build_curriculum.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-图中的标题与先修依赖以 `docs/research/四语言知识结构与学习依赖.md` 为准；大纲和关联课程配置位于 `tools/build_curriculum.py`。修改之后运行 `python3 tools/build_curriculum.py`，生成 `app/curriculum-data.js` 和 `docs/plan/课程总框架与制作路线.md`，再运行上述检查。`--check` 只检查，不改文件。
+模块 ID、标题与建议先修以 [`docs/research/四语言知识结构与学习依赖.md`](docs/research/四语言知识结构与学习依赖.md) 为准；分组、大纲、页面链接与历史入口由 `tools/build_curriculum.py` 维护。运行 `python3 tools/build_curriculum.py` 会生成 `app/curriculum-data.js` 和 `docs/plan/课程总框架与制作路线.md`；`--check` 只检查，不写文件。
 
-Node.js 不是运行必需；若已安装，测试会额外做 JavaScript 语法检查。浏览器自动化是可选项：运行 `python3 -m pip install playwright` 和 `python3 -m playwright install chromium` 后，同一测试命令会运行桌面／手机尺寸的浏览器冒烟测试，否则该项显示 SKIP。测试服务器使用临时副本和模拟进度，不应读写真实进度。
+Node.js 不是运行必需；若已安装，测试会额外检查 JavaScript 语法。Playwright/Chromium 是可选的浏览器测试依赖；没有时测试会显示 SKIP。所有测试使用临时数据或模拟 API，不读取、创建或修改真实学习进度。
 
-## GitHub 与部署
+## 安全与部署
 
-此目录可作为 GitHub **仓库雏形**，但尚未配置公开部署。在项目中初始化 Git 后，提交前运行 `git status --ignored`，检查个人进度、学习反馈及许可资料；音频许可各不相同，需保留 `app/audio/来源与许可.md`、署名和哈希。项目代码本身**尚未指定开源许可证**，不可擅自声称已开源授权。运行 `python3 tools/export_github.py` 可生成不含 `app/data` 私有数据的源码包；该包不包含个人进度，需要另行备份。
+`/api/progress` 无身份认证，不适用于不可信公共网络。GitHub Pages 只托管静态文件，不能运行当前 Python 服务或提供项目内自动保存。公开部署、账号、多设备同步、持久化服务端存储或框架迁移都需要另行设计认证、隔离、备份、数据迁移和隐私边界，并经用户确认。
 
-**GitHub Pages 不能运行当前 Python 进度 API。** 仅上传静态文件不能保证当前读写／自动保存功能；公开部署前需要另行设计服务端存储、身份隔离、安全、备份及路径适配，并重新验收。详细见 `docs/ARCHITECTURE.md`。
+## 交接与历史文档
 
-## 当前资料
+- [当前状态与交接](docs/STATUS.md)
+- [架构与安全边界](docs/ARCHITECTURE.md)
+- [当前 IPA 主线与制作准则](docs/plan/IPA主线与课程完成路线.md)
+- [生成的课程总框架](docs/plan/课程总框架与制作路线.md)
+- [研究流程](docs/RESEARCH_WORKFLOW.md)
+- [音频来源、署名、许可和哈希](app/audio/来源与许可.md)
 
-- [项目状态与下一步](docs/STATUS.md)
-- [课程总框架与制作路线](docs/plan/课程总框架与制作路线.md)
-- [完整方案与阶段记录](docs/plan/IPA交互式课程方案.md)
-- [研究流程与记录要求](docs/RESEARCH_WORKFLOW.md)
-- [音频来源、署名和许可](app/audio/来源与许可.md)
+`docs/plan/IPA交互式课程方案.md` 和 `docs/research/覆盖核对与诊断设计.md` 是历史方案/研究快照；它们用于追溯，不定义当前主线。

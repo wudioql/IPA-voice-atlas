@@ -156,52 +156,62 @@ class BrowserChecks(unittest.TestCase):
         self.assertLess(len(event.value.post_data_buffer), 1000)
         self.assertEqual(self.saved(p)['listeningAttempts'], rows)
 
-    def test_home_tracks_completion_and_resume(self):
-        # The zh track now ends with the ZH3 tone-value lesson, so zh-finals
-        # continues into tone-values instead of jumping back to the track page.
-        pairs = {'zh': ('mandarin','zh-finals'), 'ja': ('japanese','ja-rhythm'),
-                 'en': ('vowels','en-stress'), 'yue': ('yue','coda')}
-        nexts = {('zh-finals','track-zh'): 'pinyin-i', ('pinyin-i','zh-finals'): 'u-umlaut',
-                 ('u-umlaut','zh-finals'): 'nasal-coda'}
-        self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':{},
+    def test_home_prioritizes_ipa_core_and_preserves_optional_history(self):
+        legacy = {
+            'zh-finals': True, 'u-umlaut': True, 'neutral-tone': True,
+            'tone-sandhi': True, 'word-flow': True, 'mandarin': True,
+        }
+        self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':legacy,
                                          'foundation':{'status':'skipped'}}), encoding='utf-8')
         p = self.open()
         home = p.locator('#shortLessons')
-        # Fifteen short lessons now: zh carries pinyin-i, u-umlaut, nasal-coda, tone-values, neutral-tone, tone-sandhi and word-flow.
-        self.assertEqual(home.locator('a.lesson-link').count(), 15)
-        self.assertEqual(len(pairs), 4)
-        for track, (first, second) in pairs.items():
-            for route, target in [(first, second), (second, 'track-'+track)]:
-                home.locator(f'a.lesson-link[data-route="{route}"]').tap()
-                p.wait_for_function('route => page === route', arg=route)
-                p.get_by_text('标记本节完成',exact=True).tap()
-                self.assertEqual(self.saved(p)['last'], route)
-                p.locator('.next-unit').tap()
-                p.wait_for_function('route => page === route', arg=nexts.get((route, target), target))
-                p.evaluate("go('welcome')")
-                p.locator('#resume').tap()
-                p.wait_for_function('route => page === route', arg=route)
-                p.evaluate("go('welcome')")
-        # zh has two extra lessons beyond the two on the home page; the home list
-        # only shows the first two per track, so reach them through the sidebar.
-        for extra in ('pinyin-i', 'u-umlaut', 'nasal-coda', 'tone-values', 'neutral-tone', 'tone-sandhi', 'word-flow'):
-            p.evaluate('r => go(r)', extra)
-            p.wait_for_function('r => page === r', arg=extra)
-            p.get_by_text('标记本节完成',exact=True).tap()
-            self.saved(p)
+        self.assertEqual(home.locator('a.lesson-link').count(), 4)
+        self.assertEqual({home.locator('a.lesson-link').nth(i).get_attribute('data-route') for i in range(4)},
+                         {'track-zh', 'track-ja', 'track-en', 'track-yue'})
+        self.assertEqual(p.locator('a.core-card').count(), 14)
+        self.assertIn('0 / 14', p.locator('#completionCount').inner_text())
+        self.assertIn('开始 IPA 主线', p.locator('#recommended').inner_text())
+
+        p.locator('a.core-card[href="#ipa-F1"]').tap()
+        p.wait_for_function("page === 'ipa-F1'")
+        self.assertIn('IPA 主线 · F1', p.locator('#content').inner_text())
+        p.get_by_text('标记本节完成', exact=True).tap()
+        saved = self.saved(p)
+        self.assertTrue(saved['completed']['ipa-F1'])
+        self.assertTrue(saved['completed']['zh-finals'])
+        self.assertTrue(saved['completed']['u-umlaut'])
+        self.assertEqual(p.locator('#completionCount').count(), 0)  # progress summary lives on home
+        p.locator('.next-unit').tap()
+        p.wait_for_function("page === 'ipa-F2'")
+        p.get_by_text('标记本节完成', exact=True).tap()
+        saved = self.saved(p)
+        self.assertTrue(saved['completed']['ipa-F2'])
+        self.assertEqual(saved['completed']['zh-finals'], True)
+
         p.evaluate("go('welcome')")
-        for route in ['intro','consonants','contrast']:
-            p.evaluate('r=>go(r)', route)
-            p.get_by_text('标记本节完成',exact=True).tap()
-            self.saved(p)
-        p.locator('#menuBtn').tap()
-        p.locator('#nav').get_by_text('课程概览').tap()
-        p.reload()
-        p.get_by_text('进度已载入').wait_for()
-        # 18 markable units now (12 + pinyin-i + u-umlaut + nasal-coda + tone-values + neutral-tone + tone-sandhi + word-flow).
-        self.assertIn('18 / 18',p.locator('#completionCount').inner_text())
-        p.locator('#resume').tap()
-        self.assertTrue(p.url.endswith('#contrast'))
+        p.wait_for_function("page === 'welcome'")
+        self.assertIn('2 / 14', p.locator('#completionCount').inner_text())
+        p.locator('a.lesson-link[data-route="track-zh"]').tap()
+        p.wait_for_function("page === 'track-zh'")
+        self.assertIn('普通话 · IPA 参照', p.locator('#content h1').inner_text())
+        self.assertEqual(p.locator('.cards .course-card').count(), 4)
+        self.assertIn('pinyin-i', p.locator('#content').inner_text())
+        self.assertIn('nasal-coda', p.locator('#content').inner_text())
+        p.locator('.legacy-archive summary').click()
+        for route in ('zh-finals', 'u-umlaut', 'neutral-tone', 'tone-sandhi', 'word-flow'):
+            self.assertEqual(p.locator(f'.legacy-archive a[href="#{route}"]').count(), 1)
+
+        p.evaluate("go('zh-finals')")
+        p.wait_for_function("page === 'zh-finals'")
+        self.assertTrue(p.locator('.historical-banner').is_visible())
+        saved = self.saved(p)
+        for route in legacy:
+            self.assertTrue(saved['completed'][route], route)
+        self.assertTrue(saved['completed']['ipa-F1'])
+        self.assertTrue(saved['completed']['ipa-F2'])
+        p.evaluate("go('ipa-X1')")
+        p.wait_for_function("page === 'ipa-X1'")
+        self.assertIn('查完整图表', p.locator('#content').inner_text())
 
     def test_deep_link_skip_reload_and_history(self):
         for route in ['vowels','consonants']:
@@ -1044,6 +1054,20 @@ class BrowserChecks(unittest.TestCase):
                     self.assertEqual(page.locator('#plan-goals + ol li').count(),len(module['outline']))
                     self.assertEqual(page.locator(f'#nav details[data-module="{module["id"]}"] [aria-current="page"]').count(),1)
                     self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1'))
+                core = page.evaluate('window.IPA_COURSE_MODULES')
+                self.assertEqual(len(core), 14)
+                for module in core:
+                    route = 'ipa-' + module['id']
+                    page.evaluate('r => go(r)', route)
+                    page.wait_for_function('r => page === r', arg=route)
+                    self.assertEqual(page.locator('#content h1').inner_text(), module['title'])
+                    self.assertEqual(len(module['questions']), 2)
+                    for question in module['questions']:
+                        self.assertEqual(page.locator(f'#{question} button.opt').count(), 4, question)
+                page.evaluate("go('ipa-F1')")
+                page.locator('#ipaF1a button.opt:not(.minor)').first.click()
+                saved_core = self.saved(page)
+                self.assertIn('ipaF1a', saved_core['answers'])
                 page.goto(self.url+'/#vowels',wait_until='domcontentloaded')
                 q=page.locator('#enPractice')
                 audio=q.locator('audio').first

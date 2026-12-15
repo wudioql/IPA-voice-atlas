@@ -1,4 +1,4 @@
-> 项目整理说明：本文件包含历史记录；旧路径、版本数和状态为当时情况。当前目录、进度保护及最新状态见仓库根目录 README.md 和 docs/STATUS.md。
+> 本文件是按日期追加的研究/实现过程记录；测试结果和待办只代表当时，不是当前状态。当前项目整体状态唯一见 [`docs/STATUS.md`](../STATUS.md)，模块 ID/先修见 [`四语言知识结构与学习依赖.md`](四语言知识结构与学习依赖.md)，教学范围见 [`IPA主线与课程完成路线.md`](../plan/IPA主线与课程完成路线.md)。历史记录供追溯，不反向覆盖这些现行真源。
 
 # 研究与开发进度
 
@@ -302,3 +302,25 @@
 - **接线**：`app/word-flow.js`（unit `word-flow`、module ZH3）；`app.js` 加 unit 与 `wf1`–`wf3`；`batch.js` zh 第 9 课；`build_curriculum.py` ZH3 第 4 步；`quiz-layout.js` 加 `wf1:2 wf2:0 wf3:1`（42 个显示位次）；`index.html` 版本串升 v39。
 - **测试**：项目 29/29、浏览器见下（课时 14→15、可完成 17→18）。
 - **未做**：没有句子录音；未做跨说话人；未做独立专家听审。3 段新单字已由用户试听确认可用。
+
+## 2026-12-12 · IPA 主线应用接线复审与隔离回归
+
+- **范围**：核验 14 个 IPA 核心路由、17 个选读参照、历史普通话入口、生成数据、应用脚本与当前文档是否一致。保留全部 31 个模块 ID 和基线中的 20 个旧单元路由；无音频/说话人新增。
+- **发现并修复**：`app/languages.js` 的普通话试听说明包含未转义模板反引号，导致 JavaScript 语法错误，改为 `<code>tang</code>`；`ipa-course.js` 的 28 道认读题原先没有合并进共享 `qs`，在题库初始化后接线，并添加 Node 测试锁住课程题库、显示位次与渲染输出；无上次路由时续学回退改为 `ipa-F1`。
+- **测试与结果**：`tools/audit_graph.py --self-test` PASS（31 节点/59 边）；`tools/build_curriculum.py --check` PASS；全部 `app/*.js` 的 `node --check` PASS；`git diff --check` PASS；README/AGENTS/app/docs 13 个 Markdown 文件的相对链接检查 PASS；基线核对 PASS（31 ID、20 旧路由）。
+- **隔离测试**：`python3 -B -m unittest discover -s tests -v`：67 项，21 PASS、46 SKIP。新增课程/题库集成、模块类别、历史路由和选项位次 Node 检查均 PASS；进度 API 用例只读写 `tempfile` 内的 app 副本。没有读取、创建、覆盖或用真实个人进度文件测试。
+- **SKIP 原因**：37 项 Playwright 浏览器用例因此环境未安装 Playwright/Chromium；9 项依赖 ffmpeg/numpy 的既有声学审计因相关依赖缺失。当前不能报告浏览器、声学或主观听审回归通过。
+- **文档**：同步 README、架构、研究流程与状态；历史方案/研究快照顶部添加非权威说明并修复失效的相对链接，过程条目保留。`source-register.md` 未变，因为本轮未引入新来源。
+- **下一步**：在可用 Playwright/Chromium 环境重跑 37 项浏览器测试；继续逐符号和口音专家审校。持续禁止读取、创建、覆盖或测试 `app/data` 真实进度文件；不迁移或重置任何历史键。
+
+## 2026-12-12 · 隔离预览 HTTP smoke
+
+- 启动端口 8001 的临时预览副本：仅复制 `app/` 静态文件，排除原 `data/`，并在临时目录新建空数据目录；因此预览与真实个人进度隔离。
+- `GET /`、`/curriculum-data.js`、`/curriculum-ui.js`、`/ipa-course.js`、`/app.js` 与 `/api/progress` 均返回 HTTP 200。此 smoke 不运行浏览器，不能替代 Playwright/Chromium 回归；预览保存的数据（若产生）只属于该临时副本。
+
+## 2026-12-12 · 当前状态真源与文档负担复核
+
+- 复审发现：项目整体状态、模块规模、测试结果和待办曾在 README、AGENTS、STATUS、课程准则及历史日志重复出现；架构文档还夹有一大段旧普通话专题实施细节。
+- 收敛后职责明确：项目整体当前状态/验证/待办只见 `docs/STATUS.md`；课程边界见 `docs/plan/IPA主线与课程完成路线.md`；稳定模块 ID/先修见依赖表；分组、大纲和模块发布标签见生成器 `PLAN`；主线正文/题目见 `app/ipa-course.js`；`progress.md` 只作追加式过程记录。生成框架已注明逐模块标签不等于项目测试状态。
+- 将 STATUS 精简为当前交付、最近验证、限制和真源索引；README 只保留项目介绍/运行入口并链接状态；AGENTS 改为按任务阅读的简明规则与真源表；架构文档回归描述数据流、API 和兼容边界。v20–v37 的过程记录仍在本文件，旧方案保留历史标记。
+- 最近一轮完整测试与结构、生成、语法、路由 ID、链接检查的确切结果统一记录在 `docs/STATUS.md`；本次没有新增来源、音源或个人进度访问。
