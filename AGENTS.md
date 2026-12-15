@@ -10,6 +10,7 @@
 - **模块分组、大纲、页面关联和模块发布标签**：`tools/build_curriculum.py` 的 `PLAN`；生成的 `app/curriculum-data.js` 与 `docs/plan/课程总框架与制作路线.md` 不直接编辑。
 - **IPA 主线页面和认读题**：`app/ipa-course.js`；运行时路由、共享题库接线和进度行为在 `app/app.js`。
 - **按日期记录的研究与实现过程**：`docs/research/progress.md`，只追加；其中的测试数字是当时快照，不代表当前状态。旧方案和研究文档仅供追溯。
+- **可选文档整理辅助**：`.agents/skills/neat-freak/SKILL.md`；只在相关任务需要时使用，不是每次必读，也不取代上述项目真源与安全约束。
 
 这些文件承担不同职责，不构成多个状态源；若需呈现当前状态，只改 `docs/STATUS.md`。
 
