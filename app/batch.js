@@ -24,7 +24,6 @@ function trackPage(id){
   const track=TRACKS[id];
   if(!track)return '<h1>语言参照入口不存在</h1>';
   const modules=window.IPA_CURRICULUM.filter(module=>module.track===id);
-  const history=(window.IPA_CURRICULUM_HISTORY||[]).filter(item=>item.track===id);
   return `<article class="lesson"><div class="eyebrow">四语言选读参照 · ${track.tag}</div>
     <h1>${track.label} · IPA 参照</h1><p class="lead">${track.intro}</p>
     <div class="callout"><b>可完全跳过：</b>这是 IPA 主线之外的语言例证入口，不是语言课程，也不构成 IPA 主线先修。页面里的完成、诊断、听辨状态仍各自独立。</div>
@@ -32,10 +31,6 @@ function trackPage(id){
     <h2>该语言的 IPA 参照模块</h2><p>模块大纲是规划范围；只有标明已有页面的项目可以直接进入。</p>
     <div class="footer-actions">${modules.map(module=>planButton(module.id,`${module.id} ${module.title} · ${planBadge(module)}`)).join('')}</div>
     <h2>音频与证据边界</h2><p>${track.audio}</p>
-    ${history.length?`<details class="directory-group legacy-archive"><summary>历史普通话专题（非当前主线）</summary>
-      <p>保留旧页面、课程 ID、音频来源、试听说明和进度记录；不作为 IPA 课程的当前学习目标。</p>
-      ${history.map(item=>`<div class="dir-item"><span>历史</span><div><b>${esc(item.title)}</b><br><span class="subtle">${esc(item.scope)}</span></div><small><a href="#${item.page}" onclick="go('${item.page}');return false">查看历史页 ↗</a></small></div>`).join('')}
-    </details>`:''}
     <h2>尚待制作的参照内容</h2><p>${track.next}。不会为了填满路径而添加没有明确 IPA 教学用途的专题。</p>
     <p class="source">四种语言入口均保留并可独立进入；它们是 IPA 应用参照，不表示四条语言课程进度相等或必须逐条完成。</p>
     <button class="btn light" onclick="go('directory')">返回 IPA 总目录 →</button></article>`;

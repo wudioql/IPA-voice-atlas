@@ -37,7 +37,7 @@ PLAN = {
     'V1': {
         'group': 'IPA 核心 · 元音',
         'outline': ['阅读元音图的高低与前后', '圆唇与不圆唇', '使用 [i]、[y]、[u] 建立定位锚点', '图表位置与实际音值的边界'],
-        'links': [('ipa-V1', '打开 IPA 主线课'), ('vowel-map', '元音图旧版补充页'), ('practice', '既有元音单音练习')],
+        'links': [('ipa-V1', '打开 IPA 主线课'), ('vowel-map', '元音图基础补充页'), ('practice', '既有元音单音练习')],
         'status': 'text-pilot',
     },
     'V2': {

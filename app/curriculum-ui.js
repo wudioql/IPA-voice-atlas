@@ -71,19 +71,6 @@ function conceptClusters(modules) {
   </section>`;
 }
 
-function curriculumHistory() {
-  const history = window.IPA_CURRICULUM_HISTORY || [];
-  if (!history.length) return '';
-  return `<details class="directory-group legacy-archive">
-    <summary>历史普通话专题（保留内容，非当前 IPA 主线）</summary>
-    <p>这些旧页面、音频来源和历史进度键继续保留，以供回看；不属于当前主线课程目标，也不计作当前 IPA 主线完成数。</p>
-    ${history.map(item => `<div class="dir-item">
-      <span>历史</span><div><b>${esc(item.title)}</b><br><span class="subtle">${esc(item.scope)}</span></div>
-      <small><a href="#${item.page}" onclick="go('${item.page}');return false">查看历史页 ↗</a></small>
-    </div>`).join('')}
-  </details>`;
-}
-
 function curriculumIndex() {
   const modules = window.IPA_CURRICULUM;
   const core = modules.filter(module => module.kind === 'core');
@@ -114,12 +101,6 @@ function curriculumIndex() {
         <small><a href="#plan-${module.id}" onclick="go('plan-${module.id}');return false">查看大纲 ↗</a></small>
       </div>`).join('')}
     </section>`).join('')}
-    ${curriculumHistory()}
-    <details class="directory-group old-sixteen">
-      <summary>查看旧版 16 课主题映射（历史／非权威）</summary>
-      <p>仅为追溯旧方案主题；不表示课程已完成，也不定义当前 IPA 主线、语言比例或制作顺序。</p>
-      ${lessons.map(([num, title, desc]) => `<div class="dir-item"><span>${num}</span><div><b>${esc(title)}</b><br><span class="subtle">${esc(desc)}</span></div><small>${ready[num] ? `<a href="#${ready[num]}" onclick="go('${ready[num]}');return false">旧版相关页 ↗</a>` : '历史映射'}</small></div>`).join('')}
-    </details>
     <div class="callout warn">大纲、文字题和现有短页不等于完整 IPA 图表覆盖，也不证明听辨、发音或跨说话人能力。逐符号专家审校和额外音频均未在此课程重排中执行。</div>`;
 }
 

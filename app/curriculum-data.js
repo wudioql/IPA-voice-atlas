@@ -92,7 +92,7 @@ window.IPA_CURRICULUM = [
       },
       {
         "page": "vowel-map",
-        "label": "元音图旧版补充页"
+        "label": "元音图基础补充页"
       },
       {
         "page": "practice",

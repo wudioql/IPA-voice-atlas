@@ -3,16 +3,20 @@ import json, os, shutil, socket, subprocess, sys, tempfile, time, unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
+REQUIRE_BROWSER = os.environ.get('IPA_REQUIRE_BROWSER') == '1'
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
 ROOT=Path(__file__).resolve().parents[1]
 
-@unittest.skipUnless(sync_playwright, 'optional: install playwright and Chromium to run browser smoke tests')
+@unittest.skipUnless(sync_playwright or REQUIRE_BROWSER,
+                     'optional: install playwright and Chromium to run browser smoke tests')
 class BrowserChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if sync_playwright is None:
+            raise RuntimeError('IPA_REQUIRE_BROWSER=1 but Playwright is not installed')
         cls.temp=tempfile.TemporaryDirectory()
         app=Path(cls.temp.name)/'app'
         shutil.copytree(ROOT/'app',app,ignore=shutil.ignore_patterns('data','__pycache__'))
@@ -35,7 +39,10 @@ class BrowserChecks(unittest.TestCase):
             cls.browser=cls.playwright.chromium.launch(**launch_options)
         except Exception as e:
             cls.playwright.stop();cls.proc.terminate();cls.proc.wait(timeout=5);cls.temp.cleanup()
-            raise unittest.SkipTest('Chromium is not installed: '+str(e).splitlines()[0])
+            message='Chromium is not installed: '+str(e).splitlines()[0]
+            if REQUIRE_BROWSER:
+                raise RuntimeError('IPA_REQUIRE_BROWSER=1 but '+message) from e
+            raise unittest.SkipTest(message)
 
     @classmethod
     def tearDownClass(cls):
@@ -82,15 +89,15 @@ class BrowserChecks(unittest.TestCase):
         self.assertTrue(original['completed']['mandarin'])
         self.assertIn('qzh1', original['answers'])
         b.evaluate("go('directory'); go('about'); go('mandarin')")
-        b.locator('#qzh2 .opt').first.tap()
+        b.locator('#qzh3 .opt').first.tap()
         self.assertEqual(len(writes), 1)
         b.get_by_text('进度冲突 · 未保存').wait_for()
-        self.assertTrue(b.locator('#qzh2 .feedback').is_visible())
+        self.assertTrue(b.locator('#qzh3 .feedback').is_visible())
         self.assertEqual(b.get_by_text('重试',exact=True).count(), 0)
         with b.expect_download() as event:
             b.get_by_text('下载草稿', exact=True).tap()
         draft = json.loads(event.value.path().read_text(encoding='utf-8'))
-        self.assertIn('qzh2',draft['answers'])
+        self.assertIn('qzh3',draft['answers'])
         self.assertEqual(self.saved(a), original)
         b.once('dialog', lambda d: d.accept())
         b.get_by_text('读取新版',exact=True).tap()
@@ -128,9 +135,9 @@ class BrowserChecks(unittest.TestCase):
                 route.continue_()
             else:
                 pending.append(route)
-        p = self.open('mandarin', hold)
-        p.locator('#qzh1 .opt').first.tap()
-        p.locator('#qzh2 .opt').first.tap()
+        p = self.open('intro', hold)
+        p.locator('#q1 .opt').first.tap()
+        p.locator('#q2 .opt').first.tap()
         with p.expect_request('**/api/progress'):
             pending[0].continue_()
         self.assertNotIn('已保存', p.locator('#saveStatus').inner_text())
@@ -143,7 +150,7 @@ class BrowserChecks(unittest.TestCase):
             retry.tap()
         self.assertEqual(pending[1].request.post_data, pending[2].request.post_data)
         pending[2].continue_()
-        self.assertEqual(set(self.saved(p)['answers']), {'qzh1','qzh2'})
+        self.assertEqual(set(self.saved(p)['answers']), {'q1','q2'})
 
     def test_long_history_is_not_retransmitted(self):
         rows = [{'kind':'old-example', 'target':i} for i in range(10000)]
@@ -195,15 +202,16 @@ class BrowserChecks(unittest.TestCase):
         p.wait_for_function("page === 'track-zh'")
         self.assertIn('普通话 · IPA 参照', p.locator('#content h1').inner_text())
         self.assertEqual(p.locator('.cards .course-card').count(), 4)
-        self.assertIn('pinyin-i', p.locator('#content').inner_text())
-        self.assertIn('nasal-coda', p.locator('#content').inner_text())
-        p.locator('.legacy-archive summary').click()
-        for route in ('zh-finals', 'u-umlaut', 'neutral-tone', 'tone-sandhi', 'word-flow'):
-            self.assertEqual(p.locator(f'.legacy-archive a[href="#{route}"]').count(), 1)
+        self.assertEqual(p.locator('.cards .course-card').filter(has_text='拼音 i 的 IPA 记号').count(), 1)
+        self.assertEqual(p.locator('.cards .course-card').filter(has_text='鼻音韵尾 IPA 参照').count(), 1)
+        self.assertEqual(p.locator('.legacy-archive, .old-sixteen').count(), 0)
+        self.assertNotIn('历史普通话专题', p.locator('#content').inner_text())
+        self.assertNotIn('历史普通话专题', p.locator('#nav').inner_text())
 
         p.evaluate("go('zh-finals')")
         p.wait_for_function("page === 'zh-finals'")
-        self.assertTrue(p.locator('.historical-banner').is_visible())
+        self.assertEqual(p.locator('#breadcrumb').inner_text(), '普通话韵母与音节结构')
+        self.assertEqual(p.locator('.historical-banner').count(), 0)
         saved = self.saved(p)
         for route in legacy:
             self.assertTrue(saved['completed'][route], route)
@@ -545,7 +553,7 @@ class BrowserChecks(unittest.TestCase):
         """ZH2 step 2: the collision is the lesson; unmeasurable claims are not."""
         p = self.open('pinyin-i')
         article = p.locator('article.lesson')
-        self.assertIn('不同的拼音 i', article.locator('h1').inner_text())
+        self.assertEqual(article.locator('h1').inner_text(), '拼音 i 的 IPA 记法示例')
         clips = article.locator('audio')
         self.assertEqual(clips.count(), 6)
         names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(6)]
@@ -669,7 +677,10 @@ class BrowserChecks(unittest.TestCase):
                 self.data.unlink(missing_ok=True)
                 p = self.open()
                 p.set_viewport_size({'width':w, 'height':h})
-                p.locator('#recommended').click()
+                p.locator('.language[data-language="yue"] a.lesson-link').click()
+                p.wait_for_function("page === 'track-yue'")
+                p.locator('.cards .course-card').first.click()
+                p.wait_for_function("page === 'yue'")
                 panel = p.locator('#rising')
                 player = panel.locator('.play-clip')
                 self.assertTrue(0 < player.bounding_box()['y'] < h - 40)
@@ -680,7 +691,7 @@ class BrowserChecks(unittest.TestCase):
                 clip = panel.locator('audio').get_attribute('src')
                 target = 2 if 'fu2' in clip else 5
                 self.assertTrue(clip.endswith(f'fu{target}.opus'))
-                player.click()  # The second action from home starts the recording.
+                player.click()  # Audio is silent until the learner explicitly starts it.
                 p.wait_for_function("document.querySelector('#rising audio').ended")
                 self.assertNotIn('listeningAttempts', self.saved(p))
                 wrong = panel.locator(f'[data-tone="{7-target}"]')
