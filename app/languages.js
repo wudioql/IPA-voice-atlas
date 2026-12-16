@@ -31,9 +31,9 @@ function mandarinLesson(){return layout(`<div class="eyebrow">普通话参照 ·
 </ul>
 ${quiz('qzh3')}
 <h2 id="zh4">4. 读例子的边界</h2>
-<p>本页的声音例子限于已登记的单字录音和既有试听结论。普通话拼写规则、轻声、连读变调和语流变化不是 IPA 主线目标；旧页面如需回看，请从目录的“历史普通话专题”进入。语言例子不反向决定 IPA 符号表，也不构成四语言比较的唯一标准。</p>
+<p>本页的声音例子限于已登记的单字录音和既有试听结论。普通话拼写规则、轻声、连读变调和语流变化不是本页目标，也不构成 IPA 主线先修。语言例子不反向决定 IPA 符号表，也不构成四语言比较的唯一标准。</p>
 <p class="source">不新增音源或说话人。具体文件许可、原始来源、处理方式和播放限制见<a href="audio/来源与许可.md" target="_blank" rel="noopener">音频来源 ↗</a>；工程解码与用户试听不等于独立专家审听。</p>
-${completion('mandarin')}`,[['zh1','01 · 拼写与 IPA'],['zh2','02 · 送气与清浊'],['zh3','03 · 选读符号例子'],['zh4','04 · 使用边界']])}
+`,[['zh1','01 · 拼写与 IPA'],['zh2','02 · 送气与清浊'],['zh3','03 · 选读符号例子'],['zh4','04 · 使用边界']])}
 function japaneseLesson(){return layout(`<div class="eyebrow">日语专题 · 假名与 IPA</div><h1>从五十音看见实际声音</h1><p class="lead">不要求重学假名；从你熟悉的行列出发，认识音值和音拍。</p><div class="callout">以东京日语为入门参照；下面是常见的近似转写，不代表所有说话人或语境。本课暂为文字练习，日语录音素材尚未接入。</div>
 <h2 id="ja1">1. 假名、罗马字与 IPA</h2><p>假名是书写单位；罗马字是转写方案；IPA 描述语音。三者不能逐字替换。一个拗音可由两个假名书写，却只占一个音拍。</p><table class="table"><thead><tr><th>假名</th><th>常见罗马字</th><th>近似 IPA</th><th>观察重点</th></tr></thead><tbody><tr><td>し</td><td>shi</td><td>[ɕi]</td><td>不是直接按拉丁字母 sh + i 计算</td></tr><tr><td>ち</td><td>chi</td><td>[tɕi]</td><td>塞擦音</td></tr><tr><td>つ</td><td>tsu</td><td>[tsɯ]</td><td>词首也可以有 [ts]</td></tr><tr><td>ひ</td><td>hi</td><td>[çi]</td><td>与 は 的辅音音值不同</td></tr><tr><td>ふ</td><td>fu</td><td>[ɸɯ]</td><td>双唇摩擦音近似</td></tr><tr><td>ら</td><td>ra</td><td>[ɾa]</td><td>常见闪音近似</td></tr></tbody></table>${quiz('qja1')}
 <h2 id="ja2">2. 五个元音与 う</h2><p>五个元音常概括为 /a i u e o/；在较常见的语音近似中，う 可写 [ɯ]，具体音值、唇形有变化。英语、普通话的 u 与日语 う 可以比较，但别假设完全相同。部分环境中的 /i, u/ 可能清化，频率因语境与说话人而异。</p>${quiz('qja5')}

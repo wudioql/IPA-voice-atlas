@@ -20,6 +20,26 @@ def request(url, method='GET', data=None, **headers):
         return e.code, e.read()
 
 class ProjectChecks(unittest.TestCase):
+    def test_about_explains_safe_manual_progress_restore(self):
+        source = (APP / 'app.js').read_text(encoding='utf-8')
+        start = source.index('function about()')
+        end = source.index('\nfunction render()', start)
+        about = source[start:end]
+        for instruction in ('手动恢复', '停止项目服务', '另存到项目外', '完整替换', '不要在服务运行时替换'):
+            self.assertIn(instruction, about)
+
+    def test_private_progress_files_stay_ignored_and_untracked(self):
+        if not shutil.which('git'):
+            self.skipTest('Git unavailable')
+        tracked = run('git', 'ls-files', '--', 'app/data').stdout.splitlines()
+        self.assertEqual(tracked, ['app/data/.gitkeep'])
+        for private_path in ('app/data/progress.json', 'app/data/legacy-astro-progress.json'):
+            result = subprocess.run(
+                ['git', 'check-ignore', '--quiet', private_path], cwd=ROOT,
+                text=True, capture_output=True,
+            )
+            self.assertEqual(result.returncode, 0, f'{private_path} must remain ignored')
+
     def test_graph_and_generated_files(self):
         run(sys.executable, '-B', 'tools/audit_graph.py', '--self-test')
         run(sys.executable, '-B', 'tools/build_curriculum.py', '--check')
@@ -543,15 +563,16 @@ console.log('ok');"""
         self.assertLessEqual(len(short),1)
 
     def test_mandarin_set_passes_the_ear_calibrated_rule(self):
-        """The shipped four clips must pass, and the 0.23 s control must still fail."""
+        """Shipped clips are checked even when withdrawn control files are absent."""
         result=subprocess.run([sys.executable,'tools/audit_audio.py','--mandarin-set'],
                               cwd=ROOT,text=True,capture_output=True)
-        if 'SKIP' in result.stdout:
+        if 'SKIP: needs ffmpeg' in result.stdout:
             self.skipTest('ffmpeg/numpy not installed here')
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         for key in ('cmn-tang1','cmn-tang2','cmn-tang3','cmn-tang4'):
             self.assertIn(f'PASS: {key}',result.stdout)
-        self.assertIn('correctly rejected',result.stdout)
+        if 'PASS: withdrawn Chen Wang ma2 is correctly rejected' not in result.stdout:
+            self.assertIn('SKIP: no control file on this machine',result.stdout)
 
     def test_private_progress_ignored_by_git(self):
         if not shutil.which('git'):
@@ -665,6 +686,21 @@ class IsolatedServerChecks(unittest.TestCase):
         self.assertEqual(request(self.url+'/api/progress')[0],500)
         self.assertEqual(self.patch(tag,{'set':{'last':'intro'}}),500)
         self.assertEqual(self.file.read_bytes(),b'broken')
+
+    def test_manual_backup_restore_after_stopping_server_uses_only_temp_files(self):
+        current = {'version': 1, 'answers': {'newer': {'choice': 1}},
+                   'completed': {'newer': True}, 'last': 'newer'}
+        backup = {'version': 1, 'answers': {'older': {'choice': 0}},
+                  'completed': {'older': True}, 'last': 'older'}
+        self.file.write_text(json.dumps(current), encoding='utf-8')
+        backup_file = Path(self.tmp.name) / 'ipa-backup-test.json'
+        backup_file.write_text(json.dumps(backup), encoding='utf-8')
+
+        self.proc.terminate(); self.proc.wait(timeout=5)
+        shutil.copyfile(backup_file, self.file)
+        self.start_server()
+        restored, _ = self.read()
+        self.assertEqual(restored, backup)
 
     def test_read_write_and_atomic_storage(self):
         status, raw=request(self.url+'/api/progress'); self.assertEqual(status,200)

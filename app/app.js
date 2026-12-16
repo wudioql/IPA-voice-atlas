@@ -1,5 +1,3 @@
-const lessons=[['01','声音与符号','/ / 与 [ ]'],['02','从拼写到声音','音位、音素与变体'],['03','认识元音地图','舌位与圆唇'],['04','元音的邻居','前、中、后元音'],['05','美式英语元音','/i/ 与 /ɪ/'],['06','会滑动的元音','双元音与滑音'],['07','辅音的地图','部位、方式与送气'],['08','塞音与鼻音','[p b t d k ɡ m n ŋ]'],['09','摩擦与塞擦','拼音与假名对照'],['10','近音与边音','英语 r 与日语ら行'],['11','普通话拼音专题','声母、韵母与声调'],['12','日语五十音专题','音拍与实际音值'],['13','美式英语专题','元音、r 色彩与重音'],['14','声音的节奏','长度、重音与声调'],['15','符号上的小记号','常见附加符号'],['16','探索完整 IPA','少见音与独立查表']];
-const ready={'01':'intro','05':'vowels','07':'consonants','11':'mandarin','12':'japanese'};
 let page='welcome', pendingBranch=null;
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Existing pilot pages and stable route IDs remain available beside the new IPA core.
@@ -10,14 +8,14 @@ const units = {
   'practice':    { module: 'V1',   body: practice, title: '听辨小练习', listening: 'listen-quiz', anchor: 'listen-quiz' },
   'consonants':  { module: 'C2',   body: consonants, title: '辅音基础', next: 'welcome' },
   'mandarin':    { module: 'ZH1',  body: mandarinLesson, anchor: 'mandarinTone' },
-  'zh-finals':   { body: zhFinals, title: '历史参考 · 韵母与音节结构', name: '历史普通话专题', next: 'track-zh', historical: true },
+  'zh-finals':   { body: zhFinals, title: '普通话韵母与音节结构', name: '普通话选读', next: 'track-zh' },
   'tone-values': { module: 'ZH3', body: ToneValues.render, title: '普通话声调符号示例' },
-  'neutral-tone': { body: NeutralTone.render, title: '历史参考 · 轻声与重音环境', name: '历史普通话专题', next: 'track-zh', historical: true },
-  'tone-sandhi': { body: ToneSandhi.render, title: '历史参考 · 普通话变调', name: '历史普通话专题', next: 'track-zh', historical: true },
-  'word-flow':   { body: WordFlow.render, title: '历史参考 · 单字与词内语流', name: '历史普通话专题', next: 'track-zh', historical: true },
+  'neutral-tone': { body: NeutralTone.render, title: '普通话轻声与重音环境', name: '普通话选读', next: 'track-zh' },
+  'tone-sandhi': { body: ToneSandhi.render, title: '普通话变调选读', name: '普通话选读', next: 'track-zh' },
+  'word-flow':   { body: WordFlow.render, title: '单字与词内语流选读', name: '普通话选读', next: 'track-zh' },
   'pinyin-i':   { module: 'ZH2', body: PinyinI.render, title: '拼音 i 的 IPA 记号参照' },
   'nasal-coda': { module: 'ZH2', body: NasalCoda.render, title: '普通话鼻音韵尾 IPA 参照' },
-  'u-umlaut':   { body: UUmlaut.render, title: '历史参考 · ü 的省写与拼写规则', name: '历史普通话专题', next: 'track-zh', historical: true },
+  'u-umlaut':   { body: UUmlaut.render, title: 'ü 的省写与拼写规则', name: '普通话选读', next: 'track-zh' },
   'japanese':    { module: 'JA1',  body: japaneseLesson },
   'ja-rhythm':   { module: 'JA2',  body: jaRhythm, listening: 'ja-listen', anchor: 'jaMora' },
   'vowels':      { module: 'EN1',  body: vowels, listening: 'en-listen', anchor: 'enPractice' },
@@ -129,16 +127,12 @@ let navContextId=null,lastNavPage=null;
 function nav(){
  const root=$('#nav'),savedScroll=root.scrollTop,openGroups=new Set([...root.querySelectorAll('details[data-group][open]')].map(x=>x.dataset.group)),openModules=new Set([...root.querySelectorAll('details[data-module][open]')].map(x=>x.dataset.module));
  const preferred=units[page]?.module;
- const historyEntry=(window.IPA_CURRICULUM_HISTORY||[]).find(item=>item.page===page);
  if(page.startsWith('plan-'))navContextId=page.slice(5);else if(preferred){let old=planEntry(navContextId);if(!old||!old.links.some(l=>l.page===page))navContextId=preferred}else navContextId=null;
- if(historyEntry){navContextId=null;openGroups.add('历史普通话专题')}
  const activeNode=planEntry(navContextId),groupToTrack={'普通话参照 · 选读':'zh','日语参照 · 选读':'ja','通用美式英语参照 · 选读':'en','粤语参照 · 选读':'yue'};
  let activeGroup=activeNode?.group||Object.keys(groupToTrack).find(k=>'track-'+groupToTrack[k]===page);if(activeGroup)openGroups.add(activeGroup);if(activeNode)openModules.add(activeNode.id);
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
  let html='<div class="nav-heading">学习空间</div>'+navBtn('welcome','◫','课程概览')+navBtn('directory','☷','课程总目录')+'<div class="nav-heading">IPA 主线与选读参照</div>';
  html+=curriculumGroups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'入口'):''}${nodes.map(n=>`<details class="tree-module" data-module="${n.id}" ${openModules.has(n.id)?'open':''}><summary><span>${n.id}</span> ${esc(n.title)}</summary><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细内容待制作</div>':''}</details>`).join('')}</details>`}).join('');
- const history=window.IPA_CURRICULUM_HISTORY||[];
- if(history.length)html+=`<details class="tree-group" data-group="历史普通话专题" ${openGroups.has('历史普通话专题')?'open':''}><summary>历史普通话专题 <small>${history.length}</small></summary>${history.map(item=>navBtn(item.page,'↗',item.title)).join('')}</details>`;
  html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('abilities','◎','能力索引')+navBtn('speaker-b','◑','材料说明')+navBtn('about','ⓘ','关于试点与音频');
  root.innerHTML=html;root.scrollTop=savedScroll;
  if(lastNavPage!==page){let current=root.querySelector('[aria-current="page"]');if(current){let a=current.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.top<b.top)root.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)root.scrollTop+=a.bottom-b.bottom+8}lastNavPage=page}
@@ -163,11 +157,9 @@ function studyPrompt() {
   const unit = last ? units[last] : null;
   const yue = last === 'yue';
   const title = last && !yue ? unit.title : yue ? '分清粤语的两个升调' : '从 IPA 转写层级开始';
-  const subtitle = unit?.historical
-    ? '这是保留的历史普通话专题，不属于当前 IPA 主线；你仍可从上次位置继续。'
-    : yue ? Rising.nextLabel()
-      : last ? '从上次练习的位置继续，或在下方另选一个 IPA 主线模块。'
-        : '先分清拼写、音位与具体语音；四种语言例子都可以跳过。';
+  const subtitle = yue ? Rising.nextLabel()
+    : last ? '从上次练习的位置继续，或在下方另选一个 IPA 主线模块。'
+      : '先分清拼写、音位与具体语音；四种语言例子都可以跳过。';
   const action = last
     ? `<button class="btn" id="resume" onclick="resume()">继续上次位置 <span aria-hidden="true">→</span></button>`
     : `<button class="btn" id="recommended" onclick="go('ipa-F1')">开始 IPA 主线 <span aria-hidden="true">→</span></button>`;
@@ -175,7 +167,7 @@ function studyPrompt() {
     ? `<a href="#ipa-F1" onclick="go('ipa-F1');return false">从 IPA 主线开始</a>`
     : `<a href="#directory" onclick="go('directory');return false">浏览总目录</a>`;
   return `<section class="study-prompt">
-    <div><div class="eyebrow">${unit?.historical ? '历史参考 · 上次浏览' : last ? '上次练习' : '推荐学习 · IPA 主线'}</div>
+    <div><div class="eyebrow">${last ? '上次练习' : '推荐学习 · IPA 主线'}</div>
       <h2>${esc(title)}</h2><p>${esc(subtitle)}</p>
       <div class="study-actions">${action}${link}</div>
     </div>${pitchArt()}
@@ -213,7 +205,6 @@ function welcome() {
       <div class="reference-links">
         ${['intro','vowel-map','consonants','practice','contrast','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
         <a href="#speaker-b" data-route="speaker-b">为什么现在没有第二位说话人</a>
-        <a href="#track-zh" data-route="track-zh">普通话历史专题与选读入口</a>
       </div>
       <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span></p>
       <details class="checks"><summary>文字诊断 · 不测听辨</summary>
@@ -224,7 +215,7 @@ function welcome() {
     <section class="home-section summary-progress">
       <div class="section-head"><h2>IPA 主线自主标记完成</h2><b id="completionCount">${done} / ${ipaCoreMarkable.length}</b></div>
       <progress aria-label="IPA 主线自主完成的模块数" value="${done}" max="${ipaCoreMarkable.length}"></progress>
-      <p>只统计 14 个 IPA 核心模块的自主标记；旧专题和语言参照的历史记录仍保留，但不计入此主线比例。该标记不代表通过诊断或已掌握听辨。</p>
+      <p>只统计 14 个 IPA 核心模块的自主标记；其他模块的完成记录独立保存，不计入此主线比例。该标记不代表通过诊断或已掌握听辨。</p>
     </section>`;
 }
 // Four working units, stated as what the learner can do right now. This is an index
@@ -485,6 +476,7 @@ function yue() {
 
 function about(){return `${header('ABOUT THE PILOT','关于这个试点','当前版本用于验证学习体验、音频和项目内进度保存，并非完整课程。')}<div class="lesson"><h2>音频来源与限制</h2><p>beat 与 bit 为 Wikimedia Commons 上的美式英语词例录音，作者 Dvortygirl，许可 CC BY-SA 3.0。播放依赖访问 Wikimedia 的网络。这两段词例在制作环境曾被限流，但用户已反馈其设备播放正常；不同网络可能不同。另在“听辨小练习”提供三段本地 IPA 单音示范。</p><p class="source"><a href="https://commons.wikimedia.org/wiki/File:En-us-beat.ogg" target="_blank" rel="noopener">beat 来源及许可 ↗</a> &nbsp; · &nbsp; <a href="https://commons.wikimedia.org/wiki/File:En-us-bit.ogg" target="_blank" rel="noopener">bit 来源及许可 ↗</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0 ↗</a></p><h2>进度保存在哪里？</h2><p>网页向项目服务提交进度，由服务写入 <code>data/progress.json</code>。清除浏览器记录通常不会删除此文件。若项目目录被清除或运行环境重置，进度仍可能丢失。确认已保存后，关闭服务，将 <code>app/data/progress.json</code> 复制到项目外的私人目录。不同设备和不同项目副本不会自动同步。</p><p>看到“未保存”，请保留当前页。网络恢复后点重试。若其他页面已更新，先下载本页草稿，再读取新版，对照草稿补录；不要直接覆盖文件。下载内容可能包含个人笔记，请勿公开。</p><p>要留一份副本，可在下面下载当前的完整进度（包含笔记与听辨历史）。下载的是浏览器已载入的版本，不是自动定时备份。</p>
 <p><button class="btn light" onclick="progress.download('backup')">下载进度备份 JSON</button></p>
+<p><b>手动恢复：</b>先停止项目服务，并把当前 <code>app/data/progress.json</code> 另存到项目外；再把要恢复的备份文件复制为 <code>app/data/progress.json</code>，然后重启服务并核对进度。恢复会用备份<strong>完整替换</strong>当前进度，不会合并；备份之后的新答案、笔记和记录可能不在旧备份里。没有先留好当前副本时不要覆盖，也不要在服务运行时替换文件。备份可能含私人笔记，请勿公开或上传。</p>
 <p>项目不提供账户、跨设备同步或自动备份，进度接口无认证。请勿将服务暴露于不可信的公共网络。</p><h2>试点不包含</h2><p>尚未制作大部分课程、完整 IPA 对照表、间隔复习、批量进度导入导出或完整音频库。完成按钮为自主标记，不是能力认证。</p><button class="btn light" onclick="go('welcome')">返回首页</button></div>`}
 function render() {
   nav();
@@ -501,11 +493,7 @@ function renderPage() {
   $('#breadcrumb').textContent = current.title;
   document.title = current.title + ' · 语音地图';
   pauseAudio($('#content'));
-  const historyEntry = (window.IPA_CURRICULUM_HISTORY || []).find(item => item.page === page);
-  const body = current.body();
-  $('#content').innerHTML = historyEntry
-    ? `<div class="callout warn historical-banner"><b>历史参考 · 非当前 IPA 主线</b><br>${esc(historyEntry.scope)}<br>此页、既有材料和原进度键保留；重排目录不改写其历史内容。</div>${body}`
-    : body;
+  $('#content').innerHTML = current.body();
   bindClips($('#content'));
   if (page === 'yue') Rising.mount();
   if (page === 'mandarin') MandarinTone.mount();

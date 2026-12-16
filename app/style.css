@@ -387,9 +387,6 @@ audio[hidden] { display: none }
 .core-goal { color: var(--muted); font-size: 12.5px; line-height: 1.55 }
 .language p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 2px 0 7px }
 .language .lesson-link { color: var(--green); font-weight: 650 }
-.legacy-archive { margin-top: 18px; padding: 14px 18px; border: 1px solid #d7dfd5; border-radius: 12px; background: #fafbf8 }
-.historical-banner { margin: 0 0 20px }
-.old-sixteen { border-top: 1px solid var(--line); padding-top: 14px }
 @media (max-width: 1050px) { .core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
 @media (max-width: 880px) { .core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 620px) {

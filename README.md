@@ -65,7 +65,7 @@ python3 -m unittest discover -s tests -v
 
 模块 ID、标题与建议先修以 [`docs/research/四语言知识结构与学习依赖.md`](docs/research/四语言知识结构与学习依赖.md) 为准；分组、大纲、页面链接与历史入口由 `tools/build_curriculum.py` 维护。运行 `python3 tools/build_curriculum.py` 会生成 `app/curriculum-data.js` 和 `docs/plan/课程总框架与制作路线.md`；`--check` 只检查，不写文件。
 
-Node.js 不是运行必需；若已安装，测试会额外检查 JavaScript 语法。Playwright/Chromium 是可选的浏览器测试依赖；没有时测试会显示 SKIP。所有测试使用临时数据或模拟 API，不读取、创建或修改真实学习进度。
+Node.js 不是运行必需；若已安装，测试会额外检查 JavaScript 语法。Playwright/Chromium 在本地是可选浏览器测试依赖；缺少时相关测试会显示 SKIP。GitHub Actions 会安装浏览器依赖并以 `IPA_REQUIRE_BROWSER=1` 运行完整测试，避免 CI 静默跳过浏览器回归。所有测试使用临时数据或模拟 API，不读取、创建或修改真实学习进度；仓库测试也会检查个人进度路径仍被忽略且未跟踪。
 
 ## 安全与部署
 
