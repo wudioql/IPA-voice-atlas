@@ -480,3 +480,10 @@
 
 - 使用者批准“先扩源、后映射”的顺序。已按透镜对立类别列目标清单并逐项核实上游存在性，清单见 `docs/research/阶段4目标清单与候选清单.md`：普通话从同源 `audio-cmn` 96k 目录取约 29 段（送气同调对、di/shi 声调组等；b/p 同调对与 f/h 因上游缺字标空）；粤语从 Jyutnet `sound/kt` 取约 38 段去重候选（aa/u 声母格、baa 六调整套、b 声母韵母格）；英语在 Commons 核实 Dvortygirl 同说话人词对 14 组（/i/~/ɪ/ 新增 2 组、/ɛ/~/æ/ 4 组、/ɑ/~/ʌ/ 等 3 组、辅音对立 5 组，/ʊ/~/u/ 等缺口标空）；日语从 Tofugu 取高低音调组 5 段（あめ 2、はし 3），拍数长度对因短形缺失标空。
 - 合计候选约 100 段，全部同源/同说话人，不引入新说话人。未获使用者对清单的确认前不下载、不登记。
+
+## 2026-12-30 · 阶段 4 扩源下载登记与语言词例接入
+
+- 下载登记：按使用者确认的候选清单从上游同源文件取 108 段（普通话 31 段 `audio-cmn` 96k、粤语 46 段 Jyutnet `sound/kt`、英语 26 段 Commons Dvortygirl 词例、日语 5 段 Tofugu 高低音调对），逐个落盘并在 `app/audio/catalog.json` 登记 SHA-256（目录 186→294 项，`app/audio-catalog.js` 已再生）。英语 26 段与 Commons SHA-1 核对一致（safe/save/west/vest/right/light 经 general_american_studio 固定提交镜像取得同字节文件，因 upload.wikimedia.org 返回 429）；`en-zeal.ogg` 因 429 暂缺，seal/zeal 对只登记 seal，待限流解除补下（预期 SHA-1 已记入 R-065）。
+- 来源同步：`app/audio/来源与许可.md` 新增阶段 4 批次节，`docs/research/source-register.md` 新增 R-065。新批次 `verification` 均标注使用者抽听待核，不声称已验收。
+- 映射接入：新建 `docs/research/language-examples-register.csv`（111 行，28 个符号有词例），`tools/build_symbols.py` 生成 `examples[]`（含语言、词形、转写、音频路径与注释），`tools/audit_symbols.py` 校验登记表与生成数据一致、音频文件存在；抽屉在「看」与 AV 私人层之间新增「语言词例」区，整词例与阶段 2 的孤立音素录音、波形分开显示。普通话送气词例注明词首送气实现，粤拼 b/d/g 注明不送气声母。
+- 验证：`audit_symbols`、`audit_articulation`、catalog `--check`（294 项）、`tests.test_project`（38 项 OK、9 SKIP）、定向浏览器用例 `test_symbol_chart_and_drawer`（含语言词例断言）通过。完整测试与使用者抽听待后续。
