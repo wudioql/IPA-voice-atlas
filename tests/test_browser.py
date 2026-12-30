@@ -1097,6 +1097,17 @@ class BrowserChecks(unittest.TestCase):
         p.locator('[data-open-symbol="p"]').first.click()
         p.locator('.sym-drawer').wait_for()
         self.assertIn('双唇', p.locator('.sym-drawer-body').inner_text())
+        self.assertEqual(p.locator('.waveform-img').count(), 1)
+        self.assertIn('登记录音波形', p.locator('.sym-drawer-body').inner_text())
+        p.keyboard.press('Escape')
+        p.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
+        p.evaluate("go('articulators')")
+        p.wait_for_function("page === 'articulators'")
+        p.locator('.overview-fig img').first.wait_for()
+        self.assertEqual(p.locator('.overview-fig img').count(), 4)
+        p.locator('[data-open-symbol="ʔ"]').first.click()
+        p.locator('.sym-drawer').wait_for()
+        self.assertIn('声门通用示意', p.locator('.sym-drawer-body').inner_text())
     def test_file_mode_stores_locally_and_imports(self):
         index = Path(self.temp.name) / 'app' / 'index.html'
         p = self.context.new_page()

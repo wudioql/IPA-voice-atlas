@@ -46,6 +46,7 @@ const routes = {
   directory: { title: '课程总目录', body: directory },
   abilities: { title: '能力索引', body: abilityIndex },
   'speaker-b': { title: '为什么现在没有第二位说话人', body: speakerCheck },
+  articulators: { title: '发音器官总览', body: () => window.IPA_SYMBOL_CHART ? IPA_SYMBOL_CHART.articulatorsHtml() : '<h1>发音器官总览</h1><p>图表组件未载入。</p>' },
   diagnostic: { title: '共同基础诊断', body: diagnostic },
   about: { title: '关于与备份说明', body: about },
   locked: { title: '前置学习', body: locked }
@@ -134,7 +135,7 @@ function nav(){
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
  let html='<div class="nav-heading">学习空间</div>'+navBtn('welcome','◫','课程概览')+navBtn('directory','☷','课程总目录')+'<div class="nav-heading">IPA 主线与选读参照</div>';
  html+=curriculumGroups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'入口'):''}${nodes.map(n=>`<div class="tree-module" data-module="${n.id}"><div class="tree-module-name"><span>${n.id}</span> ${esc(n.title)}</div><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细内容待制作</div>':''}</div>`).join('')}</details>`}).join('');
- html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('abilities','◎','能力索引')+navBtn('speaker-b','◑','材料说明')+navBtn('about','ⓘ','关于与备份说明');
+ html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('articulators','◎','发音器官总览')+navBtn('abilities','◎','能力索引')+navBtn('speaker-b','◑','材料说明')+navBtn('about','ⓘ','关于与备份说明');
  root.innerHTML=html;root.scrollTop=savedScroll;
  if(lastNavPage!==page){let current=root.querySelector('[aria-current="page"]');if(current){let a=current.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.top<b.top)root.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)root.scrollTop+=a.bottom-b.bottom+8}lastNavPage=page}
 }
@@ -204,7 +205,7 @@ function welcome() {
     <section class="home-section">
       <h2>补充工具</h2>
       <div class="reference-links">
-        ${['intro','vowel-map','consonants','practice','contrast','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
+        ${['intro','vowel-map','consonants','practice','contrast','articulators','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
         <a href="#speaker-b" data-route="speaker-b">为什么现在没有第二位说话人</a>
       </div>
       <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span><input type="file" accept="application/json,.json" onchange="progress.importFromFile(this)" aria-label="导入进度 JSON 文件"><span>导入备份将完整替换当前进度。</span></p>
@@ -500,6 +501,7 @@ function renderPage() {
   if (page === 'mandarin') MandarinTone.mount();
   if (page === 'ja-rhythm') JapaneseMora.mount();
   if (page === 'vowels') EnglishVowels.mount();
+  if (page === 'articulators' && window.IPA_SYMBOL_CHART && IPA_SYMBOL_CHART.mountArticulators) IPA_SYMBOL_CHART.mountArticulators();
   const outline = $('#content .lesson-layout > .outline');
   if (outline && window.matchMedia('(max-width: 1100px)').matches) {
     const lead = $('#content .lesson-layout article .lead') || $('#content .lesson-layout article h1');

@@ -721,14 +721,20 @@ if __name__ == '__main__': unittest.main()
 class SymbolChartChecks(unittest.TestCase):
     def test_symbol_chart_wiring_and_font_subset(self):
         index = (APP / 'index.html').read_text(encoding='utf-8')
-        self.assertLess(index.index('symbols-data.js'), index.index('symbol-chart.js'))
+        self.assertLess(index.index('symbols-data.js'), index.index('articulator-data.js'))
+        self.assertLess(index.index('articulator-data.js'), index.index('symbol-chart.js'))
         self.assertLess(index.index('symbol-chart.js'), index.index('src="app.js'))
         app = (APP / 'app.js').read_text(encoding='utf-8')
         self.assertIn('IPA_SYMBOL_CHART.vowelHtml()', app)
         self.assertIn('IPA_SYMBOL_CHART.chartPageHtml()', app)
+        self.assertIn('IPA_SYMBOL_CHART.articulatorsHtml()', app)
+        self.assertIn('IPA_SYMBOL_CHART.mountArticulators()', app)
         chart = (APP / 'symbol-chart.js').read_text(encoding='utf-8')
         self.assertIn('private-av/consonants/', chart)
         self.assertIn('private-av/vowels/', chart)
+        self.assertIn('private-av/tones/grid6/', chart)
+        self.assertIn('GENERIC_GLOTTIS', chart)
+        self.assertIn('waveform', chart)
         css = (APP / 'style.css').read_text(encoding='utf-8')
         self.assertIn("@font-face", css)
         self.assertIn("'IPA Subset'", css)
@@ -738,6 +744,10 @@ class SymbolChartChecks(unittest.TestCase):
 
     def test_symbols_audit_passes(self):
         run(sys.executable, '-B', 'tools/audit_symbols.py')
+
+    def test_articulation_audit_passes(self):
+        run(sys.executable, '-B', 'tools/audit_articulation.py')
+        run(sys.executable, '-B', 'tools/build_articulator_data.py', '--check')
 
 
 class LocalProgressChecks(unittest.TestCase):

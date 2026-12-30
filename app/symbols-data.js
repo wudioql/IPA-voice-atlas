@@ -14,6 +14,7 @@ window.IPA_SYMBOLS = [
       "b"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0070.ogg",
+    "waveform": "art/waveforms/ipa-u0070.svg",
     "art": "art/diagrams/ipa-u0070.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_bilabial_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -37,6 +38,7 @@ window.IPA_SYMBOLS = [
       "p"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0062.ogg",
+    "waveform": "art/waveforms/ipa-u0062.svg",
     "art": "art/diagrams/ipa-u0062.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_bilabial_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -60,6 +62,7 @@ window.IPA_SYMBOLS = [
       "d"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0074.ogg",
+    "waveform": "art/waveforms/ipa-u0074.svg",
     "art": "art/diagrams/ipa-u0074.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -83,6 +86,7 @@ window.IPA_SYMBOLS = [
       "t"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0064.ogg",
+    "waveform": "art/waveforms/ipa-u0064.svg",
     "art": "art/diagrams/ipa-u0064.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -106,6 +110,7 @@ window.IPA_SYMBOLS = [
       "ɖ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0288.ogg",
+    "waveform": "art/waveforms/ipa-u0288.svg",
     "art": "art/diagrams/ipa-u0288.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_retroflex_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -129,6 +134,7 @@ window.IPA_SYMBOLS = [
       "ʈ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0256.ogg",
+    "waveform": "art/waveforms/ipa-u0256.svg",
     "art": "art/diagrams/ipa-u0256.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_retroflex_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -152,6 +158,7 @@ window.IPA_SYMBOLS = [
       "ɟ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0063.ogg",
+    "waveform": "art/waveforms/ipa-u0063.svg",
     "art": "art/diagrams/ipa-u0063.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_palatal_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -175,6 +182,7 @@ window.IPA_SYMBOLS = [
       "c"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u025f.ogg",
+    "waveform": "art/waveforms/ipa-u025f.svg",
     "art": "art/diagrams/ipa-u025f.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_palatal_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -198,6 +206,7 @@ window.IPA_SYMBOLS = [
       "ɡ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006b.ogg",
+    "waveform": "art/waveforms/ipa-u006b.svg",
     "art": "art/diagrams/ipa-u006b.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_velar_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -221,6 +230,7 @@ window.IPA_SYMBOLS = [
       "k"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0261.ogg",
+    "waveform": "art/waveforms/ipa-u0261.svg",
     "art": "art/diagrams/ipa-u0261.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_velar_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -244,6 +254,7 @@ window.IPA_SYMBOLS = [
       "ɢ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0071.ogg",
+    "waveform": "art/waveforms/ipa-u0071.svg",
     "art": "art/diagrams/ipa-u0071.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_uvular_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -267,6 +278,7 @@ window.IPA_SYMBOLS = [
       "q"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0262.ogg",
+    "waveform": "art/waveforms/ipa-u0262.svg",
     "art": "art/diagrams/ipa-u0262.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_uvular_plosive.svg",
     "art_license": "CC BY-SA 4.0",
@@ -290,6 +302,7 @@ window.IPA_SYMBOLS = [
       "ɢ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0294.ogg",
+    "waveform": "art/waveforms/ipa-u0294.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -313,6 +326,7 @@ window.IPA_SYMBOLS = [
       "ɱ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006d.ogg",
+    "waveform": "art/waveforms/ipa-u006d.svg",
     "art": "art/diagrams/ipa-u006d.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_bilabial_nasal.svg",
     "art_license": "CC BY-SA 4.0",
@@ -336,6 +350,7 @@ window.IPA_SYMBOLS = [
       "m"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0271.ogg",
+    "waveform": "art/waveforms/ipa-u0271.svg",
     "art": "art/diagrams/ipa-u0271.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_labiodental_nasal.svg",
     "art_license": "CC BY-SA 4.0",
@@ -359,6 +374,7 @@ window.IPA_SYMBOLS = [
       "ɱ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006e.ogg",
+    "waveform": "art/waveforms/ipa-u006e.svg",
     "art": "art/diagrams/ipa-u006e.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_nasal.svg",
     "art_license": "CC BY-SA 4.0",
@@ -382,6 +398,7 @@ window.IPA_SYMBOLS = [
       "n"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0273.ogg",
+    "waveform": "art/waveforms/ipa-u0273.svg",
     "art": "art/diagrams/ipa-u0273.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_retroflex_nasal.svg",
     "art_license": "CC BY-SA 4.0",
@@ -405,6 +422,7 @@ window.IPA_SYMBOLS = [
       "ɳ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0272.ogg",
+    "waveform": "art/waveforms/ipa-u0272.svg",
     "art": "art/diagrams/ipa-u0272.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_palatal_nasal.svg",
     "art_license": "CC BY-SA 4.0",
@@ -428,6 +446,7 @@ window.IPA_SYMBOLS = [
       "ɲ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u014b.ogg",
+    "waveform": "art/waveforms/ipa-u014b.svg",
     "art": "art/diagrams/ipa-u014b.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_velar_nasal.svg",
     "art_license": "CC BY-SA 4.0",
@@ -451,6 +470,7 @@ window.IPA_SYMBOLS = [
       "ŋ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0274.ogg",
+    "waveform": "art/waveforms/ipa-u0274.svg",
     "art": "art/diagrams/ipa-u0274.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_uvular_nasal.svg",
     "art_license": "CC BY-SA 4.0",
@@ -474,6 +494,7 @@ window.IPA_SYMBOLS = [
       "r"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0299.ogg",
+    "waveform": "art/waveforms/ipa-u0299.svg",
     "art": "art/diagrams/ipa-u0299.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_bilabial_trill.svg",
     "art_license": "CC BY-SA 4.0",
@@ -497,6 +518,7 @@ window.IPA_SYMBOLS = [
       "ʙ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0072.ogg",
+    "waveform": "art/waveforms/ipa-u0072.svg",
     "art": "art/diagrams/ipa-u0072.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_trill_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -520,6 +542,7 @@ window.IPA_SYMBOLS = [
       "r"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0280.ogg",
+    "waveform": "art/waveforms/ipa-u0280.svg",
     "art": "art/diagrams/ipa-u0280.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_uvular_trill.svg",
     "art_license": "CC BY-SA 4.0",
@@ -543,6 +566,7 @@ window.IPA_SYMBOLS = [
       "ɾ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u2c71.ogg",
+    "waveform": "art/waveforms/ipa-u2c71.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -566,6 +590,7 @@ window.IPA_SYMBOLS = [
       "ⱱ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u027e.ogg",
+    "waveform": "art/waveforms/ipa-u027e.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -589,6 +614,7 @@ window.IPA_SYMBOLS = [
       "ɾ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u027d.ogg",
+    "waveform": "art/waveforms/ipa-u027d.svg",
     "art": "art/diagrams/ipa-u027d.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:IPA_ɽ_retroflex_Sagittal_Section.svg",
     "art_license": "CC0",
@@ -612,6 +638,7 @@ window.IPA_SYMBOLS = [
       "β"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0278.ogg",
+    "waveform": "art/waveforms/ipa-u0278.svg",
     "art": "art/diagrams/ipa-u0278.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_bilabial_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -635,6 +662,7 @@ window.IPA_SYMBOLS = [
       "ɸ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u03b2.ogg",
+    "waveform": "art/waveforms/ipa-u03b2.svg",
     "art": "art/diagrams/ipa-u03b2.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_bilabial_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -658,6 +686,7 @@ window.IPA_SYMBOLS = [
       "v"
     ],
     "audio": "collections/wikimedia-ipa-cc0/ipa-u0066.ogg",
+    "waveform": "art/waveforms/ipa-u0066.svg",
     "art": "art/diagrams/ipa-u0066.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_labiodental_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -681,6 +710,7 @@ window.IPA_SYMBOLS = [
       "f"
     ],
     "audio": "collections/wikimedia-ipa-cc0/ipa-u0076.ogg",
+    "waveform": "art/waveforms/ipa-u0076.svg",
     "art": "art/diagrams/ipa-u0076.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_labiodental_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -704,6 +734,7 @@ window.IPA_SYMBOLS = [
       "ð"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u03b8.ogg",
+    "waveform": "art/waveforms/ipa-u03b8.svg",
     "art": "art/diagrams/ipa-u03b8.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_dental_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -727,6 +758,7 @@ window.IPA_SYMBOLS = [
       "θ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u00f0.ogg",
+    "waveform": "art/waveforms/ipa-u00f0.svg",
     "art": "art/diagrams/ipa-u00f0.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_dental_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -750,6 +782,7 @@ window.IPA_SYMBOLS = [
       "z"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0073.ogg",
+    "waveform": "art/waveforms/ipa-u0073.svg",
     "art": "art/diagrams/ipa-u0073.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -773,6 +806,7 @@ window.IPA_SYMBOLS = [
       "s"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u007a.ogg",
+    "waveform": "art/waveforms/ipa-u007a.svg",
     "art": "art/diagrams/ipa-u007a.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_fricative.svg",
     "art_license": "CC BY-SA 4.0",
@@ -796,6 +830,7 @@ window.IPA_SYMBOLS = [
       "ʒ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0283.ogg",
+    "waveform": "art/waveforms/ipa-u0283.svg",
     "art": "art/diagrams/ipa-u0283.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -819,6 +854,7 @@ window.IPA_SYMBOLS = [
       "ʃ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0292.ogg",
+    "waveform": "art/waveforms/ipa-u0292.svg",
     "art": "art/diagrams/ipa-u0292.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_palato-alveolar_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -842,6 +878,7 @@ window.IPA_SYMBOLS = [
       "ʐ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0282.ogg",
+    "waveform": "art/waveforms/ipa-u0282.svg",
     "art": "art/diagrams/ipa-u0282.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_retroflex_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -865,6 +902,7 @@ window.IPA_SYMBOLS = [
       "ʂ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0290.ogg",
+    "waveform": "art/waveforms/ipa-u0290.svg",
     "art": "art/diagrams/ipa-u0290.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_retroflex_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -888,6 +926,7 @@ window.IPA_SYMBOLS = [
       "ʝ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u00e7.ogg",
+    "waveform": "art/waveforms/ipa-u00e7.svg",
     "art": "art/diagrams/ipa-u00e7.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_palatal_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -911,6 +950,7 @@ window.IPA_SYMBOLS = [
       "ç"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u029d.ogg",
+    "waveform": "art/waveforms/ipa-u029d.svg",
     "art": "art/diagrams/ipa-u029d.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_palatal_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -934,6 +974,7 @@ window.IPA_SYMBOLS = [
       "ɣ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0078.ogg",
+    "waveform": "art/waveforms/ipa-u0078.svg",
     "art": "art/diagrams/ipa-u0078.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_velar_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -957,6 +998,7 @@ window.IPA_SYMBOLS = [
       "x"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0263.ogg",
+    "waveform": "art/waveforms/ipa-u0263.svg",
     "art": "art/diagrams/ipa-u0263.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_velar_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -980,6 +1022,7 @@ window.IPA_SYMBOLS = [
       "ʁ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u03c7.ogg",
+    "waveform": "art/waveforms/ipa-u03c7.svg",
     "art": "art/diagrams/ipa-u03c7.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_uvular_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1003,6 +1046,7 @@ window.IPA_SYMBOLS = [
       "χ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0281.ogg",
+    "waveform": "art/waveforms/ipa-u0281.svg",
     "art": "art/diagrams/ipa-u0281.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_uvular_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1026,6 +1070,7 @@ window.IPA_SYMBOLS = [
       "ʕ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0127.ogg",
+    "waveform": "art/waveforms/ipa-u0127.svg",
     "art": "art/diagrams/ipa-u0127.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiceless_pharyngeal_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1049,6 +1094,7 @@ window.IPA_SYMBOLS = [
       "ħ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0295.ogg",
+    "waveform": "art/waveforms/ipa-u0295.svg",
     "art": "art/diagrams/ipa-u0295.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_pharyngeal_fricative_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1072,6 +1118,7 @@ window.IPA_SYMBOLS = [
       "ɦ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0068.ogg",
+    "waveform": "art/waveforms/ipa-u0068.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1095,6 +1142,7 @@ window.IPA_SYMBOLS = [
       "h"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0266.ogg",
+    "waveform": "art/waveforms/ipa-u0266.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1118,6 +1166,7 @@ window.IPA_SYMBOLS = [
       "ɮ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026c.ogg",
+    "waveform": "art/waveforms/ipa-u026c.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1141,6 +1190,7 @@ window.IPA_SYMBOLS = [
       "ɬ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026e.ogg",
+    "waveform": "art/waveforms/ipa-u026e.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1164,6 +1214,7 @@ window.IPA_SYMBOLS = [
       "ɹ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028b.ogg",
+    "waveform": "art/waveforms/ipa-u028b.svg",
     "art": "art/diagrams/ipa-u028b.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_labiodental_approximant.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1187,6 +1238,7 @@ window.IPA_SYMBOLS = [
       "ʋ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0279.ogg",
+    "waveform": "art/waveforms/ipa-u0279.svg",
     "art": "art/diagrams/ipa-u0279.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_alveolar_approximant.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1210,6 +1262,7 @@ window.IPA_SYMBOLS = [
       "ɹ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u027b.ogg",
+    "waveform": "art/waveforms/ipa-u027b.svg",
     "art": "art/diagrams/ipa-u027b.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_retroflex_approximant.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1233,6 +1286,7 @@ window.IPA_SYMBOLS = [
       "ɻ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006a.ogg",
+    "waveform": "art/waveforms/ipa-u006a.svg",
     "art": "art/diagrams/ipa-u006a.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_palatal_approximant.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1256,6 +1310,7 @@ window.IPA_SYMBOLS = [
       "j"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0270.ogg",
+    "waveform": "art/waveforms/ipa-u0270.svg",
     "art": "art/diagrams/ipa-u0270.svg",
     "art_source": "https://commons.wikimedia.org/wiki/File:Voiced_velar_approximant_articulation.svg",
     "art_license": "CC BY-SA 4.0",
@@ -1279,6 +1334,7 @@ window.IPA_SYMBOLS = [
       "ɭ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006c.ogg",
+    "waveform": "art/waveforms/ipa-u006c.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1302,6 +1358,7 @@ window.IPA_SYMBOLS = [
       "l"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026d.ogg",
+    "waveform": "art/waveforms/ipa-u026d.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1325,6 +1382,7 @@ window.IPA_SYMBOLS = [
       "ɭ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028e.ogg",
+    "waveform": "art/waveforms/ipa-u028e.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1348,6 +1406,7 @@ window.IPA_SYMBOLS = [
       "ʎ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u029f.ogg",
+    "waveform": "art/waveforms/ipa-u029f.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1370,6 +1429,7 @@ window.IPA_SYMBOLS = [
       "y"
     ],
     "audio": "collections/ipa-denelson83/ipa-i.ogg",
+    "waveform": "art/waveforms/ipa-i.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1392,6 +1452,7 @@ window.IPA_SYMBOLS = [
       "ø"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0065.ogg",
+    "waveform": "art/waveforms/ipa-u0065.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1414,6 +1475,7 @@ window.IPA_SYMBOLS = [
       "œ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u025b.ogg",
+    "waveform": "art/waveforms/ipa-u025b.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1436,6 +1498,7 @@ window.IPA_SYMBOLS = [
       "ɶ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0061.ogg",
+    "waveform": "art/waveforms/ipa-u0061.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1458,6 +1521,7 @@ window.IPA_SYMBOLS = [
       "i"
     ],
     "audio": "collections/ipa-denelson83/ipa-y.ogg",
+    "waveform": "art/waveforms/ipa-y.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1480,6 +1544,7 @@ window.IPA_SYMBOLS = [
       "e"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u00f8.ogg",
+    "waveform": "art/waveforms/ipa-u00f8.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1502,6 +1567,7 @@ window.IPA_SYMBOLS = [
       "ɛ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0153.ogg",
+    "waveform": "art/waveforms/ipa-u0153.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1524,6 +1590,7 @@ window.IPA_SYMBOLS = [
       "a"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0276.ogg",
+    "waveform": "art/waveforms/ipa-u0276.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1546,6 +1613,7 @@ window.IPA_SYMBOLS = [
       "ʏ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026a.ogg",
+    "waveform": "art/waveforms/ipa-u026a.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1568,6 +1636,7 @@ window.IPA_SYMBOLS = [
       "ɪ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028f.ogg",
+    "waveform": "art/waveforms/ipa-u028f.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1590,6 +1659,7 @@ window.IPA_SYMBOLS = [
       "ʉ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0268.ogg",
+    "waveform": "art/waveforms/ipa-u0268.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1610,6 +1680,7 @@ window.IPA_SYMBOLS = [
     "rounding": "unrounded",
     "neighbors": [],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0259.ogg",
+    "waveform": "art/waveforms/ipa-u0259.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1630,6 +1701,7 @@ window.IPA_SYMBOLS = [
     "rounding": "unrounded",
     "neighbors": [],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0250.ogg",
+    "waveform": "art/waveforms/ipa-u0250.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1652,6 +1724,7 @@ window.IPA_SYMBOLS = [
       "ɨ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0289.ogg",
+    "waveform": "art/waveforms/ipa-u0289.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1672,6 +1745,7 @@ window.IPA_SYMBOLS = [
     "rounding": "rounded",
     "neighbors": [],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028a.ogg",
+    "waveform": "art/waveforms/ipa-u028a.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1694,6 +1768,7 @@ window.IPA_SYMBOLS = [
       "u"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026f.ogg",
+    "waveform": "art/waveforms/ipa-u026f.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1716,6 +1791,7 @@ window.IPA_SYMBOLS = [
       "o"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0264.ogg",
+    "waveform": "art/waveforms/ipa-u0264.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1738,6 +1814,7 @@ window.IPA_SYMBOLS = [
       "ɔ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028c.ogg",
+    "waveform": "art/waveforms/ipa-u028c.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1760,6 +1837,7 @@ window.IPA_SYMBOLS = [
       "ɒ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0251.ogg",
+    "waveform": "art/waveforms/ipa-u0251.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1782,6 +1860,7 @@ window.IPA_SYMBOLS = [
       "ɯ"
     ],
     "audio": "collections/ipa-denelson83/ipa-u.ogg",
+    "waveform": "art/waveforms/ipa-u.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1804,6 +1883,7 @@ window.IPA_SYMBOLS = [
       "ɤ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006f.ogg",
+    "waveform": "art/waveforms/ipa-u006f.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1826,6 +1906,7 @@ window.IPA_SYMBOLS = [
       "ʌ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0254.ogg",
+    "waveform": "art/waveforms/ipa-u0254.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1848,6 +1929,7 @@ window.IPA_SYMBOLS = [
       "ɑ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0252.ogg",
+    "waveform": "art/waveforms/ipa-u0252.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1868,6 +1950,7 @@ window.IPA_SYMBOLS = [
     "rounding": "unrounded",
     "neighbors": [],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u00e6.ogg",
+    "waveform": "art/waveforms/ipa-u00e6.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1890,6 +1973,7 @@ window.IPA_SYMBOLS = [
       "ɵ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0258.ogg",
+    "waveform": "art/waveforms/ipa-u0258.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1912,6 +1996,7 @@ window.IPA_SYMBOLS = [
       "ɘ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0275.ogg",
+    "waveform": "art/waveforms/ipa-u0275.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1934,6 +2019,7 @@ window.IPA_SYMBOLS = [
       "ɞ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u025c.ogg",
+    "waveform": "art/waveforms/ipa-u025c.svg",
     "art": null,
     "art_source": null,
     "art_license": null,
@@ -1956,6 +2042,7 @@ window.IPA_SYMBOLS = [
       "ɜ"
     ],
     "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u025e.ogg",
+    "waveform": "art/waveforms/ipa-u025e.svg",
     "art": null,
     "art_source": null,
     "art_license": null,

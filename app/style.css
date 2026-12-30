@@ -441,6 +441,22 @@ audio[hidden] { display: none }
 .sym-art { margin: 12px 0 }
 .sym-art img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff }
 .sym-art figcaption { color: var(--muted); font-size: 13px; margin-top: 4px }
+.waveform-box { background: #fff; border: 1px solid #e3eae2; border-radius: 10px; padding: 14px; margin: 12px 0 }
+.waveform-img { width: 100%; height: auto; display: block; border-radius: 6px }
+.waveform-box small { color: #465a4e; line-height: 1.65; display: block; font-size: 13px; margin-top: 6px }
+.private-animation img { max-width: 320px; margin-left: auto; margin-right: auto }
+.private-spectrogram img, .private-vowel img { width: 100% }
+.articulators-page { max-width: 1180px; margin: 0 auto; padding: 6px 0 28px }
+.articulator-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 28px; align-items: start; margin: 18px 0 }
+.overview-fig { margin: 0 }
+.overview-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; background: #fff }
+.overview-fig figcaption { color: var(--muted); font-size: 13px; line-height: 1.65; margin-top: 8px }
+.overview-fig figcaption small { display: block; margin-top: 4px }
+.articulator-list { margin: 0; padding-left: 20px }
+.articulator-list li { margin: 9px 0; line-height: 1.7 }
+.articulator-list .sym-btn { min-width: 40px; min-height: 40px; padding: 3px 8px; vertical-align: middle }
+.glottis-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start }
+@media (max-width: 760px) { .articulator-grid, .glottis-cards { grid-template-columns: 1fr } }
 body.sym-drawer-open { overflow: hidden }
 
 .tree-module-name { padding: 8px; font-size: 13px; font-weight: 600 }
