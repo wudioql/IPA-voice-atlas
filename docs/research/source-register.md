@@ -257,3 +257,10 @@ R-006 至 R-009 为本轮初查；仅支持表中限定范围，不等于完成�
 
 - 抽听对比反馈：元音与辅音主体的 Denelson83/Isotalo 声口获使用者确认采用；但该套中的 f/v 文件各仅 0.70 秒、只有一个词间式样 [afa]/[ava]（时长与零交叉率分析确认），与其余 57 个辅音的 [Ca]＋[aCa] 两段格式不一致，且词间 [v] 弱化明显。
 - 处置：f/v 换用 Nixinova 的 CC0 原文件（Voiceless/Voiced labio-dental fricative.ogg，2021，两段完整式样），以使用者抽听选定为准；现行许可分布为 CC BY-SA 3.0 共 85、CC0 共 2（f、v）。此前「87 个统一 BY-SA 3.0」的表述以本补充修正。
+
+## R-065（阶段 4 语言音频扩源登记，2026-12-30）
+
+- **来源与权利**：全部取自现有四集合的上游同源/同说话人文件，无新增说话人。普通话 31 段取自 `hugolpz/audio-cmn` 固定提交 `f759a0f18f27690742957619e1248ed91e9b3f2c` 的 `96k/hsk/` 原件（Yue Tan，CC BY-SA 3.0 US，见 R-040 系）；粤语 46 段取自 Jyutnet `sound/kt` 固定提交 `63cfcef984350adf691b4bef0a0c067f755d3993`（作者粤音资料集丛，CC BY 4.0）；英语 26 段为 Commons `File:En-us-<word>.ogg`（录音者 Dvortygirl，CC BY-SA 3.0），与 Commons SHA-1 逐个核对一致，其中 safe/save/west/vest/right/light 经 `general_american_studio` 固定提交 `ca897a2d5384672db55244afed54b39f267e38bd` 镜像同字节取得（upload.wikimedia.org 当时返回 429）；日语 5 段取自 Tofugu 固定提交 `9725e0e7d628ab616e8b14e126d3daa33eba8d36` 的 `lib/mp3/`（CC BY-SA 4.0，说话人逐文件身份未核）。
+- **登记与文件**：新增 108 段入现有四集合，`app/audio/catalog.json` 由 186 增至 294 项，`app/audio-catalog.js` 已由 `tools/build_audio_catalog.py` 重新生成；逐文件 SHA-256、标签与核验口径见 catalog 的 `verification` 字段。目标清单与候选依据见 `docs/research/阶段4目标清单与候选清单.md`。
+- **未完成项**：`en-zeal.ogg` 因 upload.wikimedia.org 持续 429 暂缺（seal/zeal 对只登记 seal 一段），冷却后补下并核 SHA-1（3747ee2992fe2214c9deafb007c335c00b08a641）。新批次尚未经使用者抽听，catalog verification 已如实标注；不得据此声称已验收。
+- **挂接**：词例映射登记见 `docs/research/language-examples-register.csv`，由 `tools/build_symbols.py` 生成符号 `examples[]`，抽屉「语言词例」区只显示该登记内的整词例（与孤立音素录音分开）。
