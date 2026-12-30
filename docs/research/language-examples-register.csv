@@ -1,0 +1,112 @@
+symbol,language,label,ipa,asset_id,note
+t,cmn,通,tʰʊŋ˥,cmn-tong1,普通话词首为送气 [tʰ]，与不送气 [t] 类对照时注意
+t,cmn,听,tʰiŋ˥,cmn-ting1,普通话词首送气 [tʰ]
+d,cmn,东,tʊŋ˥,cmn-dong1,普通话词首不送气
+d,cmn,丁,tiŋ˥,cmn-ding1,普通话词首不送气
+k,cmn,空,kʰʊŋ˥,cmn-kong1,多音字，本例读 kōng；普通话词首送气
+ɡ,cmn,公,kʊŋ˥,cmn-gong1,普通话 g 词首不送气 [k]
+s,cmn,思,sɿ˥,cmn-si1,后接舌尖元音音节
+s,cmn,四,sɿ˥˩,cmn-si4,后接舌尖元音音节
+ʂ,cmn,诗,ʂʅ˥,cmn-shi1,翘舌擦音词例
+ʂ,cmn,是,ʂʅ˥˩,cmn-shi4,翘舌擦音词例
+ŋ,cmn,冰,piŋ˥,cmn-bing1,韵尾 -ng
+ŋ,cmn,帮,paŋ˥,cmn-bang1,韵尾 -ng
+n,cmn,因,in˥,cmn-yin1,韵尾 -n
+n,cmn,班,pan˥,cmn-ban1,韵尾 -n
+y,cmn,鱼,y˧˥,cmn-yu2,拼写 yu 即 [y]
+y,cmn,绿,ly˥˩,cmn-lv4,ü 读 [y]，与路 lù 同调对照
+y,cmn,驴,ly˧˥,cmn-lv2,ü 读 [y]
+y,cmn,局,tɕy˧˥,cmn-ju2,j 后 u 省两点，实为 [y]
+l,cmn,路,lu˥˩,cmn-lu4,声母 l＋[u]
+l,cmn,驴,ly˧˥,cmn-lv2,声母 l
+ɑ,cmn,汤,tʰɑŋ˥,cmn-tang1,tang 韵母主元音 [ɑ]；词首送气
+u,cmn,不,pu˥˩,cmn-bu4,[u] 词例
+p,yue,paa1,pʰaː˥,yue-paa1,粤语声母 p
+p,yue,bap1,paːp˥,yue-bap1,韵尾 p（不释放）
+p,yue,sap1,saːp˥,yue-sap1,韵尾 p（不释放）
+b,yue,baa1,paː˥,yue-baa1,粤拼 b 实际为不送气 [p] 类声母
+b,yue,bu1,puː˥,yue-bu1,粤拼 b 声母
+m,yue,maa1,maː˥,yue-maa1,声母 m
+m,yue,bam1,paːm˥,yue-bam1,韵尾 m
+f,yue,faa1,faː˥,yue-faa1,声母 f
+f,yue,fu1,fuː˥,yue-fu1,声母 f
+t,yue,taa1,tʰaː˥,yue-taa1,声母 t
+t,yue,tu1,tʰuː˥,yue-tu1,声母 t
+t,yue,sat1,saːt˥,yue-sat1,韵尾 t（不释放）
+d,yue,daa1,taː˥,yue-daa1,粤拼 d 为不送气声母
+n,yue,naa1,naː˥,yue-naa1,声母 n
+n,yue,nu1,nuː˥,yue-nu1,声母 n
+n,yue,ban1,paːn˥,yue-ban1,韵尾 n
+l,yue,laa1,laː˥,yue-laa1,声母 l
+l,yue,lu1,luː˥,yue-lu1,声母 l
+k,yue,kaa1,kʰaː˥,yue-kaa1,声母 k
+k,yue,ku1,kʰuː˥,yue-ku1,声母 k
+k,yue,bak1,pak˥,yue-bak1,韵尾 k（不释放）
+ɡ,yue,gaa1,kaː˥,yue-gaa1,粤拼 g 为不送气声母
+ɡ,yue,gu1,kuː˥,yue-gu1,粤拼 g 声母
+ŋ,yue,ngaa1,ŋaː˥,yue-ngaa1,声母 ng
+ŋ,yue,bang1,paŋ˥,yue-bang1,韵尾 ng
+h,yue,haa1,haː˥,yue-haa1,声母 h
+h,yue,hu1,huː˥,yue-hu1,声母 h
+s,yue,saa1,saː˥,yue-saa1,声母 s
+s,yue,si1,siː˥,yue-si1,声母 s＋[i]
+j,yue,jaa1,jaː˥,yue-jaa1,声母 j
+a,yue,baa1,paː˥,yue-baa1,韵母 aa
+i,yue,si1,siː˥,yue-si1,韵母 i
+u,yue,fu1,fuː˥,yue-fu1,韵母 u
+u,yue,bu1,puː˥,yue-bu1,韵母 u
+i,en,beat,/bit/,en-beat,整词例 /i/
+i,en,feel,/fil/,en-feel,整词例 /i/
+i,en,sheep,/ʃip/,en-sheep,整词例 /i/
+i,en,seat,/sit/,en-seat,整词例 /i/
+ɪ,en,bit,/bɪt/,en-bit,整词例 /ɪ/
+ɪ,en,fill,/fɪl/,en-fill,整词例 /ɪ/
+ɪ,en,ship,/ʃɪp/,en-ship,整词例 /ɪ/
+ɪ,en,sit,/sɪt/,en-sit,整词例 /ɪ/
+ɛ,en,bet,/bɛt/,en-bet,整词例 /ɛ/
+ɛ,en,pen,/pɛn/,en-pen,整词例 /ɛ/
+ɛ,en,bed,/bɛd/,en-bed,整词例 /ɛ/
+ɛ,en,men,/mɛn/,en-men,整词例 /ɛ/
+æ,en,bat,/bæt/,en-bat,整词例 /æ/
+æ,en,pan,/pæn/,en-pan,整词例 /æ/
+æ,en,bad,/bæd/,en-bad,整词例 /æ/
+æ,en,man,/mæn/,en-man,整词例 /æ/
+æ,en,cap,/kæp/,en-cap,整词例 /æ/
+æ,en,pat,/pæt/,en-pat,整词例 /æ/
+ɑ,en,cot,/kɑt/,en-cot,美式 /ɑ/ 词例
+ɑ,en,lock,/lɑk/,en-lock,美式 /ɑ/ 词例
+ʌ,en,cut,/kʌt/,en-cut,整词例 /ʌ/
+ʌ,en,luck,/lʌk/,en-luck,整词例 /ʌ/
+ʌ,en,cup,/kʌp/,en-cup,整词例 /ʌ/
+p,en,pat,/pæt/,en-pat,词首 p
+p,en,pen,/pɛn/,en-pen,词首 p
+b,en,bat,/bæt/,en-bat,词首 b
+b,en,bet,/bɛt/,en-bet,词首 b
+b,en,bed,/bɛd/,en-bed,词首 b
+s,en,seal,/sil/,en-seal,词首 s
+s,en,safe,/seɪf/,en-safe,词首 s
+z,en,save,/seɪv/,en-save,词尾 z；zeal 一段因下载限流暂缺
+f,en,feel,/fil/,en-feel,词首 f
+f,en,fill,/fɪl/,en-fill,词首 f
+f,en,safe,/seɪf/,en-safe,词尾 f
+v,en,vest,/vɛst/,en-vest,词首 v
+v,en,save,/seɪv/,en-save,词尾 v
+ʃ,en,sheep,/ʃip/,en-sheep,词首 ʃ
+ʃ,en,ship,/ʃɪp/,en-ship,词首 ʃ
+t,en,teacher,/ˈtitʃɚ/,en-teacher,词首 t（整词含其他音）
+t,en,right,/raɪt/,en-right,词尾 t
+d,en,bed,/bɛd/,en-bed,词尾 d
+d,en,bad,/bæd/,en-bad,词尾 d
+k,en,cot,/kɑt/,en-cot,词首 k
+k,en,cup,/kʌp/,en-cup,词首 k
+l,en,lock,/lɑk/,en-lock,词首 l
+l,en,luck,/lʌk/,en-luck,词首 l
+l,en,feel,/fil/,en-feel,词尾 l
+l,en,seal,/sil/,en-seal,词尾 l
+l,en,light,/laɪt/,en-light,词首 l
+ɹ,en,right,/raɪt/,en-right,词首 r（美式）
+m,en,men,/mɛn/,en-men,词首 m
+m,en,man,/mæn/,en-man,词首 m
+n,en,pen,/pɛn/,en-pen,词尾 n
+n,en,pan,/pæn/,en-pan,词尾 n
+h,ja,橋（はし）,[haɕi],ja-bridge-hashi,日语整词例，词首 h；高低音调对见日语页

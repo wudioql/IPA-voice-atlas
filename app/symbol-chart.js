@@ -275,6 +275,11 @@
       ? `<div class="waveform-box"><div class="audio-title"><span>〜 登记录音波形</span></div><img class="waveform-img" src="${esc(s.waveform)}" alt="[${esc(s.symbol)}] 登记录音波形图" loading="lazy"><small>由上方同一录音生成：横轴是时间，纵向是峰值包络；每段按自身最大振幅缩放。</small></div>`
       : '';
     const avRef = s.av_id ? `AV Phonetics 编号 ${s.av_id}` : s.av_number ? `AV Phonetics 元音编号 ${s.av_number}` : 'AV Phonetics 无录音编号';
+    const LANG_ZH = { cmn: '普通话', yue: '粤语', en: '英语', ja: '日语' };
+    const examplesHtml = (s.examples && s.examples.length)
+      ? `<h3>语言词例</h3>` + s.examples.map(ex =>
+        `<div class="audio-box example-box"><div class="audio-title"><span>♫ ${esc(LANG_ZH[ex.language] || ex.language)} · ${esc(ex.label)} ${esc(ex.ipa || '')}</span></div><audio controls preload="none" src="audio/${esc(ex.file)}">浏览器不支持音频</audio><small>${esc(ex.note || '')}</small></div>`).join('')
+      : '';
     const audioHtml = s.audio
       ? `<div class="audio-box"><div class="audio-title"><span>♫ 公开示范音</span></div><audio controls preload="none" src="audio/${esc(s.audio)}">浏览器不支持音频</audio><small>${attrib}${sourceLink}</small></div>`
       : `<p class="pending">公开录音待补（不拿别的声音冒充）。</p>`;
@@ -282,7 +287,7 @@
       `<div class="eyebrow">${esc(kindZh)} · ${s.kind === 'consonant' ? '肺部辅音' : 'IPA 元音'}</div>`
       + `<h2 id="sym-drawer-title"><span class="sym-big">[${esc(s.symbol)}]</span> <span class="sym-feature">${esc(featureLine(s))}</span></h2>`
       + `<p>${esc(s.desc_zh)}</p>`
-      + `<h3>听</h3>${audioHtml}${waveHtml}<h3>看</h3>${artHtml}`
+      + `<h3>听</h3>${audioHtml}${waveHtml}<h3>看</h3>${artHtml}${examplesHtml}`
       + `<h3>本机 AV 私人层</h3><div id="sym-private"><p class="pending">探测中…</p></div>`
       + (s.neighbors && s.neighbors.length
         ? `<h3>易混 / 对照</h3><div class="sym-list">${s.neighbors.map(n => symButton(bySymbol.get(n), 'sym-btn neighbor')).join('')}</div>` : '')

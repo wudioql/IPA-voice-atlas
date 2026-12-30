@@ -51,6 +51,9 @@ def main():
             errors.append(f"waveform file missing for {s['symbol']}: {s['waveform']}")
         if s["audio"] and not s.get("waveform"):
             errors.append(f"waveform not attached for {s['symbol']} (run tools/build_waveforms.py, then tools/build_symbols.py)")
+        for ex in s.get("examples", []):
+            if not (REPO / "app/audio" / ex.get("file", "")).is_file():
+                errors.append(f"example audio missing for {s['symbol']}: {ex.get('asset_id')}")
 
     cmap = {r["av_id"]: r for r in csv.DictReader((REPO / "docs/research/av-consonant-mapping.csv").open(encoding="utf-8"))}
     if {s["av_id"] for s in cons} != set(cmap):
@@ -60,6 +63,20 @@ def main():
         if r and (s["symbol"] != r["symbol"] or s["place_en"] != r["place_en"]
                   or s["manner_en"] != r["manner_en"] or s["voicing"] != r["voicing"]):
             errors.append(f"consonant feature mismatch at av_id {s['av_id']}")
+
+    # Language examples register must match symbols-data exactly.
+    ex_reg = REPO / "docs/research/language-examples-register.csv"
+    if ex_reg.exists():
+        expected = {}
+        for r in csv.DictReader(ex_reg.open(encoding="utf-8")):
+            expected.setdefault(r["symbol"], []).append(r["asset_id"])
+        actual = {s["symbol"]: [e["asset_id"] for e in s.get("examples", [])] for s in symbols}
+        for sym, aids in expected.items():
+            if actual.get(sym) != aids:
+                errors.append(f"language examples mismatch for {sym}: symbols={actual.get(sym)} register={aids}")
+        for sym, aids in actual.items():
+            if aids and sym not in expected:
+                errors.append(f"language examples for unregistered symbol {sym}: {aids}")
 
     vmap = {r["number"]: r for r in csv.DictReader((REPO / "docs/research/av-vowel-mapping.csv").open(encoding="utf-8"))}
     if {s["av_number"] for s in vows if s["av_number"]} != set(vmap):

@@ -20,7 +20,48 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "双唇部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "yue",
+        "label": "paa1",
+        "ipa": "pʰaː˥",
+        "asset_id": "yue-paa1",
+        "file": "collections/jyutnet-kt/yue-paa1.opus",
+        "note": "粤语声母 p"
+      },
+      {
+        "language": "yue",
+        "label": "bap1",
+        "ipa": "paːp˥",
+        "asset_id": "yue-bap1",
+        "file": "collections/jyutnet-kt/yue-bap1.opus",
+        "note": "韵尾 p（不释放）"
+      },
+      {
+        "language": "yue",
+        "label": "sap1",
+        "ipa": "saːp˥",
+        "asset_id": "yue-sap1",
+        "file": "collections/jyutnet-kt/yue-sap1.opus",
+        "note": "韵尾 p（不释放）"
+      },
+      {
+        "language": "en",
+        "label": "pat",
+        "ipa": "/pæt/",
+        "asset_id": "en-pat",
+        "file": "collections/wikimedia-dvortygirl-en/en-pat.ogg",
+        "note": "词首 p"
+      },
+      {
+        "language": "en",
+        "label": "pen",
+        "ipa": "/pɛn/",
+        "asset_id": "en-pen",
+        "file": "collections/wikimedia-dvortygirl-en/en-pen.ogg",
+        "note": "词首 p"
+      }
+    ],
     "av_id": "020",
     "av_number": null
   },
@@ -44,7 +85,48 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "双唇部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "yue",
+        "label": "baa1",
+        "ipa": "paː˥",
+        "asset_id": "yue-baa1",
+        "file": "collections/jyutnet-kt/yue-baa1.opus",
+        "note": "粤拼 b 实际为不送气 [p] 类声母"
+      },
+      {
+        "language": "yue",
+        "label": "bu1",
+        "ipa": "puː˥",
+        "asset_id": "yue-bu1",
+        "file": "collections/jyutnet-kt/yue-bu1.opus",
+        "note": "粤拼 b 声母"
+      },
+      {
+        "language": "en",
+        "label": "bat",
+        "ipa": "/bæt/",
+        "asset_id": "en-bat",
+        "file": "collections/wikimedia-dvortygirl-en/en-bat.ogg",
+        "note": "词首 b"
+      },
+      {
+        "language": "en",
+        "label": "bet",
+        "ipa": "/bɛt/",
+        "asset_id": "en-bet",
+        "file": "collections/wikimedia-dvortygirl-en/en-bet.ogg",
+        "note": "词首 b"
+      },
+      {
+        "language": "en",
+        "label": "bed",
+        "ipa": "/bɛd/",
+        "asset_id": "en-bed",
+        "file": "collections/wikimedia-dvortygirl-en/en-bed.ogg",
+        "note": "词首 b"
+      }
+    ],
     "av_id": "021",
     "av_number": null
   },
@@ -68,7 +150,64 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "齿龈部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "通",
+        "ipa": "tʰʊŋ˥",
+        "asset_id": "cmn-tong1",
+        "file": "collections/swac-yue-tan-cmn/cmn-tong1.mp3",
+        "note": "普通话词首为送气 [tʰ]，与不送气 [t] 类对照时注意"
+      },
+      {
+        "language": "cmn",
+        "label": "听",
+        "ipa": "tʰiŋ˥",
+        "asset_id": "cmn-ting1",
+        "file": "collections/swac-yue-tan-cmn/cmn-ting1.mp3",
+        "note": "普通话词首送气 [tʰ]"
+      },
+      {
+        "language": "yue",
+        "label": "taa1",
+        "ipa": "tʰaː˥",
+        "asset_id": "yue-taa1",
+        "file": "collections/jyutnet-kt/yue-taa1.opus",
+        "note": "声母 t"
+      },
+      {
+        "language": "yue",
+        "label": "tu1",
+        "ipa": "tʰuː˥",
+        "asset_id": "yue-tu1",
+        "file": "collections/jyutnet-kt/yue-tu1.opus",
+        "note": "声母 t"
+      },
+      {
+        "language": "yue",
+        "label": "sat1",
+        "ipa": "saːt˥",
+        "asset_id": "yue-sat1",
+        "file": "collections/jyutnet-kt/yue-sat1.opus",
+        "note": "韵尾 t（不释放）"
+      },
+      {
+        "language": "en",
+        "label": "teacher",
+        "ipa": "/ˈtitʃɚ/",
+        "asset_id": "en-teacher",
+        "file": "collections/wikimedia-dvortygirl-en/en-teacher.ogg",
+        "note": "词首 t（整词含其他音）"
+      },
+      {
+        "language": "en",
+        "label": "right",
+        "ipa": "/raɪt/",
+        "asset_id": "en-right",
+        "file": "collections/wikimedia-dvortygirl-en/en-right.ogg",
+        "note": "词尾 t"
+      }
+    ],
     "av_id": "022",
     "av_number": null
   },
@@ -92,7 +231,48 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "齿龈部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "东",
+        "ipa": "tʊŋ˥",
+        "asset_id": "cmn-dong1",
+        "file": "collections/swac-yue-tan-cmn/cmn-dong1.mp3",
+        "note": "普通话词首不送气"
+      },
+      {
+        "language": "cmn",
+        "label": "丁",
+        "ipa": "tiŋ˥",
+        "asset_id": "cmn-ding1",
+        "file": "collections/swac-yue-tan-cmn/cmn-ding1.mp3",
+        "note": "普通话词首不送气"
+      },
+      {
+        "language": "yue",
+        "label": "daa1",
+        "ipa": "taː˥",
+        "asset_id": "yue-daa1",
+        "file": "collections/jyutnet-kt/yue-daa1.opus",
+        "note": "粤拼 d 为不送气声母"
+      },
+      {
+        "language": "en",
+        "label": "bed",
+        "ipa": "/bɛd/",
+        "asset_id": "en-bed",
+        "file": "collections/wikimedia-dvortygirl-en/en-bed.ogg",
+        "note": "词尾 d"
+      },
+      {
+        "language": "en",
+        "label": "bad",
+        "ipa": "/bæd/",
+        "asset_id": "en-bad",
+        "file": "collections/wikimedia-dvortygirl-en/en-bad.ogg",
+        "note": "词尾 d"
+      }
+    ],
     "av_id": "023",
     "av_number": null
   },
@@ -212,7 +392,56 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "软腭部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "空",
+        "ipa": "kʰʊŋ˥",
+        "asset_id": "cmn-kong1",
+        "file": "collections/swac-yue-tan-cmn/cmn-kong1.mp3",
+        "note": "多音字，本例读 kōng；普通话词首送气"
+      },
+      {
+        "language": "yue",
+        "label": "kaa1",
+        "ipa": "kʰaː˥",
+        "asset_id": "yue-kaa1",
+        "file": "collections/jyutnet-kt/yue-kaa1.opus",
+        "note": "声母 k"
+      },
+      {
+        "language": "yue",
+        "label": "ku1",
+        "ipa": "kʰuː˥",
+        "asset_id": "yue-ku1",
+        "file": "collections/jyutnet-kt/yue-ku1.opus",
+        "note": "声母 k"
+      },
+      {
+        "language": "yue",
+        "label": "bak1",
+        "ipa": "pak˥",
+        "asset_id": "yue-bak1",
+        "file": "collections/jyutnet-kt/yue-bak1.opus",
+        "note": "韵尾 k（不释放）"
+      },
+      {
+        "language": "en",
+        "label": "cot",
+        "ipa": "/kɑt/",
+        "asset_id": "en-cot",
+        "file": "collections/wikimedia-dvortygirl-en/en-cot.ogg",
+        "note": "词首 k"
+      },
+      {
+        "language": "en",
+        "label": "cup",
+        "ipa": "/kʌp/",
+        "asset_id": "en-cup",
+        "file": "collections/wikimedia-dvortygirl-en/en-cup.ogg",
+        "note": "词首 k"
+      }
+    ],
     "av_id": "028",
     "av_number": null
   },
@@ -236,7 +465,32 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "软腭部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "公",
+        "ipa": "kʊŋ˥",
+        "asset_id": "cmn-gong1",
+        "file": "collections/swac-yue-tan-cmn/cmn-gong1.mp3",
+        "note": "普通话 g 词首不送气 [k]"
+      },
+      {
+        "language": "yue",
+        "label": "gaa1",
+        "ipa": "kaː˥",
+        "asset_id": "yue-gaa1",
+        "file": "collections/jyutnet-kt/yue-gaa1.opus",
+        "note": "粤拼 g 为不送气声母"
+      },
+      {
+        "language": "yue",
+        "label": "gu1",
+        "ipa": "kuː˥",
+        "asset_id": "yue-gu1",
+        "file": "collections/jyutnet-kt/yue-gu1.opus",
+        "note": "粤拼 g 声母"
+      }
+    ],
     "av_id": "029",
     "av_number": null
   },
@@ -332,7 +586,40 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "双唇部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "yue",
+        "label": "maa1",
+        "ipa": "maː˥",
+        "asset_id": "yue-maa1",
+        "file": "collections/jyutnet-kt/yue-maa1.opus",
+        "note": "声母 m"
+      },
+      {
+        "language": "yue",
+        "label": "bam1",
+        "ipa": "paːm˥",
+        "asset_id": "yue-bam1",
+        "file": "collections/jyutnet-kt/yue-bam1.opus",
+        "note": "韵尾 m"
+      },
+      {
+        "language": "en",
+        "label": "men",
+        "ipa": "/mɛn/",
+        "asset_id": "en-men",
+        "file": "collections/wikimedia-dvortygirl-en/en-men.ogg",
+        "note": "词首 m"
+      },
+      {
+        "language": "en",
+        "label": "man",
+        "ipa": "/mæn/",
+        "asset_id": "en-man",
+        "file": "collections/wikimedia-dvortygirl-en/en-man.ogg",
+        "note": "词首 m"
+      }
+    ],
     "av_id": "030",
     "av_number": null
   },
@@ -380,7 +667,64 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "齿龈部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "因",
+        "ipa": "in˥",
+        "asset_id": "cmn-yin1",
+        "file": "collections/swac-yue-tan-cmn/cmn-yin1.mp3",
+        "note": "韵尾 -n"
+      },
+      {
+        "language": "cmn",
+        "label": "班",
+        "ipa": "pan˥",
+        "asset_id": "cmn-ban1",
+        "file": "collections/swac-yue-tan-cmn/cmn-ban1.mp3",
+        "note": "韵尾 -n"
+      },
+      {
+        "language": "yue",
+        "label": "naa1",
+        "ipa": "naː˥",
+        "asset_id": "yue-naa1",
+        "file": "collections/jyutnet-kt/yue-naa1.opus",
+        "note": "声母 n"
+      },
+      {
+        "language": "yue",
+        "label": "nu1",
+        "ipa": "nuː˥",
+        "asset_id": "yue-nu1",
+        "file": "collections/jyutnet-kt/yue-nu1.opus",
+        "note": "声母 n"
+      },
+      {
+        "language": "yue",
+        "label": "ban1",
+        "ipa": "paːn˥",
+        "asset_id": "yue-ban1",
+        "file": "collections/jyutnet-kt/yue-ban1.opus",
+        "note": "韵尾 n"
+      },
+      {
+        "language": "en",
+        "label": "pen",
+        "ipa": "/pɛn/",
+        "asset_id": "en-pen",
+        "file": "collections/wikimedia-dvortygirl-en/en-pen.ogg",
+        "note": "词尾 n"
+      },
+      {
+        "language": "en",
+        "label": "pan",
+        "ipa": "/pæn/",
+        "asset_id": "en-pan",
+        "file": "collections/wikimedia-dvortygirl-en/en-pan.ogg",
+        "note": "词尾 n"
+      }
+    ],
     "av_id": "032",
     "av_number": null
   },
@@ -452,7 +796,40 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "软腭部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "冰",
+        "ipa": "piŋ˥",
+        "asset_id": "cmn-bing1",
+        "file": "collections/swac-yue-tan-cmn/cmn-bing1.mp3",
+        "note": "韵尾 -ng"
+      },
+      {
+        "language": "cmn",
+        "label": "帮",
+        "ipa": "paŋ˥",
+        "asset_id": "cmn-bang1",
+        "file": "collections/swac-yue-tan-cmn/cmn-bang1.mp3",
+        "note": "韵尾 -ng"
+      },
+      {
+        "language": "yue",
+        "label": "ngaa1",
+        "ipa": "ŋaː˥",
+        "asset_id": "yue-ngaa1",
+        "file": "collections/jyutnet-kt/yue-ngaa1.opus",
+        "note": "声母 ng"
+      },
+      {
+        "language": "yue",
+        "label": "bang1",
+        "ipa": "paŋ˥",
+        "asset_id": "yue-bang1",
+        "file": "collections/jyutnet-kt/yue-bang1.opus",
+        "note": "韵尾 ng"
+      }
+    ],
     "av_id": "035",
     "av_number": null
   },
@@ -692,7 +1069,48 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "唇齿部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "yue",
+        "label": "faa1",
+        "ipa": "faː˥",
+        "asset_id": "yue-faa1",
+        "file": "collections/jyutnet-kt/yue-faa1.opus",
+        "note": "声母 f"
+      },
+      {
+        "language": "yue",
+        "label": "fu1",
+        "ipa": "fuː˥",
+        "asset_id": "yue-fu1",
+        "file": "collections/jyutnet-kt/yue-fu1.opus",
+        "note": "声母 f"
+      },
+      {
+        "language": "en",
+        "label": "feel",
+        "ipa": "/fil/",
+        "asset_id": "en-feel",
+        "file": "collections/wikimedia-dvortygirl-en/en-feel.ogg",
+        "note": "词首 f"
+      },
+      {
+        "language": "en",
+        "label": "fill",
+        "ipa": "/fɪl/",
+        "asset_id": "en-fill",
+        "file": "collections/wikimedia-dvortygirl-en/en-fill.ogg",
+        "note": "词首 f"
+      },
+      {
+        "language": "en",
+        "label": "safe",
+        "ipa": "/seɪf/",
+        "asset_id": "en-safe",
+        "file": "collections/wikimedia-dvortygirl-en/en-safe.ogg",
+        "note": "词尾 f"
+      }
+    ],
     "av_id": "062",
     "av_number": null
   },
@@ -716,7 +1134,24 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "唇齿部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "en",
+        "label": "vest",
+        "ipa": "/vɛst/",
+        "asset_id": "en-vest",
+        "file": "collections/wikimedia-dvortygirl-en/en-vest.ogg",
+        "note": "词首 v"
+      },
+      {
+        "language": "en",
+        "label": "save",
+        "ipa": "/seɪv/",
+        "asset_id": "en-save",
+        "file": "collections/wikimedia-dvortygirl-en/en-save.ogg",
+        "note": "词尾 v"
+      }
+    ],
     "av_id": "063",
     "av_number": null
   },
@@ -788,7 +1223,56 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "齿龈部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "思",
+        "ipa": "sɿ˥",
+        "asset_id": "cmn-si1",
+        "file": "collections/swac-yue-tan-cmn/cmn-si1.mp3",
+        "note": "后接舌尖元音音节"
+      },
+      {
+        "language": "cmn",
+        "label": "四",
+        "ipa": "sɿ˥˩",
+        "asset_id": "cmn-si4",
+        "file": "collections/swac-yue-tan-cmn/cmn-si4.mp3",
+        "note": "后接舌尖元音音节"
+      },
+      {
+        "language": "yue",
+        "label": "saa1",
+        "ipa": "saː˥",
+        "asset_id": "yue-saa1",
+        "file": "collections/jyutnet-kt/yue-saa1.opus",
+        "note": "声母 s"
+      },
+      {
+        "language": "yue",
+        "label": "si1",
+        "ipa": "siː˥",
+        "asset_id": "yue-si1",
+        "file": "collections/jyutnet-kt/yue-si1.opus",
+        "note": "声母 s＋[i]"
+      },
+      {
+        "language": "en",
+        "label": "seal",
+        "ipa": "/sil/",
+        "asset_id": "en-seal",
+        "file": "collections/wikimedia-dvortygirl-en/en-seal.ogg",
+        "note": "词首 s"
+      },
+      {
+        "language": "en",
+        "label": "safe",
+        "ipa": "/seɪf/",
+        "asset_id": "en-safe",
+        "file": "collections/wikimedia-dvortygirl-en/en-safe.ogg",
+        "note": "词首 s"
+      }
+    ],
     "av_id": "066",
     "av_number": null
   },
@@ -812,7 +1296,16 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "齿龈部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "en",
+        "label": "save",
+        "ipa": "/seɪv/",
+        "asset_id": "en-save",
+        "file": "collections/wikimedia-dvortygirl-en/en-save.ogg",
+        "note": "词尾 z；zeal 一段因下载限流暂缺"
+      }
+    ],
     "av_id": "067",
     "av_number": null
   },
@@ -836,7 +1329,24 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "龈后部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "en",
+        "label": "sheep",
+        "ipa": "/ʃip/",
+        "asset_id": "en-sheep",
+        "file": "collections/wikimedia-dvortygirl-en/en-sheep.ogg",
+        "note": "词首 ʃ"
+      },
+      {
+        "language": "en",
+        "label": "ship",
+        "ipa": "/ʃɪp/",
+        "asset_id": "en-ship",
+        "file": "collections/wikimedia-dvortygirl-en/en-ship.ogg",
+        "note": "词首 ʃ"
+      }
+    ],
     "av_id": "068",
     "av_number": null
   },
@@ -884,7 +1394,24 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "卷舌部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "诗",
+        "ipa": "ʂʅ˥",
+        "asset_id": "cmn-shi1",
+        "file": "collections/swac-yue-tan-cmn/cmn-shi1.mp3",
+        "note": "翘舌擦音词例"
+      },
+      {
+        "language": "cmn",
+        "label": "是",
+        "ipa": "ʂʅ˥˩",
+        "asset_id": "cmn-shi4",
+        "file": "collections/swac-yue-tan-cmn/cmn-shi4.mp3",
+        "note": "翘舌擦音词例"
+      }
+    ],
     "av_id": "0610",
     "av_number": null
   },
@@ -1124,7 +1651,32 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "声门部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "yue",
+        "label": "haa1",
+        "ipa": "haː˥",
+        "asset_id": "yue-haa1",
+        "file": "collections/jyutnet-kt/yue-haa1.opus",
+        "note": "声母 h"
+      },
+      {
+        "language": "yue",
+        "label": "hu1",
+        "ipa": "huː˥",
+        "asset_id": "yue-hu1",
+        "file": "collections/jyutnet-kt/yue-hu1.opus",
+        "note": "声母 h"
+      },
+      {
+        "language": "ja",
+        "label": "橋（はし）",
+        "ipa": "[haɕi]",
+        "asset_id": "ja-bridge-hashi",
+        "file": "collections/tofugu-wanikani-ja/ja-bridge-hashi.mp3",
+        "note": "日语整词例，词首 h；高低音调对见日语页"
+      }
+    ],
     "av_id": "0620",
     "av_number": null
   },
@@ -1244,7 +1796,16 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "齿龈部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "en",
+        "label": "right",
+        "ipa": "/raɪt/",
+        "asset_id": "en-right",
+        "file": "collections/wikimedia-dvortygirl-en/en-right.ogg",
+        "note": "词首 r（美式）"
+      }
+    ],
     "av_id": "081",
     "av_number": null
   },
@@ -1292,7 +1853,16 @@ window.IPA_SYMBOLS = [
     "art_license": "CC BY-SA 4.0",
     "art_creator": "Tavin , Nardog",
     "desc_zh": "硬腭部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "yue",
+        "label": "jaa1",
+        "ipa": "jaː˥",
+        "asset_id": "yue-jaa1",
+        "file": "collections/jyutnet-kt/yue-jaa1.opus",
+        "note": "声母 j"
+      }
+    ],
     "av_id": "083",
     "av_number": null
   },
@@ -1340,7 +1910,80 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "齿龈部位的边近音：舌尖抵住齿龈，气流从舌两侧通过，声带振动。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "路",
+        "ipa": "lu˥˩",
+        "asset_id": "cmn-lu4",
+        "file": "collections/swac-yue-tan-cmn/cmn-lu4.mp3",
+        "note": "声母 l＋[u]"
+      },
+      {
+        "language": "cmn",
+        "label": "驴",
+        "ipa": "ly˧˥",
+        "asset_id": "cmn-lv2",
+        "file": "collections/swac-yue-tan-cmn/cmn-lv2.mp3",
+        "note": "声母 l"
+      },
+      {
+        "language": "yue",
+        "label": "laa1",
+        "ipa": "laː˥",
+        "asset_id": "yue-laa1",
+        "file": "collections/jyutnet-kt/yue-laa1.opus",
+        "note": "声母 l"
+      },
+      {
+        "language": "yue",
+        "label": "lu1",
+        "ipa": "luː˥",
+        "asset_id": "yue-lu1",
+        "file": "collections/jyutnet-kt/yue-lu1.opus",
+        "note": "声母 l"
+      },
+      {
+        "language": "en",
+        "label": "lock",
+        "ipa": "/lɑk/",
+        "asset_id": "en-lock",
+        "file": "collections/wikimedia-dvortygirl-en/en-lock.ogg",
+        "note": "词首 l"
+      },
+      {
+        "language": "en",
+        "label": "luck",
+        "ipa": "/lʌk/",
+        "asset_id": "en-luck",
+        "file": "collections/wikimedia-dvortygirl-en/en-luck.ogg",
+        "note": "词首 l"
+      },
+      {
+        "language": "en",
+        "label": "feel",
+        "ipa": "/fil/",
+        "asset_id": "en-feel",
+        "file": "collections/wikimedia-dvortygirl-en/en-feel.ogg",
+        "note": "词尾 l"
+      },
+      {
+        "language": "en",
+        "label": "seal",
+        "ipa": "/sil/",
+        "asset_id": "en-seal",
+        "file": "collections/wikimedia-dvortygirl-en/en-seal.ogg",
+        "note": "词尾 l"
+      },
+      {
+        "language": "en",
+        "label": "light",
+        "ipa": "/laɪt/",
+        "asset_id": "en-light",
+        "file": "collections/wikimedia-dvortygirl-en/en-light.ogg",
+        "note": "词首 l"
+      }
+    ],
     "av_id": "090",
     "av_number": null
   },
@@ -1435,7 +2078,48 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "前的闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "yue",
+        "label": "si1",
+        "ipa": "siː˥",
+        "asset_id": "yue-si1",
+        "file": "collections/jyutnet-kt/yue-si1.opus",
+        "note": "韵母 i"
+      },
+      {
+        "language": "en",
+        "label": "beat",
+        "ipa": "/bit/",
+        "asset_id": "en-beat",
+        "file": "collections/wikimedia-dvortygirl-en/en-beat.ogg",
+        "note": "整词例 /i/"
+      },
+      {
+        "language": "en",
+        "label": "feel",
+        "ipa": "/fil/",
+        "asset_id": "en-feel",
+        "file": "collections/wikimedia-dvortygirl-en/en-feel.ogg",
+        "note": "整词例 /i/"
+      },
+      {
+        "language": "en",
+        "label": "sheep",
+        "ipa": "/ʃip/",
+        "asset_id": "en-sheep",
+        "file": "collections/wikimedia-dvortygirl-en/en-sheep.ogg",
+        "note": "整词例 /i/"
+      },
+      {
+        "language": "en",
+        "label": "seat",
+        "ipa": "/sit/",
+        "asset_id": "en-seat",
+        "file": "collections/wikimedia-dvortygirl-en/en-seat.ogg",
+        "note": "整词例 /i/"
+      }
+    ],
     "av_id": null,
     "av_number": "01"
   },
@@ -1481,7 +2165,40 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "前的半开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "en",
+        "label": "bet",
+        "ipa": "/bɛt/",
+        "asset_id": "en-bet",
+        "file": "collections/wikimedia-dvortygirl-en/en-bet.ogg",
+        "note": "整词例 /ɛ/"
+      },
+      {
+        "language": "en",
+        "label": "pen",
+        "ipa": "/pɛn/",
+        "asset_id": "en-pen",
+        "file": "collections/wikimedia-dvortygirl-en/en-pen.ogg",
+        "note": "整词例 /ɛ/"
+      },
+      {
+        "language": "en",
+        "label": "bed",
+        "ipa": "/bɛd/",
+        "asset_id": "en-bed",
+        "file": "collections/wikimedia-dvortygirl-en/en-bed.ogg",
+        "note": "整词例 /ɛ/"
+      },
+      {
+        "language": "en",
+        "label": "men",
+        "ipa": "/mɛn/",
+        "asset_id": "en-men",
+        "file": "collections/wikimedia-dvortygirl-en/en-men.ogg",
+        "note": "整词例 /ɛ/"
+      }
+    ],
     "av_id": null,
     "av_number": "03"
   },
@@ -1504,7 +2221,16 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "央的开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "yue",
+        "label": "baa1",
+        "ipa": "paː˥",
+        "asset_id": "yue-baa1",
+        "file": "collections/jyutnet-kt/yue-baa1.opus",
+        "note": "韵母 aa"
+      }
+    ],
     "av_id": null,
     "av_number": "04"
   },
@@ -1527,7 +2253,40 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "前的闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "鱼",
+        "ipa": "y˧˥",
+        "asset_id": "cmn-yu2",
+        "file": "collections/swac-yue-tan-cmn/cmn-yu2.mp3",
+        "note": "拼写 yu 即 [y]"
+      },
+      {
+        "language": "cmn",
+        "label": "绿",
+        "ipa": "ly˥˩",
+        "asset_id": "cmn-lv4",
+        "file": "collections/swac-yue-tan-cmn/cmn-lv4.mp3",
+        "note": "ü 读 [y]，与路 lù 同调对照"
+      },
+      {
+        "language": "cmn",
+        "label": "驴",
+        "ipa": "ly˧˥",
+        "asset_id": "cmn-lv2",
+        "file": "collections/swac-yue-tan-cmn/cmn-lv2.mp3",
+        "note": "ü 读 [y]"
+      },
+      {
+        "language": "cmn",
+        "label": "局",
+        "ipa": "tɕy˧˥",
+        "asset_id": "cmn-ju2",
+        "file": "collections/swac-yue-tan-cmn/cmn-ju2.mp3",
+        "note": "j 后 u 省两点，实为 [y]"
+      }
+    ],
     "av_id": null,
     "av_number": "05"
   },
@@ -1619,7 +2378,40 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "前的近闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "en",
+        "label": "bit",
+        "ipa": "/bɪt/",
+        "asset_id": "en-bit",
+        "file": "collections/wikimedia-dvortygirl-en/en-bit.ogg",
+        "note": "整词例 /ɪ/"
+      },
+      {
+        "language": "en",
+        "label": "fill",
+        "ipa": "/fɪl/",
+        "asset_id": "en-fill",
+        "file": "collections/wikimedia-dvortygirl-en/en-fill.ogg",
+        "note": "整词例 /ɪ/"
+      },
+      {
+        "language": "en",
+        "label": "ship",
+        "ipa": "/ʃɪp/",
+        "asset_id": "en-ship",
+        "file": "collections/wikimedia-dvortygirl-en/en-ship.ogg",
+        "note": "整词例 /ɪ/"
+      },
+      {
+        "language": "en",
+        "label": "sit",
+        "ipa": "/sɪt/",
+        "asset_id": "en-sit",
+        "file": "collections/wikimedia-dvortygirl-en/en-sit.ogg",
+        "note": "整词例 /ɪ/"
+      }
+    ],
     "av_id": null,
     "av_number": "09"
   },
@@ -1820,7 +2612,32 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "后的半开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "en",
+        "label": "cut",
+        "ipa": "/kʌt/",
+        "asset_id": "en-cut",
+        "file": "collections/wikimedia-dvortygirl-en/en-cut.ogg",
+        "note": "整词例 /ʌ/"
+      },
+      {
+        "language": "en",
+        "label": "luck",
+        "ipa": "/lʌk/",
+        "asset_id": "en-luck",
+        "file": "collections/wikimedia-dvortygirl-en/en-luck.ogg",
+        "note": "整词例 /ʌ/"
+      },
+      {
+        "language": "en",
+        "label": "cup",
+        "ipa": "/kʌp/",
+        "asset_id": "en-cup",
+        "file": "collections/wikimedia-dvortygirl-en/en-cup.ogg",
+        "note": "整词例 /ʌ/"
+      }
+    ],
     "av_id": null,
     "av_number": "18"
   },
@@ -1843,7 +2660,32 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "后的开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "汤",
+        "ipa": "tʰɑŋ˥",
+        "asset_id": "cmn-tang1",
+        "file": "collections/swac-yue-tan-cmn/cmn-tang1.mp3",
+        "note": "tang 韵母主元音 [ɑ]；词首送气"
+      },
+      {
+        "language": "en",
+        "label": "cot",
+        "ipa": "/kɑt/",
+        "asset_id": "en-cot",
+        "file": "collections/wikimedia-dvortygirl-en/en-cot.ogg",
+        "note": "美式 /ɑ/ 词例"
+      },
+      {
+        "language": "en",
+        "label": "lock",
+        "ipa": "/lɑk/",
+        "asset_id": "en-lock",
+        "file": "collections/wikimedia-dvortygirl-en/en-lock.ogg",
+        "note": "美式 /ɑ/ 词例"
+      }
+    ],
     "av_id": null,
     "av_number": "19"
   },
@@ -1866,7 +2708,32 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "后的闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "cmn",
+        "label": "不",
+        "ipa": "pu˥˩",
+        "asset_id": "cmn-bu4",
+        "file": "collections/swac-yue-tan-cmn/cmn-bu4.mp3",
+        "note": "[u] 词例"
+      },
+      {
+        "language": "yue",
+        "label": "fu1",
+        "ipa": "fuː˥",
+        "asset_id": "yue-fu1",
+        "file": "collections/jyutnet-kt/yue-fu1.opus",
+        "note": "韵母 u"
+      },
+      {
+        "language": "yue",
+        "label": "bu1",
+        "ipa": "puː˥",
+        "asset_id": "yue-bu1",
+        "file": "collections/jyutnet-kt/yue-bu1.opus",
+        "note": "韵母 u"
+      }
+    ],
     "av_id": null,
     "av_number": "20"
   },
@@ -1956,7 +2823,56 @@ window.IPA_SYMBOLS = [
     "art_license": null,
     "art_creator": null,
     "desc_zh": "前的开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
-    "examples": [],
+    "examples": [
+      {
+        "language": "en",
+        "label": "bat",
+        "ipa": "/bæt/",
+        "asset_id": "en-bat",
+        "file": "collections/wikimedia-dvortygirl-en/en-bat.ogg",
+        "note": "整词例 /æ/"
+      },
+      {
+        "language": "en",
+        "label": "pan",
+        "ipa": "/pæn/",
+        "asset_id": "en-pan",
+        "file": "collections/wikimedia-dvortygirl-en/en-pan.ogg",
+        "note": "整词例 /æ/"
+      },
+      {
+        "language": "en",
+        "label": "bad",
+        "ipa": "/bæd/",
+        "asset_id": "en-bad",
+        "file": "collections/wikimedia-dvortygirl-en/en-bad.ogg",
+        "note": "整词例 /æ/"
+      },
+      {
+        "language": "en",
+        "label": "man",
+        "ipa": "/mæn/",
+        "asset_id": "en-man",
+        "file": "collections/wikimedia-dvortygirl-en/en-man.ogg",
+        "note": "整词例 /æ/"
+      },
+      {
+        "language": "en",
+        "label": "cap",
+        "ipa": "/kæp/",
+        "asset_id": "en-cap",
+        "file": "collections/wikimedia-dvortygirl-en/en-cap.ogg",
+        "note": "整词例 /æ/"
+      },
+      {
+        "language": "en",
+        "label": "pat",
+        "ipa": "/pæt/",
+        "asset_id": "en-pat",
+        "file": "collections/wikimedia-dvortygirl-en/en-pat.ogg",
+        "note": "整词例 /æ/"
+      }
+    ],
     "av_id": null,
     "av_number": "24"
   },

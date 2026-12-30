@@ -1099,6 +1099,8 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('双唇', p.locator('.sym-drawer-body').inner_text())
         self.assertEqual(p.locator('.waveform-img').count(), 1)
         self.assertIn('登记录音波形', p.locator('.sym-drawer-body').inner_text())
+        self.assertIn('语言词例', p.locator('.sym-drawer-body').inner_text())
+        self.assertGreaterEqual(p.locator('.example-box').count(), 1)
         p.keyboard.press('Escape')
         p.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
         p.evaluate("go('articulators')")

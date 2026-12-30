@@ -735,6 +735,7 @@ class SymbolChartChecks(unittest.TestCase):
         self.assertIn('private-av/tones/grid6/', chart)
         self.assertIn('GENERIC_GLOTTIS', chart)
         self.assertIn('waveform', chart)
+        self.assertIn('语言词例', chart)
         css = (APP / 'style.css').read_text(encoding='utf-8')
         self.assertIn("@font-face", css)
         self.assertIn("'IPA Subset'", css)
