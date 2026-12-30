@@ -1,0 +1,28 @@
+grid,file,chao_label,category_zh,category_en,example,duplicate_of
+grid1,grid1/01.wav,[55],平调,Level tones,,
+grid1,grid1/02.wav,[44],平调,Level tones,,
+grid1,grid1/03.wav,[33],平调,Level tones,,
+grid1,grid1/04.wav,[22],平调,Level tones,,
+grid1,grid1/05.wav,[11],平调,Level tones,,
+grid2,grid2/01.wav,[15],升调,Rising tones,,
+grid2,grid2/02.wav,[35],升调,Rising tones,,
+grid2,grid2/03.wav,[13],升调,Rising tones,,
+grid3,grid3/01.wav,[51],降调,Falling tones,,
+grid3,grid3/02.wav,[53],降调,Falling tones,,
+grid3,grid3/03.wav,[31],降调,Falling tones,,
+grid4,grid4/01.wav,[214],降升调,Concave tones,,
+grid4,grid4/02.wav,[535],降升调,Concave tones,,
+grid5,grid5/01.wav,[353],升降调,Convex tones,,
+grid5,grid5/02.wav,[131],升降调,Convex tones,,
+grid6,grid6/01.wav,[55],粤语六声调,Cantonese six tones (fan syllable),纷 colorful,
+grid6,grid6/02.wav,[35],粤语六声调,Cantonese six tones (fan syllable),粉 powder,
+grid6,grid6/03.wav,[33],粤语六声调,Cantonese six tones (fan syllable),瞓 sleep,
+grid6,grid6/11.wav,[21],粤语六声调,Cantonese six tones (fan syllable),坟 grave,
+grid6,grid6/12.wav,[13],粤语六声调,Cantonese six tones (fan syllable),愤 wrath,
+grid6,grid6/13.wav,[22],粤语六声调,Cantonese six tones (fan syllable),份 share,
+(root),colourful.wav,[55],粤语六声调(重复副本),Cantonese six tones (duplicate),01,grid6/01.wav
+(root),powder.wav,[35],粤语六声调(重复副本),Cantonese six tones (duplicate),02,grid6/02.wav
+(root),sleep.wav,[33],粤语六声调(重复副本),Cantonese six tones (duplicate),03,grid6/03.wav
+(root),grave.wav,[21],粤语六声调(重复副本),Cantonese six tones (duplicate),11,grid6/11.wav
+(root),wrath.wav,[13],粤语六声调(重复副本),Cantonese six tones (duplicate),12,grid6/12.wav
+(root),share.wav,[22],粤语六声调(重复副本),Cantonese six tones (duplicate),13,grid6/13.wav

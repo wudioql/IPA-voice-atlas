@@ -16,3 +16,8 @@ __pycache__/
 node_modules/
 .venv/
 *.log
+
+# AV Phonetics 私人层（HKBU 版权，本机可用、不得入仓）：
+# 仓根 private-av/ 为证据快照，app/private-av/ 为运行时媒体。解析/映射文件不在此列（入仓）。
+private-av/
+app/private-av/

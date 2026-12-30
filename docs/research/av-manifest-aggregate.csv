@@ -1,0 +1,14 @@
+group,files,bytes,mb,audio,image,animation_image_gif,text_data
+assets/consonants (旧编码六位目录),278,33072501,33.07,67,71,139,1
+assets/consonants/consonants-1,245,34785376,34.79,59,63,122,1
+assets/consonants/consonants-2,239,29816631,29.82,59,62,118,0
+assets/consonants/consonants-3,238,29734966,29.73,59,61,118,0
+assets/vowels,48,1680787,1.68,24,24,0,0
+assets/tones,27,1987344,1.99,27,0,0,0
+assets/data (含 SC/TC),17,816157,0.82,0,16,0,1
+assets/game,28,2373270,2.37,4,23,0,1
+assets/www/js (含内容JSON),20,318121,0.32,0,0,0,20
+assets/www/pages,20,95023,0.1,0,0,0,20
+assets/www/fonts,22,9347480,9.35,0,0,0,22
+assets/www/framework7,18,13580492,13.58,0,0,0,18
+其他,69,902696,0.9,0,41,0,22
