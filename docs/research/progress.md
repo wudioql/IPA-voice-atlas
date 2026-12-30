@@ -442,3 +442,9 @@
 - 文件盘点：工作树干净（仅本地领先的提交与被忽略的 `private-av/`），无缓存/临时文件；生成文件一致性全过（`build_curriculum --check`、`build_audio_catalog --check`、`audit_graph --self-test`、`audit_symbols`）。`app/audio/来源与许可.md` 补阶段 2 两个新 collection 的来源/许可/录音者小节；catalog 与 fetcher 中 Denelson83 集合的来源引用统一为该文件与 source-register 路径。
 - 文档同步：README 结构树改为现行口径；AGENTS 增「IPA 音频登记」真源条目并注明符号音频挂接来源；ARCHITECTURE 增音频登记数据流与阶段 3 接入计划；STATUS 更新阶段 2 收口、阶段 3 基线已批准与当前验证结果（完整测试 76 项 OK、9 SKIP、173 秒，含阶段 2 音频哈希校验）。
 - 提交整理：阶段 2 与基线文档的本地提交按音频登记、符号挂接、文档三笔重整（最终文件树不变），阶段 3 基线已由使用者批准、尚未开工抓取。
+
+## 2026-12-30 · 阶段 3.1 发音图登记抓取与抽屉接入
+
+- 文件整理与文档同步（本日先行）：`app/audio/来源与许可.md` 补阶段 2 新 collection 小节，README/AGENTS/ARCHITECTURE/STATUS 口径同步（音频登记真源、阶段 2 收口、阶段 3 基线已批准），完整测试 76 项 OK（9 SKIP、173 秒）后将阶段 2 以来提交重整为音频、符号、文档三笔。
+- 3.1 落地：按基线采用 Tavin/Nardog plain gray 主系原图，48/59 个辅音逐文件以 Commons API 核验许可后登记下载（47×CC BY-SA 4.0＋ɽ 的 CC0 Sagittal Section 文件，共 171 KB），登记表 `docs/research/articulation-register.csv`、`tools/fetch_articulation.py`、`tools/audit_articulation.py` 入仓；缺口 11 个（ʔ、ⱱ、ɾ、h、ɦ、ɬ、ɮ、l、ɭ、ʎ、ʟ）`art` 保持空。
+- 接入：`build_symbols.py` 读取发音图登记表生成 `art/art_source/art_license/art_creator` 字段，抽屉新增「看」区显示示意图与署名来源链接，缺图时显示待补；`audit_symbols` 增 art 文件存在性检查。验证：`audit_articulation`（48/59）、`audit_symbols`、`tests.test_project`（37 项 OK、9 SKIP）、定向浏览器抽屉用例通过。波形图与发音器官总览页待后续步骤。
