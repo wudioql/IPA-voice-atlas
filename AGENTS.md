@@ -8,7 +8,9 @@
 - **课程范围与教学边界**：`docs/plan/IPA主线与课程完成路线.md`。
 - **稳定模块 ID、标题和建议先修**：`docs/research/四语言知识结构与学习依赖.md`。
 - **模块分组、大纲、页面关联和模块发布标签**：`tools/build_curriculum.py` 的 `PLAN`；生成的 `app/curriculum-data.js` 与 `docs/plan/课程总框架与制作路线.md` 不直接编辑。
-- **IPA 主线页面和认读题**：`app/ipa-course.js`；运行时路由、共享题库接线和进度行为在 `app/app.js`。
+- **IPA 主线页面和认读题**：`app/ipa-course.js`；运行时路由与共享题库接线在 `app/app.js`；进度双模式（服务器 API / localStorage）与 JSON 导入导出在 `app/progress.js`。
+- **符号数据表**：`tools/build_symbols.py` 生成 `app/symbols-data.js`（真源为 `docs/research/av-*.csv` 事实映射与官方图表枚举），生成文件不直接编辑，改后跑 `tools/audit_symbols.py`；图表与抽屉在 `app/symbol-chart.js`。
+- **AV 本地层**：`docs/research/AV-Phonetics本地层放置规范.md` 与 `AV-Phonetics资源地图.md`；`private-av/`、`app/private-av/` 只在本机，禁止入仓、提交、推送或在测试中读取（见规范红线）。
 - **按日期记录的研究与实现过程**：`docs/research/progress.md`，只追加；其中的测试数字是当时快照，不代表当前状态。旧方案和研究文档仅供追溯。
 - **可选文档整理辅助**：`.agents/skills/neat-freak/SKILL.md`；只在相关任务需要时使用，不是每次必读，也不取代上述项目真源与安全约束。
 
@@ -20,6 +22,7 @@
 - 保留稳定模块 ID、既有 route ID、历史进度键和现有记录语义；不迁移、合并、重置或删改历史完成数据。
 - 自主跳过、自主标记完成、诊断结果、文字认读、真实听辨和发音证据彼此不同。文字题不宣称听辨、发音、掌握认证或学习成效。
 - `/api/progress` 无身份认证，仅用于可信的单用户环境；不要将现有服务描述为安全的公开 API、账号系统或多设备同步。
+- 共同基础诊断是自愿自测，不得重新设为页面锁门（2026-12-30 已拆除，见 `docs/STATUS.md`）；用户明确改变决定时另行处理。
 - 未经用户明确同意，不新增音源或说话人。引入或实质使用新来源时更新 `docs/research/source-register.md`；已有来源的历史试听/测量结论不得改写。
 
 ## 修改与验证流程
@@ -35,6 +38,7 @@
 python3 app/server.py
 python3 tools/audit_graph.py --self-test
 python3 tools/build_curriculum.py --check
+python3 tools/audit_symbols.py
 python3 -m unittest discover -s tests -v
 ```
 

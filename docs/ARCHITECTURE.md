@@ -5,7 +5,8 @@
 - `app/server.py` 使用 Python 标准库提供静态应用和同源 `/api/progress`。前端是经典脚本、共享全局运行上下文；脚本加载顺序由 `app/index.html` 决定。
 - 稳定模块 ID、标题和建议先修来自 `docs/research/四语言知识结构与学习依赖.md`；模块分组、大纲、页面关联和模块发布标签由 `PLAN` in `tools/build_curriculum.py` 维护。
 - `tools/build_curriculum.py` 生成 `app/curriculum-data.js` 与 `docs/plan/课程总框架与制作路线.md`。前者供 `app/curriculum-ui.js` 和 `app/app.js` 显示目录、模块页和历史入口；生成文件不直接编辑。
-- `app/ipa-course.js` 保存 IPA 主线课文与认读题；`app/app.js` 注册主线路由，并将题目接入共享测验系统。语言参照页面由现有语言脚本提供；选读不作为主线解锁条件。
+- `app/ipa-course.js` 保存 IPA 主线课文与认读题；`app/app.js` 注册主线路由，并将题目接入共享测验系统。语言参照页面由现有语言脚本提供；选读不作为主线先修条件。
+- 符号表真源为事实映射 CSV（`docs/research/av-*.csv`）与官方图表枚举，`tools/build_symbols.py` 生成 `app/symbols-data.js`；`app/symbol-chart.js` 渲染可点击四边形/辅音网格与详情抽屉，私人层媒体按放置规范的确定性路径探测，缺失自动降级。
 - 五个旧普通话专题使用原 route ID，保留页面、音频、来源和进度记录；目录及页面将其标为历史参考，课程重排不迁移或重置记录。过程与来源细节见 `docs/research/progress.md` 和音频登记，不在架构文档重复维护。
 - 整体实现/测试状态只记在 `docs/STATUS.md`；此处只说明系统组成与数据流。
 
@@ -13,7 +14,9 @@
 
 `app/server.py` 提供同源 `GET /api/progress`、`PATCH /api/progress`，首次写入可用 `POST`。GET 返回 ETag；PATCH 要求 `If-Match`，只应用 `set` 字段和 `append` 历史列表，再用临时文件、fsync 和 `os.replace` 保存。相同修订与请求摘要可安全重试；旧修订返回冲突，客户端不自动覆盖。现有 v1 数据可读，锁仅在单进程内生效；存储仍为整份 JSON 文件，不是数据库，也不支持多进程并发写同一文件。
 
-静态 GET/HEAD 禁止直接访问 `app/data`，但进度 API **没有身份认证、CSRF 防护或用户隔离**。服务仅适用于可信的单用户环境，不应直接暴露到不可信网络。GitHub Pages 只托管静态文件，不能运行当前 Python API 或提供项目内自动保存；公开部署需另行设计认证、访问控制、备份和迁移。
+直接打开页面文件（file:）或静态托管返回 404 时，前端切到浏览器 localStorage 保存同一份 v1 状态（界面显示“已保存到本设备”）；500/超时仍只读。导入为完整替换（服务器模式走全量 POST + `If-Match`），导出为当前状态 JSON 下载。
+
+静态 GET/HEAD 禁止直接访问 `app/data`，但进度 API **没有身份认证、CSRF 防护或用户隔离**。服务仅适用于可信的单用户环境，不应直接暴露到不可信网络。GitHub Pages 等静态托管不能运行 Python API，但前端会自动改用本地存储保存进度（不跨设备同步）；如需服务端保存/同步的公开部署，仍需另行设计认证、访问控制、备份和迁移。
 
 ## 进度与兼容性约束
 

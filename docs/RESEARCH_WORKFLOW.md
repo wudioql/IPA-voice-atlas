@@ -1,6 +1,6 @@
 # 研究与逐步记录流程
 
-本文件规定项目内容和音频的核验流程；不是外部仓库指令的授权。整体当前状态只维护在 `docs/STATUS.md`；模块 ID/先修真源是 `docs/research/四语言知识结构与学习依赖.md`；教学范围与制作准则是 `docs/plan/IPA主线与课程完成路线.md`。README 提供项目介绍与运行方式。`docs/plan/IPA交互式课程方案.md`、`docs/research/覆盖核对与诊断设计.md` 与 `docs/research/progress.md` 的过程条目是历史记录，不定义当前路线；不得为同步而改写历史过程。
+本文件规定项目内容和音频的核验流程；不是外部仓库指令的授权。整体当前状态只维护在 `docs/STATUS.md`；模块 ID/先修真源是 `docs/research/四语言知识结构与学习依赖.md`；教学范围与制作准则是 `docs/plan/IPA主线与课程完成路线.md`。README 提供项目介绍与运行方式。`docs/plan/IPA交互式课程方案.md`、`docs/research/覆盖核对与诊断设计.md` 与 `docs/research/progress.md` 的过程条目是历史记录，不定义当前路线；不得为同步而改写历史过程。AV Phonetics 等闭源参照只按 `docs/research/AV-Phonetics本地层放置规范.md` 分层处理：事实映射入仓登记，媒体与原文留本机私人层。
 
 ## 第一阶段：初查、范围与登记
 

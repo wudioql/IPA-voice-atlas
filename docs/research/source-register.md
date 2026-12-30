@@ -195,3 +195,35 @@ R-006 至 R-009 为本轮初查；仅支持表中限定范围，不等于完成�
 - **稳定性**：27 组参数（窗 0.025/0.030/0.040 × 门限 0.08/0.10/0.15 × 浊音 0.35/0.45/0.55）下，单字回升中位 0.96–1.18、词首 0.10–0.15，词首更短 96.1–96.8%，长度比 0.65–0.67。
 - **否决：不发布赫兹数字**。回升是比例、时长是秒，都不随参数大幅移动；任何 Hz 幅度仍不印（与 R-051/055/057/059 同一规则）。早期草算的「回升比例」在 floor=0.50 参数下会垮掉（单字 0.14）——那是幅度口径的问题；本轮发布的是默认口径 + 27 组常规参数，floor 类设置不采用。
 - **边界**：同一位说话人、单字与两字词朗读；词首「不回升」是这 949 个词的测量，不是「第三声任何位置都不回升」；三字以上的连读未处理；3 段新单字**已由用户试听确认可用**；不是独立专家听审。
+
+## R-063（AV Phonetics 2.5 静态清点与私人层定位，2026-12-30）
+
+- **来源与身份**：用户本机回传的 `AV_Phonetics_2.5_base.apk`（HKBU Apps Resource Centre，`com.hkbu.ulip.avphonetics` v2.50），131.7 MB，SHA-256 `c880045dec12389fe2ce48ed71f78b0e2a41da1633cd0ac67e3715339d7db960`，1269 个条目。因是 split 的 base 包，与商店整包哈希不同，不能直接比对。清单与截图原件只存本机 `private-av/2026-12-30/`（已 gitignore），**不入仓、不公开部署**。
+- **只读清点方法**：仓内 `tools/av_inventory.py` 只读取 zip 目录生成 manifest，不解压、不改动原包；聚合结论见 `AV-Phonetics资源地图.md` 与 `av-manifest-aggregate.csv`。
+- **权利状态**：App Store 页版权 © Apps Resource Centre, HKBU，未见开放许可文本；免费无广告仅定价。因此**公开层只用事实与结构**，AV 的录音、动画与原文仅作私人层本机使用。下面各项均按此定位登记，任何一项升级为公开层资产都必须另行取得授权或换开放许可来源。
+- **登记的可用结构**：59 个肺部辅音按四类分方式/清浊成对组织（8 类分组计数与官方肺部辅音表逐类完全相等）；辅音详情页的「语图＋动画＋播放器＋一句话解说＋静态标注图」五件结构；声调页 Chao 五度的组织法（平/升/降/降升/升降 + [55] 试听钮）；术语表的交叉引用结构。均为信息架构层面的事实，不含可再分发内容。
+- **私人层映射待办（不入仓）**：`consonant_SC/TC/EN.json`、`consonantcontent_*.json`、`glossary_*.json` 的键级结构与语言顺序待用户本机回传小文件或键名清单后对齐；旧编码 `09` 组 4 个小号 `sound.mp3` 疑似残缺，未经耳听不得采用。
+- **否决**：不从此包复制任何音频、动画、标注图或原文进入公开层；不把 5 张 `data/SC` 提取图入仓（其中 `ipachart.png` 属官方 IPA 图表 CC BY-SA 4.0，按 R-003 自官方源引用，不以 AV 截图为源）。
+
+## R-063 补充（映射与哈希确证，2026-12-30）
+
+- 用户回传四小文件（`consonant_SC.json` 3.0 KB、`consonantcontent_SC.json` 13.2 KB、`glossary_SC.json` 22.3 KB、`pages/consonant.html` 9.2 KB），原件存 `private-av/2026-12-30/` 不入仓；结构与事实映射登记于 `AV-Phonetics资源地图.md` §4，导出 `av-consonant-mapping.csv`（59 行，仅 ID、符号与官方图表方式/部位/清浊等事实，不含 AV 正文）。
+- 语言顺序确证：`consonants-1` = EN、`consonants-2` = TC、`consonants-3` = SC；`consonantcontent_*` 的 id 集合与三套目录各 59 个 ID 逐一相等，节内顺序与官方肺部辅音表一致（分组 13/7/3/3/22/2/5/4）。`consonant_SC` 八分节名与 ID 前缀对应：02 塞音/爆破音、03 鼻音、04 颤音、05 拍音或闪音、06 擦音、07 边擦音、08 近音、09 边近音。
+- 哈希确证：用户本机对三套同符号 `sound.mp3` 以 MD5、SHA-1、SHA-256、SHA-384、SHA-512、CRC32 比对，结果完全一致（私人层去重依据成立）；`bo.png`/`gif.gif` 仅字节大小全等，尚未哈希。
+- 数据质量：id `050` 在 SC JSON 中的 title 码点为 U+0475，与官方符号 ⱱ（U+2C71）不符；映射表按官方符号登记并注记。
+- 术语表范围：`glossary_SC` 共 30 词条，名称清单见资源地图 §4；description 正文留私人层，公开层术语释义自撰。
+
+## R-063 再补充（020 样本与声调编号，2026-12-30）
+
+- 用户传回 `consonants-1/020` 的 `bo.png`/`des.gif`/`gif.gif`（`sound.mp3` 因上传类型不支持未传）与 `pages/vowel.html`、`pages/tone.html`，原件存 `private-av/2026-12-30/`。
+- 四件套分工目检定死：`bo.png` 为 Praat 波形+语谱合成图（020 例 1480×660）；`des.gif` 为红圈标注解剖图（020 例 400×238 单帧，语言标签烧录于图内，故三套仅此不同）；`gif.gif` 为矢状面动画（020 例 325×398、8 帧）；`sound.mp3` 约 1 秒孤立音（哈希一致性已确证）。
+- 声调编号由 `tone.html` 内嵌数组确证，导出 `av-tone-mapping.csv`：grid1 平调 [55][44][33][22][11]、grid2 升调 [15][35][13]、grid3 降调 [51][53][31]、grid4 降升调 [214][535]、grid5 升降调 [353][131]；grid6 粤语六声调例字 纷[55]/粉[35]/瞓[33]（文件 01/02/03）与 坟[21]/愤[13]/份[22]（文件 11/12/13）。根目录 6 个词名 wav 与 grid6 六文件字节大小逐一相等，疑为重复副本，未验哈希。
+- 元音编号不在 `vowel.html` 中（仅简介 + `vowels.png` + `/vowel/sound/` 路由）；待 `js/sound.js`、`js/routes.js`、`pages/ipachart.html` 之一回传后对齐，不臆测编号。
+
+## R-063 补充（三）（元音编号、详情模板与图表映射校验，2026-12-30）
+
+- 用户回传 `js/sound.js`、`js/routes.js`、`pages/ipachart.html`、`pages/consonantcontent.html`，原件存 `private-av/2026-12-30/`。
+- 元音编号：`sound.js` 的 `recordedArr` 为 `vowels.png` 上 24 个点击热区（坐标网格），点中显示 `vowels/NN.png` 并播放 `NN.mp3`。按坐标相对位置与图表符号位置对齐导出 `av-vowel-mapping.csv`：01–04 = i e ɛ a（前不圆唇列）、05–08 = y ø œ ɶ（前圆唇列）、09 = ɪ、10 = ʏ、11–14 = ɨ ə ɐ ʉ（中央）、15 = ʊ、16–19 = ɯ ɤ ʌ ɑ（后不圆唇列）、20–23 = u o ɔ ɒ（后圆唇列）、24 = æ。图表 28 符号中 ɘ ɵ ɜ ɞ 无录音热区。映射依据为坐标网格相对位置与列序单调性，未逐个试听（mp3 未回传）。
+- 详情模板 `consonantcontent.html` 按 `consonants-${languageID}/${content.id}/` 拼 `bo.png`/`des.gif`/`gif.gif`/`sound.mp3`，标题与解说取 `consonantcontent_<lang>`；`routes.js` 路由表含 `/consonantContents/:id/:title`、`/vowel/sound/:title` 等。
+- `ipachart.html` 三张地图的辅音热区链接各 59 个 `/consonantContents/<id>/...`，已校验与 `av-consonant-mapping.csv` 的 59 集合完全一致；元音区只链接元音页。
+- 至此 AV 静态资产编号语义全部对齐完成（辅音 59、元音 24、声调 21 条 + 6 个同大小副本存疑）；公开层仍只取事实骨架，媒体与正文留私人层。
