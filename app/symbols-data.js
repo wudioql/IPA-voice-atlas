@@ -13,7 +13,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "b"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0070.ogg",
     "art": null,
     "desc_zh": "双唇部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
@@ -33,7 +33,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "p"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0062.ogg",
     "art": null,
     "desc_zh": "双唇部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
@@ -53,7 +53,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "d"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0074.ogg",
     "art": null,
     "desc_zh": "齿龈部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
@@ -73,7 +73,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "t"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0064.ogg",
     "art": null,
     "desc_zh": "齿龈部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
@@ -93,7 +93,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɖ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0288.ogg",
     "art": null,
     "desc_zh": "卷舌部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
@@ -113,7 +113,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʈ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0256.ogg",
     "art": null,
     "desc_zh": "卷舌部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
@@ -133,7 +133,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɟ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0063.ogg",
     "art": null,
     "desc_zh": "硬腭部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
@@ -153,7 +153,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "c"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u025f.ogg",
     "art": null,
     "desc_zh": "硬腭部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
@@ -173,7 +173,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɡ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006b.ogg",
     "art": null,
     "desc_zh": "软腭部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
@@ -193,7 +193,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "k"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0261.ogg",
     "art": null,
     "desc_zh": "软腭部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
@@ -213,7 +213,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɢ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0071.ogg",
     "art": null,
     "desc_zh": "小舌部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
@@ -233,7 +233,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "q"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0262.ogg",
     "art": null,
     "desc_zh": "小舌部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
@@ -253,7 +253,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɢ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0294.ogg",
     "art": null,
     "desc_zh": "声门部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
@@ -273,7 +273,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɱ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006d.ogg",
     "art": null,
     "desc_zh": "双唇部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
@@ -293,7 +293,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "m"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0271.ogg",
     "art": null,
     "desc_zh": "唇齿部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
@@ -313,7 +313,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɱ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006e.ogg",
     "art": null,
     "desc_zh": "齿龈部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
@@ -333,7 +333,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "n"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0273.ogg",
     "art": null,
     "desc_zh": "卷舌部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
@@ -353,7 +353,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɳ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0272.ogg",
     "art": null,
     "desc_zh": "硬腭部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
@@ -373,7 +373,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɲ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u014b.ogg",
     "art": null,
     "desc_zh": "软腭部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
@@ -393,7 +393,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ŋ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0274.ogg",
     "art": null,
     "desc_zh": "小舌部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
@@ -413,7 +413,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "r"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0299.ogg",
     "art": null,
     "desc_zh": "双唇部位的颤音：发音器官在气流作用下快速周期颤动，声带振动。",
     "examples": [],
@@ -433,7 +433,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʙ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0072.ogg",
     "art": null,
     "desc_zh": "齿龈部位的颤音：发音器官在气流作用下快速周期颤动，声带振动。",
     "examples": [],
@@ -453,7 +453,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "r"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0280.ogg",
     "art": null,
     "desc_zh": "小舌部位的颤音：发音器官在气流作用下快速周期颤动，声带振动。",
     "examples": [],
@@ -473,7 +473,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɾ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u2c71.ogg",
     "art": null,
     "desc_zh": "双唇部位的拍音/闪音：发音器官短暂轻触后立即离开，时长极短。",
     "examples": [],
@@ -493,7 +493,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ⱱ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u027e.ogg",
     "art": null,
     "desc_zh": "齿龈部位的拍音/闪音：发音器官短暂轻触后立即离开，时长极短。",
     "examples": [],
@@ -513,7 +513,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɾ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u027d.ogg",
     "art": null,
     "desc_zh": "卷舌部位的拍音/闪音：发音器官短暂轻触后立即离开，时长极短。",
     "examples": [],
@@ -533,7 +533,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "β"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0278.ogg",
     "art": null,
     "desc_zh": "双唇部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -553,7 +553,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɸ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u03b2.ogg",
     "art": null,
     "desc_zh": "双唇部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -573,7 +573,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "v"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc0/ipa-u0066.ogg",
     "art": null,
     "desc_zh": "唇齿部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -593,7 +593,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "f"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc0/ipa-u0076.ogg",
     "art": null,
     "desc_zh": "唇齿部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -613,7 +613,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ð"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u03b8.ogg",
     "art": null,
     "desc_zh": "齿部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -633,7 +633,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "θ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u00f0.ogg",
     "art": null,
     "desc_zh": "齿部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -653,7 +653,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "z"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0073.ogg",
     "art": null,
     "desc_zh": "齿龈部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -673,7 +673,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "s"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u007a.ogg",
     "art": null,
     "desc_zh": "齿龈部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -693,7 +693,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʒ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0283.ogg",
     "art": null,
     "desc_zh": "龈后部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -713,7 +713,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʃ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0292.ogg",
     "art": null,
     "desc_zh": "龈后部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -733,7 +733,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʐ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0282.ogg",
     "art": null,
     "desc_zh": "卷舌部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -753,7 +753,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʂ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0290.ogg",
     "art": null,
     "desc_zh": "卷舌部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -773,7 +773,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʝ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u00e7.ogg",
     "art": null,
     "desc_zh": "硬腭部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -793,7 +793,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ç"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u029d.ogg",
     "art": null,
     "desc_zh": "硬腭部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -813,7 +813,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɣ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0078.ogg",
     "art": null,
     "desc_zh": "软腭部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -833,7 +833,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "x"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0263.ogg",
     "art": null,
     "desc_zh": "软腭部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -853,7 +853,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʁ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u03c7.ogg",
     "art": null,
     "desc_zh": "小舌部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -873,7 +873,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "χ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0281.ogg",
     "art": null,
     "desc_zh": "小舌部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -893,7 +893,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʕ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0127.ogg",
     "art": null,
     "desc_zh": "咽部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -913,7 +913,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ħ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0295.ogg",
     "art": null,
     "desc_zh": "咽部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -933,7 +933,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɦ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0068.ogg",
     "art": null,
     "desc_zh": "声门部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
@@ -953,7 +953,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "h"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0266.ogg",
     "art": null,
     "desc_zh": "声门部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
@@ -973,7 +973,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɮ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026c.ogg",
     "art": null,
     "desc_zh": "齿龈部位的边擦音：舌尖抵住齿龈，气流从舌两侧带摩擦逸出；声带不振动，为清音。",
     "examples": [],
@@ -993,7 +993,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɬ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026e.ogg",
     "art": null,
     "desc_zh": "齿龈部位的边擦音：舌尖抵住齿龈，气流从舌两侧带摩擦逸出；声带振动，为浊音。",
     "examples": [],
@@ -1013,7 +1013,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɹ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028b.ogg",
     "art": null,
     "desc_zh": "唇齿部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
     "examples": [],
@@ -1033,7 +1033,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʋ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0279.ogg",
     "art": null,
     "desc_zh": "齿龈部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
     "examples": [],
@@ -1053,7 +1053,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɹ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u027b.ogg",
     "art": null,
     "desc_zh": "卷舌部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
     "examples": [],
@@ -1073,7 +1073,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɻ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006a.ogg",
     "art": null,
     "desc_zh": "硬腭部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
     "examples": [],
@@ -1093,7 +1093,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "j"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0270.ogg",
     "art": null,
     "desc_zh": "软腭部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
     "examples": [],
@@ -1113,7 +1113,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɭ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006c.ogg",
     "art": null,
     "desc_zh": "齿龈部位的边近音：舌尖抵住齿龈，气流从舌两侧通过，声带振动。",
     "examples": [],
@@ -1133,7 +1133,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "l"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026d.ogg",
     "art": null,
     "desc_zh": "卷舌部位的边近音：舌尖抵住齿龈，气流从舌两侧通过，声带振动。",
     "examples": [],
@@ -1153,7 +1153,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɭ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028e.ogg",
     "art": null,
     "desc_zh": "硬腭部位的边近音：舌尖抵住齿龈，气流从舌两侧通过，声带振动。",
     "examples": [],
@@ -1173,7 +1173,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʎ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u029f.ogg",
     "art": null,
     "desc_zh": "软腭部位的边近音：舌尖抵住齿龈，气流从舌两侧通过，声带振动。",
     "examples": [],
@@ -1211,7 +1211,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ø"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0065.ogg",
     "art": null,
     "desc_zh": "前的半闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1230,7 +1230,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "œ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u025b.ogg",
     "art": null,
     "desc_zh": "前的半开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1249,7 +1249,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɶ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0061.ogg",
     "art": null,
     "desc_zh": "央的开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1287,7 +1287,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "e"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u00f8.ogg",
     "art": null,
     "desc_zh": "前的半闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1306,7 +1306,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɛ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0153.ogg",
     "art": null,
     "desc_zh": "前的半开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1325,7 +1325,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "a"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0276.ogg",
     "art": null,
     "desc_zh": "央的开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1344,7 +1344,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʏ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026a.ogg",
     "art": null,
     "desc_zh": "前的近闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1363,7 +1363,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɪ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028f.ogg",
     "art": null,
     "desc_zh": "前的近闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1382,7 +1382,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʉ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0268.ogg",
     "art": null,
     "desc_zh": "央的闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1399,7 +1399,7 @@ window.IPA_SYMBOLS = [
     "height_en": "Mid",
     "rounding": "unrounded",
     "neighbors": [],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0259.ogg",
     "art": null,
     "desc_zh": "央的中元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1416,7 +1416,7 @@ window.IPA_SYMBOLS = [
     "height_en": "Open-mid",
     "rounding": "unrounded",
     "neighbors": [],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0250.ogg",
     "art": null,
     "desc_zh": "央的半开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1435,7 +1435,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɨ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0289.ogg",
     "art": null,
     "desc_zh": "央的闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1452,7 +1452,7 @@ window.IPA_SYMBOLS = [
     "height_en": "Near-close",
     "rounding": "rounded",
     "neighbors": [],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028a.ogg",
     "art": null,
     "desc_zh": "后的近闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1471,7 +1471,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "u"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u026f.ogg",
     "art": null,
     "desc_zh": "后的闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1490,7 +1490,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "o"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0264.ogg",
     "art": null,
     "desc_zh": "后的半闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1509,7 +1509,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɔ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u028c.ogg",
     "art": null,
     "desc_zh": "后的半开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1528,7 +1528,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɒ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0251.ogg",
     "art": null,
     "desc_zh": "后的开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1566,7 +1566,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɤ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u006f.ogg",
     "art": null,
     "desc_zh": "后的半闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1585,7 +1585,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ʌ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0254.ogg",
     "art": null,
     "desc_zh": "后的半开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1604,7 +1604,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɑ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0252.ogg",
     "art": null,
     "desc_zh": "后的开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1621,7 +1621,7 @@ window.IPA_SYMBOLS = [
     "height_en": "Open",
     "rounding": "unrounded",
     "neighbors": [],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u00e6.ogg",
     "art": null,
     "desc_zh": "前的开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1640,7 +1640,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɵ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0258.ogg",
     "art": null,
     "desc_zh": "央的半闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1659,7 +1659,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɘ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u0275.ogg",
     "art": null,
     "desc_zh": "央的半闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1678,7 +1678,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɞ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u025c.ogg",
     "art": null,
     "desc_zh": "央的半开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
@@ -1697,7 +1697,7 @@ window.IPA_SYMBOLS = [
     "neighbors": [
       "ɜ"
     ],
-    "audio": null,
+    "audio": "collections/wikimedia-ipa-cc-by-sa-3-0/ipa-u025e.ogg",
     "art": null,
     "desc_zh": "央的半开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],

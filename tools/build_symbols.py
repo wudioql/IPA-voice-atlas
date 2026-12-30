@@ -6,6 +6,7 @@ Sources (all committed factual data):
 - docs/research/av-vowel-mapping.csv (24 vowels with AV recordings)
 - the 4 vowels without AV recordings, enumerated here from the official chart
   (central close-mid/open-mid pairs) with av_number = None.
+- docs/research/commons-ipa-audio-register.csv (per-symbol Wikimedia Commons recordings)
 Descriptions are template-generated from place/manner/height features (own text).
 Run tools/audit_symbols.py afterwards to validate.
 """
@@ -37,11 +38,14 @@ MISSING_VOWELS = [
 VOWEL_PAIRS = [("i", "y"), ("ɪ", "ʏ"), ("e", "ø"), ("ɛ", "œ"), ("ɨ", "ʉ"),
                ("ɘ", "ɵ"), ("ɜ", "ɞ"), ("a", "ɶ"), ("ɯ", "u"), ("ɤ", "o"),
                ("ʌ", "ɔ"), ("ɑ", "ɒ")]
-EXISTING_IPA_AUDIO = {
-    "i": "collections/ipa-denelson83/ipa-i.ogg",
-    "y": "collections/ipa-denelson83/ipa-y.ogg",
-    "u": "collections/ipa-denelson83/ipa-u.ogg",
-}
+COMMONS_REGISTER = REPO / "docs/research/commons-ipa-audio-register.csv"
+
+
+def commons_audio_map():
+    if not COMMONS_REGISTER.exists():
+        return {}
+    return {r["symbol"]: r["local_file"]
+            for r in csv.DictReader(COMMONS_REGISTER.open(encoding="utf-8"))}
 
 
 def consonant_desc(row):
@@ -58,6 +62,12 @@ def vowel_desc(region_zh, height_zh, rounding):
 
 def main():
     symbols = []
+    audio_root = REPO / "app/audio"
+    commons_audio = commons_audio_map()
+
+    def audio_for(sym):
+        f = commons_audio.get(sym)
+        return f if f and (audio_root / f).is_file() else None
 
     # --- consonants (from AV mapping CSV; features follow the official chart) ---
     cmap = list(csv.DictReader((REPO / "docs/research/av-consonant-mapping.csv").open(encoding="utf-8")))
@@ -83,7 +93,7 @@ def main():
             "place_zh": row["place_zh"], "place_en": row["place_en"],
             "voicing": row["voicing"],
             "neighbors": [neighbor],
-            "audio": None, "art": None,
+            "audio": audio_for(row["symbol"]), "art": None,
             "desc_zh": consonant_desc(row),
             "examples": [],
             "av_id": row["av_id"],
@@ -99,9 +109,7 @@ def main():
     audio_root = REPO / "app/audio"
     for num, row in sorted(vmap.items()):
         sym = row["symbol"]
-        audio = EXISTING_IPA_AUDIO.get(sym)
-        if audio and not (audio_root / audio).is_file():
-            audio = None
+        audio = audio_for(sym)
         symbols.append({
             "symbol": sym,
             "codepoint": row["symbol_codepoint"],
@@ -125,7 +133,7 @@ def main():
             "height_zh": hz, "height_en": hen,
             "rounding": rnd,
             "neighbors": [partner[sym]] if sym in partner else [],
-            "audio": None, "art": None,
+            "audio": audio_for(sym), "art": None,
             "desc_zh": vowel_desc(rz, hz, rnd),
             "examples": [],
             "av_id": None,

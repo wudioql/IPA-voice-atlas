@@ -5,6 +5,8 @@
 (function () {
   const SYMBOLS = window.IPA_SYMBOLS || [];
   const bySymbol = new Map(SYMBOLS.map(s => [s.symbol, s]));
+  const AUDIO_CATALOG = window.IPA_AUDIO_CATALOG || {};
+  const audioByFile = new Map(Object.values(AUDIO_CATALOG.assets || {}).map(a => [a.file, a]));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const VOWEL_POS = {
@@ -155,8 +157,18 @@
     lastOpener = opener || document.activeElement;
     const token = ++openToken;
     const kindZh = s.kind === 'consonant' ? '辅音' : '元音';
+    const asset = s.audio ? audioByFile.get(s.audio) : null;
+    const assetColl = asset ? (AUDIO_CATALOG.collections || {})[asset.collection] : null;
+    const license = asset ? (asset.license || (assetColl && assetColl.license) || '') : '';
+    const creator = asset ? (asset.creator || (assetColl && assetColl.creator) || '') : '';
+    const attrib = license || creator
+      ? `${esc(license)}${license && creator ? ' · ' : ''}${esc(creator)}`
+      : '已登记开放许可录音';
+    const sourceLink = asset && asset.source_url
+      ? ` · <a href="${esc(asset.source_url)}" target="_blank" rel="noopener">Commons 来源 ↗</a>`
+      : '；来源见音频登记。';
     const audioHtml = s.audio
-      ? `<div class="audio-box"><div class="audio-title"><span>♫ 公开示范音</span></div><audio controls preload="none" src="audio/${esc(s.audio)}">浏览器不支持音频</audio><small>已登记开放许可录音；来源见音频登记。</small></div>`
+      ? `<div class="audio-box"><div class="audio-title"><span>♫ 公开示范音</span></div><audio controls preload="none" src="audio/${esc(s.audio)}">浏览器不支持音频</audio><small>${attrib}${sourceLink}</small></div>`
       : `<p class="pending">公开录音待补（不拿别的声音冒充）。</p>`;
     root.querySelector('.sym-drawer-body').innerHTML =
       `<div class="eyebrow">${esc(kindZh)} · ${s.kind === 'consonant' ? '肺部辅音' : 'IPA 元音'}</div>`
