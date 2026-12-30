@@ -44,14 +44,14 @@ ipa-voice-atlas/
 │   ├── curriculum-ui.js              # 主线目录、选读入口和历史区
 │   ├── batch.js / languages.js       # 四语言选读参照与现有专题页
 │   ├── progress.js / listening.js    # 进度双模式（服务器 API / 本地存储）与听辨控件
-│   ├── audio/                        # 既有音频、哈希、来源与许可
+│   ├── audio/                        # 音频、哈希、来源与许可（含 IPA 单音登记集）
 │   ├── data/                         # 本地私有进度，不提交、不测试
 │   └── server.py                     # 同源静态文件及进度 API
 ├── docs/
 │   ├── STATUS.md                     # 唯一当前状态与验证结果
 │   ├── ARCHITECTURE.md               # 架构、安全边界和部署限制
 │   ├── RESEARCH_WORKFLOW.md          # 来源、内容和验证流程
-│   ├── plan/IPA主线与课程完成路线.md # 当前有效课程制作准则
+│   ├── plan/                         # 课程准则、批准方案与阶段 3 基线
 │   └── research/                     # 依赖真源、来源登记、AV 映射与追加式工作记录
 ├── tools/                             # 课程图审计、目录/符号表生成、AV 清单与本地提取等工具
 └── tests/                             # 隔离数据的项目与浏览器测试

@@ -227,3 +227,33 @@ R-006 至 R-009 为本轮初查；仅支持表中限定范围，不等于完成�
 - 详情模板 `consonantcontent.html` 按 `consonants-${languageID}/${content.id}/` 拼 `bo.png`/`des.gif`/`gif.gif`/`sound.mp3`，标题与解说取 `consonantcontent_<lang>`；`routes.js` 路由表含 `/consonantContents/:id/:title`、`/vowel/sound/:title` 等。
 - `ipachart.html` 三张地图的辅音热区链接各 59 个 `/consonantContents/<id>/...`，已校验与 `av-consonant-mapping.csv` 的 59 集合完全一致；元音区只链接元音页。
 - 至此 AV 静态资产编号语义全部对齐完成（辅音 59、元音 24、声调 21 条 + 6 个同大小副本存疑）；公开层仍只取事实骨架，媒体与正文留私人层。
+
+## R-064（Wikimedia Commons IPA 图表录音首轮登记，2026-12-30）
+
+- **来源与权利**：Wikipedia 的 IPA consonant/vowel charts with audio 所用的 Wikimedia Commons 原文件；2026-12-30 经 Commons API 逐文件核验许可（LicenseShortName）、作者元数据、文件页与直链。许可分布：CC BY-SA 3.0 共 80（新增 77 + 既有 Denelson83 的 i/y/u 3 个）、CC BY-SA 4.0 共 5、CC0 共 2。新增录音按许可分为 `wikimedia-ipa-cc-by-sa-3-0`、`wikimedia-ipa-cc-by-sa-4-0`、`wikimedia-ipa-cc0` 三组；既有 i/y/u 保持 `ipa-denelson83` 登记，且已验证与 Commons 原件逐字节一致。
+- **登记与文件**：逐文件登记见 `docs/research/commons-ipa-audio-register.csv`（87 行：符号、Commons 文件名、文件页、直链、许可与许可链接、creator、SHA-256、大小、collection、本地路径、核验状态）。本地新增 84 个原始文件（合计约 2.1 MB）；`tools/fetch_commons_ipa.py` 可幂等复跑下载与登记（校验 SHA-256 后落盘）。音频目录由 102 项增至 186 项资产。
+- **边界**：原文件原样保存，未转码、未剪辑（仅把 `.oga` 规范为 `.ogg` 文件名）；43 个文件的 Commons Artist 元数据为空，登记表 creator 记为文件页未提供（见文件页链接）。全部录音的耳听核对尚未完成，不称已验收；抽听口径见 `docs/research/commons-ipa抽听说明.md`（补充修正）。
+- **挂接**：`tools/build_symbols.py` 改读登记表的 `local_file` 生成 `app/symbols-data.js`，87/87 符号均有公开录音；详情抽屉显示许可、creator 与 Commons 来源链接（数据取自音频 catalog）。
+
+## R-064 补充（声口统一与耳听口径修正，2026-12-30）
+
+- 使用者抽听后反馈：两组许可的录音是不同录音者，CC BY-SA 3.0 那套更厚实顺耳；逐个文件全量耳听不现实，维基页面引用的这批文件本身可听。经使用者决定免除逐文件耳听，改为抽听结论 + 后续按单个符号报异常。
+- 已替换 7 个非 3.0 文件为 CC BY-SA 3.0 版本：f/v（原 CC0 Nixinova 文件 → 同系列的 Voiceless/Voiced labiodental fricative.ogg）、ɻ（原 CC BY-SA 4.0 文件 → Karmosin 的 Retroflex approximant.ogg）、a/ʌ/ɔ/ɒ（原 CC BY-SA 4.0 RoachPeter 文件 → 中文维基各音素页引用的 Denelson83 文件 Open front unrounded vowel.ogg 等）。替换后 87 个公开录音全部为 CC BY-SA 3.0；4.0/CC0 两个 collection 已撤下。
+- 中文维基 `國際音標` 页按符号链接到 87 个音素页核对：元音页引用上述 Denelson83 文件；其余有音频的音素页引用的正是本批采用的 Commons 文件；无音频的音素页不影响采用图表录音的决定。
+- 登记表 verification 口径同步改为 full ear-check waived（使用者抽听）；耳听清单文件改名为 `commons-ipa抽听说明.md`。
+
+## R-064 再补充（录音者分组与年代，2026-12-30 核对）
+
+按 Commons 文件页元数据（录音者署名、原始上传日期 DateTimeOriginal、上传者）核对，87 个录音的录音者分组如下（许可证已统一为 CC BY-SA 3.0，见上一补充）：
+
+- **Denelson83 元音集（28/28）**：全部 28 个元音由 Denelson83 录制，原始上传日期多为 2005-07-16（英文维基原件日期；œ 现行文件为其 2010 年版本）。本项目范围内完整。
+- **Peter Isotalo 辅音集（约 56/59）**：辅音主体由 Peter Isotalo 录制（其维基账号名为 Karmosin，文件页描述多作 Recorded by Peter Isotalo）；现行文件时间戳多为 2005–2006 年原件，GFDL 迁移后为 CC BY-SA 3.0。ʈ、c、ʔ、s、ʃ、ʒ、ʂ、ʐ、ʕ 等 9 个在元数据中直接署名 Isotalo；其中 s/ʃ/ʒ/ʂ/ʐ 的现行文件 DateTimeOriginal 为 2024-03-30，系 Isotalo 本人补录/重传的唑嘶音版本（文件明显大于旧版），仍属同一系列。ɦ（2005）与 ɻ（2012）署名 Karmosin 即同一账号。
+- **补录单件（3）**：ɬ（tFighterPilot，2011）、ɮ（Adamsa123，2015）、ɹ（Erutuon，2015）为 Isotalo 集缺失位置的后来补录，非同一录音者。
+- 已撤下的 RoachPeter（PR 系列，CC BY-SA 4.0）与 Nixinova（CC0）录音不在当前采用集内。
+
+年代不直接决定权威：2005 年的两套因单人成套、长期被维基 IPA 图表采用而成为事实标准；新录音的技术代际更新、但声口不一致反而损害成套可比性。孤立音的准确性仍须以图表定义与多说话者交叉核对，罕见音（ʙ、ⱱ、ɬ 等）风险相对较高，不因年代或来源声称已审定。
+
+## R-064 再补充（二）（f/v 换用 Nixinova CC0 补录，2026-12-30）
+
+- 抽听对比反馈：元音与辅音主体的 Denelson83/Isotalo 声口获使用者确认采用；但该套中的 f/v 文件各仅 0.70 秒、只有一个词间式样 [afa]/[ava]（时长与零交叉率分析确认），与其余 57 个辅音的 [Ca]＋[aCa] 两段格式不一致，且词间 [v] 弱化明显。
+- 处置：f/v 换用 Nixinova 的 CC0 原文件（Voiceless/Voiced labio-dental fricative.ogg，2021，两段完整式样），以使用者抽听选定为准；现行许可分布为 CC BY-SA 3.0 共 85、CC0 共 2（f、v）。此前「87 个统一 BY-SA 3.0」的表述以本补充修正。

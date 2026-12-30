@@ -412,3 +412,33 @@
 - 盘点结论：工作树无误入仓库的媒体或垃圾文件（仅 `tests/__pycache__` 已清理）；`private-av/` 与 `app/private-av/` 均被忽略且未跟踪，解析/索引文件（映射 CSV、`app/symbols-data.js`）正常入仓。
 - 文档口径同步：`docs/STATUS.md` 按 2026-12-30 现状重写（阶段 1 交付、76 项验证结果、未完成清单）；README（双模式运行与进度、结构树）、AGENTS（符号数据与本地层真源、诊断不得重新设锁）、ARCHITECTURE（符号层数据流、本地回退）、RESEARCH_WORKFLOW（闭源参照分层）、课程准则（修订日期与符号层落地说明）同步更新。`学习者试点执行方案.md` 加作废归档横幅；批准方案纳入 `docs/plan/第一性原理重审方案-2026-12-30.md`。
 - 提交整理：主线按逻辑分组（AV 证据与规范 / 符号层与图表 / 进度双模式与导航 / 文档同步）。Git 历史经使用者授权重整为里程碑链：压平两笔 PR 合并提交，合并同一工作单元的微修与试听确认记录，保留课程整合、声学审计与阶段 1 的结论性提交；重整前完整历史已另行备份，文档中的旧基线哈希已更新为重整后对应提交。整理后验证：`audit_graph --self-test`、`build_curriculum --check`、`audit_symbols`、`tests.test_project`（37 项）与 `git diff --check` 均 PASS。
+
+## 2026-12-30 · 阶段 2 开放音频库（Commons 首轮登记）
+
+- 方法：以 Wikipedia IPA charts with audio 的 Commons 原文件为候选（87 个目标符号全部有对应文件），经 Commons API 逐文件核验许可、作者元数据、文件页与直链后登记；不直接复制第三方打包仓的音频。
+- 结果：87/87 符号挂接公开录音（新增 84 + 既有 Denelson83 的 i/y/u，字节与 Commons 原件一致）；许可分布 CC BY-SA 3.0 80 / CC BY-SA 4.0 5 / CC0 2；新增三个按许可分组的 collection，音频目录 102 → 186 项资产。原文件原样保存（约 2.1 MB），未转码。
+- 登记与工具：`docs/research/commons-ipa-audio-register.csv`（逐文件来源/许可/creator/SHA-256）、`tools/fetch_commons_ipa.py`（幂等下载登记）、`tools/build_symbols.py` 改读登记表生成符号数据；抽屉显示许可、creator 与来源链接。来源登记见 R-064，耳听分批清单见 `docs/research/commons-ipa耳听清单.md`。
+- 验证：`audit_symbols`（87/87 有音频）、`build_audio_catalog --check`（186 项）、`tests.test_project`（37 项 OK、9 SKIP）、定向浏览器用例 `test_symbol_chart_and_drawer` OK。全部录音耳听核对尚未完成，不作已验收结论。
+
+## 2026-12-30 · 阶段 2 声口统一（按使用者抽听反馈修正）
+
+- 使用者抽听反馈：两组许可为不同录音者，CC BY-SA 3.0 声口更厚实；87 个逐个耳听不现实，维基引用文件本身可听。口径修正：免除逐文件耳听，改以中文维基 `國際音標` 页的 87 个音素页链接核对引用来源 + 使用者抽听结论为准。
+- 替换 7 个非 3.0 文件为 CC BY-SA 3.0 版本（f、v、ɻ、a、ʌ、ɔ、ɒ；其中 a/ʌ/ɔ/ɒ 为中文维基音素页引用的 Denelson83 文件），撤下 CC0 与 CC BY-SA 4.0 两个 collection。替换后 87/87 公开录音统一为 CC BY-SA 3.0。
+- 同步：登记表与 catalog 的 verification 改为 full ear-check waived；`commons-ipa耳听清单.md` 改名为 `commons-ipa抽听说明.md` 并改写口径；R-064 补记本节，STATUS 未完成项改写。验证：`audit_symbols`、`build_audio_catalog --check`、`tests.test_project` 复跑通过。
+
+## 2026-12-30 · f/v 换用 Nixinova CC0 补录（抽听对比后修正）
+
+- 抽听对比（甲 Denelson83/Isotalo、乙 RoachPeter PR、丙 Nixinova CC0）：使用者确认元音甲全套与辅音甲组质感更优；发现甲组 f/v 仅 0.70 秒单段 [aCa]、无词首 [Ca] 段，与其余 57 个辅音两段格式不一致（时长全量扫描＋零交叉率分段确认；同为 2005 年 Karmosin 批次文件，非误标）。
+- 处置：f/v 换用丙组 Nixinova CC0 原文件（2021，两段完整），其余甲组不动。现行许可分布 85×CC BY-SA 3.0＋2×CC0；登记表、catalog、符号数据同步更新，fetcher 恢复 CC0 collection 定义。验证：`audit_symbols`、`build_audio_catalog --check`、`tests.test_project`（37 项 OK、9 SKIP）、定向浏览器抽屉用例复跑通过。
+
+## 2026-12-30 · 阶段 3 发音图基线与资源调查（未开工绘制）
+
+- 提交整理：阶段 2 的六笔本地提交（首轮登记、声口统一、录音者分组、f/v 替换及文档）压为三笔（音频登记与声口统一 / 符号挂接与抽屉署名 / 文档收口），最终文件树与整理前一致，`tests.test_project` 复跑通过。
+- 资源调查：现成开放许可发音图存在两套候选——Tavin/Nardog「plain gray」矢状面系列（Commons 分类 146 文件，派生自 Tavin 的 VocalTract.svg，样本许可 CC BY-SA 4.0，覆盖本项目约 49/59 辅音）与 Richard Wright/Dan McCloy「Sagittal Section」系列（CC0，样本核实，覆盖约 35 辅音）。基线定为主系 plain gray（风格一致优先），CC0 系列仅作备选参考；声门通用图（Tavin）可用于 ʔ/h/ɦ 的限定示意。
+- 基线文档 `docs/plan/阶段3发音图基线与要求.md`：定许可白名单与逐文件登记、特征一致性审计、波形脚本生成、缺口宁空毋滥（含 ɬ/ɮ 与边近音组约 10 个待补）等规则，及 3.1 登记抓取、3.2 波形生成、3.3 界面接入、3.4 缺口处置的分步任务与验收清单。待使用者确认基线或调整取舍（主系风格 vs CC0 许可）后开工。
+
+## 2026-12-30 · 仓库文件整理与文档同步（阶段 3 开工前）
+
+- 文件盘点：工作树干净（仅本地领先的提交与被忽略的 `private-av/`），无缓存/临时文件；生成文件一致性全过（`build_curriculum --check`、`build_audio_catalog --check`、`audit_graph --self-test`、`audit_symbols`）。`app/audio/来源与许可.md` 补阶段 2 两个新 collection 的来源/许可/录音者小节；catalog 与 fetcher 中 Denelson83 集合的来源引用统一为该文件与 source-register 路径。
+- 文档同步：README 结构树改为现行口径；AGENTS 增「IPA 音频登记」真源条目并注明符号音频挂接来源；ARCHITECTURE 增音频登记数据流与阶段 3 接入计划；STATUS 更新阶段 2 收口、阶段 3 基线已批准与当前验证结果（完整测试 76 项 OK、9 SKIP、173 秒，含阶段 2 音频哈希校验）。
+- 提交整理：阶段 2 与基线文档的本地提交按音频登记、符号挂接、文档三笔重整（最终文件树不变），阶段 3 基线已由使用者批准、尚未开工抓取。
