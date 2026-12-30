@@ -456,3 +456,10 @@
 - AV 最大化接入（红线不变）：公开层仅使用 AV 事实映射（编号、特征集合与三张 mapping CSV），不复制 AV 文本与媒体；抽屉在公开层下方增加「本机 AV 参考资料」区，按 AV 详情顺序优先显示 `gif.gif` 发音动画、`des.gif` 标注解剖图、`bo.png` 语图、`sound.mp3` 示范音，元音先大图后音频，并显示 AV 编号便于核对；总览页另探测 `tones/grid1`–`grid5` 各一例与 `tones/grid6` 六调音频作五度形状对照。上述探测均指向被忽略的 `app/private-av/`，缺失时只显示提取提示并降级到公开层；沙箱内未放入全量媒体，隔离副本已用单个样本验证降级与出现路径，页面无错误。
 - 文档与测试同步：STATUS、基线 §8、放置规范 §5、README/AGENTS/ARCHITECTURE 更新；新增脚本顺序、总览路由、波形与声门图回归断言。验证：`audit_articulation`（48/59 图、87 波形、4 总览图）、`audit_symbols`、catalog `--check`、articulator/waveform `--check`、`node --check`、`tests.test_project`（37 项 OK、9 SKIP）、完整测试 77 项 OK（9 SKIP，177 秒），隔离浏览器视觉审计（桌面/390px、总览页、[p]/[ʔ]/[ø] 抽屉）通过。
 - 仍待补：ⱱ、ɾ、ɬ、ɮ、l、ɭ、ʎ、ʟ 的逐音公开图仍缺（不拿近似图冒充）；声门三音只有通用状态图，不是逐音图。
+
+## 2026-12-30 · 阶段 3.4 缺口复核（未找到可采用的逐音公开图）
+
+- 复核方法：重新列出 Commons 分类 `SVG plain gray articulation place diagrams` 全部 146 个成员标题，并按缺口音的部位×方式正名（如 `Voiced alveolar flap`、`Alveolar lateral approximant`、`Voiceless glottal fricative`）查 Commons API；另查 Wright/McCloy 体系的 `IPA <符号> Sagittal Section.svg` 正名。
+- 假阳性排除：上述正名中多为单符号字形文件（如 Szczecinolog 的 IPA 符号 SVG、`IPA palatal lateral approximant.svg`），下载渲染后确认只是字母/符号字形，不是矢状面发音图，一律不采用；`Voiceless glottal fricative.svg` 实际重定向到字母 h 字形文件，也排除。
+- 风格例外复核：Luciano Canepari 的 `Alveolar flap.svg`（CC BY-SA 3.0）虽是真图，但画面为 153×83 的极小幅灰色剪影、舌尖姿势不明确，且与主系画风不一致；按基线「同一套图集只用一个系列、缺口宁空毋滥」不采用。
+- 结论不变：逐音公开图仍为 48/59；ʔ/h/ɦ 只有通用声门状态图（非逐音图），ⱱ、ɾ、ɬ、ɮ、l、ɭ、ʎ、ʟ 无可采用的开放逐音图，保持空白，不拿字形或近似图冒充。后续如补图，须逐文件按基线规则登记、核许可并渲染确认确为发音图。
