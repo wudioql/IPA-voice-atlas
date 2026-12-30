@@ -448,3 +448,11 @@
 - 文件整理与文档同步（本日先行）：`app/audio/来源与许可.md` 补阶段 2 新 collection 小节，README/AGENTS/ARCHITECTURE/STATUS 口径同步（音频登记真源、阶段 2 收口、阶段 3 基线已批准），完整测试 76 项 OK（9 SKIP、173 秒）后将阶段 2 以来提交重整为音频、符号、文档三笔。
 - 3.1 落地：按基线采用 Tavin/Nardog plain gray 主系原图，48/59 个辅音逐文件以 Commons API 核验许可后登记下载（47×CC BY-SA 4.0＋ɽ 的 CC0 Sagittal Section 文件，共 171 KB），登记表 `docs/research/articulation-register.csv`、`tools/fetch_articulation.py`、`tools/audit_articulation.py` 入仓；缺口 11 个（ʔ、ⱱ、ɾ、h、ɦ、ɬ、ɮ、l、ɭ、ʎ、ʟ）`art` 保持空。
 - 接入：`build_symbols.py` 读取发音图登记表生成 `art/art_source/art_license/art_creator` 字段，抽屉新增「看」区显示示意图与署名来源链接，缺图时显示待补；`audit_symbols` 增 art 文件存在性检查。验证：`audit_articulation`（48/59）、`audit_symbols`、`tests.test_project`（37 项 OK、9 SKIP）、定向浏览器抽屉用例通过。波形图与发音器官总览页待后续步骤。
+
+## 2026-12-30 · 阶段 3.2 波形生成、3.3 发音器官总览与 AV 私人层最大化接入
+
+- 3.2 波形：新建 `tools/build_waveforms.py`，按 `commons-ipa-audio-register.csv` 的 `asset_id` 解码 `app/audio/` 原件（soundfile 路线）生成 87 张确定性峰值波形 SVG 到 `app/art/waveforms/`（480×96、240 bins、按文件峰值归一化、无外链、含 `<title>[音标]</title>`）；`build_symbols.py` 生成 `waveform` 字段并由 `audit_symbols`/`audit_articulation` 校验「有音频必有波形、无多余文件」；抽屉在公开录音下方显示同一录音的波形并注明不可跨音比响度。`--check` 可复现校验。
+- 3.3 总览与声门通用图：新增 `docs/research/articulators-register.csv`（4 张，作者均为 Tavin；声道 CC BY 3.0、部位编号 CC BY 3.0、声门闭合 CC BY 3.0、声门张开 CC BY-SA 3.0），文件入 `app/art/overview/`，由 `tools/build_articulator_data.py` 生成 `app/articulator-data.js`。新增 `#articulators` 发音器官总览路由：原图＋中文标注列表、可点代表符号；[ʔ] 挂闭合声门图、[h] 挂张开声门图、[ɦ] 挂闭合振动状态作通用示意，均明确标注非逐音口型图。元音抽屉注明不挂矢状面剖图（改用舌位网格与波形）。
+- AV 最大化接入（红线不变）：公开层仅使用 AV 事实映射（编号、特征集合与三张 mapping CSV），不复制 AV 文本与媒体；抽屉在公开层下方增加「本机 AV 参考资料」区，按 AV 详情顺序优先显示 `gif.gif` 发音动画、`des.gif` 标注解剖图、`bo.png` 语图、`sound.mp3` 示范音，元音先大图后音频，并显示 AV 编号便于核对；总览页另探测 `tones/grid1`–`grid5` 各一例与 `tones/grid6` 六调音频作五度形状对照。上述探测均指向被忽略的 `app/private-av/`，缺失时只显示提取提示并降级到公开层；沙箱内未放入全量媒体，隔离副本已用单个样本验证降级与出现路径，页面无错误。
+- 文档与测试同步：STATUS、基线 §8、放置规范 §5、README/AGENTS/ARCHITECTURE 更新；新增脚本顺序、总览路由、波形与声门图回归断言。验证：`audit_articulation`（48/59 图、87 波形、4 总览图）、`audit_symbols`、catalog `--check`、articulator/waveform `--check`、`node --check`、`tests.test_project`（37 项 OK、9 SKIP）、完整测试 77 项 OK（9 SKIP，177 秒），隔离浏览器视觉审计（桌面/390px、总览页、[p]/[ʔ]/[ø] 抽屉）通过。
+- 仍待补：ⱱ、ɾ、ɬ、ɮ、l、ɭ、ʎ、ʟ 的逐音公开图仍缺（不拿近似图冒充）；声门三音只有通用状态图，不是逐音图。

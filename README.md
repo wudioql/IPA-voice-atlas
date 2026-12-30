@@ -38,13 +38,14 @@ ipa-voice-atlas/
 │   ├── index.html / style.css        # 应用入口与响应式样式
 │   ├── app.js                        # 路由、首页、导航、进度和公共交互
 │   ├── ipa-course.js                 # 14 个 IPA 核心文字课及认读题
-│   ├── symbols-data.js / symbol-chart.js # 符号数据表（生成，勿改）与可点击图表/详情抽屉
+│   ├── symbols-data.js / articulator-data.js / symbol-chart.js # 符号与总览图数据（生成，勿改）及可点击图表/详情抽屉
 │   ├── fonts/                        # IPA 符号子集字体（DejaVu 子集）
 │   ├── curriculum-data.js            # 生成数据，勿直接编辑
 │   ├── curriculum-ui.js              # 主线目录、选读入口和历史区
 │   ├── batch.js / languages.js       # 四语言选读参照与现有专题页
 │   ├── progress.js / listening.js    # 进度双模式（服务器 API / 本地存储）与听辨控件
 │   ├── audio/                        # 音频、哈希、来源与许可（含 IPA 单音登记集）
+│   ├── art/                          # 公开许可发音图、登记录音波形与总览图（逐文件登记在 docs/research）
 │   ├── data/                         # 本地私有进度，不提交、不测试
 │   └── server.py                     # 同源静态文件及进度 API
 ├── docs/
