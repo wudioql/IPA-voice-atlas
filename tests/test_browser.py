@@ -221,30 +221,19 @@ class BrowserChecks(unittest.TestCase):
         p.wait_for_function("page === 'ipa-X1'")
         self.assertIn('查完整图表', p.locator('#content').inner_text())
 
-    def test_deep_link_skip_reload_and_history(self):
-        for route in ['vowels','consonants']:
+    def test_deep_link_opens_directly_without_foundation_gate(self):
+        for route in ['vowels', 'consonants']:
             self.data.unlink(missing_ok=True)
             p = self.context.new_page()
-            p.goto(self.url+'/')
+            p.goto(self.url + '/')
             p.get_by_text('进度已载入').wait_for()
             p.evaluate('r=>go(r)', route)
-            self.assertTrue(p.url.endswith('#'+route))
-            p.reload()
-            p.get_by_text('进度已载入').wait_for()
-            if route == 'vowels':
-                p.get_by_text('直接进入诊断',exact=False).tap()
-                p.reload()
-                p.get_by_text('进度已载入').wait_for()
-                p.get_by_text('自主跳过前置',exact=True).tap()
-            else:
-                p.get_by_text('我已熟悉，跳过前置').tap()
-            self.assertEqual(self.saved(p)['foundation']['status'],'skipped')
+            self.assertTrue(p.url.endswith('#' + route))
             self.assertEqual(p.evaluate('page'), route)
             p.reload()
             p.get_by_text('进度已载入').wait_for()
             self.assertEqual(p.evaluate('page'), route)
-            for _ in range(3 if route=='vowels' else 1):
-                p.go_back()
+            p.go_back()
             p.wait_for_function("page === 'welcome'")
             self.assertTrue(p.url.endswith('/'))
             p.go_forward()
@@ -1063,7 +1052,7 @@ class BrowserChecks(unittest.TestCase):
                     page.goto(self.url+'/#plan-'+module['id'],wait_until='domcontentloaded')
                     self.assertEqual(page.locator('h1').inner_text(),module['title'])
                     self.assertEqual(page.locator('#plan-goals + ol li').count(),len(module['outline']))
-                    self.assertEqual(page.locator(f'#nav details[data-module="{module["id"]}"] [aria-current="page"]').count(),1)
+                    self.assertEqual(page.locator(f'#nav .tree-module[data-module="{module["id"]}"] [aria-current="page"]').count(),1)
                     self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1'))
                 core = page.evaluate('window.IPA_COURSE_MODULES')
                 self.assertEqual(len(core), 14)
@@ -1090,5 +1079,43 @@ class BrowserChecks(unittest.TestCase):
                 self.assertEqual(state['listeningAttempts'][-1]['kind'],'english-high-front-v2')
                 self.assertFalse(errors,errors)
                 c.close()
+
+    def test_symbol_chart_and_drawer(self):
+        p = self.open('vowel-map')
+        p.locator('.vowel-svg').wait_for()
+        self.assertEqual(p.locator('g.sym-hit').count(), 28)
+        p.locator('[data-open-symbol="ø"]').first.click()
+        p.locator('.sym-drawer').wait_for()
+        title = p.locator('#sym-drawer-title').inner_text()
+        self.assertIn('ø', title)
+        self.assertIn('圆唇', p.locator('.sym-drawer-body').inner_text())
+        p.keyboard.press('Escape')
+        p.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
+        p.evaluate("go('ipa-X1')")
+        p.wait_for_function("page === 'ipa-X1'")
+        self.assertTrue(p.locator('[data-open-symbol="p"]').count() >= 1)
+        p.locator('[data-open-symbol="p"]').first.click()
+        p.locator('.sym-drawer').wait_for()
+        self.assertIn('双唇', p.locator('.sym-drawer-body').inner_text())
+    def test_file_mode_stores_locally_and_imports(self):
+        index = Path(self.temp.name) / 'app' / 'index.html'
+        p = self.context.new_page()
+        p.on('dialog', lambda d: d.accept())
+        p.goto(index.as_uri() + '#welcome', wait_until='domcontentloaded')
+        p.get_by_text('进度已载入').wait_for()
+        p.evaluate("state.completed['vowel-map'] = true; save()")
+        p.get_by_text('已保存到本设备', exact=True).wait_for()
+        p.reload(wait_until='domcontentloaded')
+        p.get_by_text('进度已载入').wait_for()
+        self.assertTrue(p.evaluate("state.completed['vowel-map']"))
+        self.assertFalse(self.data.exists())
+        payload = json.dumps({'version': 1, 'answers': {'q1': 2}, 'completed': {'ipa-F1': True}, 'last': 'welcome'}).encode()
+        p.goto(index.as_uri() + '#about', wait_until='domcontentloaded')
+        p.get_by_text('进度已载入').wait_for()
+        p.locator('input[type="file"]').set_input_files(
+            files={'name': 'progress.json', 'mimeType': 'application/json', 'buffer': payload})
+        p.wait_for_function("state.answers.q1 === 2")
+        stored = json.loads(p.evaluate("localStorage.getItem('ipa-voice-atlas:progress:v1')"))
+        self.assertEqual(stored['answers'], {'q1': 2})
 
 if __name__=='__main__':unittest.main()

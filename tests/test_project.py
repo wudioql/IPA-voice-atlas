@@ -716,3 +716,49 @@ class IsolatedServerChecks(unittest.TestCase):
             self.assertEqual(request(self.url+path,'HEAD')[0],403,path)
 
 if __name__ == '__main__': unittest.main()
+
+
+class SymbolChartChecks(unittest.TestCase):
+    def test_symbol_chart_wiring_and_font_subset(self):
+        index = (APP / 'index.html').read_text(encoding='utf-8')
+        self.assertLess(index.index('symbols-data.js'), index.index('symbol-chart.js'))
+        self.assertLess(index.index('symbol-chart.js'), index.index('src="app.js'))
+        app = (APP / 'app.js').read_text(encoding='utf-8')
+        self.assertIn('IPA_SYMBOL_CHART.vowelHtml()', app)
+        self.assertIn('IPA_SYMBOL_CHART.chartPageHtml()', app)
+        chart = (APP / 'symbol-chart.js').read_text(encoding='utf-8')
+        self.assertIn('private-av/consonants/', chart)
+        self.assertIn('private-av/vowels/', chart)
+        css = (APP / 'style.css').read_text(encoding='utf-8')
+        self.assertIn("@font-face", css)
+        self.assertIn("'IPA Subset'", css)
+        for font in ('ipa-subset.woff2', 'ipa-subset-bold.woff2'):
+            f = APP / 'fonts' / font
+            self.assertTrue(f.is_file() and f.stat().st_size > 1000, font)
+
+    def test_symbols_audit_passes(self):
+        run(sys.executable, '-B', 'tools/audit_symbols.py')
+
+
+class LocalProgressChecks(unittest.TestCase):
+    def test_local_transport_and_import_wiring(self):
+        progress = (APP / 'progress.js').read_text(encoding='utf-8')
+        for needle in ("ipa-voice-atlas:progress:v1", "location.protocol === 'file:'",
+                       'code === 404', '已保存到本设备', 'importFromFile', 'validateImport'):
+            self.assertIn(needle, progress)
+        app = (APP / 'app.js').read_text(encoding='utf-8')
+        self.assertIn('导入进度 JSON', app)
+        # manual server-file restore instructions must stay intact
+        for instruction in ('手动恢复', '停止项目服务', '另存到项目外', '完整替换', '不要在服务运行时替换'):
+            self.assertIn(instruction, app)
+
+
+class GateRemovalChecks(unittest.TestCase):
+    def test_foundation_gate_removed_and_about_renamed(self):
+        app = (APP / 'app.js').read_text(encoding='utf-8')
+        self.assertIn('锁定门已拆除', app)
+        self.assertNotIn('关于试点', app)
+        self.assertIn('关于与备份说明', app)
+        css = (APP / 'style.css').read_text(encoding='utf-8')
+        self.assertNotIn('order: -1', css)
+        self.assertIn('tree-module-name', app)
