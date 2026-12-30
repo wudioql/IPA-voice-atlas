@@ -229,7 +229,7 @@ button:disabled, input:disabled { cursor: not-allowed }
 }
 @media (max-width: 1100px) {
   .lesson-layout { grid-template-columns: minmax(0, 1fr); gap: 20px }
-  .outline { position: static; order: -1; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 10px; display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0 }
+  .outline { position: static; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 10px; display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0 }
   .outline .side-label { width: 100%; margin-bottom: 0 }
   .outline a { font-size: 13px; padding: 6px 0 }
   .clarity { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; width: 100%; margin-top: 8px; border-top: 0; padding-top: 0 }
@@ -394,3 +394,51 @@ audio[hidden] { display: none }
   .core-grid { grid-template-columns: minmax(0, 1fr); gap: 9px }
   .core-card { padding: 12px 14px }
 }
+
+/* IPA 子集字体（DejaVu Sans 子集，见 fonts/IPA-FONT-NOTICE.txt）：只作用于符号元素 */
+@font-face { font-family: 'IPA Subset'; src: url('fonts/ipa-subset.woff2') format('woff2'); font-weight: 400; font-display: swap }
+@font-face { font-family: 'IPA Subset'; src: url('fonts/ipa-subset-bold.woff2') format('woff2'); font-weight: 700; font-display: swap }
+.sym-btn, .vp-sym, .sym-big { font-family: 'IPA Subset', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif }
+/* 可点击符号图表（元音四边形 / 辅音网格）与符号详情抽屉 */
+.symbol-chart { margin: 8px 0 20px }
+.vowel-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto }
+.vp-outline { fill: none; stroke: var(--green); stroke-width: 2 }
+.vp-center { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 4 }
+.vp-grid { stroke: var(--line); stroke-width: 1 }
+.vp-dot { fill: var(--green) }
+.vp-axis { fill: var(--muted); font-size: 15px }
+.vp-sym { font-size: 19px; fill: var(--ink); font-weight: 600; pointer-events: none }
+.sym-hit { cursor: pointer }
+.sym-hit .hit { fill: transparent }
+.sym-hit:hover .vp-sym, .sym-hit:focus-visible .vp-sym { fill: var(--green) }
+.sym-hit:focus-visible { outline: none }
+.sym-hit:focus-visible .hit { stroke: #965522; stroke-width: 2 }
+.sym-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 }
+.sym-btn { min-width: 44px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--paper); font-size: 18px; font-weight: 600; color: var(--green) }
+.sym-btn:hover { border-color: var(--green); background: var(--soft) }
+.symbol-chart-page { margin-top: 28px }
+.cons-section { margin: 20px 0 }
+.cons-section h3 { margin-bottom: 10px }
+.cons-places { display: flex; flex-direction: column; gap: 8px }
+.cons-place { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.cons-place-name { min-width: 52px; color: var(--muted); font-size: 13px }
+.cons-btns { display: inline-flex; gap: 8px; flex-wrap: wrap }
+.sym-drawer-root { position: fixed; inset: 0; z-index: 40 }
+.sym-drawer-backdrop { position: absolute; inset: 0; background: rgba(32, 46, 40, .45) }
+.sym-drawer { position: absolute; top: 0; right: 0; height: 100%; width: min(430px, 94vw);
+  background: var(--paper); box-shadow: -8px 0 32px rgba(32, 46, 40, .25); overflow-y: auto; padding: 56px 22px 32px }
+.sym-drawer-close { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; font-size: 26px;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--green) }
+.sym-drawer-body h2 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap }
+.sym-big { font-size: 40px; color: var(--green) }
+.sym-feature { font-size: 15px; font-weight: 600; color: var(--muted) }
+.sym-drawer-body h3 { margin: 22px 0 8px }
+.sym-drawer-body .pending { color: var(--muted); background: var(--soft); border-radius: 10px; padding: 10px 12px }
+.sym-art { margin: 12px 0 }
+.sym-art img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff }
+.sym-art figcaption { color: var(--muted); font-size: 13px; margin-top: 4px }
+body.sym-drawer-open { overflow: hidden }
+
+.tree-module-name { padding: 8px; font-size: 13px; font-weight: 600 }
+.tree-module-name span { font-size: 12px; font-weight: 700 }

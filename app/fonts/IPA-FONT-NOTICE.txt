@@ -1,0 +1,4 @@
+IPA symbol subset fonts (ipa-subset.woff2 / ipa-subset-bold.woff2) are subsets of
+DejaVu Sans and DejaVu Sans Bold, generated with fontTools for the IPA glyphs used
+by this project. DejaVu fonts are freely distributable under their license;
+see https://dejavu-fonts.github.io/ for the license text and upstream sources.
