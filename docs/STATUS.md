@@ -24,7 +24,7 @@
 
 ## 当前验证结果
 
-- **完整测试（2026-12-30 本地实跑）**：`python3 -B -m unittest discover -s tests` 共 **76 项，OK（9 项 SKIP）**，173 秒（含阶段 2 音频集 186 项资产的哈希与目录一致性校验）。SKIP 均为缺 ffmpeg/numpy 的普通话声学复算（冻结链条，完整上游语料未入仓）。
+- **完整测试（2026-12-30 本地实跑）**：`python3 -B -m unittest discover -s tests` 共 **77 项，OK（9 项 SKIP）**，177 秒（含阶段 2 音频集 186 项资产与阶段 3 发音图/波形/总览图一致性校验）。SKIP 均为缺 ffmpeg/numpy 的普通话声学复算（冻结链条，完整上游语料未入仓）。
 - `python3 tools/audit_graph.py --self-test`：PASS（31 个模块、59 条建议先修边）。`python3 tools/build_curriculum.py --check`：PASS（生成数据与框架一致）。`node --check` 覆盖全部 `app/*.js`：PASS。
 - `python3 tools/audit_symbols.py`：PASS（87 符号；与三张 AV 映射 CSV 的编号集合和特征一致；已挂接音频文件存在）。
 - GitHub Actions 严格模式配置不变（`IPA_REQUIRE_BROWSER=1` 时浏览器缺失即失败）；最近一次托管运行通过记录为 2026-12-12 基线的 [49779317989](https://github.com/wudioql/IPA-voice-atlas/actions/runs/49779317989)，本轮本地实跑结果以本文件为准。
