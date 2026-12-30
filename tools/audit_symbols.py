@@ -45,6 +45,8 @@ def main():
             errors.append(f"empty desc_zh for {s['symbol']}")
         if s["audio"] and not (REPO / "app/audio" / s["audio"]).is_file():
             errors.append(f"audio file missing for {s['symbol']}: {s['audio']}")
+        if s.get("art") and not (REPO / "app" / s["art"]).is_file():
+            errors.append(f"art file missing for {s['symbol']}: {s['art']}")
 
     cmap = {r["av_id"]: r for r in csv.DictReader((REPO / "docs/research/av-consonant-mapping.csv").open(encoding="utf-8"))}
     if {s["av_id"] for s in cons} != set(cmap):

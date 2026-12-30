@@ -167,6 +167,10 @@
     const sourceLink = asset && asset.source_url
       ? ` · <a href="${esc(asset.source_url)}" target="_blank" rel="noopener">Commons 来源 ↗</a>`
       : '；来源见音频登记。';
+    const artAttrib = s.art ? `${esc(s.art_license || '')}${s.art_license && s.art_creator ? ' · ' : ''}${esc(s.art_creator || '')}` : '';
+    const artHtml = s.art
+      ? `<div class="art-box"><div class="audio-title"><span>◎ 发音示意</span></div><img src="${esc(s.art)}" alt="[${esc(s.symbol)}] 发音部位示意图" loading="lazy"><small>${artAttrib}${s.art_source ? ` · <a href="${esc(s.art_source)}" target="_blank" rel="noopener">Commons 来源 ↗</a>` : ''}（示意图，来源见发音图登记表）</small></div>`
+      : `<p class="pending">发音示意图待补。</p>`;
     const audioHtml = s.audio
       ? `<div class="audio-box"><div class="audio-title"><span>♫ 公开示范音</span></div><audio controls preload="none" src="audio/${esc(s.audio)}">浏览器不支持音频</audio><small>${attrib}${sourceLink}</small></div>`
       : `<p class="pending">公开录音待补（不拿别的声音冒充）。</p>`;
@@ -174,7 +178,7 @@
       `<div class="eyebrow">${esc(kindZh)} · ${s.kind === 'consonant' ? '肺部辅音' : 'IPA 元音'}</div>`
       + `<h2 id="sym-drawer-title"><span class="sym-big">[${esc(s.symbol)}]</span> <span class="sym-feature">${esc(featureLine(s))}</span></h2>`
       + `<p>${esc(s.desc_zh)}</p>`
-      + `<h3>听</h3>${audioHtml}`
+      + `<h3>听</h3>${audioHtml}<h3>看</h3>${artHtml}`
       + `<h3>本机私人层</h3><div id="sym-private"><p class="pending">探测中…</p></div>`
       + (s.neighbors && s.neighbors.length
         ? `<h3>易混 / 对照</h3><div class="sym-list">${s.neighbors.map(n => symButton(bySymbol.get(n), 'sym-btn neighbor')).join('')}</div>` : '')

@@ -7,6 +7,7 @@ Sources (all committed factual data):
 - the 4 vowels without AV recordings, enumerated here from the official chart
   (central close-mid/open-mid pairs) with av_number = None.
 - docs/research/commons-ipa-audio-register.csv (per-symbol Wikimedia Commons recordings)
+- docs/research/articulation-register.csv (per-symbol Commons articulation diagrams)
 Descriptions are template-generated from place/manner/height features (own text).
 Run tools/audit_symbols.py afterwards to validate.
 """
@@ -48,6 +49,16 @@ def commons_audio_map():
             for r in csv.DictReader(COMMONS_REGISTER.open(encoding="utf-8"))}
 
 
+ARTICULATION_REGISTER = REPO / "docs/research/articulation-register.csv"
+
+
+def articulation_map():
+    if not ARTICULATION_REGISTER.exists():
+        return {}
+    return {r["symbol"]: r
+            for r in csv.DictReader(ARTICULATION_REGISTER.open(encoding="utf-8"))}
+
+
 def consonant_desc(row):
     base = f"{row['place_zh']}部位的{MANNER_DESC[row['manner_code']]}"
     if row["manner_code"] in ("02", "06", "07"):
@@ -64,10 +75,18 @@ def main():
     symbols = []
     audio_root = REPO / "app/audio"
     commons_audio = commons_audio_map()
+    art_map = articulation_map()
 
     def audio_for(sym):
         f = commons_audio.get(sym)
         return f if f and (audio_root / f).is_file() else None
+
+    def art_fields(sym):
+        r = art_map.get(sym)
+        if r and (REPO / "app" / r["local_file"]).is_file():
+            return {"art": r["local_file"], "art_source": r["file_page_url"],
+                    "art_license": r["license"], "art_creator": r["creator"]}
+        return {"art": None, "art_source": None, "art_license": None, "art_creator": None}
 
     # --- consonants (from AV mapping CSV; features follow the official chart) ---
     cmap = list(csv.DictReader((REPO / "docs/research/av-consonant-mapping.csv").open(encoding="utf-8")))
@@ -93,7 +112,7 @@ def main():
             "place_zh": row["place_zh"], "place_en": row["place_en"],
             "voicing": row["voicing"],
             "neighbors": [neighbor],
-            "audio": audio_for(row["symbol"]), "art": None,
+            "audio": audio_for(row["symbol"]), **art_fields(row["symbol"]),
             "desc_zh": consonant_desc(row),
             "examples": [],
             "av_id": row["av_id"],
@@ -118,7 +137,7 @@ def main():
             "height_zh": row["height_zh"], "height_en": row["height_en"],
             "rounding": row["rounding"],
             "neighbors": [partner[sym]] if sym in partner else [],
-            "audio": audio, "art": None,
+            "audio": audio, **art_fields(sym),
             "desc_zh": vowel_desc(row["region_zh"], row["height_zh"], row["rounding"]),
             "examples": [],
             "av_id": None,
@@ -133,7 +152,7 @@ def main():
             "height_zh": hz, "height_en": hen,
             "rounding": rnd,
             "neighbors": [partner[sym]] if sym in partner else [],
-            "audio": audio_for(sym), "art": None,
+            "audio": audio_for(sym), **art_fields(sym),
             "desc_zh": vowel_desc(rz, hz, rnd),
             "examples": [],
             "av_id": None,
