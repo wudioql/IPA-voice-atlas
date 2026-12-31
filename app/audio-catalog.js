@@ -3064,6 +3064,555 @@ window.IPA_AUDIO_CATALOG = {
       "detail": "/zil/",
       "language": "en-US",
       "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致；SHA-256 已登记；使用者抽听待核。"
+    },
+    "cmn-bi3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-bi3.mp3",
+      "sha256": "3eaa0a41ea45b222d5b4dae04fc901df0f03dc016780134dbb356a57e3e234dc",
+      "label": "比",
+      "detail": "第三声",
+      "language": "cmn",
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "cmn-pi3": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-pi3.mp3",
+      "sha256": "05887932293cb797588f3d82d76e71c22200e013918135383c7a44090646b5b8",
+      "label": "匹",
+      "detail": "第三声；送气对立",
+      "language": "cmn",
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "cmn-gou1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-gou1.mp3",
+      "sha256": "9da91f99d91df3b06d99e8c42d39e46e3764866e775a5f0848a986c435d3e30f",
+      "label": "钩",
+      "detail": "第一声",
+      "language": "cmn",
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "cmn-kou1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-kou1.mp3",
+      "sha256": "13a3eae20dfcb69c4835a8cb3003f77ad7c7b889340e8235aac7ad5451c8552a",
+      "label": "抠",
+      "detail": "第一声；送气对立",
+      "language": "cmn",
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "cmn-qu1": {
+      "collection": "swac-yue-tan-cmn",
+      "file": "collections/swac-yue-tan-cmn/cmn-qu1.mp3",
+      "sha256": "1b928a6a9bf2f1fb554f6da7221c795112c3ec988db5add0f1a2727b9ce7e16e",
+      "label": "区",
+      "detail": "第一声；送气对立",
+      "language": "cmn",
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-bi1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-bi1.opus",
+      "sha256": "da9d4bac081253c77cc3352f3a609a785938a711e8b7ce6b57a5a7c3646272cf",
+      "label": "bi1",
+      "detail": "粤拼 bi1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-pi1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-pi1.opus",
+      "sha256": "075dd5e16735c18ab425bbab906def26e7c2421ab2ea432208e9b55aac9f9d22",
+      "label": "pi1",
+      "detail": "粤拼 pi1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-mi1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-mi1.opus",
+      "sha256": "ba69d72e40cb6e605842dff800dd470f32a8089550e397a7695ebe9cc7db8cd1",
+      "label": "mi1",
+      "detail": "粤拼 mi1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-fi1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-fi1.opus",
+      "sha256": "82cc2f034f30e3754a7f09f6babce69a292d46f2a36c64375c2ac9c010a199b8",
+      "label": "fi1",
+      "detail": "粤拼 fi1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-di1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-di1.opus",
+      "sha256": "c4aa092a05b7780f2677d2d30301e9be236edcef6ba7a97b2e8280b23b3b612a",
+      "label": "di1",
+      "detail": "粤拼 di1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-ti1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-ti1.opus",
+      "sha256": "f76fdfb4a954e3f5cd440ca9db7c34fe13053a95645ac9fb9017e98749590de3",
+      "label": "ti1",
+      "detail": "粤拼 ti1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-be1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-be1.opus",
+      "sha256": "32b8c168421cf0fb69c1eb42b3c5f95bc1f6c20d18f54e70b74750063d624434",
+      "label": "be1",
+      "detail": "粤拼 be1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-pe1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-pe1.opus",
+      "sha256": "d64c7a67e03530e2896caaf933009faac43ca841f88d883b1243d3107627efa4",
+      "label": "pe1",
+      "detail": "粤拼 pe1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-me1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-me1.opus",
+      "sha256": "30f5edf7b2e86aae3e03b8a7efb1cc38d0c78a763671b20c300020d6018f1ad9",
+      "label": "me1",
+      "detail": "粤拼 me1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-fe1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-fe1.opus",
+      "sha256": "a1cc52f44e0a0c8fc0d92b2b6643e1fffa0a2bdf53f6fad7e2b48c691fa83173",
+      "label": "fe1",
+      "detail": "粤拼 fe1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-de1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-de1.opus",
+      "sha256": "91b34493eea168e8b38f158e96a21efc8e7209100ae87da0898e59d2f2fe9285",
+      "label": "de1",
+      "detail": "粤拼 de1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-te1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-te1.opus",
+      "sha256": "0ac4ad4169a86b6385c2ce573c592a44c652292f0fd535012d0e54e18712a3e7",
+      "label": "te1",
+      "detail": "粤拼 te1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-bo1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-bo1.opus",
+      "sha256": "da80bde1f226758a0fdc2e39c40f6fb6201bcfde42ed2c152a927ab87e990b8a",
+      "label": "bo1",
+      "detail": "粤拼 bo1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-po1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-po1.opus",
+      "sha256": "ef4d2e450a523983fc519dc3e276b67997ae3392d2e25c59ddcc0083ef046950",
+      "label": "po1",
+      "detail": "粤拼 po1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-mo1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-mo1.opus",
+      "sha256": "2d22b2866ac7077ac33212b3fbc726c853e7168feabd92ecc6d7518db9f28a90",
+      "label": "mo1",
+      "detail": "粤拼 mo1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-fo1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-fo1.opus",
+      "sha256": "13db4b5df1b2dcdb5945207a3e7db499f3ea0372a168ab147e5fea3b19ba4c4d",
+      "label": "fo1",
+      "detail": "粤拼 fo1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-do1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-do1.opus",
+      "sha256": "911699a665beccce3febba853e9c693851c30606124382c600898679515ed356",
+      "label": "do1",
+      "detail": "粤拼 do1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-to1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-to1.opus",
+      "sha256": "352518fc2c217b6964344313d0914c35e3f71b0515bad75c59456b7fca997960",
+      "label": "to1",
+      "detail": "粤拼 to1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-bong1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-bong1.opus",
+      "sha256": "f4a5c23f7f03cce761c764ad200359abd9c0febc96bd42dacfa5f7df932ea32e",
+      "label": "bong1",
+      "detail": "粤拼 bong1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-pong1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-pong1.opus",
+      "sha256": "94dd2b0286547a6f451f702e21aa42bec103b5f351fc3af91d8791338c087383",
+      "label": "pong1",
+      "detail": "粤拼 pong1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-mong1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-mong1.opus",
+      "sha256": "2c24b2eb5e9419b630f3ba9fa3a8b5e89a6e68d3436683a2dd0943780d3827ae",
+      "label": "mong1",
+      "detail": "粤拼 mong1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-fong1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-fong1.opus",
+      "sha256": "c53e6dc3baebbf5d37b6837a1ad0f2e5aa972832500c476d541e95740997b974",
+      "label": "fong1",
+      "detail": "粤拼 fong1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-dong1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-dong1.opus",
+      "sha256": "7bd0dacdb490b618f89cb4759b6edfd4f6d5af2beb9fea738bd75ea44f1a9caf",
+      "label": "dong1",
+      "detail": "粤拼 dong1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-tong1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-tong1.opus",
+      "sha256": "4de0ba04f196ad712e9eef041f7ff764d030785594e59c6eafd69a20e3344fd0",
+      "label": "tong1",
+      "detail": "粤拼 tong1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-pai1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-pai1.opus",
+      "sha256": "0d8f19ead34226dd73ad3898a51bff07b11d7c0b02bdc5c584f2a3f07d927b75",
+      "label": "pai1",
+      "detail": "粤拼 pai1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-mai1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-mai1.opus",
+      "sha256": "8e9d692cf8d1261740d8c17a42473ee6a20206f7c1deaf5a4d05d988f15a7334",
+      "label": "mai1",
+      "detail": "粤拼 mai1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-fai1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-fai1.opus",
+      "sha256": "e3a6bf643b92c551dfdf734d96306456cab26062a4857198b921bd15aa44e724",
+      "label": "fai1",
+      "detail": "粤拼 fai1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-dai1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-dai1.opus",
+      "sha256": "2767c4605ce1d3e25750fdc0e73c8e810b5f8546ee6bd796f8ca9b2c520f7082",
+      "label": "dai1",
+      "detail": "粤拼 dai1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-tai1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-tai1.opus",
+      "sha256": "8db5132cd7d7fdd896b61d6e18be15abb0e3b16fc541cdf58f66be86be0ec27b",
+      "label": "tai1",
+      "detail": "粤拼 tai1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-bei1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-bei1.opus",
+      "sha256": "a2ffb6984096ab1df0d9314f692916541fb3995a9faf4817f0c26293b09bb408",
+      "label": "bei1",
+      "detail": "粤拼 bei1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-pei1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-pei1.opus",
+      "sha256": "8a3123a1c06918b365afc8400da7ca611286c4824aa09ff08d5b5674b9ec24aa",
+      "label": "pei1",
+      "detail": "粤拼 pei1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-mei1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-mei1.opus",
+      "sha256": "3f9065c0121744194496a621c82b06de1fa967ceb8d3038deffd2a2f6df7256b",
+      "label": "mei1",
+      "detail": "粤拼 mei1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-fei1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-fei1.opus",
+      "sha256": "cb90fc2be7dfbb25a12d11c92f0fee5da86038d230f13f4b0275c2869a73e39b",
+      "label": "fei1",
+      "detail": "粤拼 fei1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-dei1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-dei1.opus",
+      "sha256": "a3c68c8791f1d555f94994479b1670c53a5e84cded84ab4f517754698a3b0587",
+      "label": "dei1",
+      "detail": "粤拼 dei1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-tei1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-tei1.opus",
+      "sha256": "d5188648890b42850f29013c99cb0a62946be92ce8b7e342d5bd903540516b57",
+      "label": "tei1",
+      "detail": "粤拼 tei1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-doi1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-doi1.opus",
+      "sha256": "d32e047e857ba7f439c6c7b4363ab677288970981139e3491ccd7a3e3d7ab602",
+      "label": "doi1",
+      "detail": "粤拼 doi1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-toi1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-toi1.opus",
+      "sha256": "c55361184e37e655a3b10ab5e9b8115020fb994c6be3242d57af525ee9880a4f",
+      "label": "toi1",
+      "detail": "粤拼 toi1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-don1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-don1.opus",
+      "sha256": "b552e20e2ed3f55f32c8db1ce307e70bac58ee2977e0a85bbc54eb8c30be27fe",
+      "label": "don1",
+      "detail": "粤拼 don1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "yue-ton1": {
+      "collection": "jyutnet-kt",
+      "file": "collections/jyutnet-kt/yue-ton1.opus",
+      "sha256": "652199ae1095b578cbfc5b80332cf28e95cfdfd7194838ff7bb85af6c628c7f3",
+      "label": "ton1",
+      "detail": "粤拼 ton1；阶段4扩池",
+      "language": "yue-HK",
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-said": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-said.ogg",
+      "sha256": "71af7c95adf6f34e2f94f9326271698cdd7471d582e09e5d122346155d8eaf93",
+      "label": "said",
+      "detail": "/sɛd/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-sad": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-sad.ogg",
+      "sha256": "6355ed1578e86b8bca51fff638bc4073a045d2c95929e756c5cea97fb6d02953",
+      "label": "sad",
+      "detail": "/sæd/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-dead": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-dead.ogg",
+      "sha256": "9c0103ea2c35e5ff8a06e58efbc848472660a5b8329560b5f1acd4581e341b53",
+      "label": "dead",
+      "detail": "/dɛd/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-dad": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-dad.ogg",
+      "sha256": "b4ea451b1e0cdaf99abbf6e262b96ad5633239c30423836e5ffdced248d9ab64",
+      "label": "dad",
+      "detail": "/dæd/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-head": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-head.ogg",
+      "sha256": "c4d9af7d629190a07453dd9ae5a4cdf324193ceb57b640a67b470fc6a11fe84f",
+      "label": "head",
+      "detail": "/hɛd/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-had": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-had.ogg",
+      "sha256": "3dd5a2c94c7c7d072939d057aedbec80716d0e5f6a92f5cee94163e87c9ed389",
+      "label": "had",
+      "detail": "/hæd/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-leg": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-leg.ogg",
+      "sha256": "d3dfb81eec58de5496cb24fbe1ccfaeb95e58736af910194ea09cc6403e76956",
+      "label": "leg",
+      "detail": "/lɛg/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-cod": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-cod.ogg",
+      "sha256": "aa1d6e8b2cfcb358689fc63d8bc04907a056882442ac0746b8608d028d4206d5",
+      "label": "cod",
+      "detail": "/kɑd/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-hot": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-hot.ogg",
+      "sha256": "7f3846462101e6c80875d1eb22a205cb472a427b586d2933f3db998d5ee6aa3d",
+      "label": "hot",
+      "detail": "/hɑt/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-hut": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-hut.ogg",
+      "sha256": "a71acc04c8e329f9fa0b8009a480fb386785afd844899850f1222e4ebc103eb6",
+      "label": "hut",
+      "detail": "/hʌt/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-sock": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-sock.ogg",
+      "sha256": "5d14e657ba7935b902c3e3a89af96755963c96c5fc5bafe8bfd26028e682b7c6",
+      "label": "sock",
+      "detail": "/sɑk/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-suck": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-suck.ogg",
+      "sha256": "a665644423c9c5fa811a9e7bca2171a9c5a4ce11f9c936e32d7da8fb82bbfed8",
+      "label": "suck",
+      "detail": "/sʌk/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-pop": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-pop.ogg",
+      "sha256": "0381963da9ed7ab5a07c4f3fac0066ccfc8399b86601c5e1a1e6c79727fc00e0",
+      "label": "pop",
+      "detail": "/pɑp/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-pup": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-pup.ogg",
+      "sha256": "275d2748964721ad108d707ba2f50874c88636d6008dac38b72761485bd80822",
+      "label": "pup",
+      "detail": "/pʌp/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-pot": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-pot.ogg",
+      "sha256": "809ab3b51f8dd042dc72199544633860be9bd9aabd5b207bc34fde1814d26d39",
+      "label": "pot",
+      "detail": "/pɑt/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-put": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-put.ogg",
+      "sha256": "8540b2fe4998b91d2853977861b069cb65fba37f87c803e1d13b7108dfe88ad1",
+      "label": "put",
+      "detail": "/pʊt/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+    },
+    "en-duck": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-duck.ogg",
+      "sha256": "cb116aba987b1f7ac0c7b2b3da2ffb44171f51d00689d4e2a6ade8a44d4def0d",
+      "label": "duck",
+      "detail": "/dʌk/",
+      "language": "en-US",
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
     }
   }
 };
