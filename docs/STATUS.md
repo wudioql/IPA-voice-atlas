@@ -7,7 +7,7 @@
 ### 当前执行基线
 
 - 本项目是使用者本人的**私人定制 IPA 学习课程**，按私人验收标准推进：功能可达、点符号能听能看、权利/来源分层清楚。不设真人试点，不做学习效果验证；不把自主完成、目录规模或即时认读题当作掌握证明。
-- 不把无认证的进度 API 暴露到公网；不做多用户账号、跨设备同步、数据库迁移、框架替换或 PWA。
+- 不把无认证的进度 API 暴露到公网；不做多用户账号、跨设备同步、数据库迁移或框架替换。PWA 离线缓存已于阶段 5 落地（壳预缓存＋录音播后缓存，进度流量不走缓存，`file://` 不注册），见「未完成与限制」第 8 项。
 - 保留全部稳定模块 ID、既有 route 与历史进度键/语义；旧 route、历史入口和既有记录继续可达，不迁移、不合并、不重置。
 
 ### 本轮交付（2026-12-30，阶段 1）
@@ -24,7 +24,7 @@
 
 ## 当前验证结果
 
-- **完整测试（2026-12-30 本地实跑）**：`python3 -B -m unittest discover -s tests` 共 **78 项，OK（9 项 SKIP）**（`test_project` 38 项含 356 项资产目录与阶段 3 发音图/波形/总览图一致性校验，浏览器 40 项含全目录 356 段解码）。SKIP 均为缺 ffmpeg/numpy 的普通话声学复算（冻结链条，完整上游语料未入仓）。
+- **完整测试（2026-12-30 本地实跑）**：`python3 -B -m unittest discover -s tests` 共 **83 项，OK（9 项 SKIP）**（`test_project` 40 项含 356 项资产目录、阶段 3 发音图/波形/总览图一致性校验与阶段 5 预缓存清单完整性/预算校验，浏览器 43 项含全目录 356 段解码与阶段 5 复习队列、离线缓存、MinPair 任务持久化用例）。SKIP 均为缺 ffmpeg/numpy 的普通话声学复算（冻结链条，完整上游语料未入仓）。
 - `python3 tools/audit_graph.py --self-test`：PASS（31 个模块、59 条建议先修边）。`python3 tools/build_curriculum.py --check`：PASS（生成数据与框架一致）。`node --check` 覆盖全部 `app/*.js`：PASS。
 - `python3 tools/audit_symbols.py`：PASS（87 符号；与三张 AV 映射 CSV 的编号集合和特征一致；已挂接音频文件存在）。
 - GitHub Actions 严格模式配置不变（`IPA_REQUIRE_BROWSER=1` 时浏览器缺失即失败）；最近一次托管运行通过记录为 2026-12-12 基线的 [49779317989](https://github.com/wudioql/IPA-voice-atlas/actions/runs/49779317989)，本轮本地实跑结果以本文件为准。
@@ -40,6 +40,7 @@
 5. **逐 IPA 符号、语言和口音专家审校未完成**；不声称听辨、标准发音、跨说话人迁移或掌握认证。
 6. **持续保护个人与私人层**：`app/data` 真实进度禁止读取/覆盖/提交/测试用真实文件；`private-av/` 与 `app/private-av/` 不得入仓、推送或公开部署（见放置规范红线）。
 7. **私人定制定位**：[`学习者试点执行方案`](research/学习者试点执行方案.md) 已作废归档，不得再作为任何阶段门槛。
+8. **阶段 5 已落地（2026-12-30）：个人复习队列＋离线缓存**（设计稿 `docs/plan/阶段5复习队列与离线缓存设计.md`（`8a5ee8b`），实施 `d8dd026`）。复习队列（`app/review.js`）按练习条目（kind＋target）由既有首答历史派生排程：间隔阶梯 1/3/7/14/30 天按末尾连对数取档、每日建议上限 10 条、revisit 只计暴露推迟到期、heldout 排除且统计单列；零新增状态字段，首页只称「建议」，不代表掌握程度。离线缓存（`app/sw.js`，http 下注册）预缓存壳＋发音图（174 文件 ≈1.49 MB，清单完整性与 10 MB 预算由测试锁定）、录音播后运行时缓存、导航网络失败回退缓存首页；`/api/` 永不拦截，`file://` 不注册。附带修复 `minpairTasks` 三处白名单缺失（此前服务模式 MinPair 任务状态不保存、含该键的备份导入被整单拒绝）。限制：离线需先以 http 地址打开过一次；未播放过的录音离线不可用；复习间隔为固定阶梯、不自适应；队列条目跳转已实测（4 类条目点击跳页＋2 个深锚点位置核对，12 个锚点 id 静态核对均存在）。
 
 ## 信息真源索引
 
@@ -48,7 +49,7 @@
 - **稳定模块 ID、标题和建议先修**：[`docs/research/四语言知识结构与学习依赖.md`](research/四语言知识结构与学习依赖.md)。
 - **分组、大纲、模块发布标签和页面关联**：`tools/build_curriculum.py`；生成视图为 `app/curriculum-data.js` 和 `docs/plan/课程总框架与制作路线.md`（勿直接编辑）。
 - **符号数据表**：`tools/build_symbols.py` 生成 `app/symbols-data.js`（勿直接编辑）；AV 事实映射为 `docs/research/av-*.csv`，背景见 [`AV-Phonetics资源地图.md`](research/AV-Phonetics资源地图.md) 与 [`AV-Phonetics本地层放置规范.md`](research/AV-Phonetics本地层放置规范.md)。
-- **主线课文与认读题**：`app/ipa-course.js`；路由和共享题库接线：`app/app.js`；图表与抽屉：`app/symbol-chart.js`；进度双模式与导入导出：`app/progress.js`。
+- **主线课文与认读题**：`app/ipa-course.js`；路由和共享题库接线：`app/app.js`；图表与抽屉：`app/symbol-chart.js`；进度双模式与导入导出：`app/progress.js`；复习队列（只读派生、无状态落盘）：`app/review.js`；离线缓存：`app/sw.js`。
 - **历史过程（非当前状态）**：[`docs/research/progress.md`](research/progress.md) 只按日期追加；旧方案和覆盖研究文件只作历史参考。
 
 README 提供项目介绍与运行方法；架构说明描述代码和数据流；二者不维护另一份当前状态。

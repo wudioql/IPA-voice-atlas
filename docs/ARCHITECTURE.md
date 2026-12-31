@@ -7,6 +7,7 @@
 - `tools/build_curriculum.py` 生成 `app/curriculum-data.js` 与 `docs/plan/课程总框架与制作路线.md`。前者供 `app/curriculum-ui.js` 和 `app/app.js` 显示目录、模块页和历史入口；生成文件不直接编辑。
 - `app/ipa-course.js` 保存 IPA 主线课文与认读题；`app/app.js` 注册主线路由，并将题目接入共享测验系统。语言参照页面由现有语言脚本提供；选读不作为主线先修条件。
 - 符号表真源为事实映射 CSV（`docs/research/av-*.csv`）与官方图表枚举，`tools/build_symbols.py` 生成 `app/symbols-data.js`；`app/symbol-chart.js` 渲染可点击四边形/辅音网格与详情抽屉，私人层媒体按放置规范的确定性路径探测，缺失自动降级。 符号音频的逐文件真源为 `docs/research/commons-ipa-audio-register.csv`，`tools/fetch_commons_ipa.py` 下载 Commons 原件登记进 `app/audio/catalog.json`，`tools/build_audio_catalog.py` 生成浏览器目录；阶段 3 发音图同样以登记表＋抓取脚本接入抽屉与发音器官总览页（主系矢状图、87 个登记录音波形与 4 张总览图均已登记/生成）；AV Phonetics 只在被忽略的本机私人层按确定性路径探测，不进公开部署。
+- 复习建议由 `app/review.js` 从既有听辨历史只读派生排程（无状态落盘，不改变任何冻结练习语义）；离线支持由 `app/sw.js` 提供：http/https 下注册，预缓存壳与发音图（清单完整性与体积预算由测试锁定）、录音播后运行时缓存，进度流量（`/api/`）永不拦截，`file://` 模式不注册。
 - 五个旧普通话专题使用原 route ID，保留页面、音频、来源和进度记录；目录及页面将其标为历史参考，课程重排不迁移或重置记录。过程与来源细节见 `docs/research/progress.md` 和音频登记，不在架构文档重复维护。
 - 整体实现/测试状态只记在 `docs/STATUS.md`；此处只说明系统组成与数据流。
 

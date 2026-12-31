@@ -9,6 +9,7 @@
 - **稳定模块 ID、标题和建议先修**：`docs/research/四语言知识结构与学习依赖.md`。
 - **模块分组、大纲、页面关联和模块发布标签**：`tools/build_curriculum.py` 的 `PLAN`；生成的 `app/curriculum-data.js` 与 `docs/plan/课程总框架与制作路线.md` 不直接编辑。
 - **IPA 主线页面和认读题**：`app/ipa-course.js`；运行时路由与共享题库接线在 `app/app.js`；进度双模式（服务器 API / localStorage）与 JSON 导入导出在 `app/progress.js`。
+- **复习队列与离线缓存**：`app/review.js`（由既有听辨历史只读派生排程，无状态落盘；改排程口径须同步设计稿与浏览器用例）；`app/sw.js`（版本化预缓存清单，改壳文件须同步清单并 bump `SHELL_VERSION`，`tests.test_project` 校验完整性与 10 MB 预算；`/api/` 永不拦截）。设计见 `docs/plan/阶段5复习队列与离线缓存设计.md`。
 - **符号数据表**：`tools/build_symbols.py` 生成 `app/symbols-data.js`（真源为 `docs/research/av-*.csv` 事实映射与官方图表枚举），生成文件不直接编辑，改后跑 `tools/audit_symbols.py`；图表与抽屉在 `app/symbol-chart.js`。
 - **IPA 音频登记**：`docs/research/commons-ipa-audio-register.csv` 为逐文件来源/许可/哈希真源，`tools/fetch_commons_ipa.py` 幂等抓取 Commons 原件并登记进 `app/audio/catalog.json`（改后跑 `tools/build_audio_catalog.py`）；符号音频挂接由 `build_symbols.py` 读取登记表。发音图登记表为 `docs/research/articulation-register.csv`，总览图登记表为 `docs/research/articulators-register.csv`（均由 `tools/fetch_articulation.py` 抓取、`tools/audit_articulation.py` 校验；`tools/build_articulator_data.py` 生成 `app/articulator-data.js`）；登记录音波形由 `tools/build_waveforms.py` 生成到 `app/art/waveforms/<asset_id>.svg`。规则见 `docs/plan/阶段3发音图基线与要求.md`。
 - **AV 本地层**：`docs/research/AV-Phonetics本地层放置规范.md` 与 `AV-Phonetics资源地图.md`；`private-av/`、`app/private-av/` 只在本机，禁止入仓、提交、推送或在测试中读取（见规范红线）。

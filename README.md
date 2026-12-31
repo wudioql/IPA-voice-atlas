@@ -12,7 +12,7 @@
 python3 app/server.py
 ```
 
-本机浏览器打开 <http://localhost:8000>。也可直接双击 `app/index.html` 离线使用：无项目服务时进度自动存浏览器本地存储（见下）。端口可通过 `PORT` 环境变量修改，例如 `PORT=8001 python3 app/server.py`。首页首先显示 IPA 主线模块，再显示四个可跳过的语言参照入口；课程总目录可以直接进入主线、模块大纲或已有参照页面。
+本机浏览器打开 <http://localhost:8000>。也可直接双击 `app/index.html` 离线使用：无项目服务时进度自动存浏览器本地存储（见下）。以 http 地址打开过一次后，页面与已播放过的录音会缓存到本设备，断网也能打开使用（`file://` 模式不启用此缓存）。端口可通过 `PORT` 环境变量修改，例如 `PORT=8001 python3 app/server.py`。首页首先显示 IPA 主线模块，再显示四个可跳过的语言参照入口；课程总目录可以直接进入主线、模块大纲或已有参照页面。
 
 服务默认监听 `0.0.0.0` 以支持开发预览，**没有登录或多用户隔离**，不要将它直接暴露到不可信网络或公网。`/api/progress` 是无身份认证的读写接口；禁止静态访问 `app/data` 不等于 API 安全。
 
@@ -44,6 +44,7 @@ ipa-voice-atlas/
 │   ├── curriculum-ui.js              # 主线目录、选读入口和历史区
 │   ├── batch.js / languages.js       # 四语言选读参照与现有专题页
 │   ├── progress.js / listening.js    # 进度双模式（服务器 API / 本地存储）与听辨控件
+│   ├── review.js / sw.js             # 今日复习建议（只读派生排程）与离线缓存（Service Worker）
 │   ├── audio/                        # 音频、哈希、来源与许可（含 IPA 单音登记集）
 │   ├── art/                          # 公开许可发音图、登记录音波形与总览图（逐文件登记在 docs/research）
 │   ├── data/                         # 本地私有进度，不提交、不测试

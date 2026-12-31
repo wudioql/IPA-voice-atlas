@@ -521,3 +521,19 @@
 - 8 个缺口音（ⱱ、ɾ、ɬ、ɮ、l、ɭ、ʎ、ʟ）曾本站自绘两版（手写坐标路径与样条过点），经使用者对照既有系列参照图检视均未达质量，已撤回不入库：逐音图覆盖维持 48/59，缺口恢复空缺（ʔ/h/ɦ 仍为设计内声门通用图）。
 - 同轮数据更正保留：ⱱ 部位由源表误标「双唇/Bilabial」改为唇齿/Labiodental（`av-consonant-mapping.csv` 050 行，抽屉描述同步更正）。
 - 外部绘制交接规格见 `docs/research/阶段3缺口图绘制交接说明.md`（提示词、378×400 与灰黑风格硬规格、解剖地标坐标、逐音接触点、参照图清单、许可双口径、回传清单）；8 图回传后本站校验登记接入。
+
+## 2026-12-30 · 阶段 5 复习队列与离线缓存（设计批准后实施）
+
+- 设计稿 `docs/plan/阶段5复习队列与离线缓存设计.md` 经使用者确认推荐口径（A 条目制排程 / B 阶梯 1·3·7·14·30 天、每日建议上限 10 条 / C 壳+art 预缓存、音频播后缓存）后开工，实施提交 `d8dd026`（原白名单修复、复习队列、离线缓存三笔，整理时压为一笔）。
+- 附带修复（设计 §2）：`minpairTasks` 曾不在 `app/progress.js` 的 `fields`/`IMPORT_OBJECTS` 与 `app/server.py` 的 `OBJECTS` 任一白名单——服务模式下 MinPair 任务状态不落盘（含该键的本地导出导入整单被拒）。三处同步补键，项目用例断言三处存在、浏览器用例验证服务模式重载保留与含键备份可导入。
+- 复习队列（`app/review.js`，IIFE 暴露 `window.ReviewQueue`，在 `app.js` 前加载）：纯函数 `buildReviewQueue(rows, now, limit=10)` 只读三条既有历史、零新增 state 字段（导入导出天然保持）。条目键 `kind|key`（key 由各 kind 的 target/syllable 派生，12 个听辨 kind 全覆盖）；仅首答基线行（attempt 空或 first、phase 非 heldout/revisit）构成序列，末尾连续答对数映射间隔档，`dueAt＝最近暴露＋间隔`，revisit 行只刷新暴露时间从而推迟到期，heldout 不入队；不确定（correct=null）计入序列但不算连对。到期排序逾期降序、连对升序、名称升序，上限 10 条，溢出提示「另有 N 个顺延到明天」。首页主线进度节后渲染「今日复习建议」卡，文案只称建议并明说不代表掌握程度；`reviewStats` 分线统计识读首答（由 `answers` 中含 correct 条目派生）与各练习组首答/答对/不确定，heldout 单列「留出音节（迁移样例）…不与练习混算」，英语两 MinPair 池合并一行。条目点击经既有 `go(page, anchor)` 跳各页现有锚点。
+- 离线缓存（`app/sw.js`）：`SHELL_VERSION='ipa-shell-v1'` 预缓存 174 文件实测 1,489,444 字节（壳+fonts+art，不含 audio/ 与运行时 `data/progress.json`）；导航网络优先、失败回退缓存首页；静态资源 cache-first 并回写；`/audio/collections/` 走独立 `AUDIO_CACHE` 运行时缓存；`/api/` 与非 GET、跨源请求不拦截。`index.html` 在 https? 下注册，`file://` 不注册（界面上有无 API 不是判据，测试改断言「无注册」——本机 Chromium 在 file:// 下 `serviceWorker in navigator` 为真但注册不可用）。关于页新增「离线缓存」说明段。
+- 清单防漂移：`tests.test_project` 新增用例从 `sw.js` 解析 PRECACHE 与文件系统逐集核对（根目录 *.js 除 sw 本身 + fonts/ + art/ 递归），并断言总量 <10 MB；变更壳文件须同步清单并 bump 版本号（activate 清理旧 `ipa-` 缓存）。
+- 测试侧插曲：首次全套浏览器回归出现时序 flake（`test_pending_save_and_network_retry` 重试请求未在窗口内到达、复习用例状态等待超时），根因是每用例新 context 都触发 174 文件预缓存、与时序敏感断言争用服务器；处置为 harness 默认 context 加 `service_workers='block'`（注册调用被拒、内联代码已有 catch），离线专项用例自建允许 SW 的 context 独立启停服务器验证「断网后首页可开＋已播录音可取＋file:// 无注册」。处置后全套复跑；最终 `tests.test_project` 40 项 OK（9 SKIP）＋浏览器 43 项 OK，合计 83 项。
+- 未做/边界：队列跳转锚点按各页现有 id 接线，后以一次性脚本实测 4 类条目点击跳页、2 个深锚点（minpairEnMid、jaMora）落位 top=68，并静态核对 12 个锚点 id 均存在，未逐条人工点检全部 12 类；离线需 http 首开一次，未播录音离线不可用；间隔阶梯固定不自适应；无 manifest/安装提示（设计内不做）。阶段 5 验收清单见设计稿 §7。
+
+## 2026-12-30 · 仓库整理（文件与文档口径、提交压平）
+
+- 文件：工作区无误入仓库的临时文件（仅忽略中的 `private-av/` 与测试缓存，已清缓存）；过程备份分支保留 `backup/pre-tidy`，整理前状态另存 `backup/pre-stage5-squash`。
+- 文档口径：AGENTS 信息真源补复习队列/离线缓存条目；README 结构树与运行说明补 `review.js`/`sw.js` 及 http 首开后离线缓存口径；ARCHITECTURE 补复习派生与 SW 数据流一句；阶段 5 设计稿状态行由「待确认」改为「已批准并实施」并更新提交引用；STATUS 与本文件中的旧三笔哈希更新为压平后 `d8dd026`（设计 `8a5ee8b`）。
+- 提交整理：阶段 5 五笔（设计/白名单修复/复习队列/离线缓存/文档）压为三笔（设计 `8a5ee8b`、实施 `d8dd026`、本笔文档）；最终代码与测试文件树与压平前逐字节一致（`git diff` 对照验证），仅文档修改。本地 main 与 origin 历史已分叉（此前重整所致），推送需强推，由使用者执行。
