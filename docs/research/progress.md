@@ -507,3 +507,10 @@
 - 挂载：普通话页送气试听区下方、粤语页附录下方、英语元音页「再练两组」、日语音拍页第 4 节各一处；`app/index.html` 在 `app.js` 前加载，`renderPage` 按页挂载。既有冻结练习（tang 声调、粤语 2/5 调预注册选材、英语高前元音池）语义未改。
 - 踩坑记录：`const MinPair` 是经典脚本的词法全局，不是 `window` 属性，`window.MinPair` 守卫恒假导致挂载失效；改用 `typeof MinPair !== 'undefined'`。
 - 验证：新增浏览器用例 `test_minpair_mandarin_aspiration_round_records` 通过；英语/普通话/日语/粤语相关定向用例通过；隔离副本目检五组挂载均渲染、无页面错误；`tests.test_project` 38 项 OK（9 SKIP），全 JS `node --check` 通过。
+
+## 2026-12-30 · 阶段 4 听辨池扩容（MinPair 扩池）
+
+- 方法：`git clone --depth 1 --filter=blob:none --no-checkout` 浅克隆 audio-cmn、jyutnet、tofugu 三仓，用 `ls-tree` 文件清单先核候选存在性再按固定提交 raw 下载，不整仓拉取、不新增说话人。普通话同调送气对多数候选不在 96k/hsk（如波/坡、补/普缺一侧），实际新增同调对：比/匹、钩/抠、居/区（区新下、居复用既有登记），公/空、知/吃、字/刺复用既有登记。粤语按第一调声母格扩 i/e/o/ong/ai/ei 六韵母（oi、on 仅 d/t 有文件，只收 doi1/toi1/don1/ton1）。英语新增 17 词全部核为 Dvortygirl 并与 Commons SHA-1 一致（lag、cud、cop、doc、dock 无文件或他人录音，未强凑）。日语同音异调对除あめ外无可靠同说话人东京对（はし禁用重申），本轮不扩。
+- 登记：新增 61 段入 catalog（295→356；普通话 94→99、粤语 72→111、英语 33→50），居与 bai1 两段同哈希复用既有条目；`build_audio_catalog.py` 重生成，`audit_audio.py` 全过。verification 沿用「使用者抽听待核」口径。
+- 池子：`app/minpair.js` 四组扩容——普通话送气 6→12 对并更新选项文案（b/d/g/j/zh/z 对 p/t/k/q/ch/c）；粤语声母 12→52 音节（10 个韵母，标题改「多韵母」）；英语 /ɛ/~/æ/ 4→7 对＋leg 单例；/ɑ/~/ʌ/ 2→5 对＋cod/duck 单例（cup 原单例保留）。pot/put（/ɑ/~/ʊ/）仅登记词例、未入练习，待另设组。冻结练习（tang、粤语 2/5、英语高前池）未动。
+- 验证：`tests.test_project` 38 项 OK（9 SKIP）；浏览器定向用例（MinPair 普通话轮、英语元音单元）通过；全目录 356 段浏览器解码用例通过；MinPair 全部 106 个 token 与 catalog 对照无缺失，`node --check` 通过。
