@@ -22,7 +22,7 @@ av_id,symbol,symbol_codepoint,av_title_raw,manner_code,manner_zh,manner_en,place
 040,ʙ,U+0299,ʙ,04,颤音,Trill,双唇,Bilabial,voiced,consonants-1/040,consonants-2/040,consonants-3/040,
 041,r,U+0072,r,04,颤音,Trill,齿龈,Alveolar,voiced,consonants-1/041,consonants-2/041,consonants-3/041,
 042,ʀ,U+0280,ʀ,04,颤音,Trill,小舌,Uvular,voiced,consonants-1/042,consonants-2/042,consonants-3/042,
-050,ⱱ,U+2C71,ѵ,05,拍音或闪音,Tap/Flap,双唇,Bilabial,voiced,consonants-1/050,consonants-2/050,consonants-3/050,AV SC title codepoint is U+0475 (Cyrillic izhitsa); official symbol is U+2C71
+050,ⱱ,U+2C71,ѵ,05,拍音或闪音,Tap/Flap,唇齿,Labiodental,voiced,consonants-1/050,consonants-2/050,consonants-3/050,AV SC title codepoint is U+0475 (Cyrillic izhitsa); official symbol is U+2C71
 051,ɾ,U+027E,ɾ,05,拍音或闪音,Tap/Flap,齿龈,Alveolar,voiced,consonants-1/051,consonants-2/051,consonants-3/051,
 052,ɽ,U+027D,ɽ,05,拍音或闪音,Tap/Flap,卷舌,Retroflex,voiced,consonants-1/052,consonants-2/052,consonants-3/052,
 060,ɸ,U+0278,ɸ,06,擦音,Fricative,双唇,Bilabial,voiceless,consonants-1/060,consonants-2/060,consonants-3/060,

@@ -936,8 +936,8 @@ window.IPA_SYMBOLS = [
     "pulmonic": true,
     "manner_zh": "拍音或闪音",
     "manner_en": "Tap/Flap",
-    "place_zh": "双唇",
-    "place_en": "Bilabial",
+    "place_zh": "唇齿",
+    "place_en": "Labiodental",
     "voicing": "voiced",
     "neighbors": [
       "ɾ"
@@ -948,7 +948,7 @@ window.IPA_SYMBOLS = [
     "art_source": null,
     "art_license": null,
     "art_creator": null,
-    "desc_zh": "双唇部位的拍音/闪音：发音器官短暂轻触后立即离开，时长极短。",
+    "desc_zh": "唇齿部位的拍音/闪音：发音器官短暂轻触后立即离开，时长极短。",
     "examples": [],
     "av_id": "050",
     "av_number": null
