@@ -500,3 +500,10 @@
 - 粤语：粤语页新增附录试听区——aa 韵母第一调的声母格（baa1/paa1/maa1/faa1/daa1/taa1）与 baa 六调整套；不改 2/5 调练习的预注册选材（fu/si 教学集＋heldout 四音节保持原样）。
 - 日语：音拍页第 4 节新增雨/飴（あめ）同男声高低对照试听，并标注はし组因说话人/方言混杂未接入。
 - 验证：`node --check` 全 JS 通过；`tests.test_project` 38 项 OK（9 SKIP）；定向浏览器用例（英语元音单元、普通话练习、日语音拍、粤语升调）通过。
+
+## 2026-12-30 · 阶段 4 计分听辨练习（通用 MinPair 引擎）
+
+- 新建 `app/minpair.js`：数据驱动的最小对立听辨引擎（5 组：普通话送气对 12 词、粤语声母格 12 音节、英语 /ɛ/~/æ/ 8 词、/ɑ/~/ʌ/ 5 词、日语あめ高低 2 词）。每组 3 题一轮，听完整段才能选（含「不确定」不计分），反馈区重播本题并播放配对词对照；作答经 `recordAttempt` 以独立 kind（`minpair-*`）写入共享听辨历史，首答与重做分开计数，任务状态存 `state.minpairTasks` 可续做。
+- 挂载：普通话页送气试听区下方、粤语页附录下方、英语元音页「再练两组」、日语音拍页第 4 节各一处；`app/index.html` 在 `app.js` 前加载，`renderPage` 按页挂载。既有冻结练习（tang 声调、粤语 2/5 调预注册选材、英语高前元音池）语义未改。
+- 踩坑记录：`const MinPair` 是经典脚本的词法全局，不是 `window` 属性，`window.MinPair` 守卫恒假导致挂载失效；改用 `typeof MinPair !== 'undefined'`。
+- 验证：新增浏览器用例 `test_minpair_mandarin_aspiration_round_records` 通过；英语/普通话/日语/粤语相关定向用例通过；隔离副本目检五组挂载均渲染、无页面错误；`tests.test_project` 38 项 OK（9 SKIP），全 JS `node --check` 通过。
