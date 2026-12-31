@@ -3018,7 +3018,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "雨（あめ）",
       "detail": "雨 あめ / 高低音调对",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：该对两段同为男声，相对高低轮廓可对照（绝对音高仍受语调影响）。"
     },
     "ja-candy-ame": {
       "collection": "tofugu-wanikani-ja",
@@ -3027,34 +3027,34 @@ window.IPA_AUDIO_CATALOG = {
       "label": "飴（あめ）",
       "detail": "飴 あめ / 高低音调对",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：该对两段同为男声，相对高低轮廓可对照（绝对音高仍受语调影响）。"
     },
     "ja-bridge-hashi": {
       "collection": "tofugu-wanikani-ja",
       "file": "collections/tofugu-wanikani-ja/ja-bridge-hashi.mp3",
       "sha256": "90e7bd93dad1c6ff0721b102bb917bab34f5072e0de31f9c62f9639b4a6348ec",
       "label": "橋（はし）",
-      "detail": "橋 はし / 高低音调三词",
+      "detail": "橋 はし / はし组（试听标注：不可作东京最小三元组）",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
     },
     "ja-edge-hashi": {
       "collection": "tofugu-wanikani-ja",
       "file": "collections/tofugu-wanikani-ja/ja-edge-hashi.mp3",
       "sha256": "b8fdd924ec3d9d4cd23f0c8f5a2c49e47c20b4eda236841cbbb5d6f3f365cee8",
       "label": "端（はし）",
-      "detail": "端 はし / 高低音调三词",
+      "detail": "端 はし / はし组（试听标注：不可作东京最小三元组）",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
     },
     "ja-chopsticks-hashi": {
       "collection": "tofugu-wanikani-ja",
       "file": "collections/tofugu-wanikani-ja/ja-chopsticks-hashi.mp3",
       "sha256": "255b1f48c5183b8f7b8c008d419d19417106b9b5fe9988e1b25bab8dbb084c27",
       "label": "箸（はし）",
-      "detail": "箸 はし / 高低音调三词",
+      "detail": "箸 はし / はし组（试听标注：不可作东京最小三元组）",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
     }
   }
 };

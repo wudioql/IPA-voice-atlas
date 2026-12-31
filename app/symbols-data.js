@@ -1674,7 +1674,7 @@ window.IPA_SYMBOLS = [
         "ipa": "[haɕi]",
         "asset_id": "ja-bridge-hashi",
         "file": "collections/tofugu-wanikani-ja/ja-bridge-hashi.mp3",
-        "note": "日语整词例，词首 h；高低音调对见日语页"
+        "note": "日语整词例，词首 h；はし组不可作东京音调最小三元组（试听标注见来源许可页）"
       }
     ],
     "av_id": "0620",
