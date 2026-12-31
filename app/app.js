@@ -218,7 +218,8 @@ function welcome() {
       <div class="section-head"><h2>IPA 主线自主标记完成</h2><b id="completionCount">${done} / ${ipaCoreMarkable.length}</b></div>
       <progress aria-label="IPA 主线自主完成的模块数" value="${done}" max="${ipaCoreMarkable.length}"></progress>
       <p>只统计 14 个 IPA 核心模块的自主标记；其他模块的完成记录独立保存，不计入此主线比例。该标记不代表通过诊断或已掌握听辨。</p>
-    </section>`;
+    </section>
+    ${typeof ReviewQueue !== 'undefined' ? ReviewQueue.cardHTML(state) : ''}`;
 }
 // Four working units, stated as what the learner can do right now. This is an index
 // of existing practice, not a claim that the module behind it is complete.
@@ -478,7 +479,7 @@ function yue() {
 
 function about(){return `${header('ABOUT & BACKUP','关于与备份说明','音频来源、进度保存位置、备份与恢复说明。')}<div class="lesson"><h2>音频来源与限制</h2><p>beat 与 bit 为 Wikimedia Commons 上的美式英语词例录音，作者 Dvortygirl，许可 CC BY-SA 3.0。播放依赖访问 Wikimedia 的网络。这两段词例在制作环境曾被限流，但用户已反馈其设备播放正常；不同网络可能不同。另在“听辨小练习”提供三段本地 IPA 单音示范。</p><p class="source"><a href="https://commons.wikimedia.org/wiki/File:En-us-beat.ogg" target="_blank" rel="noopener">beat 来源及许可 ↗</a> &nbsp; · &nbsp; <a href="https://commons.wikimedia.org/wiki/File:En-us-bit.ogg" target="_blank" rel="noopener">bit 来源及许可 ↗</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0 ↗</a></p><h2>进度保存在哪里？</h2><p>网页向项目服务提交进度，由服务写入 <code>data/progress.json</code>。清除浏览器记录通常不会删除此文件。若项目目录被清除或运行环境重置，进度仍可能丢失。确认已保存后，关闭服务，将 <code>app/data/progress.json</code> 复制到项目外的私人目录。不同设备和不同项目副本不会自动同步。</p><p>看到“未保存”，请保留当前页。网络恢复后点重试。若其他页面已更新，先下载本页草稿，再读取新版，对照草稿补录；不要直接覆盖文件。下载内容可能包含个人笔记，请勿公开。</p><p>要留一份副本，可在下面下载当前的完整进度（包含笔记与听辨历史）。下载的是浏览器已载入的版本，不是自动定时备份。</p>
 <p><button class="btn light" onclick="progress.download('backup')">下载进度备份 JSON</button></p><p><b>导入进度：</b>选择此前下载的备份 JSON 导入（项目存档与本设备存档的文件通用，同为 v1 字段）。导入会完整替换当前进度，不合并；导入前请先下载当前备份，以免丢失。</p><p><input type="file" accept="application/json,.json" onchange="progress.importFromFile(this)" aria-label="导入进度 JSON 文件"></p><p><b>直接打开页面文件时：</b>如果不用项目服务、直接双击打开页面文件，或使用的静态托管没有进度接口，进度改存到浏览器本机存储（界面显示“已保存到本设备”），清除浏览器数据会丢失，请用上面的下载留一份副本；用项目服务打开时仍存到项目文件。</p>
-<p><b>手动恢复：</b>先停止项目服务，并把当前 <code>app/data/progress.json</code> 另存到项目外；再把要恢复的备份文件复制为 <code>app/data/progress.json</code>，然后重启服务并核对进度。恢复会用备份<strong>完整替换</strong>当前进度，不会合并；备份之后的新答案、笔记和记录可能不在旧备份里。没有先留好当前副本时不要覆盖，也不要在服务运行时替换文件。备份可能含私人笔记，请勿公开或上传。</p>
+<p><b>离线缓存：</b>以项目服务（http 地址）在浏览器中打开过一次后，页面文件与已播放的录音会缓存到本设备，断网也能打开已缓存页面、重播听过的录音；直接双击打开页面文件时不启用缓存。缓存按版本自动更新，清除浏览器数据会一起清除。进度保存本身不走缓存：断网时按上面说明落到本设备存储。</p><p><b>手动恢复：</b>先停止项目服务，并把当前 <code>app/data/progress.json</code> 另存到项目外；再把要恢复的备份文件复制为 <code>app/data/progress.json</code>，然后重启服务并核对进度。恢复会用备份<strong>完整替换</strong>当前进度，不会合并；备份之后的新答案、笔记和记录可能不在旧备份里。没有先留好当前副本时不要覆盖，也不要在服务运行时替换文件。备份可能含私人笔记，请勿公开或上传。</p>
 <p>项目不提供账户、跨设备同步或自动备份，进度接口无认证。请勿将服务暴露于不可信的公共网络。</p><h2>本页不包含</h2><p>尚未制作大部分课程、完整 IPA 对照表、间隔复习或完整音频库。完成按钮为自主标记，不是能力认证。</p><button class="btn light" onclick="go('welcome')">返回首页</button></div>`}
 function render() {
   nav();

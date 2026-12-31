@@ -1,5 +1,5 @@
 """Dependency-free checks. A disposable app copy is used for all API writes."""
-import hashlib, json, os, shutil, socket, subprocess, sys, tempfile, time, unittest
+import hashlib, json, os, re, shutil, socket, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.error import HTTPError, URLError
@@ -764,6 +764,27 @@ class LocalProgressChecks(unittest.TestCase):
         # manual server-file restore instructions must stay intact
         for instruction in ('手动恢复', '停止项目服务', '另存到项目外', '完整替换', '不要在服务运行时替换'):
             self.assertIn(instruction, app)
+
+    def test_minpair_tasks_whitelisted_everywhere(self):
+        progress = (APP / 'progress.js').read_text(encoding='utf-8')
+        # fields (patch sending) + IMPORT_OBJECTS (import validation)
+        self.assertGreaterEqual(progress.count("'minpairTasks'"), 2)
+        server = (APP / 'server.py').read_text(encoding='utf-8')
+        self.assertIn("'minpairTasks'", server)
+
+    def test_service_worker_precache_complete_and_within_budget(self):
+        sw = (APP / 'sw.js').read_text(encoding='utf-8')
+        m = re.search(r'const PRECACHE = \[(.*?)\];', sw, re.S)
+        self.assertIsNotNone(m, 'PRECACHE list not found in sw.js')
+        listed = re.findall(r"'([^']+)'", m.group(1))
+        self.assertIn('index.html', listed)
+        expected = {'index.html', 'style.css'}
+        expected.update(p.name for p in APP.glob('*.js') if p.name != 'sw.js')
+        for d in ('fonts', 'art'):
+            expected.update(str(p.relative_to(APP)) for p in (APP / d).rglob('*') if p.is_file())
+        self.assertEqual(set(listed), expected, 'precache list drifted from app assets')
+        total = sum((APP / rel).stat().st_size for rel in listed)
+        self.assertLess(total, 10_000_000)  # stage-5 core-cache budget
 
 
 class GateRemovalChecks(unittest.TestCase):

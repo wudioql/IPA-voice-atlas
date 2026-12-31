@@ -7,7 +7,7 @@ const progress = (() => {
   const LOCAL_KEY = 'ipa-voice-atlas:progress:v1';
   let transport = 'server';
   const fields = ['answers', 'completed', 'last', 'lastSection', 'foundation',
-                  'branchAccess', 'moduleDiagnostics', 'risingPractice', 'mandarinPractice', 'japanesePractice', 'englishVowelPractice', 'clarity'];
+                  'branchAccess', 'moduleDiagnostics', 'risingPractice', 'mandarinPractice', 'japanesePractice', 'englishVowelPractice', 'clarity', 'minpairTasks'];
   const histories = ['listeningAttempts', 'diagnosticAttempts', 'answerTries'];
   const warnBytes = 160_000;
   let tag, acknowledged, pending;
@@ -225,7 +225,7 @@ const progress = (() => {
 
   const IMPORT_FIELDS = [...fields, ...histories, 'version'];
   const IMPORT_OBJECTS = ['foundation', 'branchAccess', 'moduleDiagnostics', 'risingPractice',
-                          'mandarinPractice', 'japanesePractice', 'englishVowelPractice', 'clarity'];
+                          'mandarinPractice', 'japanesePractice', 'englishVowelPractice', 'clarity', 'minpairTasks'];
   function validateImport(data) {
     if (!validV1(data)) return null;
     if (Object.keys(data).some(k => !IMPORT_FIELDS.includes(k))) return null;

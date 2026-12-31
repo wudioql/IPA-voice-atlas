@@ -461,3 +461,9 @@ body.sym-drawer-open { overflow: hidden }
 
 .tree-module-name { padding: 8px; font-size: 13px; font-weight: 600 }
 .tree-module-name span { font-size: 12px; font-weight: 700 }
+
+/* Stage-5 review suggestions (home card) */
+.review-suggestions ul{list-style:none;margin:8px 0;padding:0}
+.review-suggestions li.review-item{margin:6px 0}
+.review-suggestions ul.review-stats{margin-top:10px}
+.review-suggestions ul.review-stats li{margin:2px 0;font-size:.92em;color:#444}

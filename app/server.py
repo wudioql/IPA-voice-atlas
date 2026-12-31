@@ -15,7 +15,7 @@ PROGRESS = '/api/progress'
 MAX_REQUEST = 200_000
 WRITE_LOCK = Lock()
 HISTORIES = {'listeningAttempts', 'diagnosticAttempts', 'answerTries'}
-OBJECTS = {'answers', 'completed', 'foundation', 'branchAccess', 'moduleDiagnostics', 'risingPractice', 'mandarinPractice', 'japanesePractice', 'englishVowelPractice', 'clarity'}
+OBJECTS = {'answers', 'completed', 'foundation', 'branchAccess', 'moduleDiagnostics', 'risingPractice', 'mandarinPractice', 'japanesePractice', 'englishVowelPractice', 'clarity', 'minpairTasks'}
 STRINGS = {'last', 'lastSection'}
 os.chdir(ROOT)
 

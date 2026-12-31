@@ -52,8 +52,11 @@ class BrowserChecks(unittest.TestCase):
         self.data = Path(self.temp.name)/'app'/'data'/'progress.json'
         self.data.unlink(missing_ok=True)  # Only our temporary copy.
         self.errors = []
+        # Service workers are covered by their own offline test; keep the
+        # other tests free of precache traffic and cache-first timing.
         self.context = self.browser.new_context(viewport={'width':390, 'height':844},
-                                                is_mobile=True, has_touch=True)
+                                                is_mobile=True, has_touch=True,
+                                                service_workers='block')
         self.addCleanup(self.context.close)
         self.context.route('https://**/*', lambda r: r.abort())
         self.context.set_default_timeout(3500)
@@ -1149,5 +1152,143 @@ class BrowserChecks(unittest.TestCase):
         p.wait_for_function("state.answers.q1 === 2")
         stored = json.loads(p.evaluate("localStorage.getItem('ipa-voice-atlas:progress:v1')"))
         self.assertEqual(stored['answers'], {'q1': 2})
+
+
+    def test_minpair_task_survives_server_reload_and_import(self):
+        """minpairTasks must persist in server mode and import cleanly (stage5 alignment)."""
+        p = self.open('mandarin')
+        task = p.evaluate("""() => {
+          const ids = MinPair.SETS.cmnAsp.tokens.slice(0, 3).map(t => t.id);
+          return {version: 1, round: 'test-round-1', items: ids, index: 0, step: 'listen'};
+        }""")
+        p.evaluate(f"state.minpairTasks = {{minpairCmnAsp: {json.dumps(task)}}}; save()")
+        p.get_by_text('已保存到项目', exact=True).wait_for()
+        p.reload(wait_until='domcontentloaded')
+        p.wait_for_function("state.minpairTasks?.minpairCmnAsp?.round === 'test-round-1'")
+        payload = json.dumps({'version': 1, 'answers': {}, 'completed': {},
+                              'last': 'welcome', 'minpairTasks': {'minpairCmnAsp': task}}).encode()
+        p.goto(self.url + '#about', wait_until='domcontentloaded')
+        p.get_by_text('进度已载入').wait_for()
+        p.locator('input[type="file"]').set_input_files(
+            files={'name': 'progress.json', 'mimeType': 'application/json', 'buffer': payload})
+        p.wait_for_function("state.minpairTasks?.minpairCmnAsp?.round === 'test-round-1'")
+        stored = json.loads(self.data.read_text(encoding='utf-8'))
+        self.assertEqual(stored['minpairTasks']['minpairCmnAsp']['round'], 'test-round-1')
+
+
+    def test_review_suggestions_due_overflow_and_stats(self):
+        """Stage-5 queue derives due items from first attempts only (design §3)."""
+        p = self.open('welcome')
+        now = p.evaluate("Date.now()")
+        DAY = 86400000
+        def iso(days_ago):
+            return datetime.fromtimestamp((now - days_ago * DAY) / 1000, tz=timezone.utc).isoformat()
+        def row(kind, days, correct, **kw):
+            r = {'kind': kind, 'attempt': 'first', 'phase': 'practice', 'correct': correct, 'at': iso(days)}
+            r.update(kw); return r
+        rows = [
+            row('mandarin-tang-tone-v4', 2, False, target=2),
+            row('mandarin-tang-tone-v4', 40, True, target=1),
+            row('mandarin-tang-tone-v4', 80, True, target=1),
+            row('mandarin-tang-tone-v4', 90, True, target=1),
+            row('mandarin-tang-tone-v4', 100, True, target=1),
+            row('mandarin-tang-tone-v4', 1, True, target=3),
+            {**row('cantonese-rising-v1', 30, False, syllable='fu', target=5), 'phase': 'heldout'},
+            {**row('cantonese-rising-v1', 40, True, syllable='si', target=2), 'phase': 'revisit'},
+            row('english-high-front-v2', 3, None, target='beat'),
+            {**row('minpair-en-midvowel-v1', 20, True, target='en-bet'), 'attempt': 'retry'},
+        ]
+        p.evaluate(f"state.listeningAttempts = {json.dumps(rows)}; save()")
+        p.reload(wait_until='domcontentloaded')
+        p.wait_for_function("state.listeningAttempts.length >= 10")
+        p.get_by_text('今日复习建议').wait_for()
+        card = p.locator('#reviewSuggestions').inner_text()
+        self.assertIn('普通话声调 · tang2', card)
+        self.assertIn('普通话声调 · tang1', card)
+        self.assertIn('英语高前元音 · beat', card)
+        self.assertNotIn('tang3', card)
+        self.assertNotIn('fu5', card)
+        self.assertNotIn('si2', card)
+        self.assertNotIn('bet /bɛt/', card)
+        self.assertNotIn('已掌握', card)
+        self.assertIn('普通话声调：首答 6 · 对 5 · 不确定 0', card)
+        res = p.evaluate("""() => {
+          const d = n => new Date(Date.now() - n * 86400000).toISOString();
+          const rows = [
+            {kind:'cantonese-rising-v1', syllable:'fu', target:2, attempt:'first', phase:'practice', correct:true, at:d(10)},
+            {kind:'cantonese-rising-v1', syllable:'fu', target:2, attempt:'first', phase:'revisit', correct:false, at:d(1)},
+            {kind:'cantonese-rising-v1', syllable:'fu', target:5, attempt:'first', phase:'practice', correct:true, at:d(10)},
+          ];
+          return ReviewQueue.buildReviewQueue(rows, Date.now()).due.map(x => x.key);
+        }""")
+        self.assertEqual(res, ['cantonese-rising-v1|fu5'])
+        extra = [row('minpair-en-midvowel-v1', 5, False, target=t) for t in
+                 ('en-bet', 'en-bat', 'en-pen', 'en-pan', 'en-bed', 'en-bad', 'en-men', 'en-man')]
+        p.evaluate(f"state.listeningAttempts = state.listeningAttempts.concat({json.dumps(extra)}); save()")
+        p.reload(wait_until='domcontentloaded')
+        p.wait_for_function("state.listeningAttempts.length >= 18")
+        p.get_by_text('今日复习建议').wait_for()
+        self.assertIn('另有 1 个顺延到明天', p.locator('#reviewSuggestions').inner_text())
+        self.assertEqual(p.locator('#reviewSuggestions li.review-item').count(), 10)
+
+    def test_service_worker_offline_shell_and_audio(self):
+        # Own server instance: after one online load the stage-5 service
+        # worker must serve the shell and a played recording from cache
+        # once the server is gone; file:// mode must never register one.
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp) / 'app'
+            shutil.copytree(ROOT / 'app', app, ignore=shutil.ignore_patterns('data', '__pycache__'))
+            (app / 'data').mkdir()
+            sock = socket.socket(); sock.bind(('127.0.0.1', 0)); port = sock.getsockname()[1]; sock.close()
+            url = f'http://127.0.0.1:{port}'
+            proc = subprocess.Popen([sys.executable, '-u', str(app / 'server.py')],
+                                    env={**os.environ, 'PORT': str(port)},
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try:
+                for _ in range(60):
+                    try:
+                        with urlopen(url + '/', timeout=1): break
+                    except OSError: time.sleep(.1)
+                else:
+                    self.fail('offline-test server did not start')
+                ctx = self.browser.new_context()
+                self.addCleanup(ctx.close)
+                page = ctx.new_page()
+                page.set_default_timeout(20000)
+                page.goto(url + '/', wait_until='domcontentloaded')
+                page.get_by_text('进度已载入').wait_for()
+                registered = page.evaluate("""async () => {
+                  const reg = await Promise.race([
+                    navigator.serviceWorker.ready,
+                    new Promise(res => setTimeout(() => res(null), 15000)),
+                  ]);
+                  return !!reg && !!reg.active;
+                }""")
+                self.assertTrue(registered)
+                rel = page.evaluate("""async () => {
+                  const assets = (await (await fetch('audio/catalog.json')).json()).assets;
+                  const file = 'audio/' + Object.values(assets)[0].file;
+                  const res = await fetch(file);
+                  return res.ok ? file : null;
+                }""")
+                self.assertIsNotNone(rel)
+                proc.terminate(); proc.wait(timeout=10); proc = None
+                time.sleep(0.5)
+                page.goto(url + '/', wait_until='domcontentloaded')
+                page.locator('nav button').first.wait_for()
+                self.assertGreater(page.locator('nav button').count(), 3)
+                self.assertTrue(page.evaluate("(async rel => (await fetch(rel)).ok)", rel))
+            finally:
+                if proc: proc.terminate(); proc.wait(timeout=5)
+        ctx = self.browser.new_context()
+        self.addCleanup(ctx.close)
+        page = ctx.new_page()
+        page.goto('file://' + str(ROOT / 'app' / 'index.html'), wait_until='domcontentloaded')
+        page.locator('nav').wait_for()
+        # The API surface may exist on file://, but nothing can register.
+        self.assertFalse(page.evaluate("""async () => {
+          try { return !!(await navigator.serviceWorker.getRegistration()); }
+          catch (e) { return false; }
+        }"""))
 
 if __name__=='__main__':unittest.main()
