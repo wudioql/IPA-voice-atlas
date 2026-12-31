@@ -2091,7 +2091,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "东",
       "detail": "dong1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-tong1": {
       "collection": "swac-yue-tan-cmn",
@@ -2100,7 +2100,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "通",
       "detail": "tong1 / 第一声；送气对立",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-ding1": {
       "collection": "swac-yue-tan-cmn",
@@ -2109,7 +2109,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "丁",
       "detail": "ding1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-ting1": {
       "collection": "swac-yue-tan-cmn",
@@ -2118,7 +2118,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "听",
       "detail": "ting1 / 第一声；送气对立",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-gong1": {
       "collection": "swac-yue-tan-cmn",
@@ -2127,7 +2127,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "公",
       "detail": "gong1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-kong1": {
       "collection": "swac-yue-tan-cmn",
@@ -2136,7 +2136,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "空",
       "detail": "kong1 / 第一声（多音字，待耳听确认）",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-ji1": {
       "collection": "swac-yue-tan-cmn",
@@ -2145,7 +2145,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "鸡",
       "detail": "ji1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-qi1": {
       "collection": "swac-yue-tan-cmn",
@@ -2154,7 +2154,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "七",
       "detail": "qi1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-jia1": {
       "collection": "swac-yue-tan-cmn",
@@ -2163,7 +2163,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "家",
       "detail": "jia1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-qia1": {
       "collection": "swac-yue-tan-cmn",
@@ -2172,7 +2172,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "掐",
       "detail": "qia1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-zhou1": {
       "collection": "swac-yue-tan-cmn",
@@ -2181,7 +2181,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "州",
       "detail": "zhou1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-chou1": {
       "collection": "swac-yue-tan-cmn",
@@ -2190,7 +2190,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "抽",
       "detail": "chou1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-zhong1": {
       "collection": "swac-yue-tan-cmn",
@@ -2199,7 +2199,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "中",
       "detail": "zhong1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-chong1": {
       "collection": "swac-yue-tan-cmn",
@@ -2208,7 +2208,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "冲",
       "detail": "chong1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-ci4": {
       "collection": "swac-yue-tan-cmn",
@@ -2217,7 +2217,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "刺",
       "detail": "ci4 / 第四声；与字 zi4 同调",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-si1": {
       "collection": "swac-yue-tan-cmn",
@@ -2226,7 +2226,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "思",
       "detail": "si1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-shi4": {
       "collection": "swac-yue-tan-cmn",
@@ -2235,7 +2235,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "是",
       "detail": "shi4 / 第四声；与四 si4 同调",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-xian1": {
       "collection": "swac-yue-tan-cmn",
@@ -2244,7 +2244,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "先",
       "detail": "xian1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-qian1": {
       "collection": "swac-yue-tan-cmn",
@@ -2253,7 +2253,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "千",
       "detail": "qian1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-bai2": {
       "collection": "swac-yue-tan-cmn",
@@ -2262,7 +2262,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "白",
       "detail": "bai2 / 第二声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-pai4": {
       "collection": "swac-yue-tan-cmn",
@@ -2271,7 +2271,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "派",
       "detail": "pai4 / 第四声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-di1": {
       "collection": "swac-yue-tan-cmn",
@@ -2280,7 +2280,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "低",
       "detail": "di1 / 第一声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-di2": {
       "collection": "swac-yue-tan-cmn",
@@ -2289,7 +2289,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "敌",
       "detail": "di2 / 第二声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-di3": {
       "collection": "swac-yue-tan-cmn",
@@ -2298,7 +2298,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "底",
       "detail": "di3 / 第三声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-di4": {
       "collection": "swac-yue-tan-cmn",
@@ -2307,7 +2307,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "第",
       "detail": "di4 / 第四声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-shi2": {
       "collection": "swac-yue-tan-cmn",
@@ -2316,7 +2316,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "十",
       "detail": "shi2 / 第二声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-shi3": {
       "collection": "swac-yue-tan-cmn",
@@ -2325,7 +2325,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "史",
       "detail": "shi3 / 第三声",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-bing1": {
       "collection": "swac-yue-tan-cmn",
@@ -2334,7 +2334,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "冰",
       "detail": "bing1 / 第一声 / -ng 韵尾",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-yin1": {
       "collection": "swac-yue-tan-cmn",
@@ -2343,7 +2343,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "因",
       "detail": "yin1 / 第一声 / -n 韵尾",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-lv2": {
       "collection": "swac-yue-tan-cmn",
@@ -2352,7 +2352,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "驴",
       "detail": "lv2 / 第二声； ü",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-ju2": {
       "collection": "swac-yue-tan-cmn",
@@ -2361,7 +2361,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "局",
       "detail": "ju2 / 第二声； j 后 u 为 ü 省写",
       "language": "cmn",
-      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-baa1": {
       "collection": "jyutnet-kt",
@@ -2370,7 +2370,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "baa1",
       "detail": "粤拼 baa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-paa1": {
       "collection": "jyutnet-kt",
@@ -2379,7 +2379,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "paa1",
       "detail": "粤拼 paa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-maa1": {
       "collection": "jyutnet-kt",
@@ -2388,7 +2388,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "maa1",
       "detail": "粤拼 maa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-faa1": {
       "collection": "jyutnet-kt",
@@ -2397,7 +2397,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "faa1",
       "detail": "粤拼 faa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-daa1": {
       "collection": "jyutnet-kt",
@@ -2406,7 +2406,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "daa1",
       "detail": "粤拼 daa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-taa1": {
       "collection": "jyutnet-kt",
@@ -2415,7 +2415,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "taa1",
       "detail": "粤拼 taa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-naa1": {
       "collection": "jyutnet-kt",
@@ -2424,7 +2424,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "naa1",
       "detail": "粤拼 naa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-laa1": {
       "collection": "jyutnet-kt",
@@ -2433,7 +2433,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "laa1",
       "detail": "粤拼 laa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-gaa1": {
       "collection": "jyutnet-kt",
@@ -2442,7 +2442,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "gaa1",
       "detail": "粤拼 gaa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-kaa1": {
       "collection": "jyutnet-kt",
@@ -2451,7 +2451,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "kaa1",
       "detail": "粤拼 kaa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-ngaa1": {
       "collection": "jyutnet-kt",
@@ -2460,7 +2460,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "ngaa1",
       "detail": "粤拼 ngaa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-haa1": {
       "collection": "jyutnet-kt",
@@ -2469,7 +2469,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "haa1",
       "detail": "粤拼 haa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-waa1": {
       "collection": "jyutnet-kt",
@@ -2478,7 +2478,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "waa1",
       "detail": "粤拼 waa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-zaa1": {
       "collection": "jyutnet-kt",
@@ -2487,7 +2487,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "zaa1",
       "detail": "粤拼 zaa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-caa1": {
       "collection": "jyutnet-kt",
@@ -2496,7 +2496,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "caa1",
       "detail": "粤拼 caa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-saa1": {
       "collection": "jyutnet-kt",
@@ -2505,7 +2505,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "saa1",
       "detail": "粤拼 saa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-jaa1": {
       "collection": "jyutnet-kt",
@@ -2514,7 +2514,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "jaa1",
       "detail": "粤拼 jaa1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-bu1": {
       "collection": "jyutnet-kt",
@@ -2523,7 +2523,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bu1",
       "detail": "粤拼 bu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-pu1": {
       "collection": "jyutnet-kt",
@@ -2532,7 +2532,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pu1",
       "detail": "粤拼 pu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-mu1": {
       "collection": "jyutnet-kt",
@@ -2541,7 +2541,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "mu1",
       "detail": "粤拼 mu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-du1": {
       "collection": "jyutnet-kt",
@@ -2550,7 +2550,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "du1",
       "detail": "粤拼 du1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-tu1": {
       "collection": "jyutnet-kt",
@@ -2559,7 +2559,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "tu1",
       "detail": "粤拼 tu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-nu1": {
       "collection": "jyutnet-kt",
@@ -2568,7 +2568,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "nu1",
       "detail": "粤拼 nu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-lu1": {
       "collection": "jyutnet-kt",
@@ -2577,7 +2577,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "lu1",
       "detail": "粤拼 lu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-gu1": {
       "collection": "jyutnet-kt",
@@ -2586,7 +2586,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "gu1",
       "detail": "粤拼 gu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-ku1": {
       "collection": "jyutnet-kt",
@@ -2595,7 +2595,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "ku1",
       "detail": "粤拼 ku1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-hu1": {
       "collection": "jyutnet-kt",
@@ -2604,7 +2604,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "hu1",
       "detail": "粤拼 hu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-wu1": {
       "collection": "jyutnet-kt",
@@ -2613,7 +2613,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "wu1",
       "detail": "粤拼 wu1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-baa2": {
       "collection": "jyutnet-kt",
@@ -2622,7 +2622,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "baa2",
       "detail": "粤拼 baa2；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-baa3": {
       "collection": "jyutnet-kt",
@@ -2631,7 +2631,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "baa3",
       "detail": "粤拼 baa3；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-baa4": {
       "collection": "jyutnet-kt",
@@ -2640,7 +2640,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "baa4",
       "detail": "粤拼 baa4；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-baa5": {
       "collection": "jyutnet-kt",
@@ -2649,7 +2649,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "baa5",
       "detail": "粤拼 baa5；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-baa6": {
       "collection": "jyutnet-kt",
@@ -2658,7 +2658,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "baa6",
       "detail": "粤拼 baa6；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-baai1": {
       "collection": "jyutnet-kt",
@@ -2667,7 +2667,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "baai1",
       "detail": "粤拼 baai1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-baau1": {
       "collection": "jyutnet-kt",
@@ -2676,7 +2676,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "baau1",
       "detail": "粤拼 baau1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-bai1": {
       "collection": "jyutnet-kt",
@@ -2685,7 +2685,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bai1",
       "detail": "粤拼 bai1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-bau1": {
       "collection": "jyutnet-kt",
@@ -2694,7 +2694,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bau1",
       "detail": "粤拼 bau1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-bam1": {
       "collection": "jyutnet-kt",
@@ -2703,7 +2703,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bam1",
       "detail": "粤拼 bam1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-ban1": {
       "collection": "jyutnet-kt",
@@ -2712,7 +2712,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "ban1",
       "detail": "粤拼 ban1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-bang1": {
       "collection": "jyutnet-kt",
@@ -2721,7 +2721,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bang1",
       "detail": "粤拼 bang1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-bap1": {
       "collection": "jyutnet-kt",
@@ -2730,7 +2730,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bap1",
       "detail": "粤拼 bap1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-bat1": {
       "collection": "jyutnet-kt",
@@ -2739,7 +2739,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bat1",
       "detail": "粤拼 bat1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-bak1": {
       "collection": "jyutnet-kt",
@@ -2748,7 +2748,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bak1",
       "detail": "粤拼 bak1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-ngai1": {
       "collection": "jyutnet-kt",
@@ -2757,7 +2757,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "ngai1",
       "detail": "粤拼 ngai1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-ngang1": {
       "collection": "jyutnet-kt",
@@ -2766,7 +2766,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "ngang1",
       "detail": "粤拼 ngang1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "yue-ngi1": {
       "collection": "jyutnet-kt",
@@ -2775,7 +2775,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "ngi1",
       "detail": "粤拼 ngi1；阶段4扩源",
       "language": "yue-HK",
-      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-beat": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2784,7 +2784,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "beat",
       "detail": "/bit/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-bit": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2793,7 +2793,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bit",
       "detail": "/bɪt/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-feel": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2802,7 +2802,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "feel",
       "detail": "/fil/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-fill": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2811,7 +2811,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "fill",
       "detail": "/fɪl/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-bet": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2820,7 +2820,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bet",
       "detail": "/bɛt/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-bat": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2829,7 +2829,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bat",
       "detail": "/bæt/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-pen": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2838,7 +2838,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pen",
       "detail": "/pɛn/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-pan": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2847,7 +2847,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pan",
       "detail": "/pæn/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-bed": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2856,7 +2856,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bed",
       "detail": "/bɛd/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-bad": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2865,7 +2865,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bad",
       "detail": "/bæd/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-men": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2874,7 +2874,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "men",
       "detail": "/mɛn/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-man": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2883,7 +2883,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "man",
       "detail": "/mæn/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-cot": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2892,7 +2892,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "cot",
       "detail": "/kɑt/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-cut": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2901,7 +2901,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "cut",
       "detail": "/kʌt/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-lock": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2910,7 +2910,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "lock",
       "detail": "/lɑk/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-luck": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2919,7 +2919,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "luck",
       "detail": "/lʌk/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-cup": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2928,7 +2928,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "cup",
       "detail": "/kʌp/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-cap": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2937,7 +2937,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "cap",
       "detail": "/kæp/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-pat": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2946,7 +2946,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pat",
       "detail": "/pæt/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-seal": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2955,7 +2955,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "seal",
       "detail": "/sil/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-safe": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2964,7 +2964,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "safe",
       "detail": "/seɪf/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-save": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2973,7 +2973,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "save",
       "detail": "/seɪv/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-west": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2982,7 +2982,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "west",
       "detail": "/wɛst/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-vest": {
       "collection": "wikimedia-dvortygirl-en",
@@ -2991,7 +2991,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "vest",
       "detail": "/vɛst/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-right": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3000,7 +3000,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "right",
       "detail": "/raɪt/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "en-light": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3009,7 +3009,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "light",
       "detail": "/laɪt/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "ja-rain-ame": {
       "collection": "tofugu-wanikani-ja",
@@ -3018,7 +3018,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "雨（あめ）",
       "detail": "雨 あめ / 高低音调对",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：该对两段同为男声，相对高低轮廓可对照（绝对音高仍受语调影响）。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。 使用者试听（2026-12-30）：该对两段同为男声，相对高低轮廓可对照（绝对音高仍受语调影响）。"
     },
     "ja-candy-ame": {
       "collection": "tofugu-wanikani-ja",
@@ -3027,7 +3027,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "飴（あめ）",
       "detail": "飴 あめ / 高低音调对",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：该对两段同为男声，相对高低轮廓可对照（绝对音高仍受语调影响）。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。 使用者试听（2026-12-30）：该对两段同为男声，相对高低轮廓可对照（绝对音高仍受语调影响）。"
     },
     "ja-bridge-hashi": {
       "collection": "tofugu-wanikani-ja",
@@ -3036,7 +3036,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "橋（はし）",
       "detail": "橋 はし / はし组（试听标注：不可作东京最小三元组）",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
     },
     "ja-edge-hashi": {
       "collection": "tofugu-wanikani-ja",
@@ -3045,7 +3045,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "端（はし）",
       "detail": "端 はし / はし组（试听标注：不可作东京最小三元组）",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
     },
     "ja-chopsticks-hashi": {
       "collection": "tofugu-wanikani-ja",
@@ -3054,7 +3054,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "箸（はし）",
       "detail": "箸 はし / はし组（试听标注：不可作东京最小三元组）",
       "language": "ja",
-      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
+      "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
     },
     "en-zeal": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3063,7 +3063,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "zeal",
       "detail": "/zil/",
       "language": "en-US",
-      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致；SHA-256 已登记；使用者抽听确认通过（2026-12-30）。"
     },
     "cmn-bi3": {
       "collection": "swac-yue-tan-cmn",
