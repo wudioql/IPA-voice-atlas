@@ -49,6 +49,8 @@ const routes = {
   articulators: { title: '发音器官总览', body: () => window.IPA_SYMBOL_CHART ? IPA_SYMBOL_CHART.articulatorsHtml() : '<h1>发音器官总览</h1><p>图表组件未载入。</p>' },
   diagnostic: { title: '共同基础诊断', body: diagnostic },
   about: { title: '关于与备份说明', body: about },
+  charts: { title: '符号图谱', body: chartsHub },
+  'my-progress': { title: '我的进度', body: myProgress },
   locked: { title: '前置学习', body: locked }
 };
 for (const [id, track] of Object.entries(TRACKS)) {
@@ -131,11 +133,35 @@ function nav(){
  const preferred=units[page]?.module;
  if(page.startsWith('plan-'))navContextId=page.slice(5);else if(preferred){let old=planEntry(navContextId);if(!old||!old.links.some(l=>l.page===page))navContextId=preferred}else navContextId=null;
  const activeNode=planEntry(navContextId),groupToTrack={'普通话参照 · 选读':'zh','日语参照 · 选读':'ja','通用美式英语参照 · 选读':'en','粤语参照 · 选读':'yue'};
+ const LANG_GROUPS=['普通话参照 · 选读','日语参照 · 选读','通用美式英语参照 · 选读','粤语参照 · 选读'];
  let activeGroup=activeNode?.group||Object.keys(groupToTrack).find(k=>'track-'+groupToTrack[k]===page);if(activeGroup)openGroups.add(activeGroup);if(activeNode)openModules.add(activeNode.id);
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
- let html='<div class="nav-heading">学习空间</div>'+navBtn('welcome','◫','课程概览')+navBtn('directory','☷','课程总目录')+'<div class="nav-heading">IPA 主线与选读参照</div>';
- html+=curriculumGroups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'入口'):''}${nodes.map(n=>`<div class="tree-module" data-module="${n.id}"><div class="tree-module-name"><span>${n.id}</span> ${esc(n.title)}</div><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细内容待制作</div>':''}</div>`).join('')}</details>`}).join('');
- html+='<div class="nav-heading">独立模块诊断</div>'+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+'<div class="nav-heading">学习工具</div>'+navBtn('articulators','◎','发音器官总览')+navBtn('abilities','◎','能力索引')+navBtn('speaker-b','◑','材料说明')+navBtn('about','ⓘ','关于与备份说明');
+ function anchorBtn(pid,anchor,n,t){return `<button class="nav-item ${page===pid?'active':''}" onclick="go('${pid}','${anchor}')"><span class="num">${n}</span>${esc(t)}</button>`}
+ function entryOf(id){
+   if(['charts','articulators','vowel-map','ipa-X1'].includes(id))return 'charts';
+   if(id==='diagnostic'||id==='abilities'||id==='practice'||id.startsWith('module-'))return 'practice';
+   if(id==='welcome'||id==='my-progress'||id==='about')return 'mine';
+   if(id.startsWith('track-')||id==='speaker-b')return 'lang';
+   if(id.startsWith('plan-')){const n=planEntry(id.slice(5));return n&&LANG_GROUPS.includes(n.group)?'lang':'course';}
+   const n=units[id]?.module?planEntry(units[id].module):null;
+   return n&&LANG_GROUPS.includes(n.group)?'lang':'course';
+ }
+ const here=entryOf(page);
+ function heading(key,text){return `<div class="nav-heading${here===key?' here':''}">${text}</div>`}
+ function groupTree(groups){
+   return groups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'入口'):''}${nodes.map(n=>`<div class="tree-module" data-module="${n.id}"><div class="tree-module-name"><span>${n.id}</span> ${esc(n.title)}</div><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细内容待制作</div>':''}</div>`).join('')}</details>`}).join('');
+ }
+ let html=heading('charts','图谱')
+   +navBtn('charts','◎','符号图谱')+navBtn('vowel-map','◎','元音图基础')+navBtn('ipa-X1','◎','完整符号图表')+navBtn('articulators','◎','发音器官总览')
+   +heading('course','课程')+navBtn('directory','☷','课程总目录')
+   +groupTree(curriculumGroups.filter(g=>!LANG_GROUPS.includes(g)))
+   +heading('practice','练习')
+   +navBtn('abilities','◎','能力索引')+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+anchorBtn('practice','listen-quiz','◇','示范单音听辨')
+   +heading('lang','语言透镜')
+   +groupTree(LANG_GROUPS.filter(g=>curriculumGroups.includes(g)))
+   +navBtn('speaker-b','◑','材料说明')
+   +heading('mine','我的进度')
+   +navBtn('welcome','◫','课程概览')+navBtn('my-progress','✓','我的进度')+navBtn('about','ⓘ','关于与备份说明');
  root.innerHTML=html;root.scrollTop=savedScroll;
  if(lastNavPage!==page){let current=root.querySelector('[aria-current="page"]');if(current){let a=current.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.top<b.top)root.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)root.scrollTop+=a.bottom-b.bottom+8}lastNavPage=page}
 }
@@ -192,8 +218,37 @@ function shortLessons() {
     </div>`;
   }).join('');
 }
-function welcome() {
+function progressSummaryHTML() {
   const done = ipaCoreMarkable.filter(id => state.completed[id]).length;
+  return `<section class="home-section summary-progress">
+      <div class="section-head"><h2>IPA 主线自主标记完成</h2><b id="completionCount">${done} / ${ipaCoreMarkable.length}</b></div>
+      <progress aria-label="IPA 主线自主完成的模块数" value="${done}" max="${ipaCoreMarkable.length}"></progress>
+      <p>只统计 14 个 IPA 核心模块的自主标记；其他模块的完成记录独立保存，不计入此主线比例。该标记不代表通过诊断或已掌握听辨。</p>
+    </section>
+    ${typeof ReviewQueue !== 'undefined' ? ReviewQueue.cardHTML(state) : ''}`;
+}
+function backupLineHTML() {
+  return `<p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span><input type="file" accept="application/json,.json" onchange="progress.importFromFile(this)" aria-label="导入进度 JSON 文件"><span>导入备份将完整替换当前进度。</span></p>`;
+}
+function chartsHub() {
+  const link = (route, title, desc) => `<article class="ability"><div class="ability-head"><b>${title}</b></div><p>${desc}</p><div class="footer-actions"><a class="btn light" href="#${route}" onclick="go('${route}');return false">打开 →</a></div></article>`;
+  return `${header('CHARTS','符号图谱','全部符号在一处可查：元音图、完整符号图表与发音器官总览。点任意符号打开详情抽屉，可听登记录音、看发音图与波形。')}
+    <div class="ability-list">
+      ${link('vowel-map','元音图基础','28 个元音按官方图表位置排布；中央无录音的 ɘ ɵ ɜ ɞ 已显式标空。')}
+      ${link('ipa-X1','完整符号图表','59 个肺部辅音按方式与部位成网格，并附全套元音；点符号进详情抽屉。')}
+      ${link('consonants','辅音基础','辅音页尾部同样附完整图表节。')}
+      ${link('articulators','发音器官总览','声道与声门状态总览图加中文标注列表，可点代表符号。')}
+    </div>`;
+}
+function myProgress() {
+  return `${header('MY PROGRESS','我的进度','完成标记、今日复习建议与进度备份集中在这一页。完成标记是自主记录，不代表通过诊断或掌握听辨。')}
+    ${progressSummaryHTML()}
+    <section class="home-section"><h2>备份与恢复</h2>
+      ${backupLineHTML()}
+      <p class="small">完整说明（导入替换规则、离线缓存、直接打开页面文件时的本机存储）见 <a href="#about" onclick="go('about');return false">关于与备份说明</a>。</p>
+    </section>`;
+}
+function welcome() {
   return `<div class="home-heading"><h1>学习 IPA：从符号与声音开始</h1><a href="#directory">完整目录 ↗</a></div>
     ${studyPrompt()}
     ${ipaCourseMap()}
@@ -208,18 +263,13 @@ function welcome() {
         ${['intro','vowel-map','consonants','practice','contrast','articulators','abilities'].map(id => `<a href="#${id}">${routes[id].title}</a>`).join('')}
         <a href="#speaker-b" data-route="speaker-b">为什么现在没有第二位说话人</a>
       </div>
-      <p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span><input type="file" accept="application/json,.json" onchange="progress.importFromFile(this)" aria-label="导入进度 JSON 文件"><span>导入备份将完整替换当前进度。</span></p>
+      ${backupLineHTML()}
       <details class="checks"><summary>文字诊断 · 不测听辨</summary>
         <div class="reference-links"><a href="#diagnostic">共同基础</a>
         ${window.IPA_MODULES.map(m => `<a href="#module-${m.id}">${esc(m.title)}</a>`).join('')}</div>
       </details>
     </section>
-    <section class="home-section summary-progress">
-      <div class="section-head"><h2>IPA 主线自主标记完成</h2><b id="completionCount">${done} / ${ipaCoreMarkable.length}</b></div>
-      <progress aria-label="IPA 主线自主完成的模块数" value="${done}" max="${ipaCoreMarkable.length}"></progress>
-      <p>只统计 14 个 IPA 核心模块的自主标记；其他模块的完成记录独立保存，不计入此主线比例。该标记不代表通过诊断或已掌握听辨。</p>
-    </section>
-    ${typeof ReviewQueue !== 'undefined' ? ReviewQueue.cardHTML(state) : ''}`;
+    ${progressSummaryHTML()}`;
 }
 // Four working units, stated as what the learner can do right now. This is an index
 // of existing practice, not a claim that the module behind it is complete.
@@ -273,10 +323,38 @@ const ABILITIES = [
   { id: 'yue', anchor: 'rising', module: 'YUE2', title: '比较粤语 2 / 5 调的后半段',
     task: 'fu 到 si 两组，听后半段判断升得更高还是较小。',
     material: '粤音资料集丛同人音节 4 条（CC BY 4.0）',
-    limit: '同一位香港说话者；重复练习可能记住音色。' }
+    limit: '同一位香港说话者；重复练习可能记住音色。' },
+  { id: 'coda', anchor: 'coda-quiz', module: 'YUE3', title: '辨粤语韵尾的鼻音与塞尾',
+    task: '听完后选类别或不确定；答后可对照六条词例。',
+    material: 'Jyutnet kt 同人词例 6 条（CC BY 4.0）',
+    limit: '固定词例；韵腹差异可能提供线索，不等同于纯韵尾听辨。' },
+  { id: 'practice', anchor: 'listen-quiz', module: 'V1', title: '听示范单音选 [i] / [y] / [u]',
+    task: '听完整段后选三音之一或不确定。',
+    material: 'Commons 开放录音 3 条（CC BY-SA 3.0）',
+    limit: '只有三个示范音；这是单音入门，不是元音系统听辨。' },
+  { id: 'mandarin', anchor: 'minpairCmnAsp', module: 'ZH1', title: '辨普通话同调送气对',
+    task: '听一个单字，选送气或不送气配对字或不确定。',
+    material: 'Yue Tan 单字 24 条（CC BY-SA 3.0 US）',
+    limit: '同调配对；一位说话人，词例固定。' },
+  { id: 'yue', anchor: 'minpairYueInit', module: 'YUE2', title: '辨粤语声母（同韵母格）',
+    task: '听一个音节，选声母或不确定。',
+    material: 'Jyutnet kt 多韵母声母格 52 音节（CC BY 4.0）',
+    limit: '以第一调格为主；固定说话人。' },
+  { id: 'vowels', anchor: 'minpairEnMid', module: 'EN1', title: '辨英语 /ɛ/ 与 /æ/',
+    task: '听一个词，选 /ɛ/ 词、/æ/ 词或不确定。',
+    material: 'Dvortygirl 美式词例 15 条（CC BY-SA 3.0）',
+    limit: '整词辨认含词汇线索；同说话人。' },
+  { id: 'vowels', anchor: 'minpairEnBack', module: 'EN1', title: '辨英语 /ɑ/ 与 /ʌ/',
+    task: '听一个词，选 /ɑ/ 词、/ʌ/ 词或不确定。',
+    material: 'Dvortygirl 美式词例 13 条（CC BY-SA 3.0）',
+    limit: '整词辨认含词汇线索；同说话人。' },
+  { id: 'ja-rhythm', anchor: 'minpairJaPitch', module: 'JA2', title: '辨日语あめ的高低音调',
+    task: '听雨或飴，选高低型或不确定。',
+    material: 'Tofugu 同男声 2 条（CC BY-SA 4.0）',
+    limit: '只有一组同音异调对；はし三词因声口与方言混杂未接入。' }
 ];
 function abilityIndex() {
-  return `${header('ABILITY INDEX','能力索引','这里只列现在就能做的四项听辨，以及它们各自能说明什么、不能说明什么。')}
+  return `${header('ABILITY INDEX','能力索引','这里列现在已经接线的全部听辨练习，以及每项各自能说明什么、不能说明什么；诊断入口在侧栏「练习」区。')}
     <div class="callout">这是已有练习的入口索引，不是完成度或能力认证；模块状态仍以课程总目录为准。</div>
     <div class="ability-list">${ABILITIES.map(a => `<article class="ability">
       <div class="ability-head"><span class="tag">${a.module}</span><b>${esc(a.title)}</b></div>
@@ -286,7 +364,7 @@ function abilityIndex() {
       <div class="footer-actions"><a class="btn light" href="#${a.id}" onclick="go('${a.id}','${a.anchor}');return false">直接进入练习 →</a>
       <a href="#plan-${a.module}" onclick="go('plan-${a.module}');return false">所属模块大纲</a></div>
     </article>`).join('')}</div>
-    <p class="source">四项都用固定录音；没有独立专家听审，也没有训练外材料或延迟测试。选择哪一项，先看你要查的声音是否在其中。</p>`;
+    <p class="source">这些练习都用固定录音；没有独立专家听审，也没有训练外材料或延迟测试。选择哪一项，先看你要查的声音是否在其中。</p>`;
 }
 function card(id,num,icon,title,desc,time,color){return `<button class="course-card" onclick="go('${id}')"><div class="card-top"><span class="icon-box ${color}">${icon}</span><span class="badge">${state.completed[id]?'已完成':'已开放'}</span></div><h3>${title}</h3><p>${desc}</p><div class="card-foot"><span>${time} · 课程 ${num}</span><span>↗</span></div></button>`}
 function directory(){return curriculumIndex()}

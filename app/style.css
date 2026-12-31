@@ -467,3 +467,5 @@ body.sym-drawer-open { overflow: hidden }
 .review-suggestions li.review-item{margin:6px 0}
 .review-suggestions ul.review-stats{margin-top:10px}
 .review-suggestions ul.review-stats li{margin:2px 0;font-size:.92em;color:#444}
+
+.nav-heading.here { color: var(--green) }

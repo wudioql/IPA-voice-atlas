@@ -340,10 +340,13 @@ class BrowserChecks(unittest.TestCase):
                                          'foundation':{'status':'skipped'}}),encoding='utf-8')
         p = self.open('abilities')
         cards = p.locator('.ability')
-        # Five entries: the new ZH3 tone-value lesson was added next to the four skills.
-        self.assertEqual(cards.count(), 5)
+        # Twelve entries: tone-value lesson, four original skills, coda and
+        # single-vowel listening, and the five MinPair sets (IA step 2).
+        self.assertEqual(cards.count(), 12)
         self.assertIn('tone-values', p.locator('.ability a.btn').first.get_attribute('onclick') or '')
-        for i, anchor in enumerate(["toneTable","mandarinTone","jaMora","enPractice","rising"]):
+        for i, anchor in enumerate(["toneTable","mandarinTone","jaMora","enPractice","rising",
+                                    "coda-quiz","listen-quiz","minpairCmnAsp","minpairYueInit",
+                                    "minpairEnMid","minpairEnBack","minpairJaPitch"]):
             card = cards.nth(i)
             self.assertIn('边界', card.inner_text())
             card.locator('a.btn').first.tap()
@@ -1230,6 +1233,34 @@ class BrowserChecks(unittest.TestCase):
         p.get_by_text('今日复习建议').wait_for()
         self.assertIn('另有 1 个顺延到明天', p.locator('#reviewSuggestions').inner_text())
         self.assertEqual(p.locator('#reviewSuggestions li.review-item').count(), 10)
+
+    def test_five_entry_nav_and_hubs(self):
+        # IA refactor: five sidebar entries, hub pages, correct highlighting.
+        p = self.open('welcome')
+        heads = [t.strip() for t in p.locator('.nav-heading').all_text_contents()]  # sidebar is collapsed at 390px
+        self.assertEqual(heads, ['图谱', '课程', '练习', '语言透镜', '我的进度'])
+        # charts hub links out to the real chart pages
+        p.evaluate("go('charts')")
+        p.wait_for_function("page === 'charts'")
+        self.assertIn('完整符号图表', p.locator('.ability-list').inner_text())
+        p.locator('.ability', has_text='完整符号图表').locator('a.btn').tap()
+        p.wait_for_function("page === 'ipa-X1'")
+        # my-progress hub reuses the welcome progress block (one shared render)
+        p.evaluate("go('my-progress')")
+        p.wait_for_function("page === 'my-progress'")
+        self.assertEqual(p.locator('#completionCount').count(), 1)
+        self.assertTrue(p.locator('#completionCount').inner_text().strip().endswith('/ 14'))
+        p.get_by_text('备份与恢复').wait_for()
+        # entry highlighting follows the section of the current page
+        for route, head in [('abilities', '练习'), ('plan-ZH2', '语言透镜'),
+                            ('plan-V1', '课程'), ('charts', '图谱'), ('about', '我的进度')]:
+            p.evaluate(f"go('{route}')")
+            p.wait_for_function(f"page === '{route}'")
+            self.assertEqual(p.locator('.nav-heading.here').text_content().strip(), head, route)
+        # previously valid deep links keep working
+        for route in ('track-yue', 'module-YUE2', 'diagnostic'):
+            p.evaluate(f"go('{route}')")
+            p.wait_for_function(f"page === '{route}'")
 
     def test_service_worker_offline_shell_and_audio(self):
         # Own server instance: after one online load the stage-5 service
