@@ -729,6 +729,8 @@ class SymbolChartChecks(unittest.TestCase):
         self.assertIn('IPA_SYMBOL_CHART.chartPageHtml()', app)
         self.assertIn('IPA_SYMBOL_CHART.articulatorsHtml()', app)
         self.assertIn('IPA_SYMBOL_CHART.mountArticulators()', app)
+        self.assertLess(index.index('minpair.js'), index.index('src="app.js'))
+        self.assertIn('MinPair.mountForPage(page)', app)
         chart = (APP / 'symbol-chart.js').read_text(encoding='utf-8')
         self.assertIn('private-av/consonants/', chart)
         self.assertIn('private-av/vowels/', chart)

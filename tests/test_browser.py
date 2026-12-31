@@ -403,6 +403,25 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('与录音标注一致', summary)
         self.assertNotIn('录音标注为', summary)
 
+    def test_minpair_mandarin_aspiration_round_records(self):
+        """Stage-4 generic engine: hear a word, choose aspiration, record attempt."""
+        p = self.open('mandarin')
+        panel = p.locator('#minpairCmnAsp')
+        panel.wait_for()
+        src = panel.locator('audio').first.get_attribute('src')
+        asset = src.rsplit('/', 1)[1].split('.', 1)[0]
+        unaa = {'cmn-dong1', 'cmn-ding1', 'cmn-ji1', 'cmn-jia1', 'cmn-zhou1', 'cmn-zhong1'}
+        expected = 'unaa' if asset in unaa else 'asp'
+        panel.locator('.play-clip').click()
+        p.wait_for_function("document.querySelector('#minpairCmnAsp audio').ended")
+        panel.locator(f'[data-choice="{expected}"]').click()
+        p.wait_for_function("state.minpairTasks.minpairCmnAsp.step === 'feedback'")
+        row = self.saved(p)['listeningAttempts'][-1]
+        self.assertEqual((row['kind'], row['target'], row['correct']),
+                         ('minpair-cmn-aspiration-v1', asset, True))
+        panel.get_by_text('下一题', exact=True).click()
+        p.wait_for_function("state.minpairTasks.minpairCmnAsp.index === 1")
+
     def test_nasal_coda_page_pairs_share_a_tone(self):
         """The pairs must differ only in the coda - same syllable, same tone."""
         p = self.open('nasal-coda')
