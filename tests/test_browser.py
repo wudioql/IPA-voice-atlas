@@ -996,7 +996,7 @@ class BrowserChecks(unittest.TestCase):
     def test_english_vowel_unit_retries_and_survives_reload(self):
         self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'}}),encoding='utf-8')
         p=self.open('vowels');q=p.locator('#enPractice')
-        vowels={'sheep':'i','seat':'i','ship':'ih','sit':'ih'}
+        vowels={'sheep':'i','seat':'i','ship':'ih','sit':'ih','beat':'i','feel':'i','bit':'ih','fill':'ih'}
         for i in range(3):
             src=q.locator('audio').get_attribute('src')
             target=src.rsplit('en-',1)[1].split('.',1)[0]

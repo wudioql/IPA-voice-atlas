@@ -22,6 +22,8 @@ function mandarinLesson(){return layout(`<div class="eyebrow">普通话参照 ·
 <p>拼音使用拉丁字母拼写普通话；IPA 用符号描述声音。相同字形不保证相同音值，不能把拼音整词直接放进方括号。读一个转写前，先确认它属于拼写、音位分析还是语音描述。</p>
 <h2 id="zh2">2. 送气与清浊是不同特征</h2>
 <p>普通话拼音 <b>b / p</b> 可作为理解送气记号的熟悉锚点：常见分析分别近似写作 <b>[p] / [pʰ]</b>。上标 <code>ʰ</code> 标示送气；它不是浊音记号，也不能从拉丁字母 b 推断 IPA [b]。</p>${quiz('qzh1')}
+<h3>听一听：同调的送气对（示范，不计分）</h3>
+<p>下面是普通话同声调的一对声母，差别在送气与否：<b>东 dōng1 / 通 tōng1</b>、<b>鸡 jī1 / 七 qī1</b>、<b>州 zhōu1 / 抽 chōu1</b>。每对里前者是不送气（拼音 d、j、zh），后者是送气（拼音 t、q、ch）。录音为 Yue Tan 单字原件，先对照听，不要只凭首字母猜。</p><div class="audio-box"><div class="audio-title"><span>东 dōng1 · 不送气</span></div><audio controls preload="none" src="${audioSrc('cmn-dong1')}">浏览器不支持音频</audio></div><div class="audio-box"><div class="audio-title"><span>通 tōng1 · 送气</span></div><audio controls preload="none" src="${audioSrc('cmn-tong1')}">浏览器不支持音频</audio></div><div class="audio-box"><div class="audio-title"><span>鸡 jī1 · 不送气</span></div><audio controls preload="none" src="${audioSrc('cmn-ji1')}">浏览器不支持音频</audio></div><div class="audio-box"><div class="audio-title"><span>七 qī1 · 送气</span></div><audio controls preload="none" src="${audioSrc('cmn-qi1')}">浏览器不支持音频</audio></div><div class="audio-box"><div class="audio-title"><span>州 zhōu1 · 不送气</span></div><audio controls preload="none" src="${audioSrc('cmn-zhou1')}">浏览器不支持音频</audio></div><div class="audio-box"><div class="audio-title"><span>抽 chōu1 · 送气</span></div><audio controls preload="none" src="${audioSrc('cmn-chou1')}">浏览器不支持音频</audio></div><p class="source">录音来源见<a href="audio/来源与许可.md">音频登记</a>（阶段4扩源批次，Yue Tan 96k 原件）。</p>
 <div class="callout">这只是用普通话例子说明 IPA 特征，不要求重新学习声母表。其他语言中相同拼写字母可能代表不同声音。</div>
 <h2 id="zh3">3. 三个选读 IPA 例子</h2>
 <ul>
