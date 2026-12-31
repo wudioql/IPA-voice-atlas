@@ -49,7 +49,7 @@ python3 tools/av_extract_private.py /path/to/AV_Phonetics_2.5_base.apk
 # 可选：--lang TC 或 EN 决定 des.gif 语言版本；--out 自定义（目录名必须含 private-av）
 ```
 
-也可手工解压：APK 内媒体前缀为 `assets/www/assets/`，把 `consonants-3/<id>/` 四文件、`vowels/`、`tones/grid*/` 按 §2 布局拷入 `app/private-av/` 即可，脚本只是把这件事做全并去重。
+也可手工解压：APK 内媒体前缀为 `assets/www/assets/`，把 `consonants/consonants-3/<id>/` 四文件（注意 `consonants/` 下再套一层 `consonants-3`）、`vowels/`、`tones/grid*/` 按 §2 布局拷入 `app/private-av/` 即可，脚本只是把这件事做全并去重。
 
 ## 5. 运行时解析钩子约定（后续 UI 接入时遵守）
 

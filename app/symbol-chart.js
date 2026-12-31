@@ -137,6 +137,27 @@
       + `</section>`;
   }
 
+  // file:// 下浏览器禁止 fetch 读取本地文件，改用媒体元素加载事件探测文件是否存在
+  function probeMedia(item) {
+    if (location.protocol !== 'file:') {
+      return fetch(item.url, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
+    }
+    return new Promise(resolve => {
+      if (item.type === 'img') {
+        const el = new Image();
+        el.onload = () => resolve(true);
+        el.onerror = () => resolve(false);
+        el.src = item.url;
+      } else {
+        const el = document.createElement('audio');
+        el.preload = 'metadata';
+        el.onloadedmetadata = () => resolve(true);
+        el.onerror = () => resolve(false);
+        el.src = item.url;
+      }
+    });
+  }
+
   async function mountArticulators() {
     const mount = document.getElementById('av-tone-private');
     if (!mount) return;
@@ -155,10 +176,7 @@
     ];
     const found = [];
     for (const item of items) {
-      try {
-        const r = await fetch(item.url, { method: 'HEAD' });
-        if (r.ok) found.push(item);
-      } catch (e) { /* 无私人层时静默跳过 */ }
+      if (await probeMedia(item)) found.push(item);
     }
     if (!document.contains(mount)) return;
     if (!found.length) {
@@ -202,10 +220,7 @@
     if (!cands.length) { mount.innerHTML = '<p class="pending">该符号没有本机私人层编号。</p>'; return; }
     const found = [];
     for (const c of cands) {
-      try {
-        const r = await fetch(c.url, { method: 'HEAD' });
-        if (r.ok) found.push(c);
-      } catch (e) { /* file:// 或网络不可达：当作无私人层 */ }
+      if (await probeMedia(c)) found.push(c);
     }
     if (token !== openToken) return;
     if (!found.length) {

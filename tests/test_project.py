@@ -781,7 +781,7 @@ class LocalProgressChecks(unittest.TestCase):
         expected = {'index.html', 'style.css'}
         expected.update(p.name for p in APP.glob('*.js') if p.name != 'sw.js')
         for d in ('fonts', 'art'):
-            expected.update(str(p.relative_to(APP)) for p in (APP / d).rglob('*') if p.is_file())
+            expected.update(p.relative_to(APP).as_posix() for p in (APP / d).rglob('*') if p.is_file())
         self.assertEqual(set(listed), expected, 'precache list drifted from app assets')
         total = sum((APP / rel).stat().st_size for rel in listed)
         self.assertLess(total, 10_000_000)  # stage-5 core-cache budget

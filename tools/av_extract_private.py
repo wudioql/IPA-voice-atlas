@@ -68,7 +68,7 @@ def main():
         cdir = LANG_DIR[args.lang]
         for cid in consonant_ids:
             for fname in ("sound.mp3", "bo.png", "gif.gif", "des.gif"):
-                copy(f"{APK_PREFIX}/{cdir}/{cid}/{fname}", f"consonants/{cid}/{fname}")
+                copy(f"{APK_PREFIX}/consonants/{cdir}/{cid}/{fname}", f"consonants/{cid}/{fname}")
         for num in vowel_numbers:
             for ext in ("mp3", "png"):
                 copy(f"{APK_PREFIX}/vowels/{num}.{ext}", f"vowels/{num}.{ext}")

@@ -9,8 +9,10 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+.workbuddy/
 .trae/
-.workboddy/
+.screenshots/
+.trae-html-share-packages/
 
 # Generated tooling / local logs
 node_modules/
