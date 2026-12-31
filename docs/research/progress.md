@@ -556,3 +556,22 @@
 - 内容盘点结论：框架体系已定型（31 模块图谱、符号层、练习引擎、复习队列、离线缓存、五入口导航均由 84 项测试锁定）；学习内容主线 14 课成体系，语言参照 11/17 为示例级，ZH4/ZH5/JA3/JA4/EN3/EN4 六模块仅大纲，59/87 符号无语言词例（其中 ɬ/ɮ、ɵ 等为四语言音系学上不可补，维持标空留痕）。
 - 设计稿 `docs/plan/阶段6学习内容补完设计.md`：四批补完方案（A 粤普同源词例低成本先行、B 英语同说话人逐个核、C 六空模块逐课立（ZH5→EN3→ZH4→JA3→EN4→JA4）、D 缺口图外部轨道）与明确不做项。使用者确认记入仓库、先告一段落，暂不开工，待后续指示分批授权。
 - 收尾整理：设计与本轮文档同步压为一笔；`app/` 与 `tests/` 零改动；工作区无临时文件（抽听页等临时目录已清理、预览服务器已关）。本地 main 与 origin 分叉，推送需强推，由使用者执行。
+
+## 2026-12-31 · 阶段 3 缺口图外部改绘首批 3 音（l、ɭ、ⱱ）接入
+
+- 来源与选定：外部工作包 `ipa-stage3-ai-work-package` 产出三张 CC BY-SA 4.0 衍生试稿，使用者经多轮预览选定 l=LR-1（7.4px 正圆弧圆顶舌尖、接触宽 5.39px、叶谷 y≈158.55）、ɭ 沿用前轮确认卷舌曲线、ⱱ=RU-2（下唇 9.0px 正圆弧圆顶饱满唇垫；按使用者提出的“上唇上抬、上齿往下往后一点、上唇改圆润”方案同步调整 P4 上唇下缘上抬约 7.5px 并修圆、门齿切缘下移 3.5px 后移 2.8px）。使用者随后指示直接把这三个 SVG 提交到本仓库（本地 `git commit`，未推送）。
+- 登记与许可：三图均为参照图改绘衍生（l←`ipa-u0064.svg`、ɭ←`ipa-u027b.svg`、ⱱ←`ipa-u0076.svg`），按交接说明与阶段 3 基线以 CC BY-SA 4.0 登记（creator=`Tavin , Nardog（原图）/ 本站改绘`，`file_page_url` 指向原图真实 Commons 页，`commons_title` 与 `verification` 明确注明衍生改绘版、未上传 Commons，不伪造来源页、不标 CC0）。三张 `direct_url` 仅为参照原图 URL，`fetch_articulation.py` 对 SHA-256 匹配的本地文件幂等跳过，注意不得用原图覆盖本地改绘。
+- 数据、缓存与文档：`articulation-register.csv` 追加 3 行（原 48 行未改）→ 重跑 `tools/build_symbols.py`（`app/symbols-data.js` 仅 `l`、`ɭ`、`ⱱ` 的 `art`/`art_source`/`art_license`/`art_creator` 变化）→ `app/sw.js` 预缓存加入 3 图并 bump `SHELL_VERSION` 至 `ipa-shell-v3`；`docs/STATUS.md` 与 `docs/plan/阶段3发音图基线与要求.md` 同步 51/59 覆盖与试稿限制。
+- 保留口径：三图仍属试稿性质（语音学终审未完成）；l 触点取自然齿龈原位，舌线离原规格 `(140,128)` 最近 25.38px（用户确认的有意偏离）；ⱱ 舌唇曲线离原规格 `(94,160)` 最近 4.96px（±5 内），报告最近触点 `(97.8,171.8)` 离规格 12.4px；ⱱ 是 3 张中唯一改动 P4 原轮廓的文件，其余两音 P4 逐字节未改。
+- 验证（本机 2026-12-31 实跑）：`audit_symbols.py` PASS、`audit_articulation.py` PASS（逐音图 51/59，波形 87、总览 4 图通过）、`build_articulator_data.py --check` PASS；`python -B -m unittest discover -s tests` 84 项 OK（skipped=51，因本机缺可选浏览器/声学复算依赖自动跳过，实跑 33 项全过）。
+
+## 2027-01-01 · 阶段 3 缺口图 8 音全部入仓与文案/许可口径统一
+
+- 审定过程：外部工作包对照 AV Phonetics 原生标注图与 ffmpeg 解码峰值帧逐音审查 8 音（AV 编号 090/091/092/093、051、070/071、050），使用者确认 3 张 pilot（l、ɭ、ⱱ）舌形不动，并授权修改其余 5 张；v3 后针对 `ʎ`、`ʟ` 圆润度反馈再改用原生 `j` / 原生 `ɰ` 圆拱超宽高斯微抬（保留原生舌尖回路，去除手工折点硬角与舌尖钩刺），最终 8 张经使用者确认「就这样吧」并入仓。
+- 入仓文件与曲线来源：`l←ipa-u0064.svg`、`ɭ←ipa-u027b.svg`、`ⱱ←ipa-u0076.svg`（几何曲线未动，仅 XML 注释去掉“候选试稿未经确认”表述）；`ɾ←ipa-u0064.svg`（宽圆舌尖帽+低背）；`ɬ` 头/声门/P4 取 `ipa-u0074.svg`、舌形取 `ipa-u0064.svg`，`ɮ` 取 `ipa-u0064.svg`（ɬ/ɮ 舌路径 `d` 逐字节相同、非声门路径全同，仅声门清直/浊波不同）；`ʎ←ipa-u006a.svg`（j 圆拱微抬贴硬腭 x=179.7–196.1）；`ʟ←ipa-u0270.svg`（ɰ 圆拱微抬抵软腭 x=244.7–260.7、低位圆舌尖与低前舌面）。8 张均 LF 规范化字节，`sha256`/`size_bytes` 按 LF 字节登记，各非舌路径（除已记录的 ⱱ P4 微调外）与各自头底图逐字节一致。
+- 许可与署名：8 张均为 Tavin/Nardog CC BY-SA 4.0 本地衍生改绘，统一 `license=CC BY-SA 4.0`、`creator=Tavin , Nardog（原图）/ 本站改绘`、`file_page_url` 指向原图 Commons 页、`commons_title` 标注「本站衍生改绘版，未上传 Commons」，未上传 Commons、不标 CC0。ɬ 同时参考 d 舌形，其 d 来源文件页链接写入 `verification` 与 SVG 注释。实测各图自交 0、单接触簇、部位区域正确、中线最小线距约 1.2px；接触点与 `spec/targets.json` 示意坐标的偏移逐条记入登记表 `verification`（真实腭面曲线优先口径）。
+- 文案与离线缓存统一：修复 `build_symbols.py` 方式 09 边近音模板统一写「舌尖抵住齿龈」的问题——l 保持原文案，ɭ 改为「舌尖上卷指向硬腭前部（留窄隙不闭锁）」、ʎ 改为「舌身抵住硬腭，舌尖低位内收」、ʟ 改为「舌背后部抵住软腭，舌前低放」，重跑 `build_symbols.py` 后 `symbols-data.js` 相对 origin/main 仅 8 个目标符号的 `art*` 及 `ɭ/ʎ/ʟ` 的 `desc_zh` 变化。`symbol-chart.js` 器官总览页“其余缺口”说明更新为逐音图已配齐。`sw.js` `PRECACHE` 补入 5 张新图（共 56 张 diagram 预缓存），`SHELL_VERSION` bump 至 `ipa-shell-v4`。
+- 同步文档：`docs/STATUS.md`（56/59 与实测验证结果、阶段 3 收口、PRECACHE 更新、阶段 6 批 D 关闭注记）、`docs/plan/阶段3发音图基线与要求.md`（§3/§8 收口补记与坐标偏差/抓取保护口径）、`docs/research/阶段3缺口图绘制交接说明.md`（顶部收口状态条，历史规格保留）、`docs/plan/阶段6学习内容补完设计.md`（批 D 完成注记）、`docs/research/source-register.md`（追加 R-066）。
+- 抓取安全核验：运行 `python -B tools/fetch_articulation.py` 输出 `0 downloaded this run`（56 张本地文件 SHA-256 全部匹配跳过，原图不会覆盖本地改绘）。注意本地改绘 `direct_url` 仍是参照原图 URL，若删除本地文件再跑抓取会因下载字节哈希不符报错中止（不会写入错误文件），恢复本地改绘应从本仓库 checkout 而非 Commons 原图。
+- 提交整理：原两笔未推送 pilot 本地提交（`4970110`、`144c987`）与本轮 5 张接入及统一文档压平为**一笔覆盖全部 8 音的本地提交**；提交前工作树与 git 暂存 blob（LF）字节一致，SHA-256 与登记表核对一致。未执行 `git push`。
+- 验证（2027-01-01 本机实跑）：`audit_symbols.py` PASS、`audit_articulation.py` PASS（56/59 逐音图，87 波形、4 总览通过，余缺仅设计内 `ʔ h ɦ`）、`build_articulator_data.py --check` PASS、`audit_graph.py --self-test` PASS、`build_curriculum.py --check` PASS、`node --check` 全部 `app/*.js` PASS；`python -B -m unittest discover -s tests -v` 84 项 **OK（skipped=51）**（缺可选 Playwright/Chromium 浏览器依赖自动跳过，实跑 33 项全过）。`PRECACHE` 共 182 项约 1.47 MiB（<10 MB 预算）。浏览器端人工抽屉目检未在本机 Playwright 环境执行，已在本工作包审阅图目检确认。

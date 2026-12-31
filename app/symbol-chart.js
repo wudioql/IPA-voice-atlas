@@ -131,7 +131,7 @@
       + `</div>`
       + `<h2>发音部位编号图</h2><p>同一原图家族的编号图适合把「从嘴唇到声门」的先后顺序看成一条线：</p>${places}`
       + `<h2>声门开闭</h2><div class="glottis-cards"><div>${closed}</div><div>${open}</div></div>`
-      + `<p class="small">声门三音的公开层处理：[ʔ]、[h]、[ɦ] 在抽屉中只挂上面的通用状态图并明确标注，不是逐音姿势图；其余缺口不拿近似图冒充。</p>`
+      + `<p class="small">声门三音的公开层处理：[ʔ]、[h]、[ɦ] 在抽屉中只挂上面的通用状态图并明确标注，不是逐音姿势图；其余非声门辅音的逐音发音示意图均已配齐（含 8 张经使用者确认的 CC BY-SA 4.0 衍生改绘图）。</p>`
       + `<h2>本机 AV 声调轮廓试听（可选）</h2><p>AV 私人层里的声调音频只作五度轮廓形状对照，不代替本站粤语真人录音。探测到文件时会在下方显示；没有提取时保持为空。</p><div id="av-tone-private"><p class="pending">探测中…</p></div>`
       + `<p class="source">未提取时，在仓库根目录运行 <code>python3 tools/av_extract_private.py /path/to/AV_Phonetics_2.5_base.apk</code>；媒体只写入被忽略的 <code>app/private-av/</code>。</p>`
       + `</section>`;

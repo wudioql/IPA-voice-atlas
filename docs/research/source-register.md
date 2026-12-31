@@ -265,3 +265,9 @@ R-006 至 R-009 为本轮初查；仅支持表中限定范围，不等于完成�
 - **未完成项**：`en-zeal.ogg` 已于 2026-12-30 限流解除后补下，SHA-1 与预期 `3747ee2992fe2214c9deafb007c335c00b08a641` 一致，seal/zeal 对齐。新批次尚未经使用者抽听，catalog verification 已如实标注；不得据此声称已验收。
 - **扩池（2026-12-30）**：同四集合上游再取 63 个文件，其中 61 段新登记入 catalog（目录 295→356）：普通话 +5（比、匹、钩、抠、区；居 `cmn-ju1` 与既有登记逐字节同哈希、复用原条目，公/空、知/吃、字/刺直接复用既有登记入池）、粤语 +39（i/e/o/ong/ai/ei 六韵母第一调声母格 36 段中 bai1 复用既有条目，另加 doi1/toi1/don1/ton1）、英语 +17（said、sad、dead、dad、head、had、leg、cod、hot、hut、sock、suck、pop、pup、pot、put、duck，逐个与 Commons SHA-1 核对一致，hot/hut/put 等经 general_american_studio 镜像同字节取得）。用途为扩 MinPair 池：普通话送气 6→12 对、粤语声母 12→52 音节、英语 /ɛ/~/æ/ 4→7 对（加 leg 单例）、/ɑ/~/ʌ/ 2→5 对（加 cup/cod/duck 单例）；pot/put 仅登记为词例未入练习。日语池未扩：同说话人东京式高低对除あめ外未核到可靠配对，はし组禁用维持不变。其后使用者抽听确认通过（2026-12-30），61 段新登记的 verification 已改标「使用者抽听确认通过」并重生成 catalog；阶段 4 扩源批次维持原标注口径。
 - **挂接**：词例映射登记见 `docs/research/language-examples-register.csv`，由 `tools/build_symbols.py` 生成符号 `examples[]`，抽屉「语言词例」区只显示该登记内的整词例（与孤立音素录音分开）。
+
+## R-066（阶段 3 发音图 Tavin/Nardog 主系及 8 张本地衍生改绘来源口径，2027-01-01）
+
+- 辅音矢状面发音示意图来源为 Wikimedia Commons 的 Tavin/Nardog「plain gray」系列（源自 Tavin `VocalTract.svg`），原图逐文件许可为 CC BY-SA 4.0（其中 ɽ 原用 Luciano Canepari/CC0 等的早期基线记录见 `阶段3发音图基线与要求.md` 与 `articulation-register.csv` 各行）；48 张 Commons 原图原样复制，逐文件链接、哈希与许可见 `docs/research/articulation-register.csv`。
+- 主系在 Commons 上缺少的 8 个非声门辅音（`l ɭ ⱱ ɾ ɬ ɮ ʎ ʟ`）不伪造 Commons 来源，统一采用本站基于上述原图改绘的 **CC BY-SA 4.0 衍生作品**：`creator` 统一写 `Tavin , Nardog（原图）/ 本站改绘`，`file_page_url` 链接所据原图真实 Commons 文件页（`ɬ` 另参考 `d` 舌形，两个原图链接均记录于其 `verification` 与 SVG 注释），`commons_title` 标注「本站衍生改绘版，未上传 Commons」，`license_url` 指向 CC BY-SA 4.0。SVG 内嵌 CC BY-SA 4.0 署名与修改说明注释保留。
+- 衍生图仅入本站仓库、不上传 Commons；本地文件 SHA-256 匹配时 `tools/fetch_articulation.py` 幂等跳过。声门三音 `ʔ/h/ɦ` 使用 Tavin 声门开闭通用图（见 `articulators-register.csv`），不计入逐音图。逐音改绘详细改绘部位、坐标偏差与实测参数以 `articulation-register.csv` 的 `verification` 列及 `docs/plan/阶段3发音图基线与要求.md` §8 为准。

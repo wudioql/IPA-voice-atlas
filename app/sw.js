@@ -2,7 +2,7 @@
 // Progress traffic (/api/) is never intercepted; file:// mode never registers.
 // Bump SHELL_VERSION whenever PRECACHE or app assets change (test_project
 // enforces that every listed path exists and the list is complete).
-const SHELL_VERSION = 'ipa-shell-v2';
+const SHELL_VERSION = 'ipa-shell-v4';
 const AUDIO_CACHE = 'ipa-audio-v1';
 const PRECACHE = [
   'index.html',
@@ -46,6 +46,7 @@ const PRECACHE = [
   'art/diagrams/ipa-u0066.svg',
   'art/diagrams/ipa-u006a.svg',
   'art/diagrams/ipa-u006b.svg',
+  'art/diagrams/ipa-u006c.svg',
   'art/diagrams/ipa-u006d.svg',
   'art/diagrams/ipa-u006e.svg',
   'art/diagrams/ipa-u0070.svg',
@@ -65,6 +66,9 @@ const PRECACHE = [
   'art/diagrams/ipa-u0261.svg',
   'art/diagrams/ipa-u0262.svg',
   'art/diagrams/ipa-u0263.svg',
+  'art/diagrams/ipa-u026c.svg',
+  'art/diagrams/ipa-u026d.svg',
+  'art/diagrams/ipa-u026e.svg',
   'art/diagrams/ipa-u0270.svg',
   'art/diagrams/ipa-u0271.svg',
   'art/diagrams/ipa-u0272.svg',
@@ -74,20 +78,24 @@ const PRECACHE = [
   'art/diagrams/ipa-u0279.svg',
   'art/diagrams/ipa-u027b.svg',
   'art/diagrams/ipa-u027d.svg',
+  'art/diagrams/ipa-u027e.svg',
   'art/diagrams/ipa-u0280.svg',
   'art/diagrams/ipa-u0281.svg',
   'art/diagrams/ipa-u0282.svg',
   'art/diagrams/ipa-u0283.svg',
   'art/diagrams/ipa-u0288.svg',
   'art/diagrams/ipa-u028b.svg',
+  'art/diagrams/ipa-u028e.svg',
   'art/diagrams/ipa-u0290.svg',
   'art/diagrams/ipa-u0292.svg',
   'art/diagrams/ipa-u0295.svg',
   'art/diagrams/ipa-u0299.svg',
   'art/diagrams/ipa-u029d.svg',
+  'art/diagrams/ipa-u029f.svg',
   'art/diagrams/ipa-u03b2.svg',
   'art/diagrams/ipa-u03b8.svg',
   'art/diagrams/ipa-u03c7.svg',
+  'art/diagrams/ipa-u2c71.svg',
   'art/overview/glottis-closed.svg',
   'art/overview/glottis-open.svg',
   'art/overview/place-of-articulation.svg',

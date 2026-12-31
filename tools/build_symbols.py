@@ -79,7 +79,17 @@ def articulation_map():
             for r in csv.DictReader(ARTICULATION_REGISTER.open(encoding="utf-8"))}
 
 
+LATERAL_APPROX_DESC = {
+    "Alveolar": MANNER_DESC["09"],
+    "Retroflex": "边近音：舌尖上卷指向硬腭前部（留窄隙不闭锁），气流从舌两侧通过，声带振动",
+    "Palatal": "边近音：舌身抵住硬腭，舌尖低位内收，气流从舌两侧通过，声带振动",
+    "Velar": "边近音：舌背后部抵住软腭，舌前低放，气流从舌两侧通过，声带振动",
+}
+
+
 def consonant_desc(row):
+    if row["manner_code"] == "09":
+        return f"{row['place_zh']}部位的{LATERAL_APPROX_DESC.get(row['place_en'], MANNER_DESC['09'])}。"
     base = f"{row['place_zh']}部位的{MANNER_DESC[row['manner_code']]}"
     if row["manner_code"] in ("02", "06", "07"):
         base += "；声带不振动，为清音" if row["voicing"] == "voiceless" else "；声带振动，为浊音"
