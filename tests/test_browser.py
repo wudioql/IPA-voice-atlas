@@ -809,7 +809,7 @@ class BrowserChecks(unittest.TestCase):
         # Recent revisit: the gate must not offer a second one immediately.
         panel.get_by_text('回到常规练习', exact=True).click()
         self.assertIn('听到的是第几调', panel.inner_text())
-        self.assertNotIn('回访', p.locator('.rising-header').inner_text())
+        self.assertNotIn('回访', panel.locator('.rising-header').inner_text())
 
     def test_yue_heldout_round_uses_new_clips_and_stays_separate(self):
         """The held-out round plays only untaught syllables and never merges scores."""
