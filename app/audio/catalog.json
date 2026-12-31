@@ -3054,6 +3054,15 @@
       "detail": "箸 はし / はし组（试听标注：不可作东京最小三元组）",
       "language": "ja",
       "verification": "阶段4扩源（2026-12-30）：Tofugu/WaniKani 固定提交 9725e0e 原件，仅改名未转码；逐文件说话人身份未核（来源含东京男/关西女）；SHA-256 已登记；使用者抽听待核。 使用者试听（2026-12-30）：前三段男声、后两段女声；はし 三词不得作东京音调最小三元组使用——端与橋单独读同为低高（靠后续助词区分），箸录音亦为低高、与东京式箸（高低）不符，疑为关西方言录音（逐文件方言身份未核）。"
+    },
+    "en-zeal": {
+      "collection": "wikimedia-dvortygirl-en",
+      "file": "collections/wikimedia-dvortygirl-en/en-zeal.ogg",
+      "sha256": "70afb860de3cb58bc01bbc52c60e440589d831bac118bbaf3fa48d08148d93a3",
+      "label": "zeal",
+      "detail": "/zil/",
+      "language": "en-US",
+      "verification": "阶段4扩源（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致；SHA-256 已登记；使用者抽听待核。"
     }
   }
 }
