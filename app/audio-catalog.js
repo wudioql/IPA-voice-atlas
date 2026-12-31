@@ -3072,7 +3072,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "比",
       "detail": "第三声",
       "language": "cmn",
-      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "cmn-pi3": {
       "collection": "swac-yue-tan-cmn",
@@ -3081,7 +3081,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "匹",
       "detail": "第三声；送气对立",
       "language": "cmn",
-      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "cmn-gou1": {
       "collection": "swac-yue-tan-cmn",
@@ -3090,7 +3090,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "钩",
       "detail": "第一声",
       "language": "cmn",
-      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "cmn-kou1": {
       "collection": "swac-yue-tan-cmn",
@@ -3099,7 +3099,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "抠",
       "detail": "第一声；送气对立",
       "language": "cmn",
-      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "cmn-qu1": {
       "collection": "swac-yue-tan-cmn",
@@ -3108,7 +3108,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "区",
       "detail": "第一声；送气对立",
       "language": "cmn",
-      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：audio-cmn 固定提交 f759a0f 的 96k/hsk 原件，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-bi1": {
       "collection": "jyutnet-kt",
@@ -3117,7 +3117,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bi1",
       "detail": "粤拼 bi1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-pi1": {
       "collection": "jyutnet-kt",
@@ -3126,7 +3126,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pi1",
       "detail": "粤拼 pi1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-mi1": {
       "collection": "jyutnet-kt",
@@ -3135,7 +3135,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "mi1",
       "detail": "粤拼 mi1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-fi1": {
       "collection": "jyutnet-kt",
@@ -3144,7 +3144,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "fi1",
       "detail": "粤拼 fi1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-di1": {
       "collection": "jyutnet-kt",
@@ -3153,7 +3153,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "di1",
       "detail": "粤拼 di1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-ti1": {
       "collection": "jyutnet-kt",
@@ -3162,7 +3162,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "ti1",
       "detail": "粤拼 ti1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-be1": {
       "collection": "jyutnet-kt",
@@ -3171,7 +3171,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "be1",
       "detail": "粤拼 be1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-pe1": {
       "collection": "jyutnet-kt",
@@ -3180,7 +3180,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pe1",
       "detail": "粤拼 pe1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-me1": {
       "collection": "jyutnet-kt",
@@ -3189,7 +3189,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "me1",
       "detail": "粤拼 me1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-fe1": {
       "collection": "jyutnet-kt",
@@ -3198,7 +3198,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "fe1",
       "detail": "粤拼 fe1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-de1": {
       "collection": "jyutnet-kt",
@@ -3207,7 +3207,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "de1",
       "detail": "粤拼 de1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-te1": {
       "collection": "jyutnet-kt",
@@ -3216,7 +3216,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "te1",
       "detail": "粤拼 te1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-bo1": {
       "collection": "jyutnet-kt",
@@ -3225,7 +3225,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bo1",
       "detail": "粤拼 bo1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-po1": {
       "collection": "jyutnet-kt",
@@ -3234,7 +3234,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "po1",
       "detail": "粤拼 po1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-mo1": {
       "collection": "jyutnet-kt",
@@ -3243,7 +3243,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "mo1",
       "detail": "粤拼 mo1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-fo1": {
       "collection": "jyutnet-kt",
@@ -3252,7 +3252,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "fo1",
       "detail": "粤拼 fo1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-do1": {
       "collection": "jyutnet-kt",
@@ -3261,7 +3261,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "do1",
       "detail": "粤拼 do1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-to1": {
       "collection": "jyutnet-kt",
@@ -3270,7 +3270,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "to1",
       "detail": "粤拼 to1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-bong1": {
       "collection": "jyutnet-kt",
@@ -3279,7 +3279,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bong1",
       "detail": "粤拼 bong1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-pong1": {
       "collection": "jyutnet-kt",
@@ -3288,7 +3288,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pong1",
       "detail": "粤拼 pong1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-mong1": {
       "collection": "jyutnet-kt",
@@ -3297,7 +3297,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "mong1",
       "detail": "粤拼 mong1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-fong1": {
       "collection": "jyutnet-kt",
@@ -3306,7 +3306,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "fong1",
       "detail": "粤拼 fong1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-dong1": {
       "collection": "jyutnet-kt",
@@ -3315,7 +3315,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "dong1",
       "detail": "粤拼 dong1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-tong1": {
       "collection": "jyutnet-kt",
@@ -3324,7 +3324,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "tong1",
       "detail": "粤拼 tong1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-pai1": {
       "collection": "jyutnet-kt",
@@ -3333,7 +3333,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pai1",
       "detail": "粤拼 pai1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-mai1": {
       "collection": "jyutnet-kt",
@@ -3342,7 +3342,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "mai1",
       "detail": "粤拼 mai1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-fai1": {
       "collection": "jyutnet-kt",
@@ -3351,7 +3351,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "fai1",
       "detail": "粤拼 fai1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-dai1": {
       "collection": "jyutnet-kt",
@@ -3360,7 +3360,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "dai1",
       "detail": "粤拼 dai1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-tai1": {
       "collection": "jyutnet-kt",
@@ -3369,7 +3369,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "tai1",
       "detail": "粤拼 tai1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-bei1": {
       "collection": "jyutnet-kt",
@@ -3378,7 +3378,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "bei1",
       "detail": "粤拼 bei1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-pei1": {
       "collection": "jyutnet-kt",
@@ -3387,7 +3387,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pei1",
       "detail": "粤拼 pei1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-mei1": {
       "collection": "jyutnet-kt",
@@ -3396,7 +3396,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "mei1",
       "detail": "粤拼 mei1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-fei1": {
       "collection": "jyutnet-kt",
@@ -3405,7 +3405,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "fei1",
       "detail": "粤拼 fei1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-dei1": {
       "collection": "jyutnet-kt",
@@ -3414,7 +3414,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "dei1",
       "detail": "粤拼 dei1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-tei1": {
       "collection": "jyutnet-kt",
@@ -3423,7 +3423,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "tei1",
       "detail": "粤拼 tei1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-doi1": {
       "collection": "jyutnet-kt",
@@ -3432,7 +3432,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "doi1",
       "detail": "粤拼 doi1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-toi1": {
       "collection": "jyutnet-kt",
@@ -3441,7 +3441,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "toi1",
       "detail": "粤拼 toi1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-don1": {
       "collection": "jyutnet-kt",
@@ -3450,7 +3450,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "don1",
       "detail": "粤拼 don1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "yue-ton1": {
       "collection": "jyutnet-kt",
@@ -3459,7 +3459,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "ton1",
       "detail": "粤拼 ton1；阶段4扩池",
       "language": "yue-HK",
-      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Jyutnet sound/kt 固定提交原始 Ogg Opus，仅改名未转码；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-said": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3468,7 +3468,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "said",
       "detail": "/sɛd/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-sad": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3477,7 +3477,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "sad",
       "detail": "/sæd/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-dead": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3486,7 +3486,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "dead",
       "detail": "/dɛd/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-dad": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3495,7 +3495,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "dad",
       "detail": "/dæd/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-head": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3504,7 +3504,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "head",
       "detail": "/hɛd/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-had": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3513,7 +3513,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "had",
       "detail": "/hæd/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-leg": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3522,7 +3522,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "leg",
       "detail": "/lɛg/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-cod": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3531,7 +3531,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "cod",
       "detail": "/kɑd/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-hot": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3540,7 +3540,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "hot",
       "detail": "/hɑt/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-hut": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3549,7 +3549,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "hut",
       "detail": "/hʌt/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-sock": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3558,7 +3558,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "sock",
       "detail": "/sɑk/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-suck": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3567,7 +3567,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "suck",
       "detail": "/sʌk/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-pop": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3576,7 +3576,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pop",
       "detail": "/pɑp/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-pup": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3585,7 +3585,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pup",
       "detail": "/pʌp/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-pot": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3594,7 +3594,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "pot",
       "detail": "/pɑt/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-put": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3603,7 +3603,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "put",
       "detail": "/pʊt/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     },
     "en-duck": {
       "collection": "wikimedia-dvortygirl-en",
@@ -3612,7 +3612,7 @@ window.IPA_AUDIO_CATALOG = {
       "label": "duck",
       "detail": "/dʌk/",
       "language": "en-US",
-      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听待核。"
+      "verification": "阶段4扩池（2026-12-30）：Commons En-us 词例，录音者 Dvortygirl；与 Commons SHA-1 核对一致（部分经 general_american_studio 镜像同字节取得）；SHA-256 已登记；使用者抽听确认通过（2026-12-30）；抽听范围含本批次普通话送气对、粤语新韵母格抽样与英语新增词对。"
     }
   }
 };
