@@ -429,6 +429,29 @@ audio[hidden] { display: none }
 .tr-supra { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 8px; border-radius: 10px; background: #eef0ee; font-size: 20px; color: var(--muted) }
 .tr-space { width: 1.2em }
 .tr-legend { margin-top: 10px }
+/* P2-12 示范音复听清单 */
+.rl-glyph, .rl-now-glyph { font-family: 'IPA Subset', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif }
+.rl-now { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); font-size: 15px; color: var(--ink) }
+.rl-now-glyph { font-size: 56px; font-weight: 650; color: var(--green); line-height: 1 }
+.rl-bar-wrap { height: 8px; border-radius: 4px; background: #e3ebe2; margin: 12px 0 }
+.rl-bar { height: 100%; width: 0; border-radius: 4px; background: var(--green); transition: width .3s }
+.rl-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px }
+.rl-list { display: flex; flex-direction: column; gap: 6px }
+.rl-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff }
+.rl-row.now { border-color: var(--green); background: #f2f7f0 }
+.rl-glyph { min-width: 56px; min-height: 48px; font-size: 26px; font-weight: 650; color: var(--green); background: var(--soft); border: 1px solid #b8cdbb; border-radius: 10px }
+.rl-glyph:hover { border-color: var(--green) }
+.rl-meta { flex: 1; min-width: 120px }
+.rl-feature { font-size: 13px; color: var(--muted) }
+.rl-note { width: 100%; font: inherit; font-size: 13px; border: 1px solid transparent; border-bottom-color: var(--line); background: none; padding: 2px 2px }
+.rl-note:focus { outline: none; border-bottom-color: var(--green) }
+.rl-badge { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap }
+.rl-badge.ok { background: #dce9dc; color: var(--green) }
+.rl-badge.bad { background: #fbe9d9; color: #965522 }
+.rl-badge.err { background: #fdeeec; color: #b03a2e }
+.rl-mark.on-ok { background: var(--green); color: #fff; border-color: var(--green) }
+.rl-mark.on-bad { background: #965522; color: #fff; border-color: #965522 }
+@media (max-width: 620px) { .rl-row { flex-wrap: wrap } .rl-note { font-size: 16px } }
 /* 可点击符号图表（元音四边形 / 辅音网格）与符号详情抽屉 */
 .symbol-chart { margin: 8px 0 20px }
 .vowel-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto }
