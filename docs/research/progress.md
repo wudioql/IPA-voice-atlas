@@ -620,3 +620,4 @@
 - 文档同步：README（在线地址、部署说明与隐私边界）、`docs/ARCHITECTURE.md`（静态部署段）、`docs/STATUS.md`（新条目、P1-7 翻转注记、已知噪音第 10 项补公开站说明、验证记录）。
 - 已知点：公开站无私人层，打开抽屉仍每会话发 1 条 `HEAD private-av/…` 404（既有已知噪音）；`/api/progress` 请求打到域名根落 404 后走本地存储。
 - 验证：workflow YAML 解析通过；`tests.test_project` 37 项 OK（本机 skipped=4 缺可选声学依赖）。改动在工作树未提交；首次部署待推送后验证。
+- 后续：提交 `38d23ac` 已推送 `main`；`Deploy GitHub Pages` 运行 53140672437 成功；线上核验 `https://wudioql.github.io/IPA-voice-atlas/` 与 `sw.js` 200、`/data/progress.json` 与 `/private-av/` 404，首次部署完成。
