@@ -419,6 +419,16 @@ audio[hidden] { display: none }
 @font-face { font-family: 'IPA Subset'; src: url('fonts/ipa-subset-bold.woff2') format('woff2'); font-weight: 700; font-display: swap }
 .sym-btn, .vp-sym, .sym-big, .sym-choice { font-family: 'IPA Subset', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif }
 .sym-choice { min-width: 64px; min-height: 56px; font-size: 26px; font-weight: 600; color: var(--green) }
+.tr-sym, .tr-unknown, .tr-supra { font-family: 'IPA Subset', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif }
+#trInput { width: 100%; margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 18px }
+.tr-examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px }
+.tr-output { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 56px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff }
+.tr-sym { min-width: 44px; min-height: 44px; padding: 6px 10px; border: 1px solid #b8cdbb; border-radius: 10px; background: var(--soft); font-size: 22px; font-weight: 650; color: var(--green) }
+.tr-sym:hover { border-color: var(--green); background: #dce9dc }
+.tr-unknown { min-width: 44px; min-height: 44px; padding: 6px 10px; border: 1px dashed #c0392b; border-radius: 10px; background: #fdeeec; font-size: 22px; font-weight: 650; color: #b03a2e }
+.tr-supra { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 8px; border-radius: 10px; background: #eef0ee; font-size: 20px; color: var(--muted) }
+.tr-space { width: 1.2em }
+.tr-legend { margin-top: 10px }
 /* 可点击符号图表（元音四边形 / 辅音网格）与符号详情抽屉 */
 .symbol-chart { margin: 8px 0 20px }
 .vowel-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto }

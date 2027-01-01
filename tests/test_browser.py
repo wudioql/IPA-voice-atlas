@@ -1273,6 +1273,34 @@ class BrowserChecks(unittest.TestCase):
         p.wait_for_function("page === 'symbol-listen'")
         p.wait_for_function("SymbolListen.currentItems()[0] === 'ʃ'")
 
+    def test_transcribe_reader_tokenizes_and_unknown_search(self):
+        p = self.open('transcribe')
+        p.locator('#trInput').wait_for()
+        self.assertEqual(p.locator('#trOutput .tr-sym').count(), 3)  # default /ʃip/
+        p.locator('#trOutput .tr-sym').first.click()
+        p.locator('.sym-drawer').wait_for()
+        self.assertIn('ʃ', p.locator('#sym-drawer-title').inner_text())
+        p.keyboard.press('Escape')
+        p.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
+        # narrow: aspiration attaches to its segment
+        p.fill('#trInput', '[tʰɑp]')
+        p.wait_for_function("document.querySelectorAll('#trOutput .tr-sym').length===3")
+        self.assertEqual(p.locator('#trOutput .tr-sym').first.inner_text(), 'tʰ')
+        # pure tokenizer: combining acute attaches, length mark is suprasegmental
+        toks = p.evaluate("TranscribeReader.tokenize('[si\\u0301ː]')")
+        self.assertEqual([t['kind'] for t in toks], ['symbol', 'symbol', 'supra'])
+        self.assertEqual(toks[1]['text'], 'i\u0301')
+        self.assertEqual(toks[1]['base'], 'i')
+        # example chips load their text
+        p.locator('[data-tr-example="8"]').click()
+        self.assertEqual(p.locator('#trInput').input_value(), '/ʈʂɚ/')
+        # unknown char: red chip sends the run to global search, honestly empty
+        p.fill('#trInput', 'cwə')
+        p.wait_for_function("document.querySelector('#trOutput .tr-unknown')")
+        p.locator('#trOutput .tr-unknown').click()
+        p.wait_for_function("document.getElementById('symSearchInput').value==='w'")
+        p.wait_for_function("document.querySelector('#symSearchResults') && document.querySelector('#symSearchResults').textContent.includes('未找到')")
+
     def test_file_mode_stores_locally_and_imports(self):
         index = Path(self.temp.name) / 'app' / 'index.html'
         p = self.context.new_page()
