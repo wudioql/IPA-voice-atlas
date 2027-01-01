@@ -1066,6 +1066,32 @@ class BrowserChecks(unittest.TestCase):
         p.keyboard.press('Control+k')
         p.wait_for_function("document.activeElement.id === 'symSearchInput'")
 
+    def test_symbol_drawer_within_three_clicks_from_any_page(self):
+        # 2026-12-30 §8: "three-step reach" was never locked by an assertion, and the old
+        # charts hub once added a step. Desktop: sidebar leaf -> chart -> symbol = 2 clicks.
+        ctx = self.browser.new_context(viewport={'width': 1280, 'height': 900})
+        self.addCleanup(ctx.close)
+        ctx.route('https://**/*', lambda r: r.abort())
+        ctx.set_default_timeout(4000)
+        page = ctx.new_page()
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(self.url + '/#welcome', wait_until='domcontentloaded')
+        page.get_by_text('进度已载入').wait_for()
+        for route in ('welcome', 'directory', 'ipa-V1', 'my-progress', 'about', 'symbol-listen', 'transcribe'):
+            page.evaluate('r => go(r)', route)
+            page.wait_for_function('r => page === r', arg=route)
+            page.locator('#nav button', has_text='完整符号图表').click()
+            page.wait_for_function("page === 'ipa-X1'")
+            hit = page.locator('.symbol-chart-page .sym-hit').first
+            hit.scroll_into_view_if_needed()
+            hit.click(force=True)
+            page.locator('.sym-drawer').wait_for()
+            self.assertTrue(page.locator('.sym-drawer').is_visible(), route)
+            page.keyboard.press('Escape')
+            page.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
+        self.assertEqual(errors, [])
+
     def test_seeing_speech_drawer_and_official_chart(self):
         # SS section: consonant has animation (primary) + MRI 2 deep links; video loads on click only.
         p = self.open('ipa-X1')
@@ -1267,8 +1293,9 @@ class BrowserChecks(unittest.TestCase):
             {**row('minpair-en-midvowel-v1', 20, True, target='en-bet'), 'attempt': 'retry'},
         ]
         p.evaluate(f"state.listeningAttempts = {json.dumps(rows)}; save()")
+        p.get_by_text('已保存到项目', exact=True).wait_for()  # don't reload before the PATCH lands
         p.reload(wait_until='domcontentloaded')
-        p.wait_for_function("state.listeningAttempts.length >= 10")
+        p.wait_for_function("state.listeningAttempts && state.listeningAttempts.length >= 10")
         p.get_by_text('今日复习建议').wait_for()
         card = p.locator('#reviewSuggestions').inner_text()
         self.assertIn('普通话声调 · tang2', card)
@@ -1293,8 +1320,9 @@ class BrowserChecks(unittest.TestCase):
         extra = [row('minpair-en-midvowel-v1', 5, False, target=t) for t in
                  ('en-bet', 'en-bat', 'en-pen', 'en-pan', 'en-bed', 'en-bad', 'en-men', 'en-man')]
         p.evaluate(f"state.listeningAttempts = state.listeningAttempts.concat({json.dumps(extra)}); save()")
+        p.get_by_text('已保存到项目', exact=True).wait_for()
         p.reload(wait_until='domcontentloaded')
-        p.wait_for_function("state.listeningAttempts.length >= 18")
+        p.wait_for_function("state.listeningAttempts && state.listeningAttempts.length >= 18")
         p.get_by_text('今日复习建议').wait_for()
         self.assertIn('另有 1 个顺延到明天', p.locator('#reviewSuggestions').inner_text())
         self.assertEqual(p.locator('#reviewSuggestions li.review-item').count(), 10)

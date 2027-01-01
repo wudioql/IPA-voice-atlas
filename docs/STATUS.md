@@ -15,7 +15,13 @@
 - **辅音图表清浊列**：每格固定"左清右浊"两槽＋顶部图例（空槽保留占位），5 个内嵌页共用；`aria-label` 带特征行。
 - **X1 内嵌可点击元音四边形**（原为 28 个静态按钮）；**换路由自动关闭符号抽屉**；**"我的进度"新增弱项符号表**（按符号听辨首答正确率排序、≥2 次才列出、点"练这个"复用 `sessionStorage['ipa-symbol-listen-target']` 直达该符号首题）。
 - **测试修正**：`test_minpair_mandarin_aspiration_round_records` 的期望类别改从 `MinPair.SETS.cmnAsp.tokens` 读取（原硬编码 6 个不送气 token，池扩到 24 后每次运行 25% 必红，STATUS 旧称"已知偶发失败"有误）；CI 增加 `numpy` 与 `imageio-ffmpeg`，余下 4 项声学复算不再静默跳过。
-- **数字**：路由 84→**73**、侧栏按钮 39→**35**、`app/*.js` 33→**29**、音频目录 356→**306**、`SHELL_VERSION=ipa-shell-v14`（PRECACHE **180** 项 ≈1.44 MiB）。
+- **P0-6 决定不做**：私人层探测 404 记为「已知噪音」（见「未完成与限制」第 10 项），关于页补「本机 AV 私人层」说明与「关标签页即重探」。
+- **关于页文案对齐现状**：删掉指向已删页面的「听辨小练习」与「尚未制作大部分课程…」旧句，改为 14 课 / 17 参照（7 个待制作）/ 87 符号 / 306 段的现状口径。
+- **点击深度断言**：新增浏览器用例 `test_symbol_drawer_within_three_clicks_from_any_page`（桌面：侧栏叶子 → 图表 → 符号 = 2 次点击，7 条抽样路由），锁住 12-30 §8 记下的「三步可达」。
+- **新 KPI 清单**：`docs/research/四语言词例缺口清单.md`（草稿）——59 个无词例符号里 24 个属四语言音系、35 个不出现，替代原「59 缺口」口径。
+- **测试竞态修正**：`test_review_suggestions_due_overflow_and_stats` 两处 `save()` 后未等「已保存到项目」就 `reload`，偶发 `state.listeningAttempts` 未定义（3 次全量里出现 1 次）→ 照同文件既有写法补等待与 `state.listeningAttempts &&` 守卫。
+- **STATUS 拆分**：历史验证快照移到文末「历史验证日志」，「当前验证结果」只留最近一次实跑与长期检查项。
+- **数字**：路由 84→**73**、侧栏按钮 39→**35**、`app/*.js` 33→**29**、音频目录 356→**306**、`SHELL_VERSION=ipa-shell-v14`（PRECACHE **180** 项 ≈1.44 MiB）；`YUE4` 唯一链接指向已删的 `contrast` 页，状态转 `planned`（标「待制作」的空模块由 6 个变 **7** 个）。
 
 > 以下 2026-12-30 阶段 1–2 的交付记录按原文保留；其中提到的 `#vowel-map`、`#consonants`、`#practice`、`#intro`、`#contrast` 与 5 个普通话历史页已于 2027-01-01 删除，见上节。
 
@@ -54,16 +60,13 @@
 
 ## 当前验证结果
 
-- **第二轮重审清理后验证（2027-01-01 本机实跑，依赖齐备）**：`python3 -B -m unittest tests.test_project` **36 项 OK（skipped=1**，该项需未入仓的上游语料）；浏览器全量 `IPA_REQUIRE_BROWSER=1 python3 -B -m unittest tests.test_browser` **45 项 OK（121.9 秒**，删 4 个历史页用例后由 185.8 秒降到约 122 秒，且 MinPair 普通话用例的 25% 必红已消除，连跑 8 次全过）；`audit_symbols`（87 符号）、`audit_articulation`（56/59，余缺仅设计内 ʔ/h/ɦ）、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check`、`build_audio_catalog --check`（306 段）均 PASS；`node --check` 覆盖全部 `app/*.js`（29 个）PASS；73 条路由逐条浏览器巡检 0 pageerror、仅 1 次/会话的私人层探测 404。离线预缓存 `SHELL_VERSION=ipa-shell-v14`，`PRECACHE` 180 项 ≈1.44 MiB（10 MB 预算内，完整性由测试锁定）。
-- **第一性原理重审收尾验证（2027-01-01 本机实跑，依赖齐备环境）**：`python3 -B -m unittest tests.test_project` **40 项 OK（skipped=9）**（9 项为缺 ffmpeg/numpy 的冻结声学复算）；浏览器全量 `IPA_REQUIRE_BROWSER=1 python3 -B -m unittest tests.test_browser` **49 项 OK**（约 180 秒；含新增的全局搜索、课内嵌图、符号听辨升维队列、转写阅读器用例；既有 MinPair 普通话用例存在已知偶发失败，与本次改动无关，复跑通过）；`audit_symbols`（87 符号）、`audit_articulation`（56/59，余缺仅设计内 ʔ/h/ɦ）、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check` 均 PASS；`node --check` 覆盖全部 `app/*.js`（33 个）PASS。离线预缓存 `SHELL_VERSION=ipa-shell-v13`，`PRECACHE` 184 项 ≈1.50 MiB（10 MB 预算内，完整性由测试锁定）。以下为历史验证快照，按日期保留。
-- **阶段 3 缺口图 8 音全部入仓验证（2027-01-01 本机实跑）**：`python -B tools/audit_symbols.py` 通过；`python -B tools/audit_articulation.py` 通过（逐音图 **56/59**，余缺仅 `ʔ h ɦ` 三个设计内通用声门图符号，56 个非声门辅音逐音图全部齐备）；`python -B tools/build_articulator_data.py --check`、`python -B tools/audit_graph.py --self-test`、`python -B tools/build_curriculum.py --check` 均通过；`node --check` 覆盖全部 `app/*.js` 通过；`python -B tools/fetch_articulation.py` 实测 **0 downloaded**（全部 56 张登记图含 8 张本地衍生改绘因 SHA-256 匹配幂等跳过）；`python -B -m unittest discover -s tests -v` **84 项 OK（skipped=51）**（本机未装可选 Playwright/Chromium 等浏览器依赖，51 项自动跳过，实跑 33 项全部通过）。8 张衍生改绘图已全部进入 `sw.js` `PRECACHE` 并 bump `SHELL_VERSION` 为 `ipa-shell-v4`（当前 PRECACHE 182 项 ≈1.47 MiB）。
-- **阶段 3 缺口图首批 3 音接入验证（2026-12-31 本机实跑）**：`python -B tools/audit_symbols.py` 通过；`python -B tools/audit_articulation.py` 通过（逐音图 **51/59**，波形 87、总览 4 图通过，脚本列出余缺 `ʔ ɾ h ɦ ɬ ɮ ʎ ʟ`，其中 ʔ/h/ɦ 为设计内通用声门图，真正待补逐音绘制为 5 个 `ɾ ɬ ɮ ʎ ʟ`）；`python -B tools/build_articulator_data.py --check` 通过；`python -B -m unittest discover -s tests` 84 项 **OK（skipped=51）**——本机缺可选浏览器/声学复算依赖，51 项按条件自动跳过，实跑 33 项全部通过。新增 3 图已入 `sw.js` `PRECACHE` 并 bump `SHELL_VERSION` 为 `ipa-shell-v3`。
-- **完整测试（2026-12-30 本地实跑）**：`python3 -B -m unittest discover -s tests` 共 **84 项，OK（9 项 SKIP）**（`test_project` 40 项含 356 项资产目录、阶段 3 发音图/波形/总览图一致性校验与阶段 5 预缓存清单完整性/预算校验，浏览器 44 项含全目录 356 段解码与阶段 5 复习队列、离线缓存、MinPair 持久化、五入口导航用例）。SKIP 均为缺 ffmpeg/numpy 的普通话声学复算（冻结链条，完整上游语料未入仓）。
+- **第二轮重审清理后验证（2027-01-01 本机实跑，依赖齐备；含同日后续小项）**：`python3 -B -m unittest tests.test_project` **37 项 OK（skipped=1**，该项需未入仓的上游语料）；浏览器全量 `IPA_REQUIRE_BROWSER=1 python3 -B -m unittest tests.test_browser` **46 项 OK（118–124 秒**，删 4 个历史页用例后由 185.8 秒降到约 120 秒；MinPair 普通话用例的 25% 必红已消除，连跑 8 次全过；`test_review_suggestions_due_overflow_and_stats` 的「存盘未落就 reload」竞态已修，连跑 2 次全绿）；`audit_symbols`（87 符号）、`audit_articulation`（56/59，余缺仅设计内 ʔ/h/ɦ）、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check`、`build_audio_catalog --check`（306 段）均 PASS；`node --check` 覆盖全部 `app/*.js`（29 个）PASS；73 条路由逐条浏览器巡检 0 pageerror、仅 1 次/会话的私人层探测 404。离线预缓存 `SHELL_VERSION=ipa-shell-v14`，`PRECACHE` 180 项 ≈1.44 MiB（10 MB 预算内，完整性由测试锁定）。
 - `python3 tools/audit_graph.py --self-test`：PASS（31 个模块、59 条建议先修边）。`python3 tools/build_curriculum.py --check`：PASS（生成数据与框架一致）。`node --check` 覆盖全部 `app/*.js`：PASS。
 - `python3 tools/audit_symbols.py`：PASS（87 符号；与三张 AV 映射 CSV 的编号集合和特征一致；已挂接音频文件存在）。
 - GitHub Actions 严格模式配置不变（`IPA_REQUIRE_BROWSER=1` 时浏览器缺失即失败）；最近一次托管运行通过记录为 2026-12-12 基线的 [49779317989](https://github.com/wudioql/IPA-voice-atlas/actions/runs/49779317989)，本轮本地实跑结果以本文件为准。
-- **Git 历史重整（2026-12-30）**：44 笔提交压为 20 笔里程碑链（压平 PR 合并提交、合并微修与试听确认记录、保留审计与课程结论）；重整前完整历史已另行备份。强推后旧哈希失效，文档引用已更新为重整后对应提交。
 - 进度相关测试全部使用临时副本、模拟 API 或内存数据；没有读取、创建、覆盖或用真实个人进度文件测试。审计副本目检覆盖桌面/移动端图表、抽屉降级与导入入口；自动回归不等于人工视觉验收。
+
+> 2026-12-30/31 与重审收尾的验证快照已移到「历史验证日志」一节，此处只留最近一次实跑与长期有效的检查项。
 
 ## 未完成与限制
 
@@ -76,6 +79,17 @@
 7. **私人定制定位**：[`学习者试点执行方案`](research/学习者试点执行方案.md) 已作废归档，不得再作为任何阶段门槛。
 8. **阶段 5 已落地（2026-12-30）：个人复习队列＋离线缓存**（设计稿 `docs/plan/阶段5复习队列与离线缓存设计.md`（`8a5ee8b`），实施 `d8dd026`）。复习队列（`app/review.js`）按练习条目（kind＋target）由既有首答历史派生排程：间隔阶梯 1/3/7/14/30 天按末尾连对数取档、每日建议上限 10 条、revisit 只计暴露推迟到期、heldout 排除且统计单列；2027-01-01 重审后队列新增「符号听辨」按符号条目（target 即符号本身，跳转直达该符号首题）；零新增状态字段，首页只称「建议」，不代表掌握程度。离线缓存（`app/sw.js`，http 下注册）预缓存壳＋发音图（当前 PRECACHE 184 项 ≈1.50 MiB，含 8 张改绘发音图，清单完整性与 10 MB 预算由测试锁定；当前 `SHELL_VERSION` 为 `ipa-shell-v13`）、录音播后运行时缓存、导航网络失败回退缓存首页；`/api/` 永不拦截，`file://` 不注册。附带修复 `minpairTasks` 三处白名单缺失（此前服务模式 MinPair 任务状态不保存、含该键的备份导入被整单拒绝）。限制：离线需先以 http 地址打开过一次；未播放过的录音离线不可用；复习间隔为固定阶梯、不自适应；队列条目跳转已实测（4 类条目点击跳页＋2 个深锚点位置核对，12 个锚点 id 静态核对均存在）。
 9. **阶段 6 学习内容补完已出设计、暂不开工（2026-12-30）**：设计稿 `docs/plan/阶段6学习内容补完设计.md` 记入仓库，含分批方案（批 A 粤普同源词例、批 B 英语逐个核、批 C 六空模块逐课立（ZH5→EN3→ZH4→JA3→EN4→JA4）、批 D 缺口图接入）；使用者决定先告一段落、不开工，待后续指示再分批授权（2027-01-01 更新：批 D 缺口图接入已随 8 张衍生改绘入仓完成；第一性原理重审 §5 已裁决批 C 六个空模块**取消逐课立课**——ZH5 的读转写能力由 P1-10 转写阅读器替代落地（`ba1cdd9`），EN3／ZH4／JA3／EN4／JA4 的信息已在现有页面与抽屉中，六模块仅在课程总目录标「待制作」；批 A–B 仍暂不开工事宜不变，恢复须按单个具体任务另行审批）。六个空模块与 59 个无词例符号维持已登记标空口径，其中 ɬ/ɮ 等为四种参照语言音系学上不可补、属正确标空。
+10. **已知噪音：私人层探测 404（P0-6 决定不做，2027-01-01）**：每个标签页会话首次打开符号抽屉或「发音器官总览」时，会发出 1 条 `HEAD private-av/…` 探测并记 1 条 404（哨兵存 `sessionStorage`，同会话不再发；缺失自动降级，不影响功能）。审计 P0-6 曾建议改成「关于页显式按钮」——**不做**：项目已定纯电脑使用、不做公开部署，唯一观众是本机控制台；改成手动探测反而破坏「打开抽屉就能看到本机私人层」的既有体验。关于页已写明「关标签页即重探」。
+
+## 历史验证日志（按日期，仅追溯）
+
+以下为历史快照，数字属于当时，不代表当前状态；当前状态只认上面的「当前验证结果」与本文件其余各节。
+
+- **第一性原理重审收尾验证（2027-01-01 本机实跑，依赖齐备环境）**：`python3 -B -m unittest tests.test_project` **40 项 OK（skipped=9）**（9 项为缺 ffmpeg/numpy 的冻结声学复算）；浏览器全量 `IPA_REQUIRE_BROWSER=1 python3 -B -m unittest tests.test_browser` **49 项 OK**（约 180 秒；含新增的全局搜索、课内嵌图、符号听辨升维队列、转写阅读器用例；既有 MinPair 普通话用例存在已知偶发失败，与本次改动无关，复跑通过）；`audit_symbols`（87 符号）、`audit_articulation`（56/59，余缺仅设计内 ʔ/h/ɦ）、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check` 均 PASS；`node --check` 覆盖全部 `app/*.js`（33 个）PASS。离线预缓存 `SHELL_VERSION=ipa-shell-v13`，`PRECACHE` 184 项 ≈1.50 MiB（10 MB 预算内，完整性由测试锁定）。以下为历史验证快照，按日期保留。
+- **阶段 3 缺口图 8 音全部入仓验证（2027-01-01 本机实跑）**：`python -B tools/audit_symbols.py` 通过；`python -B tools/audit_articulation.py` 通过（逐音图 **56/59**，余缺仅 `ʔ h ɦ` 三个设计内通用声门图符号，56 个非声门辅音逐音图全部齐备）；`python -B tools/build_articulator_data.py --check`、`python -B tools/audit_graph.py --self-test`、`python -B tools/build_curriculum.py --check` 均通过；`node --check` 覆盖全部 `app/*.js` 通过；`python -B tools/fetch_articulation.py` 实测 **0 downloaded**（全部 56 张登记图含 8 张本地衍生改绘因 SHA-256 匹配幂等跳过）；`python -B -m unittest discover -s tests -v` **84 项 OK（skipped=51）**（本机未装可选 Playwright/Chromium 等浏览器依赖，51 项自动跳过，实跑 33 项全部通过）。8 张衍生改绘图已全部进入 `sw.js` `PRECACHE` 并 bump `SHELL_VERSION` 为 `ipa-shell-v4`（当前 PRECACHE 182 项 ≈1.47 MiB）。
+- **阶段 3 缺口图首批 3 音接入验证（2026-12-31 本机实跑）**：`python -B tools/audit_symbols.py` 通过；`python -B tools/audit_articulation.py` 通过（逐音图 **51/59**，波形 87、总览 4 图通过，脚本列出余缺 `ʔ ɾ h ɦ ɬ ɮ ʎ ʟ`，其中 ʔ/h/ɦ 为设计内通用声门图，真正待补逐音绘制为 5 个 `ɾ ɬ ɮ ʎ ʟ`）；`python -B tools/build_articulator_data.py --check` 通过；`python -B -m unittest discover -s tests` 84 项 **OK（skipped=51）**——本机缺可选浏览器/声学复算依赖，51 项按条件自动跳过，实跑 33 项全部通过。新增 3 图已入 `sw.js` `PRECACHE` 并 bump `SHELL_VERSION` 为 `ipa-shell-v3`。
+- **完整测试（2026-12-30 本地实跑）**：`python3 -B -m unittest discover -s tests` 共 **84 项，OK（9 项 SKIP）**（`test_project` 40 项含 356 项资产目录、阶段 3 发音图/波形/总览图一致性校验与阶段 5 预缓存清单完整性/预算校验，浏览器 44 项含全目录 356 段解码与阶段 5 复习队列、离线缓存、MinPair 持久化、五入口导航用例）。SKIP 均为缺 ffmpeg/numpy 的普通话声学复算（冻结链条，完整上游语料未入仓）。
+- **Git 历史重整（2026-12-30）**：44 笔提交压为 20 笔里程碑链（压平 PR 合并提交、合并微修与试听确认记录、保留审计与课程结论）；重整前完整历史已另行备份。强推后旧哈希失效，文档引用已更新为重整后对应提交。
 
 ## 信息真源索引
 

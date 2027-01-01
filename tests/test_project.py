@@ -28,6 +28,17 @@ class ProjectChecks(unittest.TestCase):
         for instruction in ('手动恢复', '停止项目服务', '另存到项目外', '完整替换', '不要在服务运行时替换'):
             self.assertIn(instruction, about)
 
+    def test_about_describes_private_layer_probe_and_current_scope(self):
+        source = (APP / 'app.js').read_text(encoding='utf-8')
+        start = source.index('function about()')
+        end = source.index('\nfunction render()', start)
+        about = source[start:end]
+        self.assertIn('本机 AV 私人层', about)
+        self.assertIn('关掉这个标签页重新打开', about)
+        # 2027-01-01: copy must not point at pages that were deleted or at features that now exist.
+        self.assertNotIn('听辨小练习', about)
+        self.assertNotIn('尚未制作大部分课程', about)
+
     def test_private_progress_files_stay_ignored_and_untracked(self):
         if not shutil.which('git'):
             self.skipTest('Git unavailable')

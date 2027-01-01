@@ -593,3 +593,13 @@
 - 兼容性：旧 route 深链全部回首页「课程概览」；备份导入不受影响（`app/audio/来源与许可.md` 以"已删除的历史专题音频（2027-01-01）"段保留 CC BY-SA 3.0 美国署名与删除前用途，`cmn-bu4` 例外与 R-061 不动）；`docs/STATUS.md`、`docs/ARCHITECTURE.md` 同步本轮新节与修正后的验证数字。
 - 验证（2027-01-01 本机实跑，依赖齐备）：`tests.test_project` 36 项 OK（skipped=1，需未入仓语料）；`IPA_REQUIRE_BROWSER=1 tests.test_browser` 45 项 OK（121.9s，删页前 49 项 185.8s）；`audit_symbols` 87、`audit_articulation` 56/59、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check`、`build_audio_catalog --check`（306）、`node --check`（29 个 `app/*.js`）全部 PASS；73 路由浏览器巡检 0 pageerror、仅 1 次/会话的私人层探测 404；`SHELL_VERSION=ipa-shell-v14`、PRECACHE 180 项 ≈1.44 MiB；路由 84→73、侧栏 39→35、`app/*.js` 33→29、index 脚本标签 32→28。
 - 未提交（工作树改动，未推送）。
+
+## 2027-01-01 · 复审后续 S 级小项（P0-6 结案、关于页文案、点击深度断言、新 KPI 清单、STATUS 拆分）
+
+- **P0-6 结案：不做**。实测（全新 context）：打开 X1/V1/C1 无请求；首次点开符号抽屉发 1 条 `HEAD private-av/vowels/01.png` → 404 并写 `sessionStorage` 哨兵；直接访 `articulators` 发 1 条 `HEAD private-av/tones/grid1/01.wav` → 404；同会话再探 0 条。即每标签会话恰好 1 条、只在用户点开符号或走进总览页之后、缺失静默降级。项目已定纯电脑使用、不做公开部署，改成「关于页显式按钮」反而破坏「打开抽屉即见本机私人层」的体验 → 记为「已知噪音」（STATUS 未完成与限制第 10 项），关于页补「本机 AV 私人层」说明与「关标签页即重探」。
+- **关于页文案对齐现状**：删掉指向已删页面的「听辨小练习」句与「尚未制作大部分课程、完整 IPA 对照表、间隔复习或完整音频库」旧句；改为 14 课 / 17 参照（**7 个待制作**，`YUE4` 唯一链接指向已删 `contrast` 页故转 `planned`）/ 87 符号 / 306 段现状口径；`tests/test_project.py` 新增 `test_about_describes_private_layer_probe_and_current_scope` 锁住。
+- **点击深度断言**：`tests/test_browser.py` 新增 `test_symbol_drawer_within_three_clicks_from_any_page`（桌面 1280×900，7 条抽样路由：侧栏叶子「完整符号图表」→ 图表符号 = 2 次点击开抽屉，Esc 关闭），补上 12-30 §8 记下的「三步可达从未被断言锁住」。
+- **新 KPI 清单**：新增 `docs/research/四语言词例缺口清单.md`（草稿）——59 个无词例符号中 24 个属四语言音系（`x ʐ ɻ ɤ ɐ ɵ œ ə e o ɔ ʊ θ ð ʒ ɾ ɸ ɲ ɴ ɯ ʔ ɨ ɒ ɜ`）、35 个不出现（不补），替代原「59 缺口」口径；脚本核对 24+35=59、无重复无遗漏。
+- **STATUS 拆分**：「当前验证结果」只留最近一次实跑与长期检查项，2026-12-30/31 与重审收尾的 5 条快照移到文末「历史验证日志（按日期，仅追溯）」。
+- 验证：`tests.test_project` 37 项 OK（skipped=1）；`node --check` 通过；浏览器全量与提交见 STATUS。
+- 验证与收尾：`tests.test_project` **37 项 OK（skipped=1）**；浏览器全量 **46 项 OK（118–124 秒，连跑 2 次全绿）**；`node --check`、`build_curriculum --check`、`audit_graph --self-test` 通过。全量首跑暴露 `test_review_suggestions_due_overflow_and_stats` 的「`save()` 未落盘就 `reload`」竞态（`state.listeningAttempts` 瞬时 undefined），按同文件既有写法补「已保存到项目」等待与守卫后连跑 5 次全过。
