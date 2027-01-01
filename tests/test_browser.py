@@ -1337,6 +1337,10 @@ class BrowserChecks(unittest.TestCase):
         p = self.open('welcome')
         heads = [t.strip() for t in p.locator('.nav-heading').all_text_contents()]  # sidebar is collapsed at 390px
         self.assertEqual(heads, ['图谱', '课程', '练习', '语言透镜', '我的进度'])
+        # P1-8: sidebar slimmed (leaves only; plan outlines stay deep-linkable, empty modules directory-only)
+        self.assertLessEqual(p.locator('#nav button').count(), 40)
+        self.assertEqual(p.locator("#nav [onclick*='plan-']").count(), 0)
+        self.assertNotIn('ZH4', p.locator('#nav').text_content())
         # charts hub retired (2027-01-01): old #charts deep link aliases to the full chart page
         p.evaluate("go('charts')")
         p.wait_for_function("page === 'ipa-X1'")

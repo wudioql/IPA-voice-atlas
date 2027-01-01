@@ -159,15 +159,25 @@ function nav(){
  }
  const here=entryOf(page);
  function heading(key,text){return `<div class="nav-heading${here===key?' here':''}">${text}</div>`}
+ // P1-8 sidebar slimming: leaves only. plan-* outline routes stay reachable by
+ // deep link/directory but no longer occupy sidebar buttons; linkless modules
+ // appear only in the directory as pending; each target page listed once.
+ const seenLeaves=new Set(['vowel-map','ipa-X1']);
  function groupTree(groups){
-   return groups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'入口'):''}${nodes.map(n=>`<div class="tree-module" data-module="${n.id}"><div class="tree-module-name"><span>${n.id}</span> ${esc(n.title)}</div><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细内容待制作</div>':''}</div>`).join('')}</details>`}).join('');
+   return groups.map(group=>{
+     const nodes=window.IPA_CURRICULUM
+       .filter(n=>n.group===group&&n.links.length)
+       .map(n=>({node:n,links:n.links.filter(l=>{if(seenLeaves.has(l.page))return false;seenLeaves.add(l.page);return true;})}))
+       .filter(x=>x.links.length);
+     return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${nodes.map(({node:n,links})=>`<div class="tree-module" data-module="${n.id}"><div class="tree-module-name"><span>${n.id}</span> ${esc(n.title)}</div>${links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}</div>`).join('')}</details>`;
+   }).join('');
  }
  let html=heading('charts','图谱')
    +navBtn('vowel-map','◎','元音图基础')+navBtn('ipa-X1','◎','完整符号图表')+navBtn('articulators','◎','发音器官总览')+navBtn('official-chart','◎','官方交互图表')
    +heading('course','课程')+navBtn('directory','☷','课程总目录')
    +groupTree(curriculumGroups.filter(g=>!LANG_GROUPS.includes(g)))
    +heading('practice','练习')
-   +navBtn('abilities','◎','能力索引')+navBtn('diagnostic','◇','共同基础诊断')+navBtn('module-V1','◇','元音图诊断')+navBtn('module-C2','◇','清浊与送气诊断')+navBtn('module-YUE2','◇','粤语声调诊断')+anchorBtn('practice','listen-quiz','◇','示范单音听辨')
+   +navBtn('abilities','◎','能力索引')+navBtn('diagnostic','◇','共同基础诊断')
    +heading('lang','语言透镜')
    +groupTree(LANG_GROUPS.filter(g=>curriculumGroups.includes(g)))
    +navBtn('speaker-b','◑','材料说明')
@@ -289,7 +299,14 @@ function welcome() {
         ${window.IPA_MODULES.map(m => `<a href="#module-${m.id}">${esc(m.title)}</a>`).join('')}</div>
       </details>
     </section>
-    ${progressSummaryHTML()}`;
+    ${welcomeProgressLine()}`;
+}
+function welcomeProgressLine() {
+  const done = ipaCoreMarkable.filter(id => state.completed[id]).length;
+  return `<section class="home-section summary-progress">
+      <div class="section-head"><h2>IPA 主线自主标记完成</h2><b id="completionCount">${done} / ${ipaCoreMarkable.length}</b></div>
+      <p>明细（完整标记列表与备份导出）在<a href="#my-progress" onclick="go('my-progress');return false">「我的进度」</a>；标记不代表通过诊断或掌握听辨。</p>
+    </section>`;
 }
 // Four working units, stated as what the learner can do right now. This is an index
 // of existing practice, not a claim that the module behind it is complete.
