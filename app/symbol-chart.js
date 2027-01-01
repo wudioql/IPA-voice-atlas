@@ -10,17 +10,22 @@
   const audioByFile = new Map(Object.values(AUDIO_CATALOG.assets || {}).map(a => [a.file, a]));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // 显式坐标（2027-01-01 修，旧排布圆点/斜边穿字、æ 出界）：成对符号分列于官方舌位
+  // 点两侧且都收进四边形内，共享圆点置于两符号下方空隙；字形另由 .vp-sym 描边光晕隔离。
+  // 几何不变量（shoot6/测试）：28 符号中心全在四边形内、任意两字形中心距 ≥16、圆点距任一字形 ≥14。
   const VOWEL_POS = {
-    i: [56, 44], y: [84, 44], ɨ: [186, 44], ʉ: [214, 44], ɯ: [316, 44], u: [344, 44],
-    ɪ: [92, 84], ʏ: [120, 84], ʊ: [322, 84],
-    e: [88, 138], ø: [116, 138], ɘ: [186, 138], ɵ: [214, 138], ɤ: [316, 138], o: [344, 138],
-    ə: [200, 176],
-    ɛ: [112, 212], œ: [140, 212], ɜ: [186, 212], ɞ: [214, 212], ʌ: [316, 212], ɔ: [344, 212],
-    ɐ: [200, 248],
-    æ: [150, 282], a: [176, 292], ɶ: [204, 292], ɑ: [316, 292], ɒ: [344, 292]
+    i: [88, 44], y: [126, 44], ɨ: [201, 44], ʉ: [239, 44], ɯ: [315, 44], u: [353, 44],
+    ɪ: [104, 86], ʏ: [142, 86], ʊ: [334, 86],
+    e: [124, 130], ø: [162, 130], ɘ: [201, 130], ɵ: [239, 130], ɤ: [315, 130], o: [353, 130],
+    ə: [220, 172],
+    ɛ: [148, 214], œ: [182, 214], ɜ: [201, 214], ɞ: [239, 214], ʌ: [315, 214], ɔ: [353, 214],
+    ɐ: [220, 250],
+    æ: [180, 292], ɶ: [208, 292], a: [224, 292], ɑ: [315, 292], ɒ: [353, 292]
   };
-  const PAIR_DOTS = [[70, 44], [200, 44], [330, 44], [102, 138], [200, 138], [330, 138],
-                     [126, 212], [200, 212], [330, 212], [190, 292], [330, 292]];
+  const PAIR_DOTS = [[107, 64], [220, 64], [334, 64], [123, 106],
+                     [143, 150], [220, 150], [334, 150],
+                     [165, 234], [220, 234], [334, 234],
+                     [194, 312], [334, 312]];
   const MANNER_ORDER = ['塞音/爆破音', '鼻音', '颤音', '拍音或闪音', '擦音', '边擦音', '近音', '边近音'];
   const PLACE_ORDER = ['双唇', '唇齿', '齿', '齿龈', '龈后', '卷舌', '硬腭', '软腭', '小舌', '咽', '声门'];
 
@@ -30,25 +35,25 @@
 
   function vowelSvg() {
     const vowels = SYMBOLS.filter(s => s.kind === 'vowel');
-    const dots = PAIR_DOTS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" class="vp-dot"/>`).join('');
+    const dots = PAIR_DOTS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.8" class="vp-dot"/>`).join('');
     const marks = vowels.map(s => {
-      const [x, y] = VOWEL_POS[s.symbol] || [200, 300];
+      const [x, y] = VOWEL_POS[s.symbol] || [220, 308];
       return `<g class="sym-hit" data-open-symbol="${esc(s.symbol)}" tabindex="0" role="button" aria-label="查看符号 ${esc(s.symbol)}">`
         + `<circle cx="${x}" cy="${y}" r="21" class="hit"/>`
         + `<text x="${x}" y="${y}" class="vp-sym" text-anchor="middle" dominant-baseline="central">${esc(s.symbol)}</text></g>`;
     }).join('');
-    return `<svg class="vowel-svg" viewBox="0 0 400 330" role="group" aria-label="可点击元音四边形">`
-      + `<text x="70" y="18" class="vp-axis" text-anchor="middle">前</text>`
-      + `<text x="200" y="18" class="vp-axis" text-anchor="middle">央</text>`
-      + `<text x="330" y="18" class="vp-axis" text-anchor="middle">后</text>`
+    return `<svg class="vowel-svg" viewBox="0 0 440 330" role="group" aria-label="可点击元音四边形">`
+      + `<text x="80" y="18" class="vp-axis" text-anchor="middle">前</text>`
+      + `<text x="220" y="18" class="vp-axis" text-anchor="middle">央</text>`
+      + `<text x="360" y="18" class="vp-axis" text-anchor="middle">后</text>`
       + `<text x="4" y="48" class="vp-axis">闭</text>`
-      + `<text x="4" y="142" class="vp-axis">半闭</text>`
-      + `<text x="4" y="216" class="vp-axis">半开</text>`
+      + `<text x="4" y="134" class="vp-axis">半闭</text>`
+      + `<text x="4" y="218" class="vp-axis">半开</text>`
       + `<text x="4" y="296" class="vp-axis">开</text>`
-      + `<polygon points="70,44 330,44 330,292 190,292" class="vp-outline"/>`
-      + `<line x1="200" y1="44" x2="200" y2="292" class="vp-center"/>`
-      + `<line x1="102" y1="138" x2="330" y2="138" class="vp-grid"/>`
-      + `<line x1="126" y1="212" x2="330" y2="212" class="vp-grid"/>`
+      + `<polygon points="80,44 360,44 360,292 172,292" class="vp-outline"/>`
+      + `<line x1="220" y1="44" x2="220" y2="292" class="vp-center"/>`
+      + `<line x1="102" y1="130" x2="360" y2="130" class="vp-grid"/>`
+      + `<line x1="126" y1="214" x2="360" y2="214" class="vp-grid"/>`
       + dots + marks + `</svg>`;
   }
 
@@ -86,7 +91,7 @@
   }
 
   function overviewAttribution(a) {
-    const credit = `${esc(a.license || '')}${a.license && a.creator ? ' · ' : ''}${esc(a.creator || '')}`;
+    const credit = `${esc(a.license || '')}${a.license && a.creator ? ' · ' : ''}${esc(cleanCreator(a.creator || ''))}`;
     return credit + (a.file_page_url ? ` · <a href="${esc(a.file_page_url)}" target="_blank" rel="noopener">Commons 来源 ↗</a>` : '');
   }
 
@@ -158,6 +163,39 @@
     });
   }
 
+  // 探测结果按 URL 在页内缓存；且先探首个候选作哨兵：缺失即记整层不存在
+  // （sessionStorage 跨刷新保持，关标签页即失效），避免每次打开抽屉重复 404 请求。
+  // 前提：私人层由提取脚本整集写入；只单独拷了部分文件时，新开标签页后重新探测。
+  const probeCache = new Map();
+  let privateAbsent = false;
+  try { privateAbsent = sessionStorage.getItem('ipa-private-av-absent') === '1'; } catch (_) {}
+  function probeMediaCached(item) {
+    if (!probeCache.has(item.url)) probeCache.set(item.url, probeMedia(item));
+    return probeCache.get(item.url);
+  }
+  async function probeCandidates(cands) {
+    if (!cands.length || privateAbsent) return [];
+    const first = await probeMediaCached(cands[0]);
+    if (!first) {
+      privateAbsent = true;
+      try { sessionStorage.setItem('ipa-private-av-absent', '1'); } catch (_) {}
+      return [];
+    }
+    const rest = await Promise.all(cands.slice(1).map(probeMediaCached));
+    return cands.filter((_, i) => i === 0 || rest[i - 1]);
+  }
+
+  function cleanCreator(c) {
+    if (!c) return '';
+    return String(c)
+      .replace(/No machine-readable author provided\.\s*/gi, '')
+      .replace(/\s*\(based on[^)]*\)/gi, '')
+      .replace(/\s+assumed\.?\s*$/i, '')
+      .replace(/\s+,/g, ',')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   async function mountArticulators() {
     const mount = document.getElementById('av-tone-private');
     if (!mount) return;
@@ -174,13 +212,10 @@
       { label: '粤语六调 [13] 愤', url: 'private-av/tones/grid6/12.wav' },
       { label: '粤语六调 [22] 份', url: 'private-av/tones/grid6/13.wav' }
     ];
-    const found = [];
-    for (const item of items) {
-      if (await probeMedia(item)) found.push(item);
-    }
+    const found = await probeCandidates(items);
     if (!document.contains(mount)) return;
     if (!found.length) {
-      mount.innerHTML = '<p class="pending">本机私人层还没有 AV 声调音频；运行提取脚本后刷新本页。公开层图注与本站粤语真人录音照常可用。</p>';
+      mount.innerHTML = '<p class="pending">未检测到本机提取的 AV 声调音频。</p>';
       return;
     }
     mount.innerHTML = '<p class="small">只显示本机已经提取到的 AV 音频，用作五度形状与粤语六调位置对照。</p>' + found.map(item =>
@@ -217,17 +252,11 @@
 
   async function probePrivate(s, mount, token) {
     const cands = privateCandidates(s);
-    if (!cands.length) { mount.innerHTML = '<p class="pending">该符号没有本机私人层编号。</p>'; return; }
-    const found = [];
-    for (const c of cands) {
-      if (await probeMedia(c)) found.push(c);
-    }
+    if (!cands.length) { mount.innerHTML = ''; return; }
+    const found = await probeCandidates(cands);
     if (token !== openToken) return;
-    if (!found.length) {
-      mount.innerHTML = '<p class="pending">本机私人层还没有该符号的 AV 媒体。在你的电脑上运行 <code>python3 tools/av_extract_private.py /path/to/AV_Phonetics_2.5_base.apk</code> 后刷新；公开层内容照常可用。</p>';
-      return;
-    }
-    mount.innerHTML = '<p class="small">本机 AV 私人层媒体（只在你的电脑上，不进入公开仓库）；公开层录音、波形与示意图在上方。</p>' + found.map(c => c.type === 'audio'
+    if (!found.length) { mount.innerHTML = ''; return; }
+    mount.innerHTML = '<h3>本机 AV 私人层</h3><p class="small">本机 AV 私人层媒体（只在你的电脑上，不进入公开仓库）；公开层录音、波形与示意图在上方。</p>' + found.map(c => c.type === 'audio'
       ? `<div class="audio-box"><div class="audio-title"><span>♫ ${esc(c.label)}</span></div><audio controls preload="none" src="${esc(c.url)}">浏览器不支持音频</audio></div>`
       : `<figure class="sym-art ${esc(c.cls || '')}"><img src="${esc(c.url)}" alt="${esc(c.label)}：${esc(s.symbol)}"><figcaption>${esc(c.label)}</figcaption></figure>`
     ).join('');
@@ -266,14 +295,14 @@
     const asset = s.audio ? audioByFile.get(s.audio) : null;
     const assetColl = asset ? (AUDIO_CATALOG.collections || {})[asset.collection] : null;
     const license = asset ? (asset.license || (assetColl && assetColl.license) || '') : '';
-    const creator = asset ? (asset.creator || (assetColl && assetColl.creator) || '') : '';
+    const creator = asset ? cleanCreator(asset.creator || (assetColl && assetColl.creator) || '') : '';
     const attrib = license || creator
       ? `${esc(license)}${license && creator ? ' · ' : ''}${esc(creator)}`
       : '已登记开放许可录音';
     const sourceLink = asset && asset.source_url
       ? ` · <a href="${esc(asset.source_url)}" target="_blank" rel="noopener">Commons 来源 ↗</a>`
       : '；来源见音频登记。';
-    const artAttrib = s.art ? `${esc(s.art_license || '')}${s.art_license && s.art_creator ? ' · ' : ''}${esc(s.art_creator || '')}` : '';
+    const artAttrib = s.art ? `${esc(s.art_license || '')}${s.art_license && s.art_creator ? ' · ' : ''}${esc(cleanCreator(s.art_creator || ''))}` : '';
     let artHtml;
     if (s.art) {
       artHtml = `<div class="art-box"><div class="audio-title"><span>◎ 发音示意</span></div><img src="${esc(s.art)}" alt="[${esc(s.symbol)}] 发音部位示意图" loading="lazy"><small>${artAttrib}${s.art_source ? ` · <a href="${esc(s.art_source)}" target="_blank" rel="noopener">Commons 来源 ↗</a>` : ''}（示意图，来源见发音图登记表）</small></div>`;
@@ -281,11 +310,10 @@
       const g = GENERIC_GLOTTIS[s.symbol];
       const ga = OVERVIEW_ART[g.id];
       artHtml = `<div class="art-box generic-art"><div class="audio-title"><span>◎ 声门通用示意</span></div><img src="${esc(ga.local_file)}" alt="声门通用示意图（${esc(s.symbol)}）" loading="lazy"><small>${esc(g.note)} ${overviewAttribution(ga)}</small></div>`;
-    } else if (s.kind === 'vowel') {
-      artHtml = `<p class="pending">元音不挂矢状面剖图：舌位看元音四边形；本机已提取 AV 私人层时，下方会显示元音大图。</p>`;
     } else {
-      artHtml = `<p class="pending">公开层逐音发音示意图待补（不拿近似图冒充）；本机已提取 AV 私人层时，下方会显示其发音动画与标注解剖图。</p>`;
+      artHtml = '';
     }
+    const lookHtml = artHtml ? '<h3>看</h3>' + artHtml : '';
     const waveHtml = s.waveform
       ? `<div class="waveform-box"><div class="audio-title"><span>〜 登记录音波形</span></div><img class="waveform-img" src="${esc(s.waveform)}" alt="[${esc(s.symbol)}] 登记录音波形图" loading="lazy"><small>由上方同一录音生成：横轴是时间，纵向是峰值包络；每段按自身最大振幅缩放。</small></div>`
       : '';
@@ -302,8 +330,8 @@
       `<div class="eyebrow">${esc(kindZh)} · ${s.kind === 'consonant' ? '肺部辅音' : 'IPA 元音'}</div>`
       + `<h2 id="sym-drawer-title"><span class="sym-big">[${esc(s.symbol)}]</span> <span class="sym-feature">${esc(featureLine(s))}</span></h2>`
       + `<p>${esc(s.desc_zh)}</p>`
-      + `<h3>听</h3>${audioHtml}${waveHtml}<h3>看</h3>${artHtml}${examplesHtml}`
-      + `<h3>本机 AV 私人层</h3><div id="sym-private"><p class="pending">探测中…</p></div>`
+      + `<h3>听</h3>${audioHtml}${waveHtml}${lookHtml}${examplesHtml}`
+      + `<div id="sym-private"></div>`
       + (s.neighbors && s.neighbors.length
         ? `<h3>易混 / 对照</h3><div class="sym-list">${s.neighbors.map(n => symButton(bySymbol.get(n), 'sym-btn neighbor')).join('')}</div>` : '')
       + `<p class="source">${esc(avRef)} · 官方核验：<a href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_TI/IPA_charts_TI.html" target="_blank" rel="noopener">IPA 协会交互式图表 ↗</a></p>`;

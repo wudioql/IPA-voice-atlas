@@ -410,7 +410,7 @@ audio[hidden] { display: none }
 .vp-grid { stroke: var(--line); stroke-width: 1 }
 .vp-dot { fill: var(--green) }
 .vp-axis { fill: var(--muted); font-size: 15px }
-.vp-sym { font-size: 19px; fill: var(--ink); font-weight: 600; pointer-events: none }
+.vp-sym { font-size: 17px; fill: var(--ink); font-weight: 400; pointer-events: none; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round }
 .sym-hit { cursor: pointer }
 .sym-hit .hit { fill: transparent }
 .sym-hit:hover .vp-sym, .sym-hit:focus-visible .vp-sym { fill: var(--green) }
