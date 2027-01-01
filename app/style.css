@@ -417,7 +417,8 @@ audio[hidden] { display: none }
 /* IPA 子集字体（DejaVu Sans 子集，见 fonts/IPA-FONT-NOTICE.txt）：只作用于符号元素 */
 @font-face { font-family: 'IPA Subset'; src: url('fonts/ipa-subset.woff2') format('woff2'); font-weight: 400; font-display: swap }
 @font-face { font-family: 'IPA Subset'; src: url('fonts/ipa-subset-bold.woff2') format('woff2'); font-weight: 700; font-display: swap }
-.sym-btn, .vp-sym, .sym-big { font-family: 'IPA Subset', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif }
+.sym-btn, .vp-sym, .sym-big, .sym-choice { font-family: 'IPA Subset', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif }
+.sym-choice { min-width: 64px; min-height: 56px; font-size: 26px; font-weight: 600; color: var(--green) }
 /* 可点击符号图表（元音四边形 / 辅音网格）与符号详情抽屉 */
 .symbol-chart { margin: 8px 0 20px }
 .vowel-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto }

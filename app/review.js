@@ -33,6 +33,8 @@ const ReviewQueue = (() => {
       key: r => String(r.target), name: r => `英语元音对照 · ${tokenLabel(r.target)}` },
     'minpair-ja-pitch-v1': { page: 'ja-rhythm', anchor: 'minpairJaPitch',
       key: r => String(r.target), name: r => `日语高低 · ${tokenLabel(r.target)}` },
+    'symbol-listen-v1': { page: 'symbol-listen', anchor: 'symbolListen',
+      key: r => String(r.target), name: r => `符号听辨 · [${r.target}]`, symbol: r => String(r.target) },
   };
   function tokenLabel(id) {
     if (typeof MinPair !== 'undefined') {
@@ -48,7 +50,8 @@ const ReviewQueue = (() => {
     if (!def) return null;
     let key = def.key(row);
     if (key === undefined || key === null || key === 'undefined' || key.includes('undefined')) return null;
-    return { key: `${row.kind}|${key}`, kind: row.kind, name: def.name(row), page: def.page, anchor: def.anchor };
+    return { key: `${row.kind}|${key}`, kind: row.kind, name: def.name(row), page: def.page, anchor: def.anchor,
+      symbol: def.symbol ? def.symbol(row) : undefined };
   }
   const isFirst = r => !r.attempt || r.attempt === 'first';
 
@@ -77,7 +80,7 @@ const ReviewQueue = (() => {
       const lastExposure = Math.max(g.base[g.base.length - 1].at, ...g.exposures, 0);
       const dueAt = lastExposure + intervalDays * DAY_MS;
       if (dueAt <= now) due.push({ key: g.key, kind: g.kind, name: g.name, page: g.page, anchor: g.anchor,
-        streak, intervalDays, dueAt, overdueMs: now - dueAt });
+        symbol: g.symbol, streak, intervalDays, dueAt, overdueMs: now - dueAt });
     }
     due.sort((a, b) => b.overdueMs - a.overdueMs || a.streak - b.streak || a.name.localeCompare(b.name));
     return { due: due.slice(0, limit), overflow: Math.max(0, due.length - limit), totalDue: due.length };
@@ -95,6 +98,7 @@ const ReviewQueue = (() => {
     ['日语拍数', ['japanese-mora-v2']],
     ['日语高低（MinPair）', ['minpair-ja-pitch-v1']],
     ['示范单音', ['vowel-single-v1']],
+    ['符号听辨（孤立音）', ['symbol-listen-v1']],
   ];
   function countRows(rows, kinds) {
     let first = 0, correct = 0, unsure = 0;
@@ -122,7 +126,11 @@ const ReviewQueue = (() => {
     return { groups, heldout, quiz };
   }
 
-  function jump(page, anchor) {
+  function jump(page, anchor, symbol) {
+    // Symbol-level items land on the symbol-listen page with that glyph targeted first.
+    if (symbol) {
+      try { sessionStorage.setItem('ipa-symbol-listen-target', symbol); } catch (_) {}
+    }
     go(page, anchor);
   }
 
@@ -132,7 +140,7 @@ const ReviewQueue = (() => {
     const items = q.due.map(d => {
       const days = Math.floor(d.overdueMs / DAY_MS);
       const when = days > 0 ? `已过 ${days} 天` : '今天到期';
-      return `<li class="review-item"><button class="btn light small" onclick="ReviewQueue.jump('${esc(d.page)}','${esc(d.anchor)}')">${esc(d.name)} <span class="small">${when}</span></button></li>`;
+      return `<li class="review-item"><button class="btn light small" onclick="ReviewQueue.jump('${esc(d.page)}','${esc(d.anchor)}','${esc(d.symbol || '')}')">${esc(d.name)} <span class="small">${when}</span></button></li>`;
     }).join('');
     const statLines = [
       ...(stats.quiz.total ? [`随堂题识读首答：共 ${stats.quiz.total} · 对 ${stats.quiz.correct} · 错 ${stats.quiz.wrong} · 不确定 ${stats.quiz.unsure}`] : []),

@@ -1,6 +1,6 @@
 """Optional Chromium smoke tests. No actual progress file is read or written."""
 import json, os, shutil, socket, subprocess, sys, tempfile, time, unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import urlopen
 REQUIRE_BROWSER = os.environ.get('IPA_REQUIRE_BROWSER') == '1'
@@ -1078,7 +1078,8 @@ class BrowserChecks(unittest.TestCase):
                     page.goto(self.url+'/#plan-'+module['id'],wait_until='domcontentloaded')
                     self.assertEqual(page.locator('h1').inner_text(),module['title'])
                     self.assertEqual(page.locator('#plan-goals + ol li').count(),len(module['outline']))
-                    self.assertEqual(page.locator(f'#nav .tree-module[data-module="{module["id"]}"] [aria-current="page"]').count(),1)
+                    # P1-8: plan outlines stay deep-linkable but the sidebar carries no plan buttons
+                    self.assertEqual(page.locator("#nav [onclick*='plan-']").count(),0)
                     self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1'))
                 core = page.evaluate('window.IPA_COURSE_MODULES')
                 self.assertEqual(len(core), 14)
@@ -1232,6 +1233,45 @@ class BrowserChecks(unittest.TestCase):
         p.locator('#resumeNext').wait_for()
         p.locator('#resumeNext').tap()
         p.wait_for_function("page === 'ipa-F3'")
+
+    def test_symbol_listen_records_and_review_targets_symbol(self):
+        # P1-6: symbol-level listening covers all 87 symbols; attempts key by symbol
+        # so the review queue schedules per glyph and jumps back with it targeted.
+        p = self.open('symbol-listen')
+        p.locator('#symbolListen .sym-choice').first.wait_for()
+        self.assertEqual(p.evaluate('SymbolListen.poolSize()'), 87)
+        coverage = p.evaluate("""() => { const seen = new Set();
+          for (let i = 0; i < 200; i++) SymbolListen.freshItems().forEach(s => seen.add(s));
+          return seen.size; }""")
+        self.assertGreaterEqual(coverage, 80)
+        choices = p.evaluate("SymbolListen.pickChoices('p')")
+        self.assertEqual(len(choices), 4)
+        self.assertIn('p', choices)
+        self.assertIn('b', choices)  # voicing neighbour always offered
+        target = p.evaluate('SymbolListen.currentTarget()')
+        p.evaluate("document.querySelector('#symbolListen audio').play()")
+        p.wait_for_function("document.querySelector('#symbolListen [data-choice]:not([disabled])') !== null")
+        p.locator(f'#symbolListen [data-choice="{target}"]').click()
+        p.wait_for_function("state.listeningAttempts.some(a => a.kind === 'symbol-listen-v1')")
+        row = self.saved(p)['listeningAttempts'][-1]
+        self.assertEqual((row['kind'], row['target'], row['correct']), ('symbol-listen-v1', target, True))
+        self.assertEqual(row['attempt'], 'first')
+        # review upgrade: an old wrong first-answer on ʃ becomes due and jumps back targeted
+        ago = (datetime.now(timezone.utc) - timedelta(days=10)).isoformat()
+        p.evaluate(f"""() => {{
+          state.listeningAttempts = state.listeningAttempts.filter(a => a.kind !== 'symbol-listen-v1');
+          state.listeningAttempts.push({{kind:'symbol-listen-v1', target:'ʃ', choice:'s',
+            attempt:'first', phase:'practice', correct:false, at:{ago!r}}});
+          save();
+        }}""")
+        p.get_by_text('已保存到项目').wait_for()
+        p.evaluate("go('welcome')")
+        p.wait_for_function("page === 'welcome'")
+        p.locator('#reviewSuggestions button', has_text='符号听辨').first.wait_for()
+        self.assertIn('ʃ', p.locator('#reviewSuggestions').inner_text())
+        p.locator('#reviewSuggestions button', has_text='符号听辨').first.tap()
+        p.wait_for_function("page === 'symbol-listen'")
+        p.wait_for_function("SymbolListen.currentItems()[0] === 'ʃ'")
 
     def test_file_mode_stores_locally_and_imports(self):
         index = Path(self.temp.name) / 'app' / 'index.html'

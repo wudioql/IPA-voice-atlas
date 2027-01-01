@@ -57,6 +57,7 @@ const routes = {
   'speaker-b': { title: '为什么现在没有第二位说话人', body: speakerCheck },
   articulators: { title: '发音器官总览', body: () => window.IPA_SYMBOL_CHART ? IPA_SYMBOL_CHART.articulatorsHtml() : '<h1>发音器官总览</h1><p>图表组件未载入。</p>' },
   'official-chart': { title: '官方交互图表', body: officialChartPage },
+  'symbol-listen': { title: '符号听辨', body: symbolListenPage },
   diagnostic: { title: '共同基础诊断', body: diagnostic },
   about: { title: '关于与备份说明', body: about },
   'my-progress': { title: '我的进度', body: myProgress },
@@ -150,7 +151,7 @@ function nav(){
  function anchorBtn(pid,anchor,n,t){return `<button class="nav-item ${page===pid?'active':''}" onclick="go('${pid}','${anchor}')"><span class="num">${n}</span>${esc(t)}</button>`}
  function entryOf(id){
    if(['articulators','vowel-map','ipa-X1','official-chart'].includes(id))return 'charts';
-   if(id==='diagnostic'||id==='abilities'||id==='practice'||id.startsWith('module-'))return 'practice';
+   if(id==='diagnostic'||id==='abilities'||id==='practice'||id==='symbol-listen'||id.startsWith('module-'))return 'practice';
    if(id==='welcome'||id==='my-progress'||id==='about')return 'mine';
    if(id.startsWith('track-')||id==='speaker-b')return 'lang';
    if(id.startsWith('plan-')){const n=planEntry(id.slice(5));return n&&LANG_GROUPS.includes(n.group)?'lang':'course';}
@@ -177,7 +178,7 @@ function nav(){
    +heading('course','课程')+navBtn('directory','☷','课程总目录')
    +groupTree(curriculumGroups.filter(g=>!LANG_GROUPS.includes(g)))
    +heading('practice','练习')
-   +navBtn('abilities','◎','能力索引')+navBtn('diagnostic','◇','共同基础诊断')
+   +navBtn('abilities','◎','能力索引')+navBtn('diagnostic','◇','共同基础诊断')+navBtn('symbol-listen','◇','符号听辨')
    +heading('lang','语言透镜')
    +groupTree(LANG_GROUPS.filter(g=>curriculumGroups.includes(g)))
    +navBtn('speaker-b','◑','材料说明')
@@ -257,6 +258,12 @@ function progressSummaryHTML() {
 }
 function backupLineHTML() {
   return `<p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span><input type="file" accept="application/json,.json" onchange="progress.importFromFile(this)" aria-label="导入进度 JSON 文件"><span>导入备份将完整替换当前进度。</span></p>`;
+}
+function symbolListenPage() {
+  return `${header('SYMBOL LISTENING','符号听辨','听孤立示范音，选出对应的 IPA 符号。覆盖全部 87 个音段符号；选项含目标符号的易混邻居与同类随机符号。')}
+    <div class="callout">诚实口径：录音是同一位录音者的孤立单音示范；先播放听完才可作答，重做另记、不覆盖首答。建立的是单音的符号—声音联系，不代表跨说话人或真实词例中的迁移能力。不要求跟读——本页只练听和选。</div>
+    <section class="quiz rising" id="symbolListenWrap"><div id="symbolListen"></div></section>
+    <p class="source">录音来源与许可见音频登记（Wikimedia Commons CC BY-SA 3.0 为主，f/v 为 CC0）；符号特征、示意图与外站发音影像见<a href="#ipa-X1" onclick="go('ipa-X1');return false">完整符号图表</a>的符号抽屉。</p>`;
 }
 function officialChartPage() {
   const url = 'https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_TI/IPA_charts_TI.html';
@@ -619,6 +626,7 @@ function renderPage() {
   if (page === 'vowels') EnglishVowels.mount();
   if (page === 'articulators' && window.IPA_SYMBOL_CHART && IPA_SYMBOL_CHART.mountArticulators) IPA_SYMBOL_CHART.mountArticulators();
   if (typeof MinPair !== 'undefined') MinPair.mountForPage(page);
+  if (page === 'symbol-listen' && typeof SymbolListen !== 'undefined') SymbolListen.mount();
   const outline = $('#content .lesson-layout > .outline');
   if (outline && window.matchMedia('(max-width: 1100px)').matches) {
     const lead = $('#content .lesson-layout article .lead') || $('#content .lesson-layout article h1');
