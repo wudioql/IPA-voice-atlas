@@ -1167,6 +1167,44 @@ class BrowserChecks(unittest.TestCase):
         p.keyboard.press('Control+k')
         p.wait_for_function("document.activeElement.id === 'symSearchInput'")
 
+    def test_seeing_speech_drawer_and_official_chart(self):
+        # SS section: consonant has animation (primary) + MRI 2 deep links; video loads on click only.
+        p = self.open('ipa-X1')
+        p.locator('[data-open-symbol="p"]').first.click()
+        p.locator('.sym-drawer').wait_for()
+        body = p.locator('.sym-drawer-body').inner_text()
+        self.assertIn('发音动作（外站）', body)
+        self.assertIn('University of Glasgow, 2018', body)
+        hrefs = p.locator('.ss-row a[target="_blank"]').evaluate_all('els => els.map(e => e.href)')
+        self.assertTrue(any('datatype=3' in h and 'location=112' in h for h in hrefs), hrefs)
+        self.assertTrue(any('datatype=4' in h and 'location=112' in h for h in hrefs), hrefs)
+        # click-to-load only: no <video> exists before the click; the external
+        # fetch itself is aborted by this harness (real playback verified manually)
+        self.assertEqual(p.locator('#sym-ss-slot video').count(), 0)
+        p.locator('[data-ss-play="vl_bilabial_plosive"]').click()
+        p.wait_for_selector('#sym-ss-slot video')
+        self.assertIn('seeingspeech.ac.uk/recording/vl_bilabial_plosive.mp4',
+                      p.locator('#sym-ss-slot video').get_attribute('src'))
+        p.keyboard.press('Escape')
+        p.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
+        # vowel: MRI 2 only, no animation row
+        p.evaluate("IPA_SYMBOL_CHART.open('i')")
+        body = p.locator('.sym-drawer-body').inner_text()
+        self.assertIn('MRI 2 影像', body)
+        self.assertNotIn('发音动画', body)
+        p.keyboard.press('Escape')
+        p.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
+        # ʟ has no Seeing Speech entry: section absent entirely
+        p.evaluate("IPA_SYMBOL_CHART.open('ʟ')")
+        self.assertNotIn('发音动作（外站）', p.locator('.sym-drawer-body').inner_text())
+        p.keyboard.press('Escape')
+        # official TI chart page embeds the IPA page with attribution + fallback link
+        p.evaluate("go('official-chart')")
+        p.wait_for_function("page === 'official-chart'")
+        frame = p.locator('#officialChartFrame')
+        self.assertIn('IPA_charts_TI.html', frame.get_attribute('src'))
+        self.assertIn('www.internationalphoneticassociation.org', p.locator('#content').inner_text())
+
     def test_file_mode_stores_locally_and_imports(self):
         index = Path(self.temp.name) / 'app' / 'index.html'
         p = self.context.new_page()

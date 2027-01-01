@@ -326,11 +326,26 @@
     const audioHtml = s.audio
       ? `<div class="audio-box"><div class="audio-title"><span>♫ 公开示范音</span></div><audio controls preload="none" src="audio/${esc(s.audio)}">浏览器不支持音频</audio><small>${attrib}${sourceLink}</small></div>`
       : `<p class="pending">公开录音待补（不拿别的声音冒充）。</p>`;
+    // Seeing Speech 外站发音动作（2027-01-01 决议：动画优先 + MRI 2；MRI 1/超声不进界面）。
+    // 媒体不入仓：深链直达站内定位播放，或点击后在本页以 <video> 原文播放外站 mp4（不改编）。
+    const ssDeep = dt => `https://www.seeingspeech.ac.uk/ipa-charts/?chart=${s.ss_chart}&datatype=${dt}&speaker=1#location=${s.ss_loc}`;
+    const ssRow = (dt, label, ref, credit) =>
+      `<div class="ss-row"><span class="ss-label">${label}</span>`
+      + `<a class="btn light small" href="${ssDeep(dt)}" target="_blank" rel="noopener">站内打开 ↗</a>`
+      + `<button type="button" class="btn light small" data-ss-play="${esc(ref)}" data-ss-label="${esc(label)}">本页播放</button>`
+      + `<small>${credit}</small></div>`;
+    const ssHtml = s.ss_loc
+      ? '<h3>发音动作（外站）</h3>'
+        + (s.ss_anim ? ssRow(3, '发音动画', s.ss_anim, 'Animation © Glasgow: University of Glasgow, 2018 · CC BY-NC-ND 4.0，原文呈现') : '')
+        + (s.ss_mri2 ? ssRow(4, 'MRI 2 影像', s.ss_mri2, 'MRI 2 © Glasgow: University of Strathclyde, 2022 · CC BY-NC-ND 4.0，原文呈现') : '')
+        + '<div id="sym-ss-slot" class="ss-slot"></div>'
+        + '<p class="small">Seeing Speech（格拉斯哥大学）发音影像，说话人 Janet Beck；视频留在站方服务器，本站只存链接映射、不下载不改编。</p>'
+      : '';
     root.querySelector('.sym-drawer-body').innerHTML =
       `<div class="eyebrow">${esc(kindZh)} · ${s.kind === 'consonant' ? '肺部辅音' : 'IPA 元音'}</div>`
       + `<h2 id="sym-drawer-title"><span class="sym-big">[${esc(s.symbol)}]</span> <span class="sym-feature">${esc(featureLine(s))}</span></h2>`
       + `<p>${esc(s.desc_zh)}</p>`
-      + `<h3>听</h3>${audioHtml}${waveHtml}${lookHtml}${examplesHtml}`
+      + `<h3>听</h3>${audioHtml}${waveHtml}${lookHtml}${examplesHtml}${ssHtml}`
       + `<div id="sym-private"></div>`
       + (s.neighbors && s.neighbors.length
         ? `<h3>易混 / 对照</h3><div class="sym-list">${s.neighbors.map(n => symButton(bySymbol.get(n), 'sym-btn neighbor')).join('')}</div>` : '')
@@ -430,6 +445,20 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-open-symbol]');
     if (t) open(t.dataset.openSymbol, t);
+    const playBtn = e.target.closest('[data-ss-play]');
+    if (playBtn) {
+      const slot = document.getElementById('sym-ss-slot');
+      if (!slot) return;
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.src = `https://www.seeingspeech.ac.uk/recording/${playBtn.dataset.ssPlay}.mp4`;
+      video.setAttribute('aria-label', `${playBtn.dataset.ssLabel || ''}（外站原文）`);
+      slot.replaceChildren(video);
+      const attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(() => {});
+    }
   });
   document.addEventListener('keydown', e => {
     const t = e.target.closest && e.target.closest('.sym-hit');

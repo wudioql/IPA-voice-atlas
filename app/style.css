@@ -103,6 +103,11 @@ button:disabled, input:disabled { cursor: not-allowed }
 .sym-search-item .ss-sym { font-size: 20px; min-width: 1.6em; text-align: center; color: var(--green) }
 .sym-search-item .ss-feature { font-size: 13px; color: var(--muted) }
 .sym-search-empty { padding: 10px; font-size: 13px; color: var(--muted) }
+.ss-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 }
+.ss-row .ss-label { font-weight: 650; min-width: 5.5em }
+.ss-row small { color: var(--muted); width: 100% }
+.ss-slot video { width: 100%; border-radius: 8px; background: #000; margin: 6px 0 }
+.official-chart-frame { width: 100%; height: min(78vh, 900px); border: 1px solid var(--line); border-radius: 10px; background: #20242a }
 .content { max-width: 1160px; padding: 34px var(--pad) 70px; margin: auto; overflow-wrap: anywhere }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px;

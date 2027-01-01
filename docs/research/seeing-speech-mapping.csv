@@ -1,0 +1,88 @@
+symbol,symbol_codepoint,ss_chart,ss_loc,anim_reference,mri2_reference,note
+p,U+0070,1,112,vl_bilabial_plosive,MRI2_vl_bilabial_plosive_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+b,U+0062,1,98,vd_bilabial_plosive,MRI2_vd_bilabial_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+t,U+0074,1,116,vl_alveolar_plosive,MRI2_vl_alveolar_plosive_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+d,U+0064,1,100,vd_alveolar_plosive,MRI2_vd_alveolar_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʈ,U+0288,1,648,vl_retroflex_plosive,MRI2_vl_retroflex_plosive_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɖ,U+0256,1,598,vd_retroflex_plosive,MRI2_vd_retroflex_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+c,U+0063,1,99,vl_palatal_plosive,MRI2_vl_palatal_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɟ,U+025F,1,607,vd_palatal_plosive,MRI2_vd_palatal_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+k,U+006B,1,107,vl_velar_plosive,MRI2_vl_velar_plosive_overdubbed_short,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɡ,U+0261,1,609,vd_velar_plosive,MRI2_vd_velar_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+q,U+0071,1,113,vl_uvular_plosive,MRI2_vl_uvular_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɢ,U+0262,1,610,vd_uvular_plosive,MRI2_vd_uvular_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʔ,U+0294,1,660,vl_glottal_plosive,MRI2_vl_glottal_plosive,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+m,U+006D,1,109,vd_bilabial_nasal,MRI2_vd_bilabial_nasal_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɱ,U+0271,1,625,vd_labiodental_nasal,MRI2_vd_labiodental_nasal,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+n,U+006E,1,110,vd_alveolar_nasal,MRI2_vd_alveolar_nasal,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɳ,U+0273,1,627,vd_retroflex_nasal,MRI2_vd_retroflex_nasal,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɲ,U+0272,1,626,vd_palatal_nasal,MRI2_vd_palatal_nasal,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ŋ,U+014B,1,331,vd_velar_nasal,MRI2_vd_velar_nasal,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɴ,U+0274,1,628,vd_uvular_nasal,MRI2_vd_uvular_nasal,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʙ,U+0299,1,665,vd_bilabial_trill,MRI2_vd_bilabial_trill,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+r,U+0072,1,114,vd_alveolar_trill,MRI2_vd_alveolar_trill,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʀ,U+0280,1,640,vd_uvular_trill,MRI2_vd_uvular_trill,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ⱱ,U+2C71,1,11377,vd_labiodental_flap,MRI2_vd_labiodental_flap,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɾ,U+027E,1,638,vd_alveolar_tap,MRI2_vd_alveolar_tap_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɽ,U+027D,1,637,vd_retroflex_flap,MRI2_vd_retroflex_flap_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɸ,U+0278,1,632,vl_bilabial_fricative,MRI2_vl_bilabial_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+β,U+03B2,1,946,vd_bilabial_fricative,MRI2_vd_bilabial_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+f,U+0066,1,102,vl_labiodental_fricative,MRI2_vl_labiodental_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+v,U+0076,1,118,vd_labiodental_fricative,MRI2_vd_labiodental_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+θ,U+03B8,1,952,vl_dental_fricative,MRI2_vl_dental_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ð,U+00F0,1,240,vd_dental_fricative,MRI2_vd_dental_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+s,U+0073,1,115,vl_alveolar_fricative,MRI2_vl_alveolar_fricative_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+z,U+007A,1,122,vd_alveolar_fricative,MRI2_vd_alveolar_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʃ,U+0283,1,643,vl_postalveolar_fricative,MRI2_vl_postalveolar_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʒ,U+0292,1,658,vd_postalveolar_fricative,MRI2_vd_postalveolar_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʂ,U+0282,1,642,vl_retroflex_fricative,MRI2_vl_retroflex_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʐ,U+0290,1,656,vd_retroflex_fricative,MRI2_vd_retroflex_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ç,U+00E7,1,231,vl_palatal_fricative,MRI2_vl_palatal_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʝ,U+029D,1,669,vd_palatal_fricative,MRI2_vd_palatal_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+x,U+0078,1,120,vl_velar_fricative,MRI2_vl_velar_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɣ,U+0263,1,611,vd_velar_fricative,MRI2_vd_velar_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+χ,U+03C7,1,967,vl_uvular_fricative,MRI2_vl_uvular_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʁ,U+0281,1,641,vd_uvular_fricative,MRI2_vd_uvular_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ħ,U+0127,1,295,vl_pharyngeal_fricative,MRI2_vl_pharyngeal_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʕ,U+0295,1,661,vd_pharyngeal_fricative,MRI2_vd_pharyngeal_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+h,U+0068,1,104,vl_glottal_fricative,MRI2_vl_glottal_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɦ,U+0266,1,614,vd_glottal_fricative,MRI2_vd_glottal_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɬ,U+026C,1,620,vl_alveolar-lateral_fricative,MRI2_vl_alveolar_lateral_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɮ,U+026E,1,622,vd_alveolar-lateral_fricative,MRI2_vd_alveolar_lateral_fricative,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʋ,U+028B,1,651,vd_labiodental_approximant,MRI2_vd_labiodental_approximant,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɹ,U+0279,1,633,vd_alveolar_approximant,MRI2_vd_alveolar_approximant_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɻ,U+027B,1,635,vd_retroflex_approximant,MRI2_vd_retroflex_approximant,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+j,U+006A,1,106,vd_palatal_approximant,MRI2_vd_palatal_approximant_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɰ,U+0270,1,624,vd_velar_approximant,MRI2_vd_velar_approximant,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+l,U+006C,1,108,vd_alveolar_lateral_approximant,MRI2_vd_alveolar-lateral_approximant,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɭ,U+026D,1,621,vd_retroflex-lateral_approximant,MRI2_vd_retroflex_lateral_approximant,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʎ,U+028E,1,654,vd_palatal-lateral_approximant,MRI2_vd_palatal_lateral_approximant,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʟ,U+029F,,,,,Seeing Speech 图表无此符号 (2027-01-01 核验)
+i,U+0069,4,105,,MRI2_cardinal_1_vowel_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+e,U+0065,4,101,,MRI2_cardinal_2_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɛ,U+025B,4,603,,MRI2_cardinal_3_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+a,U+0061,4,97,,MRI2_cardinal_4_vowel_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+y,U+0079,4,121,,MRI2_cardinal_9_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ø,U+00F8,4,248,,MRI2_cardinal_10_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+œ,U+0153,4,339,,MRI2_cardinal_11_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɶ,U+0276,4,630,,MRI2_cardinal_12_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɪ,U+026A,4,618,,MRI2_front_close_float_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʏ,U+028F,,,,,Seeing Speech 图表无此符号 (2027-01-01 核验)
+ɨ,U+0268,4,616,,MRI2_cardinal_17_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ə,U+0259,4,601,,MRI2_central_schwa_float_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɐ,U+0250,,,,,Seeing Speech 图表无此符号 (2027-01-01 核验)
+ʉ,U+0289,4,649,,MRI2_cardinal_18_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʊ,U+028A,4,650,,MRI2_back_close_float_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɯ,U+026F,4,623,,MRI2_cardinal_16_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɤ,U+0264,4,612,,MRI2_cardinal_15_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ʌ,U+028C,4,652,,MRI2_cardinal_14_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɑ,U+0251,4,593,,MRI2_cardinal_5_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+u,U+0075,4,117,,MRI2_cardinal_8_vowel_overdubbed,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+o,U+006F,4,111,,MRI2_cardinal_7_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɔ,U+0254,4,596,,MRI2_cardinal_6_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɒ,U+0252,4,594,,MRI2_cardinal_13_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+æ,U+00E6,4,721,,MRI2_front_open_float_vowel,speaker=1 Janet Beck; loc/ajax 2027-01-01 核验非空
+ɘ,U+0258,,,,,Seeing Speech 图表无此符号 (2027-01-01 核验)
+ɵ,U+0275,,,,,Seeing Speech 图表无此符号 (2027-01-01 核验)
+ɜ,U+025C,,,,,Seeing Speech 图表无此符号 (2027-01-01 核验)
+ɞ,U+025E,,,,,Seeing Speech 图表无此符号 (2027-01-01 核验)

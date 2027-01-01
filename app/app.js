@@ -47,6 +47,7 @@ const routes = {
   abilities: { title: '能力索引', body: abilityIndex },
   'speaker-b': { title: '为什么现在没有第二位说话人', body: speakerCheck },
   articulators: { title: '发音器官总览', body: () => window.IPA_SYMBOL_CHART ? IPA_SYMBOL_CHART.articulatorsHtml() : '<h1>发音器官总览</h1><p>图表组件未载入。</p>' },
+  'official-chart': { title: '官方交互图表', body: officialChartPage },
   diagnostic: { title: '共同基础诊断', body: diagnostic },
   about: { title: '关于与备份说明', body: about },
   'my-progress': { title: '我的进度', body: myProgress },
@@ -139,7 +140,7 @@ function nav(){
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
  function anchorBtn(pid,anchor,n,t){return `<button class="nav-item ${page===pid?'active':''}" onclick="go('${pid}','${anchor}')"><span class="num">${n}</span>${esc(t)}</button>`}
  function entryOf(id){
-   if(['articulators','vowel-map','ipa-X1'].includes(id))return 'charts';
+   if(['articulators','vowel-map','ipa-X1','official-chart'].includes(id))return 'charts';
    if(id==='diagnostic'||id==='abilities'||id==='practice'||id.startsWith('module-'))return 'practice';
    if(id==='welcome'||id==='my-progress'||id==='about')return 'mine';
    if(id.startsWith('track-')||id==='speaker-b')return 'lang';
@@ -153,7 +154,7 @@ function nav(){
    return groups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'入口'):''}${nodes.map(n=>`<div class="tree-module" data-module="${n.id}"><div class="tree-module-name"><span>${n.id}</span> ${esc(n.title)}</div><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细内容待制作</div>':''}</div>`).join('')}</details>`}).join('');
  }
  let html=heading('charts','图谱')
-   +navBtn('vowel-map','◎','元音图基础')+navBtn('ipa-X1','◎','完整符号图表')+navBtn('articulators','◎','发音器官总览')
+   +navBtn('vowel-map','◎','元音图基础')+navBtn('ipa-X1','◎','完整符号图表')+navBtn('articulators','◎','发音器官总览')+navBtn('official-chart','◎','官方交互图表')
    +heading('course','课程')+navBtn('directory','☷','课程总目录')
    +groupTree(curriculumGroups.filter(g=>!LANG_GROUPS.includes(g)))
    +heading('practice','练习')
@@ -230,6 +231,15 @@ function progressSummaryHTML() {
 }
 function backupLineHTML() {
   return `<p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span><input type="file" accept="application/json,.json" onchange="progress.importFromFile(this)" aria-label="导入进度 JSON 文件"><span>导入备份将完整替换当前进度。</span></p>`;
+}
+function officialChartPage() {
+  const url = 'https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_TI/IPA_charts_TI.html';
+  return `${header('IPA CHART','官方交互图表','国际语音学协会（IPA）官方交互式图表：点符号听四位学者录音，也可把符号插入转写文本。下方为对方页面原样呈现（深色主题是站方样式）；本站不存其文件。')}
+    <p class="small">若下方图表空白（对方将来可能禁止嵌入），请打开<a href="${url}" target="_blank" rel="noopener">直达地址 ↗</a>；符号详情与本站登记录音在<a href="#ipa-X1" onclick="go('ipa-X1');return false">完整符号图表</a>。</p>
+    <div id="officialChartFallback" hidden><p class="pending">图表未能在此页内载入。</p><p><a class="btn" href="${url}" target="_blank" rel="noopener">打开官方交互图表 ↗</a></p></div>
+    <iframe id="officialChartFrame" class="official-chart-frame" title="IPA 官方交互图表（外站）" loading="lazy" src="${url}"
+      onload="setTimeout(function(){var f=document.getElementById('officialChartFrame');try{var h=f.contentWindow.location.href;if(h==='about:blank'){document.getElementById('officialChartFallback').hidden=false;f.hidden=true;}}catch(e){}},1500)"></iframe>
+    <p class="source">来源：国际语音学协会 www.internationalphoneticassociation.org；许可与版权以站方页面为准。</p>`;
 }
 function myProgress() {
   return `${header('MY PROGRESS','我的进度','完成标记、今日复习建议与进度备份集中在这一页。完成标记是自主记录，不代表通过诊断或掌握听辨。')}

@@ -63,7 +63,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "020",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 112,
+    "ss_anim": "vl_bilabial_plosive",
+    "ss_mri2": "MRI2_vl_bilabial_plosive_overdubbed"
   },
   {
     "symbol": "b",
@@ -128,7 +132,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "021",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 98,
+    "ss_anim": "vd_bilabial_plosive",
+    "ss_mri2": "MRI2_vd_bilabial_plosive"
   },
   {
     "symbol": "t",
@@ -209,7 +217,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "022",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 116,
+    "ss_anim": "vl_alveolar_plosive",
+    "ss_mri2": "MRI2_vl_alveolar_plosive_overdubbed"
   },
   {
     "symbol": "d",
@@ -274,7 +286,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "023",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 100,
+    "ss_anim": "vd_alveolar_plosive",
+    "ss_mri2": "MRI2_vd_alveolar_plosive"
   },
   {
     "symbol": "ʈ",
@@ -298,7 +314,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "卷舌部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
     "av_id": "024",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 648,
+    "ss_anim": "vl_retroflex_plosive",
+    "ss_mri2": "MRI2_vl_retroflex_plosive_overdubbed"
   },
   {
     "symbol": "ɖ",
@@ -322,7 +342,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "卷舌部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
     "av_id": "025",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 598,
+    "ss_anim": "vd_retroflex_plosive",
+    "ss_mri2": "MRI2_vd_retroflex_plosive"
   },
   {
     "symbol": "c",
@@ -346,7 +370,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "硬腭部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
     "av_id": "026",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 99,
+    "ss_anim": "vl_palatal_plosive",
+    "ss_mri2": "MRI2_vl_palatal_plosive"
   },
   {
     "symbol": "ɟ",
@@ -370,7 +398,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "硬腭部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
     "av_id": "027",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 607,
+    "ss_anim": "vd_palatal_plosive",
+    "ss_mri2": "MRI2_vd_palatal_plosive"
   },
   {
     "symbol": "k",
@@ -443,7 +475,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "028",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 107,
+    "ss_anim": "vl_velar_plosive",
+    "ss_mri2": "MRI2_vl_velar_plosive_overdubbed_short"
   },
   {
     "symbol": "ɡ",
@@ -492,7 +528,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "029",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 609,
+    "ss_anim": "vd_velar_plosive",
+    "ss_mri2": "MRI2_vd_velar_plosive"
   },
   {
     "symbol": "q",
@@ -516,7 +556,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "小舌部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
     "av_id": "0210",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 113,
+    "ss_anim": "vl_uvular_plosive",
+    "ss_mri2": "MRI2_vl_uvular_plosive"
   },
   {
     "symbol": "ɢ",
@@ -540,7 +584,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "小舌部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带振动，为浊音。",
     "examples": [],
     "av_id": "0211",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 610,
+    "ss_anim": "vd_uvular_plosive",
+    "ss_mri2": "MRI2_vd_uvular_plosive"
   },
   {
     "symbol": "ʔ",
@@ -564,7 +612,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "声门部位的塞音（爆破音）：气流被完全阻塞后短促释放；声带不振动，为清音。",
     "examples": [],
     "av_id": "0212",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 660,
+    "ss_anim": "vl_glottal_plosive",
+    "ss_mri2": "MRI2_vl_glottal_plosive"
   },
   {
     "symbol": "m",
@@ -621,7 +673,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "030",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 109,
+    "ss_anim": "vd_bilabial_nasal",
+    "ss_mri2": "MRI2_vd_bilabial_nasal_overdubbed"
   },
   {
     "symbol": "ɱ",
@@ -645,7 +701,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "唇齿部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
     "av_id": "031",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 625,
+    "ss_anim": "vd_labiodental_nasal",
+    "ss_mri2": "MRI2_vd_labiodental_nasal"
   },
   {
     "symbol": "n",
@@ -726,7 +786,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "032",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 110,
+    "ss_anim": "vd_alveolar_nasal",
+    "ss_mri2": "MRI2_vd_alveolar_nasal"
   },
   {
     "symbol": "ɳ",
@@ -750,7 +814,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "卷舌部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
     "av_id": "033",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 627,
+    "ss_anim": "vd_retroflex_nasal",
+    "ss_mri2": "MRI2_vd_retroflex_nasal"
   },
   {
     "symbol": "ɲ",
@@ -774,7 +842,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "硬腭部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
     "av_id": "034",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 626,
+    "ss_anim": "vd_palatal_nasal",
+    "ss_mri2": "MRI2_vd_palatal_nasal"
   },
   {
     "symbol": "ŋ",
@@ -831,7 +903,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "035",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 331,
+    "ss_anim": "vd_velar_nasal",
+    "ss_mri2": "MRI2_vd_velar_nasal"
   },
   {
     "symbol": "ɴ",
@@ -855,7 +931,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "小舌部位的鼻音：口腔通路关闭，气流改由鼻腔排出，声带振动。",
     "examples": [],
     "av_id": "036",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 628,
+    "ss_anim": "vd_uvular_nasal",
+    "ss_mri2": "MRI2_vd_uvular_nasal"
   },
   {
     "symbol": "ʙ",
@@ -879,7 +959,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "双唇部位的颤音：发音器官在气流作用下快速周期颤动，声带振动。",
     "examples": [],
     "av_id": "040",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 665,
+    "ss_anim": "vd_bilabial_trill",
+    "ss_mri2": "MRI2_vd_bilabial_trill"
   },
   {
     "symbol": "r",
@@ -903,7 +987,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "齿龈部位的颤音：发音器官在气流作用下快速周期颤动，声带振动。",
     "examples": [],
     "av_id": "041",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 114,
+    "ss_anim": "vd_alveolar_trill",
+    "ss_mri2": "MRI2_vd_alveolar_trill"
   },
   {
     "symbol": "ʀ",
@@ -927,7 +1015,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "小舌部位的颤音：发音器官在气流作用下快速周期颤动，声带振动。",
     "examples": [],
     "av_id": "042",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 640,
+    "ss_anim": "vd_uvular_trill",
+    "ss_mri2": "MRI2_vd_uvular_trill"
   },
   {
     "symbol": "ⱱ",
@@ -951,7 +1043,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "唇齿部位的拍音/闪音：发音器官短暂轻触后立即离开，时长极短。",
     "examples": [],
     "av_id": "050",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 11377,
+    "ss_anim": "vd_labiodental_flap",
+    "ss_mri2": "MRI2_vd_labiodental_flap"
   },
   {
     "symbol": "ɾ",
@@ -975,7 +1071,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "齿龈部位的拍音/闪音：发音器官短暂轻触后立即离开，时长极短。",
     "examples": [],
     "av_id": "051",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 638,
+    "ss_anim": "vd_alveolar_tap",
+    "ss_mri2": "MRI2_vd_alveolar_tap_overdubbed"
   },
   {
     "symbol": "ɽ",
@@ -999,7 +1099,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "卷舌部位的拍音/闪音：发音器官短暂轻触后立即离开，时长极短。",
     "examples": [],
     "av_id": "052",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 637,
+    "ss_anim": "vd_retroflex_flap",
+    "ss_mri2": "MRI2_vd_retroflex_flap_overdubbed"
   },
   {
     "symbol": "ɸ",
@@ -1023,7 +1127,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "双唇部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
     "av_id": "060",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 632,
+    "ss_anim": "vl_bilabial_fricative",
+    "ss_mri2": "MRI2_vl_bilabial_fricative"
   },
   {
     "symbol": "β",
@@ -1047,7 +1155,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "双唇部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "061",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 946,
+    "ss_anim": "vd_bilabial_fricative",
+    "ss_mri2": "MRI2_vd_bilabial_fricative"
   },
   {
     "symbol": "f",
@@ -1112,7 +1224,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "062",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 102,
+    "ss_anim": "vl_labiodental_fricative",
+    "ss_mri2": "MRI2_vl_labiodental_fricative"
   },
   {
     "symbol": "v",
@@ -1153,7 +1269,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "063",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 118,
+    "ss_anim": "vd_labiodental_fricative",
+    "ss_mri2": "MRI2_vd_labiodental_fricative"
   },
   {
     "symbol": "θ",
@@ -1177,7 +1297,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "齿部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
     "av_id": "064",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 952,
+    "ss_anim": "vl_dental_fricative",
+    "ss_mri2": "MRI2_vl_dental_fricative"
   },
   {
     "symbol": "ð",
@@ -1201,7 +1325,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "齿部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "065",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 240,
+    "ss_anim": "vd_dental_fricative",
+    "ss_mri2": "MRI2_vd_dental_fricative"
   },
   {
     "symbol": "s",
@@ -1274,7 +1402,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "066",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 115,
+    "ss_anim": "vl_alveolar_fricative",
+    "ss_mri2": "MRI2_vl_alveolar_fricative_overdubbed"
   },
   {
     "symbol": "z",
@@ -1307,7 +1439,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "067",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 122,
+    "ss_anim": "vd_alveolar_fricative",
+    "ss_mri2": "MRI2_vd_alveolar_fricative"
   },
   {
     "symbol": "ʃ",
@@ -1348,7 +1484,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "068",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 643,
+    "ss_anim": "vl_postalveolar_fricative",
+    "ss_mri2": "MRI2_vl_postalveolar_fricative"
   },
   {
     "symbol": "ʒ",
@@ -1372,7 +1512,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "龈后部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "069",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 658,
+    "ss_anim": "vd_postalveolar_fricative",
+    "ss_mri2": "MRI2_vd_postalveolar_fricative"
   },
   {
     "symbol": "ʂ",
@@ -1413,7 +1557,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "0610",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 642,
+    "ss_anim": "vl_retroflex_fricative",
+    "ss_mri2": "MRI2_vl_retroflex_fricative"
   },
   {
     "symbol": "ʐ",
@@ -1437,7 +1585,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "卷舌部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "0611",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 656,
+    "ss_anim": "vd_retroflex_fricative",
+    "ss_mri2": "MRI2_vd_retroflex_fricative"
   },
   {
     "symbol": "ç",
@@ -1461,7 +1613,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "硬腭部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
     "av_id": "0612",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 231,
+    "ss_anim": "vl_palatal_fricative",
+    "ss_mri2": "MRI2_vl_palatal_fricative"
   },
   {
     "symbol": "ʝ",
@@ -1485,7 +1641,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "硬腭部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "0613",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 669,
+    "ss_anim": "vd_palatal_fricative",
+    "ss_mri2": "MRI2_vd_palatal_fricative"
   },
   {
     "symbol": "x",
@@ -1509,7 +1669,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "软腭部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
     "av_id": "0614",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 120,
+    "ss_anim": "vl_velar_fricative",
+    "ss_mri2": "MRI2_vl_velar_fricative"
   },
   {
     "symbol": "ɣ",
@@ -1533,7 +1697,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "软腭部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "0615",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 611,
+    "ss_anim": "vd_velar_fricative",
+    "ss_mri2": "MRI2_vd_velar_fricative"
   },
   {
     "symbol": "χ",
@@ -1557,7 +1725,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "小舌部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
     "av_id": "0616",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 967,
+    "ss_anim": "vl_uvular_fricative",
+    "ss_mri2": "MRI2_vl_uvular_fricative"
   },
   {
     "symbol": "ʁ",
@@ -1581,7 +1753,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "小舌部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "0617",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 641,
+    "ss_anim": "vd_uvular_fricative",
+    "ss_mri2": "MRI2_vd_uvular_fricative"
   },
   {
     "symbol": "ħ",
@@ -1605,7 +1781,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "咽部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带不振动，为清音。",
     "examples": [],
     "av_id": "0618",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 295,
+    "ss_anim": "vl_pharyngeal_fricative",
+    "ss_mri2": "MRI2_vl_pharyngeal_fricative"
   },
   {
     "symbol": "ʕ",
@@ -1629,7 +1809,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "咽部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "0619",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 661,
+    "ss_anim": "vd_pharyngeal_fricative",
+    "ss_mri2": "MRI2_vd_pharyngeal_fricative"
   },
   {
     "symbol": "h",
@@ -1678,7 +1862,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "0620",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 104,
+    "ss_anim": "vl_glottal_fricative",
+    "ss_mri2": "MRI2_vl_glottal_fricative"
   },
   {
     "symbol": "ɦ",
@@ -1702,7 +1890,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "声门部位的擦音：气流挤过狭窄通道产生摩擦噪声；声带振动，为浊音。",
     "examples": [],
     "av_id": "0621",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 614,
+    "ss_anim": "vd_glottal_fricative",
+    "ss_mri2": "MRI2_vd_glottal_fricative"
   },
   {
     "symbol": "ɬ",
@@ -1726,7 +1918,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "齿龈部位的边擦音：舌尖抵住齿龈，气流从舌两侧带摩擦逸出；声带不振动，为清音。",
     "examples": [],
     "av_id": "070",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 620,
+    "ss_anim": "vl_alveolar-lateral_fricative",
+    "ss_mri2": "MRI2_vl_alveolar_lateral_fricative"
   },
   {
     "symbol": "ɮ",
@@ -1750,7 +1946,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "齿龈部位的边擦音：舌尖抵住齿龈，气流从舌两侧带摩擦逸出；声带振动，为浊音。",
     "examples": [],
     "av_id": "071",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 622,
+    "ss_anim": "vd_alveolar-lateral_fricative",
+    "ss_mri2": "MRI2_vd_alveolar_lateral_fricative"
   },
   {
     "symbol": "ʋ",
@@ -1774,7 +1974,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "唇齿部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
     "examples": [],
     "av_id": "080",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 651,
+    "ss_anim": "vd_labiodental_approximant",
+    "ss_mri2": "MRI2_vd_labiodental_approximant"
   },
   {
     "symbol": "ɹ",
@@ -1807,7 +2011,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "081",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 633,
+    "ss_anim": "vd_alveolar_approximant",
+    "ss_mri2": "MRI2_vd_alveolar_approximant_overdubbed"
   },
   {
     "symbol": "ɻ",
@@ -1831,7 +2039,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "卷舌部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
     "examples": [],
     "av_id": "082",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 635,
+    "ss_anim": "vd_retroflex_approximant",
+    "ss_mri2": "MRI2_vd_retroflex_approximant"
   },
   {
     "symbol": "j",
@@ -1864,7 +2076,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "083",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 106,
+    "ss_anim": "vd_palatal_approximant",
+    "ss_mri2": "MRI2_vd_palatal_approximant_overdubbed"
   },
   {
     "symbol": "ɰ",
@@ -1888,7 +2104,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "软腭部位的近音：发音器官接近但不形成摩擦狭窄，气流基本不受阻，声带振动。",
     "examples": [],
     "av_id": "084",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 624,
+    "ss_anim": "vd_velar_approximant",
+    "ss_mri2": "MRI2_vd_velar_approximant"
   },
   {
     "symbol": "l",
@@ -1985,7 +2205,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": "090",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 108,
+    "ss_anim": "vd_alveolar_lateral_approximant",
+    "ss_mri2": "MRI2_vd_alveolar-lateral_approximant"
   },
   {
     "symbol": "ɭ",
@@ -2009,7 +2233,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "卷舌部位的边近音：舌尖上卷指向硬腭前部（留窄隙不闭锁），气流从舌两侧通过，声带振动。",
     "examples": [],
     "av_id": "091",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 621,
+    "ss_anim": "vd_retroflex-lateral_approximant",
+    "ss_mri2": "MRI2_vd_retroflex_lateral_approximant"
   },
   {
     "symbol": "ʎ",
@@ -2033,7 +2261,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "硬腭部位的边近音：舌身抵住硬腭，舌尖低位内收，气流从舌两侧通过，声带振动。",
     "examples": [],
     "av_id": "092",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": 1,
+    "ss_loc": 654,
+    "ss_anim": "vd_palatal-lateral_approximant",
+    "ss_mri2": "MRI2_vd_palatal_lateral_approximant"
   },
   {
     "symbol": "ʟ",
@@ -2057,7 +2289,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "软腭部位的边近音：舌背后部抵住软腭，舌前低放，气流从舌两侧通过，声带振动。",
     "examples": [],
     "av_id": "093",
-    "av_number": null
+    "av_number": null,
+    "ss_chart": null,
+    "ss_loc": null,
+    "ss_anim": null,
+    "ss_mri2": null
   },
   {
     "symbol": "i",
@@ -2121,7 +2357,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "01"
+    "av_number": "01",
+    "ss_chart": 4,
+    "ss_loc": 105,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_1_vowel_overdubbed"
   },
   {
     "symbol": "e",
@@ -2144,7 +2384,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "前的半闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "02"
+    "av_number": "02",
+    "ss_chart": 4,
+    "ss_loc": 101,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_2_vowel"
   },
   {
     "symbol": "ɛ",
@@ -2200,7 +2444,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "03"
+    "av_number": "03",
+    "ss_chart": 4,
+    "ss_loc": 603,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_3_vowel"
   },
   {
     "symbol": "a",
@@ -2232,7 +2480,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "04"
+    "av_number": "04",
+    "ss_chart": 4,
+    "ss_loc": 97,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_4_vowel_overdubbed"
   },
   {
     "symbol": "y",
@@ -2288,7 +2540,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "05"
+    "av_number": "05",
+    "ss_chart": 4,
+    "ss_loc": 121,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_9_vowel"
   },
   {
     "symbol": "ø",
@@ -2311,7 +2567,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "前的半闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "06"
+    "av_number": "06",
+    "ss_chart": 4,
+    "ss_loc": 248,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_10_vowel"
   },
   {
     "symbol": "œ",
@@ -2334,7 +2594,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "前的半开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "07"
+    "av_number": "07",
+    "ss_chart": 4,
+    "ss_loc": 339,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_11_vowel"
   },
   {
     "symbol": "ɶ",
@@ -2357,7 +2621,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "08"
+    "av_number": "08",
+    "ss_chart": 4,
+    "ss_loc": 630,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_12_vowel"
   },
   {
     "symbol": "ɪ",
@@ -2413,7 +2681,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "09"
+    "av_number": "09",
+    "ss_chart": 4,
+    "ss_loc": 618,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_front_close_float_vowel"
   },
   {
     "symbol": "ʏ",
@@ -2436,7 +2708,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "前的近闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "10"
+    "av_number": "10",
+    "ss_chart": null,
+    "ss_loc": null,
+    "ss_anim": null,
+    "ss_mri2": null
   },
   {
     "symbol": "ɨ",
@@ -2459,7 +2735,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "11"
+    "av_number": "11",
+    "ss_chart": 4,
+    "ss_loc": 616,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_17_vowel"
   },
   {
     "symbol": "ə",
@@ -2480,7 +2760,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的中元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "12"
+    "av_number": "12",
+    "ss_chart": 4,
+    "ss_loc": 601,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_central_schwa_float_vowel"
   },
   {
     "symbol": "ɐ",
@@ -2501,7 +2785,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的半开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "13"
+    "av_number": "13",
+    "ss_chart": null,
+    "ss_loc": null,
+    "ss_anim": null,
+    "ss_mri2": null
   },
   {
     "symbol": "ʉ",
@@ -2524,7 +2812,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "14"
+    "av_number": "14",
+    "ss_chart": 4,
+    "ss_loc": 649,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_18_vowel"
   },
   {
     "symbol": "ʊ",
@@ -2545,7 +2837,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "后的近闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "15"
+    "av_number": "15",
+    "ss_chart": 4,
+    "ss_loc": 650,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_back_close_float_vowel"
   },
   {
     "symbol": "ɯ",
@@ -2568,7 +2864,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "后的闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "16"
+    "av_number": "16",
+    "ss_chart": 4,
+    "ss_loc": 623,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_16_vowel"
   },
   {
     "symbol": "ɤ",
@@ -2591,7 +2891,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "后的半闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "17"
+    "av_number": "17",
+    "ss_chart": 4,
+    "ss_loc": 612,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_15_vowel"
   },
   {
     "symbol": "ʌ",
@@ -2639,7 +2943,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "18"
+    "av_number": "18",
+    "ss_chart": 4,
+    "ss_loc": 652,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_14_vowel"
   },
   {
     "symbol": "ɑ",
@@ -2687,7 +2995,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "19"
+    "av_number": "19",
+    "ss_chart": 4,
+    "ss_loc": 593,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_5_vowel"
   },
   {
     "symbol": "u",
@@ -2735,7 +3047,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "20"
+    "av_number": "20",
+    "ss_chart": 4,
+    "ss_loc": 117,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_8_vowel_overdubbed"
   },
   {
     "symbol": "o",
@@ -2758,7 +3074,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "后的半闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "21"
+    "av_number": "21",
+    "ss_chart": 4,
+    "ss_loc": 111,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_7_vowel"
   },
   {
     "symbol": "ɔ",
@@ -2781,7 +3101,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "后的半开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "22"
+    "av_number": "22",
+    "ss_chart": 4,
+    "ss_loc": 596,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_6_vowel"
   },
   {
     "symbol": "ɒ",
@@ -2804,7 +3128,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "后的开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": "23"
+    "av_number": "23",
+    "ss_chart": 4,
+    "ss_loc": 594,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_cardinal_13_vowel"
   },
   {
     "symbol": "æ",
@@ -2874,7 +3202,11 @@ window.IPA_SYMBOLS = [
       }
     ],
     "av_id": null,
-    "av_number": "24"
+    "av_number": "24",
+    "ss_chart": 4,
+    "ss_loc": 721,
+    "ss_anim": null,
+    "ss_mri2": "MRI2_front_open_float_vowel"
   },
   {
     "symbol": "ɘ",
@@ -2897,7 +3229,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的半闭元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": null
+    "av_number": null,
+    "ss_chart": null,
+    "ss_loc": null,
+    "ss_anim": null,
+    "ss_mri2": null
   },
   {
     "symbol": "ɵ",
@@ -2920,7 +3256,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的半闭元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": null
+    "av_number": null,
+    "ss_chart": null,
+    "ss_loc": null,
+    "ss_anim": null,
+    "ss_mri2": null
   },
   {
     "symbol": "ɜ",
@@ -2943,7 +3283,11 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的半开元音，不圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": null
+    "av_number": null,
+    "ss_chart": null,
+    "ss_loc": null,
+    "ss_anim": null,
+    "ss_mri2": null
   },
   {
     "symbol": "ɞ",
@@ -2966,6 +3310,10 @@ window.IPA_SYMBOLS = [
     "desc_zh": "央的半开元音，圆唇：声带振动，气流不受阻，音色由舌位高低、前后与唇形决定。",
     "examples": [],
     "av_id": null,
-    "av_number": null
+    "av_number": null,
+    "ss_chart": null,
+    "ss_loc": null,
+    "ss_anim": null,
+    "ss_mri2": null
   }
 ];
