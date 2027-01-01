@@ -120,7 +120,8 @@ class BrowserChecks(unittest.TestCase):
         self.assertTrue(p.locator('#qzh1 .opt').first.is_disabled())
         self.assertTrue(p.get_by_text('标记本节完成', exact=True).is_disabled())
         p.evaluate("go('directory'); go('diagnostic')")
-        self.assertTrue(p.locator('input').first.is_disabled())
+        # topbar symbol search stays enabled (browsing); content editors lock while unread
+        self.assertTrue(p.locator('#content input').first.is_disabled())
         pending[0].fulfill(status=500, json={'error':'unavailable'})
         p.get_by_text('读取失败 · 仅可查阅').wait_for()
         p.evaluate("go('mandarin')")
@@ -1135,6 +1136,37 @@ class BrowserChecks(unittest.TestCase):
         p.locator('[data-open-symbol="ʔ"]').first.click()
         p.locator('.sym-drawer').wait_for()
         self.assertIn('声门通用示意', p.locator('.sym-drawer-body').inner_text())
+    def test_global_symbol_search(self):
+        # P0-2: topbar search finds symbols by glyph / zh feature / en name, opens drawer in <=2 steps.
+        p = self.open('welcome')
+        box = p.locator('#symSearchInput')
+        box.wait_for()
+        # exact glyph
+        box.fill('ɪ')
+        p.locator('.sym-search-item').first.wait_for()
+        self.assertIn('ɪ', p.locator('.sym-search-item').first.inner_text())
+        p.keyboard.press('Enter')
+        p.locator('.sym-drawer').wait_for()
+        self.assertIn('ɪ', p.locator('#sym-drawer-title').inner_text())
+        p.keyboard.press('Escape')
+        p.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
+        # zh feature text
+        box.fill('双唇')
+        p.locator('.sym-search-item').first.wait_for()
+        texts = p.locator('.sym-search-item').all_inner_texts()
+        self.assertTrue(any('双唇' in t for t in texts), texts)
+        # en feature name
+        box.fill('bilabial')
+        p.locator('.sym-search-item').first.wait_for()
+        self.assertTrue(p.locator('.sym-search-item').count() >= 1)
+        # suprasegmental marks are outside the segment library: honest empty state
+        box.fill('ː')
+        p.locator('.sym-search-empty').wait_for()
+        self.assertIn('未找到', p.locator('.sym-search-empty').inner_text())
+        # Ctrl+K focuses the search box from anywhere
+        p.keyboard.press('Control+k')
+        p.wait_for_function("document.activeElement.id === 'symSearchInput'")
+
     def test_file_mode_stores_locally_and_imports(self):
         index = Path(self.temp.name) / 'app' / 'index.html'
         p = self.context.new_page()
@@ -1239,12 +1271,11 @@ class BrowserChecks(unittest.TestCase):
         p = self.open('welcome')
         heads = [t.strip() for t in p.locator('.nav-heading').all_text_contents()]  # sidebar is collapsed at 390px
         self.assertEqual(heads, ['图谱', '课程', '练习', '语言透镜', '我的进度'])
-        # charts hub links out to the real chart pages
+        # charts hub retired (2027-01-01): old #charts deep link aliases to the full chart page
         p.evaluate("go('charts')")
-        p.wait_for_function("page === 'charts'")
-        self.assertIn('完整符号图表', p.locator('.ability-list').inner_text())
-        p.locator('.ability', has_text='完整符号图表').locator('a.btn').tap()
         p.wait_for_function("page === 'ipa-X1'")
+        self.assertIn('完整图表（可点击）', p.locator('#content').inner_text())
+        self.assertNotIn('符号图谱', p.locator('#nav').text_content())
         # my-progress hub reuses the welcome progress block (one shared render)
         p.evaluate("go('my-progress')")
         p.wait_for_function("page === 'my-progress'")
@@ -1253,7 +1284,7 @@ class BrowserChecks(unittest.TestCase):
         p.get_by_text('备份与恢复').wait_for()
         # entry highlighting follows the section of the current page
         for route, head in [('abilities', '练习'), ('plan-ZH2', '语言透镜'),
-                            ('plan-V1', '课程'), ('charts', '图谱'), ('about', '我的进度')]:
+                            ('plan-V1', '课程'), ('ipa-X1', '图谱'), ('about', '我的进度')]:
             p.evaluate(f"go('{route}')")
             p.wait_for_function(f"page === '{route}'")
             self.assertEqual(p.locator('.nav-heading.here').text_content().strip(), head, route)

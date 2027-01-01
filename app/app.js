@@ -49,7 +49,6 @@ const routes = {
   articulators: { title: '发音器官总览', body: () => window.IPA_SYMBOL_CHART ? IPA_SYMBOL_CHART.articulatorsHtml() : '<h1>发音器官总览</h1><p>图表组件未载入。</p>' },
   diagnostic: { title: '共同基础诊断', body: diagnostic },
   about: { title: '关于与备份说明', body: about },
-  charts: { title: '符号图谱', body: chartsHub },
   'my-progress': { title: '我的进度', body: myProgress },
   locked: { title: '前置学习', body: locked }
 };
@@ -91,7 +90,9 @@ function allowed(id) {
 // Keep the requested address, not #locked. A detour through the foundation page
 // carries only a known branch ID, including across reloads and browser history.
 function routeFromHash() {
-  const [id, query] = location.hash.slice(1).split('?');
+  const [rawId, query] = location.hash.slice(1).split('?');
+  // 旧「符号图谱」枢纽页已退役（2027-01-01）：深链 #charts 别名到完整符号图表，不再多跳一层。
+  const id = rawId === 'charts' ? 'ipa-X1' : rawId;
   const target = new URLSearchParams(query).get('next');
   page = Object.hasOwn(routes, id) && id !== 'locked' ? id : 'welcome';
   pendingBranch = ['intro', 'diagnostic'].includes(page) && branches.includes(target) ? target : null;
@@ -138,7 +139,7 @@ function nav(){
  function navBtn(id,n,t){return `<button class="nav-item ${page===id?'active':''}" ${page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="num">${n}</span>${esc(t)}${state.completed[id]?'<span class="check">✓</span>':''}</button>`}
  function anchorBtn(pid,anchor,n,t){return `<button class="nav-item ${page===pid?'active':''}" onclick="go('${pid}','${anchor}')"><span class="num">${n}</span>${esc(t)}</button>`}
  function entryOf(id){
-   if(['charts','articulators','vowel-map','ipa-X1'].includes(id))return 'charts';
+   if(['articulators','vowel-map','ipa-X1'].includes(id))return 'charts';
    if(id==='diagnostic'||id==='abilities'||id==='practice'||id.startsWith('module-'))return 'practice';
    if(id==='welcome'||id==='my-progress'||id==='about')return 'mine';
    if(id.startsWith('track-')||id==='speaker-b')return 'lang';
@@ -152,7 +153,7 @@ function nav(){
    return groups.map(group=>{let track=groupToTrack[group],nodes=window.IPA_CURRICULUM.filter(n=>n.group===group);return `<details class="tree-group" data-group="${esc(group)}" ${openGroups.has(group)?'open':''}><summary>${esc(group)} <small>${nodes.length}</small></summary>${track?navBtn('track-'+track,'↗',group+'入口'):''}${nodes.map(n=>`<div class="tree-module" data-module="${n.id}"><div class="tree-module-name"><span>${n.id}</span> ${esc(n.title)}</div><button class="nav-item tree-leaf ${page==='plan-'+n.id?'active':''}" ${page==='plan-'+n.id?'aria-current="page"':''} onclick="go('plan-${n.id}')">模块大纲 <small>${planBadge(n)}</small></button>${n.links.map(l=>`<button class="nav-item tree-leaf ${page===l.page&&navContextId===n.id?'active':''}" ${page===l.page&&navContextId===n.id?'aria-current="page"':''} onclick="navContextId='${n.id}';go('${l.page}')">${esc(l.label)}${state.completed[l.page]?'<span class="check">✓</span>':''}</button>`).join('')}${!n.links.length?'<div class="tree-pending">详细内容待制作</div>':''}</div>`).join('')}</details>`}).join('');
  }
  let html=heading('charts','图谱')
-   +navBtn('charts','◎','符号图谱')+navBtn('vowel-map','◎','元音图基础')+navBtn('ipa-X1','◎','完整符号图表')+navBtn('articulators','◎','发音器官总览')
+   +navBtn('vowel-map','◎','元音图基础')+navBtn('ipa-X1','◎','完整符号图表')+navBtn('articulators','◎','发音器官总览')
    +heading('course','课程')+navBtn('directory','☷','课程总目录')
    +groupTree(curriculumGroups.filter(g=>!LANG_GROUPS.includes(g)))
    +heading('practice','练习')
@@ -229,16 +230,6 @@ function progressSummaryHTML() {
 }
 function backupLineHTML() {
   return `<p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span><input type="file" accept="application/json,.json" onchange="progress.importFromFile(this)" aria-label="导入进度 JSON 文件"><span>导入备份将完整替换当前进度。</span></p>`;
-}
-function chartsHub() {
-  const link = (route, title, desc) => `<article class="ability"><div class="ability-head"><b>${title}</b></div><p>${desc}</p><div class="footer-actions"><a class="btn light" href="#${route}" onclick="go('${route}');return false">打开 →</a></div></article>`;
-  return `${header('CHARTS','符号图谱','全部符号在一处可查：元音图、完整符号图表与发音器官总览。点任意符号打开详情抽屉，可听登记录音、看发音图与波形。')}
-    <div class="ability-list">
-      ${link('vowel-map','元音图基础','28 个元音按官方图表位置排布；中央无录音的 ɘ ɵ ɜ ɞ 已显式标空。')}
-      ${link('ipa-X1','完整符号图表','59 个肺部辅音按方式与部位成网格，并附全套元音；点符号进详情抽屉。')}
-      ${link('consonants','辅音基础','辅音页尾部同样附完整图表节。')}
-      ${link('articulators','发音器官总览','声道与声门状态总览图加中文标注列表，可点代表符号。')}
-    </div>`;
 }
 function myProgress() {
   return `${header('MY PROGRESS','我的进度','完成标记、今日复习建议与进度备份集中在这一页。完成标记是自主记录，不代表通过诊断或掌握听辨。')}

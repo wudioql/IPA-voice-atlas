@@ -94,6 +94,15 @@ button:disabled, input:disabled { cursor: not-allowed }
 .save-hint { width: 100%; text-align: right }
 .save .retry { font: inherit; min-height: 36px; border: 0; background: none; padding: 4px 0; font-weight: 650; text-underline-offset: 3px; text-decoration: underline }
 .save[data-state="saving"], .save[data-state="reading"] { color: #765213 }
+.sym-search { position: relative; flex: 0 1 340px; min-width: 180px }
+.sym-search input[type="search"] { width: 100%; font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink) }
+.sym-search input[type="search"]:focus { outline: 2px solid var(--green); outline-offset: 1px }
+.sym-search-results { position: absolute; top: calc(100% + 6px); right: 0; width: min(380px, 90vw); max-height: 60vh; overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(32, 46, 40, .18); z-index: 40; padding: 6px }
+.sym-search-item { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; font: inherit; background: none; border: 0; border-radius: 7px; padding: 8px 10px; cursor: pointer; color: var(--ink) }
+.sym-search-item:hover, .sym-search-item.active { background: #e7efe9 }
+.sym-search-item .ss-sym { font-size: 20px; min-width: 1.6em; text-align: center; color: var(--green) }
+.sym-search-item .ss-feature { font-size: 13px; color: var(--muted) }
+.sym-search-empty { padding: 10px; font-size: 13px; color: var(--muted) }
 .content { max-width: 1160px; padding: 34px var(--pad) 70px; margin: auto; overflow-wrap: anywhere }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px;

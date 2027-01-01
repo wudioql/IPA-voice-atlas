@@ -349,6 +349,84 @@
     if (lastOpener && lastOpener.isConnected) lastOpener.focus();
   }
 
+  // 全局符号搜索（P0-2，2027-01-01）：顶栏输入即查，直接开抽屉；取代旧 X1 静态索引表。
+  // 匹配口径：符号精确 > 符号前缀 > 中文特征（部位/方式/清浊/区域/高低/圆唇）> 英文特征名 > 中文说明。
+  // 超音段/附加记号（ˈ ː ʰ 等）不在 87 个音段符号库内，搜不到时如实提示去官方图表页查。
+  function searchSymbols(query) {
+    const raw = String(query || '').trim();
+    if (!raw) return [];
+    const q = raw.replace(/^[\/[\(]/, '').replace(/[\]\)]$/, '').toLocaleLowerCase();
+    const scored = [];
+    SYMBOLS.forEach((s, i) => {
+      const sym = s.symbol.toLocaleLowerCase();
+      let score = -1;
+      if (sym === q) score = 0;
+      else if (sym.startsWith(q)) score = 1;
+      else if (featureLine(s).toLocaleLowerCase().includes(q)) score = 2;
+      else if (`${s.place_en || ''} ${s.manner_en || ''} ${s.region_en || ''} ${s.height_en || ''} ${s.rounding || ''}`.toLocaleLowerCase().includes(q)) score = 3;
+      else if ((s.desc_zh || '').toLocaleLowerCase().includes(q)) score = 4;
+      if (score >= 0) scored.push({ s, score, i });
+    });
+    return scored.sort((a, b) => a.score - b.score || a.i - b.i).slice(0, 8).map(x => x.s);
+  }
+
+  function mountGlobalSearch() {
+    const input = document.getElementById('symSearchInput');
+    const box = document.getElementById('symSearchResults');
+    if (!input || !box || input.dataset.bound) return;
+    input.dataset.bound = '1';
+    let current = [], active = -1;
+    const hide = () => { box.hidden = true; active = -1; };
+    const pick = (s, opener) => {
+      hide();
+      input.value = '';
+      open(s.symbol, opener || input);
+    };
+    const render = () => {
+      const q = input.value.trim();
+      if (!q) { hide(); return; }
+      current = searchSymbols(q);
+      active = current.length ? 0 : -1;
+      if (!current.length) {
+        box.innerHTML = '<div class="sym-search-empty">符号库内未找到（超音段/附加记号请查官方图表页）。</div>';
+      } else {
+        box.innerHTML = current.map((s, i) =>
+          `<button type="button" class="sym-search-item${i === active ? ' active' : ''}" data-ss-index="${i}"><span class="ss-sym">${esc(s.symbol)}</span><span class="ss-feature">${esc(featureLine(s))} · ${s.kind === 'consonant' ? '辅音' : '元音'}</span></button>`).join('');
+      }
+      box.hidden = false;
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('focus', render);
+    input.addEventListener('blur', () => setTimeout(hide, 120));
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { hide(); input.blur(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!current.length) return;
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + current.length) % current.length;
+        box.querySelectorAll('.sym-search-item').forEach((el, i) => el.classList.toggle('active', i === active));
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (current.length) pick(current[active >= 0 ? active : 0], input);
+      }
+    });
+    box.addEventListener('mousedown', e => {
+      const item = e.target.closest('[data-ss-index]');
+      if (item && current[Number(item.dataset.ssIndex)]) pick(current[Number(item.dataset.ssIndex)], input);
+    });
+    document.addEventListener('keydown', e => {
+      const inField = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        input.focus(); input.select();
+      } else if (e.key === '/' && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        input.focus(); input.select();
+      }
+    });
+  }
+  mountGlobalSearch();
+
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-open-symbol]');
     if (t) open(t.dataset.openSymbol, t);
@@ -358,5 +436,5 @@
     if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t.dataset.openSymbol, t); }
   });
 
-  window.IPA_SYMBOL_CHART = { vowelHtml, consonantHtml, chartPageHtml, articulatorsHtml, mountArticulators, open, close };
+  window.IPA_SYMBOL_CHART = { vowelHtml, consonantHtml, chartPageHtml, articulatorsHtml, mountArticulators, open, close, searchSymbols, mountGlobalSearch };
 })();

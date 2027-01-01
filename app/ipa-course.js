@@ -216,33 +216,16 @@ window.IPA_COURSE_MODULES = [
     title: '组合阅读与 IPA 图表查阅',
     objective: '把音段、附加符号和韵律标记组合起来读，并学会查找陌生符号。',
     summary: '不需要背完每个符号；需要知道如何可靠定位和核对。',
-    toc: [['ipa-x1-reading', '组合阅读'], ['ipa-x1-search', '符号索引'], ['ipa-x1-chart', '查完整图表']],
+    toc: [['ipa-x1-reading', '组合阅读'], ['ipa-x1-search', '查符号'], ['ipa-x1-chart', '查完整图表']],
     questions: ['ipaX1a', 'ipaX1b'],
     html: `
       <h2 id="ipa-x1-reading">组合阅读</h2>
       <p>读一段转写时，先找斜线或方括号，判断层级；再识别音段，按部位/方式或元音图定位；接着读附加符号、长度、重音、音节边界和声调标记。最后核对语言、口音和教材约定。</p>
       <p>例如 <code>[t͡ʃɪp]</code> 中，连结线提醒读者把塞擦组合当作一个整体来读；<code>[ˈ]</code> 若出现在音节前则提示主重音。这里的例子用于练习查符号，不代表所有口音都采用同一套宽式转写。</p>
-      <h2 id="ipa-x1-search">符号索引</h2>
-      <label for="ipaSymbolSearch">按符号或名称搜索本页索引</label>
-      <input id="ipaSymbolSearch" type="search" autocomplete="off" oninput="filterIpaSymbols(this.value)" aria-describedby="ipaSearchHelp">
-      <p id="ipaSearchHelp" class="subtle">此索引覆盖课程中使用的代表性符号，不代替完整 IPA 图表。</p>
-      <div class="table-wrap"><table class="table"><thead><tr><th>符号</th><th>类型</th><th>查阅提示</th></tr></thead><tbody>
-        <tr data-ipa-symbol-row><td><code>ɪ</code></td><td>元音</td><td>近高前不圆唇元音；对照元音图和语言记法。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ɨ</code></td><td>元音</td><td>高央不圆唇元音；不要与拼写字母混同。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ɯ</code></td><td>元音</td><td>高后不圆唇元音；对照元音图定位。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ɱ</code></td><td>辅音</td><td>唇齿鼻音；在辅音表按部位和方式定位。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ɲ</code></td><td>辅音</td><td>硬腭鼻音；注意它与相似拼写的差别。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ŋ</code></td><td>辅音</td><td>软腭鼻音；鼻音方式、不同发音部位。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ɾ</code></td><td>辅音</td><td>齿龈闪音/拍音；不要等同字母 r。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ɬ</code></td><td>辅音</td><td>清齿龈边擦音；结合发音方式与边音位置查阅。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ʔ</code></td><td>辅音</td><td>声门塞音；在发音部位列中查找。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ˈ</code></td><td>超音段</td><td>主重音标记，通常置于重读音节之前。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ː</code></td><td>超音段</td><td>长度标记，置于相关音段之后。</td></tr>
-        <tr data-ipa-symbol-row><td><code>ʰ</code></td><td>附加符号</td><td>送气记号，常置于基本辅音之后。</td></tr>
-        <tr data-ipa-symbol-row><td><code>◌̃</code></td><td>附加符号</td><td>鼻化记号，依附在受影响的符号上。</td></tr>
-      </tbody></table></div>
+      <h2 id="ipa-x1-search">查符号（全局搜索）</h2>
+      <p>找陌生符号不用翻表：用页面顶栏搜索框（快捷键 <code>Ctrl+K</code> 或 <code>/</code>），输入符号本身、中文特征（如“双唇”“近闭”）或英文名（如 bilabial），点结果直接打开详情抽屉（录音、波形、示意图）。符号库覆盖 87 个音段符号；重音、长度、送气等超音段与附加记号不在库内，按下方官方图表链接核对。</p>
       <h2 id="ipa-x1-chart">查完整图表</h2>
-      <p>遇到索引外的符号，按“符号形状 → 元音/辅音/超音段/附加符号类别 → 表格位置 → 记号说明”查回来源。少见符号不要求靠记忆猜音。</p>
+      <p>遇到符号库外的记号，按“记号形状 → 元音/辅音/超音段/附加符号类别 → 表格位置 → 记号说明”查回来源。少见符号不要求靠记忆猜音。</p>
       <p class="source"><a href="https://www.internationalphoneticassociation.org/content/ipa-chart" target="_blank" rel="noopener">国际语音学协会官方 IPA 图表 ↗</a>。正式查阅时以最新图表及其说明为准。</p>`
   }
 ];
@@ -305,9 +288,3 @@ function ipaCourseMap() {
   </section>`;
 }
 
-function filterIpaSymbols(query) {
-  const needle = String(query || '').trim().toLocaleLowerCase();
-  for (const row of document.querySelectorAll('[data-ipa-symbol-row]')) {
-    row.hidden = !!needle && !row.textContent.toLocaleLowerCase().includes(needle);
-  }
-}
