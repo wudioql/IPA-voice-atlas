@@ -4,13 +4,13 @@
 
 - `app/server.py` 使用 Python 标准库提供静态应用和同源 `/api/progress`。前端是经典脚本、共享全局运行上下文；脚本加载顺序由 `app/index.html` 决定。
 - 稳定模块 ID、标题和建议先修来自 `docs/research/四语言知识结构与学习依赖.md`；模块分组、大纲、页面关联和模块发布标签由 `PLAN` in `tools/build_curriculum.py` 维护。
-- `tools/build_curriculum.py` 生成 `app/curriculum-data.js` 与 `docs/plan/课程总框架与制作路线.md`。前者供 `app/curriculum-ui.js` 和 `app/app.js` 显示目录、模块页和历史入口；生成文件不直接编辑。
+- `tools/build_curriculum.py` 生成 `app/curriculum-data.js` 与 `docs/plan/课程总框架与制作路线.md`。前者供 `app/curriculum-ui.js` 和 `app/app.js` 显示目录与模块页；生成文件不直接编辑。
 - `app/ipa-course.js` 保存 IPA 主线课文与认读题；`app/app.js` 注册主线路由，并将题目接入共享测验系统。语言参照页面由现有语言脚本提供；选读不作为主线先修条件。
 - 符号表真源为事实映射 CSV（`docs/research/av-*.csv`）与官方图表枚举，`tools/build_symbols.py` 生成 `app/symbols-data.js`；`app/symbol-chart.js` 渲染可点击四边形/辅音网格与详情抽屉，私人层媒体按放置规范的确定性路径探测，缺失自动降级。 符号音频的逐文件真源为 `docs/research/commons-ipa-audio-register.csv`，`tools/fetch_commons_ipa.py` 下载 Commons 原件登记进 `app/audio/catalog.json`，`tools/build_audio_catalog.py` 生成浏览器目录；阶段 3 发音图同样以登记表＋抓取脚本接入抽屉与发音器官总览页（主系矢状图、87 个登记录音波形与 4 张总览图均已登记/生成）；AV Phonetics 只在被忽略的本机私人层按确定性路径探测，不进公开部署。
 - 复习建议由 `app/review.js` 从既有听辨历史只读派生排程（无状态落盘，不改变任何冻结练习语义；含「符号听辨」按符号条目，target 即符号、跳转以该符号为首题）；离线支持由 `app/sw.js` 提供：http/https 下注册，预缓存壳与发音图（清单完整性与体积预算由测试锁定）、录音播后运行时缓存，进度流量（`/api/`）永不拦截，`file://` 模式不注册。
-- 查符与练习工具（2027-01-01 重审后）：顶栏全局符号搜索（`app/symbol-chart.js` 的 `searchSymbols`，精确＞前缀＞中文名＞英文名，直达抽屉）；「符号听辨」练习（`app/symbol-listen.js`，87 个孤立示范音、选项含易混邻居，记录 `kind=symbol-listen-v1, target=符号`）；「转写阅读器」（`app/transcribe-reader.js`，分词器以 87 符号库为真源，附标粘附、超音段单列、库外字符送搜索）。侧栏只渲染叶子按钮（大纲页与空模块仅深链／总目录可达），进一步省去旧图表枢纽页——`#charts` 保留别名直达 `#ipa-X1`。
+- 查符与练习工具（2027-01-01 重审后）：顶栏全局符号搜索（`app/symbol-chart.js` 的 `searchSymbols`，精确＞前缀＞中文名＞英文名；多词按 AND 组合、中文复合词按特征词表切分、小同义词表；直达抽屉）；「符号听辨」练习（`app/symbol-listen.js`，87 个孤立示范音、选项含易混邻居，记录 `kind=symbol-listen-v1, target=符号`）；「转写阅读器」（`app/transcribe-reader.js`，分词器以 87 符号库为真源，附标粘附、超音段单列、库外字符送搜索）。侧栏只渲染叶子按钮（大纲页与空模块仅深链／总目录可达），进一步省去旧图表枢纽页——`#charts` 保留别名直达 `#ipa-X1`。
 - 外站发音影像（§9.3）：抽屉内 Seeing Speech 动画／MRI2 仅以深链与点击加载的原 mp4 呈现（`preload=none`，不入仓、不缓存进预缓存），署名与逐符号映射登记在 `docs/research/seeing-speech-mapping.csv`；「官方交互图表」页以 iframe 呈现 IPA 官方图表，载入失败显示回退直达链接。此层不依赖外站可用性：外站不可达时仅少一段影像，站内登记、图表、录音不受影响。
-- 五个旧普通话专题使用原 route ID，保留页面、音频、来源和进度记录；目录及页面将其标为历史参考，课程重排不迁移或重置记录。过程与来源细节见 `docs/research/progress.md` 和音频登记，不在架构文档重复维护。
+- 2027-01-01 已删除 5 个普通话历史页（`zh-finals`、`u-umlaut`、`neutral-tone`、`tone-sandhi`、`word-flow`）与 5 个旧试点页（`intro`、`vowel-map`、`practice`、`consonants`、`contrast`）及其专属音频 50 段、校验工具与测试；旧深链回首页，历史进度键不迁移、不删除。删除前的页面内容、试听记录与测量说明保存在 `docs/research/progress.md` 与音频登记的历史段落，不在架构文档重复维护。
 - 整体实现/测试状态只记在 `docs/STATUS.md`；此处只说明系统组成与数据流。
 
 ## 进度 API、安全和持久化
@@ -26,7 +26,7 @@
 - 真实个人进度文件 `app/data/progress.json`、`app/data/legacy-astro-progress.json` 等禁止读取、创建、覆盖、删除、提交或用于测试。测试仅使用临时隔离数据。
 - 保留稳定 route ID、模块 ID、历史进度键、ETag/条件写入、增量更新和历史追加语义；课程重排不重置或迁移历史记录。
 - 自主跳过、自主标记完成、诊断、认读题答对和听辨记录含义各异。文字题不证明听辨、发音或掌握；固定材料也不代表跨说话人迁移。
-- 历史普通话专题的具体教学范围、试听记录与测量说明保存在既有页面及研究日志，不由本架构文档复述。
+- 已删除的历史专题与旧试点页的具体教学范围、试听记录与测量说明保存在研究日志与音频登记的历史段落，不由本架构文档复述。
 
 ## 验证范围
 

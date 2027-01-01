@@ -439,8 +439,8 @@ audio[hidden] { display: none }
 .vp-axis { fill: var(--muted); font-size: 15px }
 .vp-sym { font-size: 17px; fill: var(--ink); font-weight: 400; pointer-events: none; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round }
 .sym-hit { cursor: pointer }
-.sym-hit .hit { fill: transparent }
-.sym-hit:hover .vp-sym, .sym-hit:focus-visible .vp-sym { fill: var(--green) }
+.sym-hit .hit { fill: transparent; pointer-events: none }
+.sym-hit.hot .vp-sym, .sym-hit:focus-visible .vp-sym { fill: var(--green) }
 .sym-hit:focus-visible { outline: none }
 .sym-hit:focus-visible .hit { stroke: #965522; stroke-width: 2 }
 .sym-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 }
@@ -453,7 +453,11 @@ audio[hidden] { display: none }
 .cons-places { display: flex; flex-direction: column; gap: 8px }
 .cons-place { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
 .cons-place-name { min-width: 52px; color: var(--muted); font-size: 13px }
-.cons-btns { display: inline-flex; gap: 8px; flex-wrap: wrap }
+.cons-btns { display: inline-flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.cons-legend { color: var(--muted); font-size: 13px; margin: 6px 0 2px }
+/* 清浊两槽：只有浊音时左侧留空槽，保证右列对齐 */
+.cons-slot { display: inline-block; width: 44px; height: 44px; border-radius: 10px;
+  border: 1px dashed #e2eae2; background: transparent }
 .sym-drawer-root { position: fixed; inset: 0; z-index: 40 }
 .sym-drawer-backdrop { position: absolute; inset: 0; background: rgba(32, 46, 40, .45) }
 .sym-drawer { position: absolute; top: 0; right: 0; height: 100%; width: min(430px, 94vw);
@@ -492,6 +496,9 @@ body.sym-drawer-open { overflow: hidden }
 /* Stage-5 review suggestions (home card) */
 .review-suggestions ul{list-style:none;margin:8px 0;padding:0}
 .review-suggestions li.review-item{margin:6px 0}
+.weak-table { margin-top: 10px }
+.weak-sym { font-family: 'IPA Subset', system-ui, sans-serif; font-size: 20px; color: var(--green) }
+.weak-table td:last-child, .weak-table th:last-child { text-align: right }
 .review-suggestions ul.review-stats{margin-top:10px}
 .review-suggestions ul.review-stats li{margin:2px 0;font-size:.92em;color:#444}
 

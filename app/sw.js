@@ -2,7 +2,7 @@
 // Progress traffic (/api/) is never intercepted; file:// mode never registers.
 // Bump SHELL_VERSION whenever PRECACHE or app assets change (test_project
 // enforces that every listed path exists and the list is complete).
-const SHELL_VERSION = 'ipa-shell-v13';
+const SHELL_VERSION = 'ipa-shell-v14';
 const AUDIO_CACHE = 'ipa-audio-v1';
 const PRECACHE = [
   'index.html',
@@ -25,7 +25,6 @@ const PRECACHE = [
   'minpair.js',
   'module-bank.js',
   'nasal-coda.js',
-  'neutral-tone.js',
   'pinyin-i.js',
   'progress.js',
   'quiz-layout.js',
@@ -35,10 +34,7 @@ const PRECACHE = [
     'symbol-listen.js',
     'transcribe-reader.js',
     'symbols-data.js',
-  'tone-sandhi.js',
   'tone-values.js',
-  'u-umlaut.js',
-  'word-flow.js',
   'fonts/IPA-FONT-NOTICE.txt',
   'fonts/ipa-subset-bold.woff2',
   'fonts/ipa-subset.woff2',

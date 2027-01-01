@@ -139,9 +139,9 @@ class BrowserChecks(unittest.TestCase):
                 route.continue_()
             else:
                 pending.append(route)
-        p = self.open('intro', hold)
-        p.locator('#q1 .opt').first.tap()
-        p.locator('#q2 .opt').first.tap()
+        p = self.open('ipa-F1', hold)
+        p.locator('#ipaF1a .opt').first.tap()
+        p.locator('#ipaF1b .opt').first.tap()
         with p.expect_request('**/api/progress'):
             pending[0].continue_()
         self.assertNotIn('已保存', p.locator('#saveStatus').inner_text())
@@ -154,16 +154,16 @@ class BrowserChecks(unittest.TestCase):
             retry.tap()
         self.assertEqual(pending[1].request.post_data, pending[2].request.post_data)
         pending[2].continue_()
-        self.assertEqual(set(self.saved(p)['answers']), {'q1','q2'})
+        self.assertEqual(set(self.saved(p)['answers']), {'ipaF1a','ipaF1b'})
 
     def test_long_history_is_not_retransmitted(self):
         rows = [{'kind':'old-example', 'target':i} for i in range(10000)]
         initial = {'version':1, 'answers':{}, 'completed':{}, 'listeningAttempts':rows}
         self.data.write_text(json.dumps(initial), encoding='utf-8')
-        p = self.open('intro')
+        p = self.open('ipa-F1')
         p.get_by_text('进度较大，请备份').wait_for()
         with p.expect_request('**/api/progress') as event:
-            p.locator('#q1 .opt').first.tap()
+            p.locator('#ipaF1a .opt').first.tap()
         self.assertLess(len(event.value.post_data_buffer), 1000)
         self.assertEqual(self.saved(p)['listeningAttempts'], rows)
 
@@ -212,10 +212,8 @@ class BrowserChecks(unittest.TestCase):
         self.assertNotIn('历史普通话专题', p.locator('#content').inner_text())
         self.assertNotIn('历史普通话专题', p.locator('#nav').inner_text())
 
-        p.evaluate("go('zh-finals')")
-        p.wait_for_function("page === 'zh-finals'")
-        self.assertEqual(p.locator('#breadcrumb').inner_text(), '普通话韵母与音节结构')
-        self.assertEqual(p.locator('.historical-banner').count(), 0)
+        # 2027-01-01: the historical routes are deleted, but records already stored
+        # under those keys must survive untouched (dead keys are harmless).
         saved = self.saved(p)
         for route in legacy:
             self.assertTrue(saved['completed'][route], route)
@@ -226,7 +224,7 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('查完整图表', p.locator('#content').inner_text())
 
     def test_deep_link_opens_directly_without_foundation_gate(self):
-        for route in ['vowels', 'consonants']:
+        for route in ['vowels', 'ipa-C1']:
             self.data.unlink(missing_ok=True)
             p = self.context.new_page()
             p.goto(self.url + '/')
@@ -328,10 +326,10 @@ class BrowserChecks(unittest.TestCase):
         self.assertEqual(data['answerTries'][0]['q'], 'qzh1')
 
     def test_unsure_is_not_a_wrong_answer(self):
-        p = self.open('intro')
-        q = p.locator('#q1')
+        p = self.open('ipa-F1')
+        q = p.locator('#ipaF1a')
         q.get_by_text('不确定', exact=True).tap()
-        saved = self.saved(p)['answers']['q1']
+        saved = self.saved(p)['answers']['ipaF1a']
         self.assertIsNone(saved['correct'])
         self.assertEqual(saved['text'], '不确定')
         self.assertIn('已标记不确定', q.inner_text())
@@ -341,12 +339,12 @@ class BrowserChecks(unittest.TestCase):
                                          'foundation':{'status':'skipped'}}),encoding='utf-8')
         p = self.open('abilities')
         cards = p.locator('.ability')
-        # Twelve entries: tone-value lesson, four original skills, coda and
-        # single-vowel listening, and the five MinPair sets (IA step 2).
-        self.assertEqual(cards.count(), 12)
+        # Eleven entries after the 2027-01-01 pilot-page removal: tone-value lesson,
+        # four original skills, coda, and the five MinPair sets (IA step 2).
+        self.assertEqual(cards.count(), 11)
         self.assertIn('tone-values', p.locator('.ability a.btn').first.get_attribute('onclick') or '')
         for i, anchor in enumerate(["toneTable","mandarinTone","jaMora","enPractice","rising",
-                                    "coda-quiz","listen-quiz","minpairCmnAsp","minpairYueInit",
+                                    "coda-quiz","minpairCmnAsp","minpairYueInit",
                                     "minpairEnMid","minpairEnBack","minpairJaPitch"]):
             card = cards.nth(i)
             self.assertIn('边界', card.inner_text())
@@ -411,14 +409,24 @@ class BrowserChecks(unittest.TestCase):
         self.assertNotIn('录音标注为', summary)
 
     def test_minpair_mandarin_aspiration_round_records(self):
-        """Stage-4 generic engine: hear a word, choose aspiration, record attempt."""
+        """Stage-4 generic engine: hear a word, choose aspiration, record attempt.
+
+        The expected category is read from MinPair.SETS.cmnAsp.tokens, the same
+        data the page uses. Hard-coding a token list here silently rots when the
+        set grows: the 2026-12-31 pool expansion (6 -> 12 pairs) left six
+        unaspirated tokens outside the old literal, which failed 25% of runs.
+        """
         p = self.open('mandarin')
         panel = p.locator('#minpairCmnAsp')
         panel.wait_for()
         src = panel.locator('audio').first.get_attribute('src')
         asset = src.rsplit('/', 1)[1].split('.', 1)[0]
-        unaa = {'cmn-dong1', 'cmn-ding1', 'cmn-ji1', 'cmn-jia1', 'cmn-zhou1', 'cmn-zhong1'}
-        expected = 'unaa' if asset in unaa else 'asp'
+        cats = p.evaluate("MinPair.SETS.cmnAsp.tokens.map(t => t.cat)")
+        self.assertEqual(sorted(set(cats)), ['asp', 'unaa'])
+        expected = p.evaluate(
+            "(a) => { const t = MinPair.SETS.cmnAsp.tokens.find(x => x.id === a); return t ? t.cat : null; }",
+            asset)
+        self.assertIn(expected, ('unaa', 'asp'), asset)
         panel.locator('.play-clip').click()
         p.wait_for_function("document.querySelector('#minpairCmnAsp audio').ended")
         panel.locator(f'[data-choice="{expected}"]').click()
@@ -450,116 +458,6 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('不是独立专家听审', text)
         self.assertNotIn('尚未单独试听', text)
         for i in range(8):
-            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
-            p.wait_for_function(
-                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
-
-    def test_neutral_tone_page_publishes_duration_not_pitch(self):
-        """ZH3 step 2: neutral tone — duration is published, pitch numbers are not."""
-        p = self.open('neutral-tone')
-        article = p.locator('article.lesson')
-        self.assertIn('轻声与重音环境', article.locator('h1').inner_text())
-        clips = article.locator('audio')
-        self.assertEqual(clips.count(), 11)
-        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(11)]
-        self.assertEqual(names, ['cmn-zi3.mp3', 'cmn-tou2.mp3', 'cmn-zhuo1zi.mp3', 'cmn-yi3zi.mp3',
-                                 'cmn-shi2tou.mp3', 'cmn-mei2tou2.mp3', 'cmn-zhen3tou.mp3',
-                                 'cmn-jing4tou2.mp3', 'cmn-mu4tou.mp3', 'cmn-ma3tou2.mp3',
-                                 'cmn-kai1tou2.mp3'])
-        text = article.inner_text()
-        for needed in ('127 / 127', '0.18', '0.55', '16', '18', '没有给轻声音高的数字', '不重叠'):
-            self.assertIn(needed, text, needed)
-        # This page must not print pitch numbers; 赫兹 appears only as the reason
-        # for refusing to, so no bare 3-4 digit frequency figure may appear.
-        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
-        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
-        # Auditioned by the user on 2026-12-14; still not an expert review.
-        self.assertIn('不是独立专家听审', text)
-        self.assertNotIn('尚未单独试听', text)
-        for i in range(11):
-            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
-            p.wait_for_function(
-                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
-
-    def test_tone_sandhi_page_pairs_first_syllables_without_hz(self):
-        """ZH3 step 3: sandhi — dip counts and directions, no Hz figures."""
-        p = self.open('tone-sandhi')
-        article = p.locator('article.lesson')
-        self.assertIn('第三声、一、不的变调', article.locator('h1').inner_text())
-        clips = article.locator('audio')
-        self.assertEqual(clips.count(), 20)
-        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(20)]
-        self.assertEqual(names, [
-            'cmn-hao3jiu3.mp3', 'cmn-hao3kan4.mp3', 'cmn-shui3guo3.mp3', 'cmn-shui3ping2.mp3',
-            'cmn-gu3dian3.mp3', 'cmn-gu3dai4.mp3',
-            'cmn-yi1.mp3',
-            'cmn-yi1ding4.mp3', 'cmn-yi1ban1.mp3', 'cmn-yi1yang4.mp3', 'cmn-yi1zhi2.mp3',
-            'cmn-yi1gong4.mp3', 'cmn-yi1qi3.mp3',
-            'cmn-bu4.mp3',
-            'cmn-bu4shi4.mp3', 'cmn-bu4tong2.mp3', 'cmn-bu4dui4.mp3', 'cmn-bu4ru2.mp3',
-            'cmn-bu4guo4.mp3', 'cmn-bu4shao3.mp3'])
-        text = article.inner_text()
-        for needed in ('197', '3.6%', '170/197', '949', '934', '19.8%', '23.0%', '326/327',
-                       '17/17', '18/18', '21/21', '35/35', '没有给赫兹数字',
-                       '0.25 秒', '0.28 秒', '按使用者的要求', '已由使用者试听并确认可用（2026-12-14）', '不是独立专家听审'):
-            self.assertIn(needed, text, needed)
-        self.assertNotIn('尚未单独试听', text)
-        # No Hz figures may be printed on this page. "Hz" appears only in the
-        # sentence that refuses to print them, without a number attached.
-        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
-        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
-        for i in range(20):
-            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
-            p.wait_for_function(
-                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
-
-    def test_word_flow_page_compares_same_char_alone_and_in_word(self):
-        """ZH3 step 4: single character vs. word-initial — dip, come-back, duration."""
-        p = self.open('word-flow')
-        article = p.locator('article.lesson')
-        self.assertIn('单字与自然语流比较', article.locator('h1').inner_text())
-        clips = article.locator('audio')
-        self.assertEqual(clips.count(), 9)
-        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(9)]
-        self.assertEqual(names, [
-            'cmn-hao3.mp3', 'cmn-hao3jiu3.mp3', 'cmn-hao3kan4.mp3',
-            'cmn-shui3.mp3', 'cmn-shui3guo3.mp3', 'cmn-shui3ping2.mp3',
-            'cmn-gu3.mp3', 'cmn-gu3dian3.mp3', 'cmn-gu3dai4.mp3'])
-        text = article.inner_text()
-        for needed in ('20.4%', '1.07', '312/334', '19.8%', '0.12', '147/949',
-                       '723/750', '96.4%', '0.66', '0.96–1.18', '0.10–0.15', '96.1–96.8%',
-                       '没有句子录音', '没有给赫兹数字', '已由你试听并确认可用', '不是独立专家听审'):
-            self.assertIn(needed, text, needed)
-        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
-        self.assertNotRegex(text, r'\d{3,4}\s*赫兹')
-        for i in range(9):
-            clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
-            p.wait_for_function(
-                f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
-
-    def test_u_umlaut_page_counts_written_u_without_claiming_sound(self):
-        """ZH2 step 3: a spelling lesson. It must not print acoustic numbers."""
-        p = self.open('u-umlaut')
-        article = p.locator('article.lesson')
-        self.assertIn('ü 的省写与拼写规则', article.locator('h1').inner_text())
-        clips = article.locator('audio')
-        self.assertEqual(clips.count(), 11)
-        names = [clips.nth(i).get_attribute('src').rsplit('/', 1)[-1] for i in range(11)]
-        self.assertEqual(names, ['cmn-lu4.mp3', 'cmn-lv4.mp3', 'cmn-yue4.mp3', 'cmn-yuan2.mp3',
-                                 'cmn-yun2.mp3', 'cmn-nv3.mp3', 'cmn-ju1.mp3', 'cmn-qu4.mp3',
-                                 'cmn-xu1.mp3', 'cmn-yu2.mp3', 'cmn-jiu4.mp3'])
-        text = article.inner_text()
-        for needed in ('路 lù', '绿 lǜ', '114', '89', '25', '没有给共振峰数字',
-                       'jiu', 'iou'):
-            self.assertIn(needed, text, needed)
-        # Auditioned by the user on 2026-12-13; still not an expert review.
-        self.assertIn('不是独立专家听审', text)
-        self.assertNotIn('尚未单独试听', text)
-        # The two points: 绿 keeps them, 居 drops them. The page must say why.
-        self.assertIn('两点', text)
-        # A spelling lesson must not drift into publishing formant numbers.
-        self.assertNotRegex(text, r'\d{3,4}\s*Hz')
-        for i in range(11):
             clips.nth(i).evaluate('a => { a.currentTime = 0; return a.play(); }')
             p.wait_for_function(
                 f'document.querySelectorAll("article.lesson audio")[{i}].ended === true', timeout=8000)
@@ -1108,7 +1006,7 @@ class BrowserChecks(unittest.TestCase):
                 c.close()
 
     def test_symbol_chart_and_drawer(self):
-        p = self.open('vowel-map')
+        p = self.open('ipa-V1')
         p.locator('.vowel-svg').wait_for()
         self.assertEqual(p.locator('g.sym-hit').count(), 28)
         p.locator('[data-open-symbol="ø"]').first.click()
@@ -1308,11 +1206,11 @@ class BrowserChecks(unittest.TestCase):
         p.on('dialog', lambda d: d.accept())
         p.goto(index.as_uri() + '#welcome', wait_until='domcontentloaded')
         p.get_by_text('进度已载入').wait_for()
-        p.evaluate("state.completed['vowel-map'] = true; save()")
+        p.evaluate("state.completed['ipa-V1'] = true; save()")
         p.get_by_text('已保存到本设备', exact=True).wait_for()
         p.reload(wait_until='domcontentloaded')
         p.get_by_text('进度已载入').wait_for()
-        self.assertTrue(p.evaluate("state.completed['vowel-map']"))
+        self.assertTrue(p.evaluate("state.completed['ipa-V1']"))
         self.assertFalse(self.data.exists())
         payload = json.dumps({'version': 1, 'answers': {'q1': 2}, 'completed': {'ipa-F1': True}, 'last': 'welcome'}).encode()
         p.goto(index.as_uri() + '#about', wait_until='domcontentloaded')

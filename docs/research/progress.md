@@ -583,3 +583,13 @@
 - P2-12 结案：使用者确认不逐个复听 87 段示范音（同维基引用批次、抽听相符，风险接受）；临时加入的复听清单页（`138e6d7`）同日撤下（`36bcca4`），登记表 verification 维持 waived 口径，决定记入 `commons-ipa抽听说明.md`。
 - 验证（2027-01-01 本机实跑）：每步 `audit_symbols`／`audit_graph --self-test`／`build_curriculum --check`／`node --check` 通过；`test_project` 40 项 OK（skipped=9，冻结声学复算）；浏览器套件由 44 增至 49 项，收尾全量 OK（约 180 秒）；既有 MinPair 普通话用例偶发失败在未改动基线同样出现，确认与本次无关，未追改。
 - 收尾整理：盘点 613 个跟踪文件——`app/*.js` 33 个全部被入口与预缓存引用、无孤儿；`tools/` 工具均有真实引用（`export_github.py` 为手动导出工具，保留）；阶段性历史文档按约定保留仅加裁决横幅（阶段 6 设计稿）。同步 `docs/STATUS.md`（新增重审落地节、刷新验证数字与第 1/3/8/9 项口径、真源索引指向本方案）、`README.md`（监听地址改回环、结构清单补符号听辨／转写阅读器／MinPair）、`docs/ARCHITECTURE.md`（新增查符工具与外站影像数据流条目），本方案文档入仓。未推送。
+
+## 2027-01-01 · 第一性原理复审后的范围 B 清理与 P0/P1 落地（未提交）
+
+- 执行依据：外部复审 `ipa-audit-2027-01/README.md`（`evidence/` 可复跑）；使用者决议：范围 B＝删除历史页 5 个（`zh-finals` `u-umlaut` `neutral-tone` `tone-sandhi` `word-flow`）＋旧试点页 5 个（`intro` `vowel-map` `practice` `consonants` `contrast`）及其工具/测试/导航/专属音频，弱项视图＝做。
+- 删除实现：路由与渲染函数、诊断与锁定门残留（`locked` 路由、`pendingBranch`/`goFoundation`）、`vowel-single-v1` 复习条目与 5 道孤立题；`tools/{u_umlaut,neutral,sandhi,flow}_check.py`＋3 词表 JSON；`app/audio/collections/swac-yue-tan-cmn/` 删除页面未引用的 50 段 `cmn-*`（目录 356→306，该集余 49 段）；`build_curriculum.py` 去掉 HISTORY 块与 `IPA_CURRICULUM_HISTORY`，模块链接只留主线（31 模块/14 核心/17 参照/59 边，`audit_graph --self-test` PASS）。旧深链回首页，历史进度键不迁移、不删除。
+- P0 修缺陷：元音图命中改"离点击点最近的字形中心（≤18）"并拉开 `æ ɶ a`（中心距 24）与 `œ ɜ`（30）→ 28/28 逐字点击正确（原 26/28）；辅音图表每格固定"左清右浊"两槽＋图例，`aria-label` 带特征行；搜索改 AND 多词＋中文特征词切分＋小同义词表＋`ejective` 明确不在库；`test_minpair_mandarin_aspiration_round_records` 期望类别改从 `MinPair.SETS.cmnAsp.tokens` 读取（原硬编码 6 个不送气 token，扩池后每次运行 25% 必红，连跑 8 次全过）；CI 补装 `numpy`＋`imageio-ffmpeg`，余 4 项声学复算真实执行。
+- P1 闭环：X1 内嵌元音四边形（原 28 静态按钮）；换路由自动关闭符号抽屉；我的进度页新增弱项符号表（按符号听辨首答正确率、≥2 次才列、最多 10 个，点"练这个"跳该符号首题）。
+- 兼容性：旧 route 深链全部回首页「课程概览」；备份导入不受影响（`app/audio/来源与许可.md` 以"已删除的历史专题音频（2027-01-01）"段保留 CC BY-SA 3.0 美国署名与删除前用途，`cmn-bu4` 例外与 R-061 不动）；`docs/STATUS.md`、`docs/ARCHITECTURE.md` 同步本轮新节与修正后的验证数字。
+- 验证（2027-01-01 本机实跑，依赖齐备）：`tests.test_project` 36 项 OK（skipped=1，需未入仓语料）；`IPA_REQUIRE_BROWSER=1 tests.test_browser` 45 项 OK（121.9s，删页前 49 项 185.8s）；`audit_symbols` 87、`audit_articulation` 56/59、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check`、`build_audio_catalog --check`（306）、`node --check`（29 个 `app/*.js`）全部 PASS；73 路由浏览器巡检 0 pageerror、仅 1 次/会话的私人层探测 404；`SHELL_VERSION=ipa-shell-v14`、PRECACHE 180 项 ≈1.44 MiB；路由 84→73、侧栏 39→35、`app/*.js` 33→29、index 脚本标签 32→28。
+- 未提交（工作树改动，未推送）。

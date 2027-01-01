@@ -4,6 +4,22 @@
 
 ## 当前交付（2026-12-30）
 
+### 本轮清理与修复（2027-01-01，第二轮重审落地）
+
+依据 `docs/plan/第一性原理重审方案-2027-01-01.md` 的复审结论与使用者本轮决议执行（改动在工作树，未提交）：
+
+- **删除历史页 5 个**：`zh-finals`、`u-umlaut`、`neutral-tone`、`tone-sandhi`、`word-flow`——路由、渲染函数、`tools/*_check.py` 与词表、专属音频 50 段、对应测试与文档段落一并移除。旧深链自动回首页；历史进度键不迁移、不删除（死键无害）。
+- **删除旧试点页 5 个**：`intro`、`vowel-map`、`practice`、`consonants`、`contrast`——含锁定门残留的 `locked` 路由、`pendingBranch` / `goFoundation` 逻辑、`vowel-single-v1` 复习条目与 5 道孤立题；共同基础诊断与模块诊断的跳转改指 `ipa-F1` / `ipa-V1` / `ipa-C1`。
+- **元音图点按修正**：命中判定改为"离点击点最近的字形中心（≤18）"，底行 `æ ɶ a` 与 `œ ɜ` 中心距拉到 24/30；28 个字形中心点击 **28/28 正确**（原 26/28：`a`→`ɶ`、`œ`→`ɜ`）。
+- **搜索多词与同义词**：多词 AND、中文复合词按特征词表切分（`软腭擦音`、`清擦音`）、小同义词表（边音→边近音/边擦音，清/浊→清音/浊音，gamma/伽马→ɣ，schwa→ə…）；`ejective`/挤喉明确提示"不在本库 87 个音段符号内"。
+- **辅音图表清浊列**：每格固定"左清右浊"两槽＋顶部图例（空槽保留占位），5 个内嵌页共用；`aria-label` 带特征行。
+- **X1 内嵌可点击元音四边形**（原为 28 个静态按钮）；**换路由自动关闭符号抽屉**；**"我的进度"新增弱项符号表**（按符号听辨首答正确率排序、≥2 次才列出、点"练这个"复用 `sessionStorage['ipa-symbol-listen-target']` 直达该符号首题）。
+- **测试修正**：`test_minpair_mandarin_aspiration_round_records` 的期望类别改从 `MinPair.SETS.cmnAsp.tokens` 读取（原硬编码 6 个不送气 token，池扩到 24 后每次运行 25% 必红，STATUS 旧称"已知偶发失败"有误）；CI 增加 `numpy` 与 `imageio-ffmpeg`，余下 4 项声学复算不再静默跳过。
+- **数字**：路由 84→**73**、侧栏按钮 39→**35**、`app/*.js` 33→**29**、音频目录 356→**306**、`SHELL_VERSION=ipa-shell-v14`（PRECACHE **180** 项 ≈1.44 MiB）。
+
+> 以下 2026-12-30 阶段 1–2 的交付记录按原文保留；其中提到的 `#vowel-map`、`#consonants`、`#practice`、`#intro`、`#contrast` 与 5 个普通话历史页已于 2027-01-01 删除，见上节。
+
+
 ### 当前执行基线
 
 - 本项目是使用者本人的**私人定制 IPA 学习课程**，按私人验收标准推进：功能可达、点符号能听能看、权利/来源分层清楚。不设真人试点，不做学习效果验证；不把自主完成、目录规模或即时认读题当作掌握证明。
@@ -38,6 +54,7 @@
 
 ## 当前验证结果
 
+- **第二轮重审清理后验证（2027-01-01 本机实跑，依赖齐备）**：`python3 -B -m unittest tests.test_project` **36 项 OK（skipped=1**，该项需未入仓的上游语料）；浏览器全量 `IPA_REQUIRE_BROWSER=1 python3 -B -m unittest tests.test_browser` **45 项 OK（121.9 秒**，删 4 个历史页用例后由 185.8 秒降到约 122 秒，且 MinPair 普通话用例的 25% 必红已消除，连跑 8 次全过）；`audit_symbols`（87 符号）、`audit_articulation`（56/59，余缺仅设计内 ʔ/h/ɦ）、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check`、`build_audio_catalog --check`（306 段）均 PASS；`node --check` 覆盖全部 `app/*.js`（29 个）PASS；73 条路由逐条浏览器巡检 0 pageerror、仅 1 次/会话的私人层探测 404。离线预缓存 `SHELL_VERSION=ipa-shell-v14`，`PRECACHE` 180 项 ≈1.44 MiB（10 MB 预算内，完整性由测试锁定）。
 - **第一性原理重审收尾验证（2027-01-01 本机实跑，依赖齐备环境）**：`python3 -B -m unittest tests.test_project` **40 项 OK（skipped=9）**（9 项为缺 ffmpeg/numpy 的冻结声学复算）；浏览器全量 `IPA_REQUIRE_BROWSER=1 python3 -B -m unittest tests.test_browser` **49 项 OK**（约 180 秒；含新增的全局搜索、课内嵌图、符号听辨升维队列、转写阅读器用例；既有 MinPair 普通话用例存在已知偶发失败，与本次改动无关，复跑通过）；`audit_symbols`（87 符号）、`audit_articulation`（56/59，余缺仅设计内 ʔ/h/ɦ）、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check` 均 PASS；`node --check` 覆盖全部 `app/*.js`（33 个）PASS。离线预缓存 `SHELL_VERSION=ipa-shell-v13`，`PRECACHE` 184 项 ≈1.50 MiB（10 MB 预算内，完整性由测试锁定）。以下为历史验证快照，按日期保留。
 - **阶段 3 缺口图 8 音全部入仓验证（2027-01-01 本机实跑）**：`python -B tools/audit_symbols.py` 通过；`python -B tools/audit_articulation.py` 通过（逐音图 **56/59**，余缺仅 `ʔ h ɦ` 三个设计内通用声门图符号，56 个非声门辅音逐音图全部齐备）；`python -B tools/build_articulator_data.py --check`、`python -B tools/audit_graph.py --self-test`、`python -B tools/build_curriculum.py --check` 均通过；`node --check` 覆盖全部 `app/*.js` 通过；`python -B tools/fetch_articulation.py` 实测 **0 downloaded**（全部 56 张登记图含 8 张本地衍生改绘因 SHA-256 匹配幂等跳过）；`python -B -m unittest discover -s tests -v` **84 项 OK（skipped=51）**（本机未装可选 Playwright/Chromium 等浏览器依赖，51 项自动跳过，实跑 33 项全部通过）。8 张衍生改绘图已全部进入 `sw.js` `PRECACHE` 并 bump `SHELL_VERSION` 为 `ipa-shell-v4`（当前 PRECACHE 182 项 ≈1.47 MiB）。
 - **阶段 3 缺口图首批 3 音接入验证（2026-12-31 本机实跑）**：`python -B tools/audit_symbols.py` 通过；`python -B tools/audit_articulation.py` 通过（逐音图 **51/59**，波形 87、总览 4 图通过，脚本列出余缺 `ʔ ɾ h ɦ ɬ ɮ ʎ ʟ`，其中 ʔ/h/ɦ 为设计内通用声门图，真正待补逐音绘制为 5 个 `ɾ ɬ ɮ ʎ ʟ`）；`python -B tools/build_articulator_data.py --check` 通过；`python -B -m unittest discover -s tests` 84 项 **OK（skipped=51）**——本机缺可选浏览器/声学复算依赖，51 项按条件自动跳过，实跑 33 项全部通过。新增 3 图已入 `sw.js` `PRECACHE` 并 bump `SHELL_VERSION` 为 `ipa-shell-v3`。
@@ -52,8 +69,8 @@
 
 1. **阶段 2 开放音频库已收口**：87/87 符号挂接已登记录音（85 个 CC BY-SA 3.0：Denelson83 元音集＋Peter Isotalo 辅音集＋3 个补录单件；f/v 为 Nixinova CC0 补录），逐文件登记见 R-064 及各补充。逐文件耳听经使用者决定免除（抽听确认声口取向），后续仅处理单个异常报告。2027-01-01 重审（P2-12）时再次确认该决定：同维基各语言页面引用的同一批文件、抽听代表作相符，风险接受，不改标 verification（`docs/research/commons-ipa抽听说明.md` 已同步记录）。
 2. **阶段 3 发音图已收口（3.1–3.4 全部落地：56/59 逐音图＋3 音通用声门图，56 个非声门辅音逐音图无缺口）**：主系 plain gray 矢状图登记抓取 48/59 个辅音并接入；其后 8 个缺口音（ⱱ、ɾ、ɬ、ɮ、l、ɭ、ʎ、ʟ）曾本站自绘两版均未达既有系列质量、已撤回恢复空缺，改待外部绘制（规格见 `docs/research/阶段3缺口图绘制交接说明.md`），逐音图登记表覆盖 56/59（2027-01-01 使用者对照 AV 原图标注与峰值帧审查后确认 8 张全部定稿并本地入仓：pilot l、ɭ、ⱱ 曲线不动，ɾ、ɬ、ɮ、ʎ、ʟ 按确认方案修正接入；8 张均为 Tavin/Nardog CC BY-SA 4.0 本地衍生改绘，登记在 `articulation-register.csv`，未上传 Commons；坐标相对原示意目标偏差与 ⱱ 的上唇抬升修圆/上齿下移后移调整均如实写入登记表 `verification`；`desc_zh` 方式 09 已按部位修正不再统称舌尖抵齿龈）并接入符号抽屉；87/87 个登记录音已由 `tools/build_waveforms.py` 生成峰值波形并在抽屉「听」区显示；新增「发音器官总览」路由（`articulators`）挂 4 张已登记总览/声门图与中文标注列表（登记见 `docs/research/articulation-register.csv`、`docs/research/articulators-register.csv`，审计 `tools/audit_articulation.py` 通过）；声门三音 ʔ/h/ɦ 只挂通用声门状态图并明确限定。逐音图待补已清零（ʔ/h/ɦ 按设计只挂通用声门状态图，不计逐音缺口）；本机已提取 AV 私人层时，抽屉下方会显示 AV 发音动画/标注解剖图/语图，总览页会探测 AV 声调轮廓音频（见放置规范）。 8 张口腔缺口图历史过程：2026-12-30 两版本站自绘未达标撤回，后改由外部工作包以 Tavin 原图衍生改绘 8 张并于 2027-01-01 全部完成入仓（历史交接规格见同上，顶部已标收口状态）；同轮更正的 ⱱ 部位登记（源表误标「双唇」→唇齿/Labiodental）保留；本机 AV 私人层已覆盖这些音的动画与标注图。规则见 [`docs/plan/阶段3发音图基线与要求.md`](plan/阶段3发音图基线与要求.md)。 阶段 4 已开工（2026-12-30）：先盘点再扩源——现有四集合同源扩容新增 108 段（普通话 31、粤语 46、英语 26、日语 5），目录共 356 项资产；111 条语言词例登记入 `docs/research/language-examples-register.csv` 并由 `build_symbols.py` 生成、抽屉「语言词例」区显示，与孤立音素录音分开。英语辅音对立组已纳入；日语拍数长度对、英语 /ʊ/~/u/ 组仍标空（`en-zeal` 已于限流解除后补下并登记）。盘点与清单见 `docs/research/阶段4语言音频资产盘点.md`、`docs/research/阶段4目标清单与候选清单.md`（R-065）。 听辨接线（2026-12-30）：英语 /i/~/ɪ/ 练习池由 4 词扩至 8 词（新增 beat/bit/feel/fill），英语页新增 bet/bat、cot/cut 对照示范；普通话页新增东/通、鸡/七、州/抽同调送气对照试听；粤语页新增 baa 系声母格（第一调 6 个）与 baa 六调示范附录；日语音拍页第 4 节新增雨/飴同男声高低对照（はし组不接入，见音频登记）。既有冻结练习（普通话 tang、粤语 2/5 调）语义未改。 其后新增通用最小对立听辨引擎 `app/minpair.js`（5 组计分练习：普通话送气、粤语声母、英语 /ɛ/~/æ/、英语 /ɑ/~/ʌ/、日语あめ高低），3 题一轮、首答/重做分开记录，挂各自语言页。 其后扩池（2026-12-30）：新增 61 段同源音频（普通话 5、粤语 39、英语 17；居、bai1 两段与既有登记同哈希未重复登记），目录 295→356；MinPair 池扩至普通话送气 12 对（24 词）、粤语声母 52 音节（10 个韵母）、英语 /ɛ/~/æ/ 7 对＋leg 单例、/ɑ/~/ʌ/ 5 对＋cup/cod/duck 单例；日语音调池仍仅あめ一对（同说话人东京高低对未核到可靠新对，はし组维持禁用）。
-3. **五入口信息架构重构已落地（2026-12-30）**：侧栏改为图谱/课程/练习/语言透镜/我的进度五段，新增符号图谱与我的进度只读聚合页、能力索引扩为 12 项练习直达（`ed987eb`，设计 `480bee4`）；全部旧 route/模块 ID/进度键保留，段落标题按当前页所属入口高亮。首页入口区改版为可选第三步，未做。2027-01-01 重审更新（P1-8）：侧栏改为仅叶子按钮（39 个，含符号听辨与转写阅读器），大纲页 `plan-*` 与六个空模块撤出侧栏、仅深链／目录可达；首页进度摘要一行化，复习卡按是否有学习活动前置（见上「第一性原理重审落地」）。阶段 4 扩源批次 109 段（含限流后补下的 en-zeal）亦已于同日经使用者抽听确认通过（连播中听不到的 yue-baa6、en-cup 两条经单独复听确认：文件哈希与登记一致、时长电平与同组正常，判连播时序问题），catalog 的 verification 已改标通过（`10dee61`），两批扩源音频现均已抽听确认。
-4. **声学审计链冻结**：已发布结论见 `docs/research/progress.md`（v25–v39）与来源登记；撤下控制音和完整上游语料分布检查未取回。普通话 0.28 秒可听门槛不放宽，`cmn-bu4` 仍是唯一使用者耳听例外。
+3. **五入口信息架构重构已落地（2026-12-30）**：侧栏改为图谱/课程/练习/语言透镜/我的进度五段，新增符号图谱与我的进度只读聚合页、能力索引扩为 12 项练习直达（`ed987eb`，设计 `480bee4`；2027-01-01 删「听辨小练习」页后为 **11 项**）；全部旧 route/模块 ID/进度键保留，段落标题按当前页所属入口高亮。首页入口区改版为可选第三步，未做。2027-01-01 重审更新（P1-8）：侧栏改为仅叶子按钮（39 个，含符号听辨与转写阅读器），大纲页 `plan-*` 与六个空模块撤出侧栏、仅深链／目录可达；首页进度摘要一行化，复习卡按是否有学习活动前置（见上「第一性原理重审落地」）。阶段 4 扩源批次 109 段（含限流后补下的 en-zeal）亦已于同日经使用者抽听确认通过（连播中听不到的 yue-baa6、en-cup 两条经单独复听确认：文件哈希与登记一致、时长电平与同组正常，判连播时序问题），catalog 的 verification 已改标通过（`10dee61`），两批扩源音频现均已抽听确认。
+4. **声学审计链冻结（2027-01-01 收窄）**：历史页的 4 项声学复算随页面删除；余下 4 项（粤语升调轮廓、普通话声调符号、普通话可听门槛、普通话送气集）已在 CI 安装 `numpy`＋`imageio-ffmpeg` 后真实执行，不再静默跳过。已发布结论见 `docs/research/progress.md`（v25–v39）与来源登记；撤下控制音和完整上游语料分布检查未取回。普通话 0.28 秒可听门槛不放宽，`cmn-bu4` 仍是唯一使用者耳听例外。
 5. **逐 IPA 符号、语言和口音专家审校未完成**；不声称听辨、标准发音、跨说话人迁移或掌握认证。
 6. **持续保护个人与私人层**：`app/data` 真实进度禁止读取/覆盖/提交/测试用真实文件；`private-av/` 与 `app/private-av/` 不得入仓、推送或公开部署（见放置规范红线）。
 7. **私人定制定位**：[`学习者试点执行方案`](research/学习者试点执行方案.md) 已作废归档，不得再作为任何阶段门槛。

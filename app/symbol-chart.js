@@ -13,15 +13,20 @@
   // 显式坐标（2027-01-01 修，旧排布圆点/斜边穿字、æ 出界）：成对符号分列于官方舌位
   // 点两侧且都收进四边形内，共享圆点置于两符号下方空隙；字形另由 .vp-sym 描边光晕隔离。
   // 几何不变量（shoot6/测试）：28 符号中心全在四边形内、任意两字形中心距 ≥16、圆点距任一字形 ≥14。
+  // 2027-01-01 二次修正：底行 æ/ɶ/a 与 œ/ɜ 中心距从 16/19 拉到 24/30，
+  // 避免命中圆重叠时点到 a 却打开 ɶ（点按改按最近字形中心判定，见 vowelNearest）。
   const VOWEL_POS = {
     i: [88, 44], y: [126, 44], ɨ: [201, 44], ʉ: [239, 44], ɯ: [315, 44], u: [353, 44],
     ɪ: [104, 86], ʏ: [142, 86], ʊ: [334, 86],
     e: [124, 130], ø: [162, 130], ɘ: [201, 130], ɵ: [239, 130], ɤ: [315, 130], o: [353, 130],
     ə: [220, 172],
-    ɛ: [148, 214], œ: [182, 214], ɜ: [201, 214], ɞ: [239, 214], ʌ: [315, 214], ɔ: [353, 214],
+    ɛ: [148, 214], œ: [176, 214], ɜ: [206, 214], ɞ: [239, 214], ʌ: [315, 214], ɔ: [353, 214],
     ɐ: [220, 250],
-    æ: [180, 292], ɶ: [208, 292], a: [224, 292], ɑ: [315, 292], ɒ: [353, 292]
+    æ: [178, 292], ɶ: [202, 292], a: [228, 292], ɑ: [315, 292], ɒ: [353, 292]
   };
+  // 点按判定半径：按"离点击点最近的字形中心"决定打开哪个符号（≤18 才命中），
+  // 不再依赖 r=21 的命中圆叠放顺序（旧实现里后画的 ɶ/ɜ 命中圆会盖住 a/œ 的中心）。
+  const VOWEL_HIT_LIMIT = 18;
   const PAIR_DOTS = [[107, 64], [220, 64], [334, 64], [123, 106],
                      [143, 150], [220, 150], [334, 150],
                      [165, 234], [220, 234], [334, 234],
@@ -30,7 +35,35 @@
   const PLACE_ORDER = ['双唇', '唇齿', '齿', '齿龈', '龈后', '卷舌', '硬腭', '软腭', '小舌', '咽', '声门'];
 
   function symButton(s, cls) {
-    return `<button type="button" class="${cls || 'sym-btn'}" data-open-symbol="${esc(s.symbol)}" aria-label="查看符号 ${esc(s.symbol)}">${esc(s.symbol)}</button>`;
+    return `<button type="button" class="${cls || 'sym-btn'}" data-open-symbol="${esc(s.symbol)}" aria-label="查看符号 ${esc(s.symbol)}（${esc(featureLine(s))}）">${esc(s.symbol)}</button>`;
+  }
+
+  // 把屏幕坐标换算成 SVG 用户坐标，再找离点击点最近的字形中心。
+  // 命中圆只作视觉与键盘焦点用（.vp-sym 与 .hit 都设了 pointer-events:none），
+  // 点按结果只由"最近中心"决定，所以重叠的圆不会再抢走相邻符号的点击。
+  function svgUserPoint(svg, clientX, clientY) {
+    const ctm = svg.getScreenCTM && svg.getScreenCTM();
+    if (!ctm) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = clientX; pt.y = clientY;
+    return pt.matrixTransform(ctm.inverse());
+  }
+  function vowelNearest(svg, clientX, clientY) {
+    const p = svgUserPoint(svg, clientX, clientY);
+    if (!p) return null;
+    let best = null, bestD = Infinity;
+    for (const s of SYMBOLS) {
+      if (s.kind !== 'vowel') continue;
+      const pos = VOWEL_POS[s.symbol];
+      if (!pos) continue;
+      const d = Math.hypot(p.x - pos[0], p.y - pos[1]);
+      if (d < bestD) { bestD = d; best = s; }
+    }
+    return best && bestD <= VOWEL_HIT_LIMIT ? best : null;
+  }
+  function markHotVowel(svg, symbol) {
+    if (!svg) return;
+    svg.querySelectorAll('.sym-hit').forEach(g => g.classList.toggle('hot', g.dataset.vsym === symbol));
   }
 
   function vowelSvg() {
@@ -38,7 +71,7 @@
     const dots = PAIR_DOTS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.8" class="vp-dot"/>`).join('');
     const marks = vowels.map(s => {
       const [x, y] = VOWEL_POS[s.symbol] || [220, 308];
-      return `<g class="sym-hit" data-open-symbol="${esc(s.symbol)}" tabindex="0" role="button" aria-label="查看符号 ${esc(s.symbol)}">`
+      return `<g class="sym-hit" data-vsym="${esc(s.symbol)}" tabindex="0" role="button" aria-label="查看符号 ${esc(s.symbol)}（${esc(featureLine(s))}）">`
         + `<circle cx="${x}" cy="${y}" r="21" class="hit"/>`
         + `<text x="${x}" y="${y}" class="vp-sym" text-anchor="middle" dominant-baseline="central">${esc(s.symbol)}</text></g>`;
     }).join('');
@@ -66,27 +99,34 @@
       + `</div>`;
   }
 
+  // 清浊列（2027-01-01 修）：每格固定"左清右浊"两槽，空格保留占位，
+  // 这样"只有浊音"的部位（如 m、n、l）不会看起来像漏了清音；图例在图表顶部说明一次。
   function consonantHtml() {
     const cons = SYMBOLS.filter(s => s.kind === 'consonant');
-    return MANNER_ORDER.map(manner => {
+    const legend = `<p class="cons-legend">每格内<b>左＝清音、右＝浊音</b>；空槽表示该部位没有对应的清音或浊音。点符号看详情。</p>`;
+    const slot = (list, cls) => list.length
+      ? list.map(s => symButton(s, `sym-btn cons-sym ${cls}`)).join('')
+      : `<span class="cons-slot ${cls}" aria-hidden="true"></span>`;
+    return legend + MANNER_ORDER.map(manner => {
       const rows = cons.filter(s => s.manner_zh === manner);
       if (!rows.length) return '';
       const places = PLACE_ORDER.map(place => rows.filter(s => s.place_zh === place))
         .filter(list => list.length);
       return `<section class="cons-section"><h3>${esc(manner)}</h3><div class="cons-places">`
         + places.map(list => `<div class="cons-place"><span class="cons-place-name">${esc(list[0].place_zh)}</span>`
-          + `<span class="cons-btns">${list.map(s => symButton(s)).join('')}</span></div>`).join('')
+          + `<span class="cons-btns">`
+          + slot(list.filter(s => s.voicing === 'voiceless'), 'vl')
+          + slot(list.filter(s => s.voicing === 'voiced'), 'vd')
+          + `</span></div>`).join('')
         + `</div></section>`;
     }).join('');
   }
 
   function chartPageHtml() {
-    const vowels = SYMBOLS.filter(s => s.kind === 'vowel');
     return `<section class="symbol-chart-page"><h2 id="x1-chart">完整图表（可点击）</h2>`
-      + `<p class="lead">下方是肺部辅音网格与全部元音符号：点任意符号打开详情（特征、机制解说、已登记录音与波形；本机 AV 私人层媒体会自动一并显示）。不熟悉部位名称时，先看<a href="#articulators">发音器官总览</a>；元音在四边形上的位置见<a href="#vowel-map">元音图基础</a>。</p>`
+      + `<p class="lead">下方是肺部辅音网格与全部元音符号：点任意符号打开详情（特征、机制解说、已登记录音与波形；本机 AV 私人层媒体会自动一并显示）。不熟悉部位名称时，先看<a href="#articulators">发音器官总览</a>；元音在四边形上的位置见<a href="#ipa-V1">元音图基础</a>。</p>`
       + consonantHtml()
-      + `<section class="cons-section"><h3>元音（全部 28 个）</h3>`
-      + `<div class="sym-list" aria-label="全部元音符号">${vowels.map(s => symButton(s)).join('')}</div></section>`
+      + `<section class="embedded-chart"><h3>元音（全部 28 个）</h3>${vowelHtml()}</section>`
       + `</section>`;
   }
 
@@ -132,7 +172,7 @@
       + `<li><b>双唇：</b>上下唇闭合或接近，决定双唇塞音、鼻音与擦音。代表 ${repButton('p')} ${repButton('m')}</li>`
       + `<li><b>舌体与舌侧：</b>元音的高低前后由舌体构型决定；边音让气流从舌两侧通过。代表 ${repButton('l')} ${repButton('j')}</li>`
       + `</ul><h2>部位词怎么读</h2><p>符号抽屉顶部的「部位 · 方式 · 清浊」直接对应这张表：例如 [f] 是唇齿擦音、清音；[ɡ] 是软腭塞音、浊音。查不到完整姿势时，先按部位缩小范围，再点开邻居符号对照。</p>`
-      + `<p><a href="#ipa-X1">回到完整符号图表 →</a> · <a href="#vowel-map">元音四边形 →</a></p></div>`
+      + `<p><a href="#ipa-X1">回到完整符号图表 →</a> · <a href="#ipa-V1">元音四边形 →</a></p></div>`
       + `</div>`
       + `<h2>发音部位编号图</h2><p>同一原图家族的编号图适合把「从嘴唇到声门」的先后顺序看成一条线：</p>${places}`
       + `<h2>声门开闭</h2><div class="glottis-cards"><div>${closed}</div><div>${open}</div></div>`
@@ -366,21 +406,89 @@
 
   // 全局符号搜索（P0-2，2027-01-01）：顶栏输入即查，直接开抽屉；取代旧 X1 静态索引表。
   // 匹配口径：符号精确 > 符号前缀 > 中文特征（部位/方式/清浊/区域/高低/圆唇）> 英文特征名 > 中文说明。
-  // 超音段/附加记号（ˈ ː ʰ 等）不在 87 个音段符号库内，搜不到时如实提示去官方图表页查。
+  // 2027-01-01 二次修正：① 多词按 AND 组合（"软腭 擦音"）；② 中文复合词按特征词表切分（"软腭擦音"、
+  // "清擦音"）；③ 小同义词表（边音→边近音/边擦音，清/浊→清音/浊音，gamma/伽马→ɣ，schwa→ə…）。
+  // 超音段/附加记号、挤喉音不在 87 个音段符号库内，搜不到时如实提示去官方图表页查。
+  const SEARCH_SYNONYMS = {
+    '边音': ['边近音', '边擦音'],
+    '清': ['清音'], '浊': ['浊音'],
+    'gamma': ['ɣ'], '伽马': ['ɣ'], 'schwa': ['ə'], 'esh': ['ʃ'], 'eng': ['ŋ'],
+    'eth': ['ð'], 'thorn': ['θ'], 'yogh': ['ʒ'], 'ash': ['æ'],
+  };
+  const SEARCH_OUT_OF_LIBRARY = {
+    '挤喉': '挤喉音（ejective）不在本库的 87 个肺部辅音与元音里',
+    'ejective': '挤喉音（ejective）不在本库的 87 个肺部辅音与元音里',
+  };
+  // 中文复合词切分用的特征词表：直接取自符号库字段（部位/方式/区域/高低/圆唇/清浊），不手抄一份会漂移。
+  const SEARCH_WORDS = (() => {
+    const words = new Set(['清', '浊', '清音', '浊音', '元音', '辅音', '边音', '圆唇', '不圆唇']);
+    SYMBOLS.forEach(s => {
+      [s.place_zh, s.manner_zh, s.region_zh, s.height_zh].forEach(v => {
+        if (!v) return;
+        String(v).split(/[\/或]/).forEach(w => { if (w) words.add(w); });
+      });
+    });
+    return [...words].sort((a, b) => b.length - a.length);
+  })();
+  function segmentZh(q) {
+    if (!/[\u4e00-\u9fff]/.test(q)) return null;
+    const out = [];
+    let i = 0;
+    while (i < q.length) {
+      let hit = null;
+      for (const w of SEARCH_WORDS) { if (q.startsWith(w, i)) { hit = w; break; } }
+      if (!hit) return null;
+      out.push(hit);
+      i += hit.length;
+    }
+    return out.length >= 2 ? out : null;
+  }
+  function scoreSymbol(s, token) {
+    const t = token.toLocaleLowerCase();
+    const sym = s.symbol.toLocaleLowerCase();
+    let best = -1;
+    const consider = v => { if (v >= 0 && (best < 0 || v < best)) best = v; };
+    if (sym === t) consider(0);
+    else if (sym.startsWith(t)) consider(1);
+    // 圆唇/不圆唇：按 rounding 字段精确判定，避免"不圆唇"的说明文字把不圆唇元音排到前面。
+    if (t === '圆唇' && s.rounding === 'rounded') consider(1);
+    if (t === '不圆唇' && s.rounding === 'unrounded') consider(1);
+    if (featureLine(s).toLocaleLowerCase().includes(t)) consider(2);
+    if (`${s.place_en || ''} ${s.manner_en || ''} ${s.region_en || ''} ${s.height_en || ''} ${s.rounding || ''}`.toLocaleLowerCase().includes(t)) consider(3);
+    if ((s.kind === 'vowel' ? '元音' : '辅音') === t) consider(2);
+    if ((s.desc_zh || '').toLocaleLowerCase().includes(t)) consider(4);
+    return best;
+  }
+  function tokenScores(token) {
+    const alts = [token, ...(SEARCH_SYNONYMS[token] || [])];
+    const map = new Map();
+    alts.forEach((alt, i) => {
+      SYMBOLS.forEach(s => {
+        const sc = scoreSymbol(s, alt);
+        if (sc < 0) return;
+        const v = sc + (i ? 1 : 0);
+        const prev = map.get(s);
+        if (prev === undefined || v < prev) map.set(s, v);
+      });
+    });
+    return map;
+  }
   function searchSymbols(query) {
     const raw = String(query || '').trim();
     if (!raw) return [];
-    const q = raw.replace(/^[\/[\(]/, '').replace(/[\]\)]$/, '').toLocaleLowerCase();
+    const q = raw.replace(/^[\/\[\(]/, '').replace(/[\]\)]$/, '').trim().toLocaleLowerCase();
+    const parts = q.split(/[\s、,，+·]+/).filter(Boolean);
+    const tokens = parts.length > 1 ? parts : (segmentZh(q) || [q]);
+    const sets = tokens.map(tokenScores);
     const scored = [];
     SYMBOLS.forEach((s, i) => {
-      const sym = s.symbol.toLocaleLowerCase();
-      let score = -1;
-      if (sym === q) score = 0;
-      else if (sym.startsWith(q)) score = 1;
-      else if (featureLine(s).toLocaleLowerCase().includes(q)) score = 2;
-      else if (`${s.place_en || ''} ${s.manner_en || ''} ${s.region_en || ''} ${s.height_en || ''} ${s.rounding || ''}`.toLocaleLowerCase().includes(q)) score = 3;
-      else if ((s.desc_zh || '').toLocaleLowerCase().includes(q)) score = 4;
-      if (score >= 0) scored.push({ s, score, i });
+      let total = 0, ok = true;
+      for (const m of sets) {
+        const v = m.get(s);
+        if (v === undefined) { ok = false; break; }
+        total += v;
+      }
+      if (ok) scored.push({ s, score: total, i });
     });
     return scored.sort((a, b) => a.score - b.score || a.i - b.i).slice(0, 8).map(x => x.s);
   }
@@ -403,7 +511,8 @@
       current = searchSymbols(q);
       active = current.length ? 0 : -1;
       if (!current.length) {
-        box.innerHTML = '<div class="sym-search-empty">符号库内未找到（超音段/附加记号请查官方图表页）。</div>';
+        const note = SEARCH_OUT_OF_LIBRARY[q.toLocaleLowerCase()];
+        box.innerHTML = `<div class="sym-search-empty">符号库内未找到${note ? '：' + esc(note) : '（超音段/附加记号请查官方图表页）'}。</div>`;
       } else {
         box.innerHTML = current.map((s, i) =>
           `<button type="button" class="sym-search-item${i === active ? ' active' : ''}" data-ss-index="${i}"><span class="ss-sym">${esc(s.symbol)}</span><span class="ss-feature">${esc(featureLine(s))} · ${s.kind === 'consonant' ? '辅音' : '元音'}</span></button>`).join('');
@@ -442,7 +551,33 @@
   }
   mountGlobalSearch();
 
+  let hotSvg = null;
+  document.addEventListener('pointermove', e => {
+    const svg = e.target.closest && e.target.closest('.vowel-svg');
+    if (!svg) {
+      if (hotSvg) { markHotVowel(hotSvg, ''); hotSvg.dataset.hot = ''; hotSvg = null; }
+      return;
+    }
+    if (hotSvg && hotSvg !== svg) { markHotVowel(hotSvg, ''); hotSvg.dataset.hot = ''; }
+    hotSvg = svg;
+    const s = vowelNearest(svg, e.clientX, e.clientY);
+    const sym = s ? s.symbol : '';
+    if (svg.dataset.hot === sym) return;
+    svg.dataset.hot = sym;
+    markHotVowel(svg, sym);
+  });
+
   document.addEventListener('click', e => {
+    const svg = e.target.closest && e.target.closest('.vowel-svg');
+    if (svg) {
+      // 元音四边形：按最近字形中心判定，命中圆叠放顺序不再影响结果。
+      const s = vowelNearest(svg, e.clientX, e.clientY);
+      if (s) {
+        const opener = svg.querySelector(`[data-vsym="${CSS.escape(s.symbol)}"]`) || svg;
+        open(s.symbol, opener);
+      }
+      return;
+    }
     const t = e.target.closest('[data-open-symbol]');
     if (t) open(t.dataset.openSymbol, t);
     const playBtn = e.target.closest('[data-ss-play]');
@@ -461,8 +596,8 @@
     }
   });
   document.addEventListener('keydown', e => {
-    const t = e.target.closest && e.target.closest('.sym-hit');
-    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t.dataset.openSymbol, t); }
+    const t = e.target.closest && e.target.closest('.sym-hit[data-vsym]');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t.dataset.vsym, t); }
   });
 
   window.IPA_SYMBOL_CHART = { vowelHtml, consonantHtml, chartPageHtml, articulatorsHtml, mountArticulators, open, close, searchSymbols, mountGlobalSearch };

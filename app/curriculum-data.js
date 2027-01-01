@@ -89,14 +89,6 @@ window.IPA_CURRICULUM = [
       {
         "page": "ipa-V1",
         "label": "打开 IPA 主线课"
-      },
-      {
-        "page": "vowel-map",
-        "label": "元音图基础补充页"
-      },
-      {
-        "page": "practice",
-        "label": "既有元音单音练习"
       }
     ],
     "status": "text-pilot",
@@ -170,10 +162,6 @@ window.IPA_CURRICULUM = [
       {
         "page": "ipa-C1",
         "label": "打开 IPA 主线课"
-      },
-      {
-        "page": "consonants",
-        "label": "既有辅音试点补充页"
       }
     ],
     "status": "text-pilot",
@@ -198,10 +186,6 @@ window.IPA_CURRICULUM = [
       {
         "page": "ipa-C2",
         "label": "打开 IPA 主线课"
-      },
-      {
-        "page": "consonants",
-        "label": "既有辅音试点补充页"
       }
     ],
     "status": "text-pilot",
@@ -352,10 +336,6 @@ window.IPA_CURRICULUM = [
       {
         "page": "ipa-X1",
         "label": "打开 IPA 主线课"
-      },
-      {
-        "page": "contrast",
-        "label": "既有跨语言对照补充页"
       }
     ],
     "status": "text-pilot",
@@ -756,45 +736,8 @@ window.IPA_CURRICULUM = [
       "同一 IPA 符号不保证音值完全相同",
       "跨语言比较与综合查表"
     ],
-    "links": [
-      {
-        "page": "contrast",
-        "label": "既有跨语言对照补充页"
-      }
-    ],
-    "status": "reference-pilot",
-    "statusLabel": "选读示例已开放（不代表模块完整）"
-  }
-];
-window.IPA_CURRICULUM_HISTORY = [
-  {
-    "track": "zh",
-    "page": "zh-finals",
-    "title": "韵母与音节结构",
-    "scope": "旧版拼写与普通话音节专题；保留原页、既有内容和历史记录。"
-  },
-  {
-    "track": "zh",
-    "page": "u-umlaut",
-    "title": "ü 的省写与拼写规则",
-    "scope": "旧版拼写规则专题；只作为历史参考，不列入 IPA 主线。"
-  },
-  {
-    "track": "zh",
-    "page": "neutral-tone",
-    "title": "轻声与重音环境",
-    "scope": "旧版普通话轻声专题；保留原音频和来源说明，不列为主线目标。"
-  },
-  {
-    "track": "zh",
-    "page": "tone-sandhi",
-    "title": "第三声、一、不的变调",
-    "scope": "旧版普通话变调专题；保留原页面、来源和测量记录。"
-  },
-  {
-    "track": "zh",
-    "page": "word-flow",
-    "title": "单字与自然语流比较",
-    "scope": "旧版语流专题；保留原材料和适用边界，非当前主线。"
+    "links": [],
+    "status": "planned",
+    "statusLabel": "待制作（当前仅有大纲）"
   }
 ];

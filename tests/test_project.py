@@ -54,7 +54,9 @@ class ProjectChecks(unittest.TestCase):
             return json.loads(match.group(1))
 
         data = assignment('IPA_CURRICULUM')
-        history = assignment('IPA_CURRICULUM_HISTORY')
+        # 2027-01-01: the five historical Mandarin routes and the pilot pages were
+        # deleted, so the generated history list must be gone too.
+        self.assertNotIn('IPA_CURRICULUM_HISTORY', text)
         ids = [x['id'] for x in data]
         core_ids = {f'{prefix}{number}' for prefix, count in [('F', 3), ('V', 3), ('C', 4), ('S', 3), ('X', 1)] for number in range(1, count + 1)}
         reference_ids = {f'{prefix}{number}' for prefix, count in [('ZH', 5), ('JA', 4), ('EN', 4), ('YUE', 4)] for number in range(1, count + 1)}
@@ -75,10 +77,8 @@ class ProjectChecks(unittest.TestCase):
                     self.assertIn('ipaCourseLesson(module.id)', app)
                 else:
                     self.assertIn("'"+link['page']+"'", app, (module['id'], link))
-        history_ids = {item['page'] for item in history}
-        self.assertEqual(history_ids, {'zh-finals', 'u-umlaut', 'neutral-tone', 'tone-sandhi', 'word-flow'})
-        for route in history_ids:
-            self.assertIn("'"+route+"'", app)
+                    self.assertNotIn(link['page'], {'intro', 'vowel-map', 'practice', 'consonants', 'contrast'},
+                                     (module['id'], link))
 
     def test_concept_clusters_cover_core_and_render_reference_boundaries(self):
         node=shutil.which('node')
@@ -328,145 +328,6 @@ console.log('ok');"""
         self.assertIn(f'{steep} / {total}', page)
         self.assertIn(f'{higher} / {total}', page)
 
-    def test_u_umlaut_counts_match_the_repo_tool(self):
-        """The distribution counts on #u-umlaut must come from tools/u_umlaut_check.py."""
-        import subprocess as _sp
-        r=_sp.run([sys.executable,'-B','tools/u_umlaut_check.py'],cwd=ROOT,text=True,capture_output=True)
-        self.assertEqual(r.returncode,0,r.stdout+r.stderr)
-        self.assertIn('114',r.stdout)
-        page=(ROOT/'app'/'u-umlaut.js').read_text(encoding='utf-8')
-        for n in ('114','89','25'):
-            self.assertIn(n,page,n)
-        # This page is a spelling lesson: the rendered text must not print Hz numbers.
-        rendered=page[page.index('render:'):]
-        self.assertNotRegex(rendered,r'\d{3,4}\s*Hz')
-        for needed in ('没有给共振峰数字','不是独立专家听审'):
-            self.assertIn(needed,page,needed)
-        self.assertNotIn('尚未单独试听',page)
-        catalog=json.loads((ROOT/'app'/'audio'/'catalog.json').read_text(encoding='utf-8'))
-        for key in ('cmn-lu4','cmn-lv4','cmn-nv3','cmn-ju1','cmn-qu4','cmn-xu1','cmn-yu2',
-                    'cmn-yue4','cmn-yuan2','cmn-yun2','cmn-jiu4'):
-            asset=catalog['assets'][key]
-            path=ROOT/'app'/'audio'/asset['file']
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),asset['sha256'],key)
-
-    def test_neutral_tone_numbers_match_the_repo_tool(self):
-        """#neutral-tone publishes durations and distribution counts from tools/neutral_check.py."""
-        try:
-            import numpy  # noqa: F401
-            import imageio_ffmpeg  # noqa: F401
-        except Exception:
-            self.skipTest('ffmpeg/numpy not installed here')
-        if not Path('/tmp/cmn/96k/hsk').is_dir():
-            self.skipTest('upstream word list not unpacked here')
-        sys.path.insert(0, str(ROOT / 'tools'))
-        import audit_audio as audit
-        if not audit.ffmpeg():
-            self.skipTest('ffmpeg not installed here')
-        r = subprocess.run([sys.executable, '-B', 'tools/neutral_check.py'], cwd=ROOT,
-                           text=True, capture_output=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn('127/127', r.stdout)
-        self.assertIn('overlap between the two 头 sets: False', r.stdout)
-        page = (ROOT / 'app' / 'neutral-tone.js').read_text(encoding='utf-8')
-        for needed in ('127 / 127', '0.18', '0.55', '<b>16</b> 个轻声词',
-                       '<b>18</b> 个本调', '没有给轻声音高的数字'):
-            self.assertIn(needed, page, needed)
-        # No pitch numbers on the page: rendered text must not print Hz values.
-        rendered = page[page.index('render:'):]
-        self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
-        self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
-        self.assertIn('不是独立专家听审', page)
-        self.assertNotIn('尚未单独试听', page)
-        catalog = json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))
-        for key in ('cmn-zi3', 'cmn-tou2', 'cmn-zhuo1zi', 'cmn-yi3zi', 'cmn-mu4tou',
-                    'cmn-shi2tou', 'cmn-zhen3tou', 'cmn-ma3tou2', 'cmn-jing4tou2',
-                    'cmn-mei2tou2', 'cmn-kai1tou2'):
-            asset = catalog['assets'][key]
-            path = ROOT / 'app' / 'audio' / asset['file']
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset['sha256'], key)
-
-    def test_tone_sandhi_numbers_match_the_repo_tool(self):
-        """The sandhi counts on #tone-sandhi must come from tools/sandhi_check.py."""
-        try:
-            import numpy  # noqa: F401
-            import imageio_ffmpeg  # noqa: F401
-        except Exception:
-            self.skipTest('ffmpeg/numpy not installed here')
-        if not (Path('/tmp/cmn/96k/hsk')).is_dir():
-            self.skipTest('upstream clips are not unpacked here')
-        r = subprocess.run([sys.executable, '-B', 'tools/sandhi_check.py'], cwd=ROOT,
-                           text=True, capture_output=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        for line in ('3+3: n=197 dip median 3.6% (63/197 over 8%) rising 170/197',
-                     '3+not3: n=949 dip median 19.8% (934/949 over 8%)',
-                     'yi before T4: n=17 rising 17/17 (falling 0)',
-                     'yi before T1-3: n=18 falling 18/18 (rising 0)',
-                     'bu before T4: n=21 rising 21/21 (falling 0)',
-                     'bu before T1-3: n=35 falling 35/35 (rising 0)',
-                     'exceptions: yi before T1-3 rising: []; bu before T1-3 rising: []'):
-            self.assertIn(line, r.stdout)
-        page = (ROOT / 'app' / 'tone-sandhi.js').read_text(encoding='utf-8')
-        for needed in ('3.6%', '170/197', '934', '19.8%', '23.0%', '326/327',
-                       '17/17', '18/18', '21/21', '35/35',
-                       '没有给赫兹数字', '0.25 秒', '不是独立专家听审'):
-            self.assertIn(needed, page, needed)
-        self.assertNotIn('尚未单独试听', page)
-        rendered = page[page.index('render:'):]
-        self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
-        self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
-        catalog = json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))
-        keys = ('cmn-yi1', 'cmn-bu4', 'cmn-hao3jiu3', 'cmn-hao3kan4', 'cmn-shui3guo3', 'cmn-shui3ping2',
-                'cmn-gu3dian3', 'cmn-gu3dai4', 'cmn-yi1ding4', 'cmn-yi1ban1', 'cmn-yi1yang4', 'cmn-yi1zhi2',
-                'cmn-yi1gong4', 'cmn-yi1qi3', 'cmn-bu4shi4', 'cmn-bu4tong2', 'cmn-bu4dui4', 'cmn-bu4ru2',
-                'cmn-bu4guo4', 'cmn-bu4shao3')
-        for key in keys:
-            asset = catalog['assets'][key]
-            path = ROOT / 'app' / 'audio' / asset['file']
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset['sha256'], key)
-        # The single-character 不 clip is back at the user's request so they can judge it
-        # by ear; the page states its 0.25 s audible span (under the 0.28 s floor).
-        self.assertIn('cmn-bu4', catalog['assets'])
-        path = ROOT / 'app' / 'audio' / catalog['assets']['cmn-bu4']['file']
-        self.assertTrue(path.exists())
-        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), catalog['assets']['cmn-bu4']['sha256'])
-        page = (ROOT / 'app' / 'tone-sandhi.js').read_text(encoding='utf-8')
-        for needed in ('0.25 秒', '0.28 秒', '按使用者的要求', '已由使用者试听并确认可用（2026-12-14）'):
-            self.assertIn(needed, page, needed)
-        words = json.loads((ROOT / 'tools' / 'sandhi_words.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(words['t3_t3']), 197)
-        self.assertEqual(len(words['yi_before_4']), 17)
-        self.assertEqual(len(words['bu_before_123']), 35)
-
-    def test_word_flow_numbers_match_the_repo_tool(self):
-        """The single-vs-word numbers on #word-flow must come from tools/flow_check.py."""
-        try:
-            import numpy  # noqa: F401
-            import imageio_ffmpeg  # noqa: F401
-        except Exception:
-            self.skipTest('ffmpeg/numpy not installed here')
-        if not (Path('/tmp/cmn/96k/hsk')).is_dir():
-            self.skipTest('upstream clips are not unpacked here')
-        r = subprocess.run([sys.executable, '-B', 'tools/flow_check.py'], cwd=ROOT,
-                           text=True, capture_output=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn('single T3: n=334 dip median 20.4% come-back ratio median 1.07 (312/334 over 0.5)', r.stdout)
-        self.assertIn('word-initial T3: n=949 dip median 19.8% come-back ratio median 0.12 (147/949 over 0.5)', r.stdout)
-        self.assertIn('pairs: n=750 word-initial shorter 723/750 (96.4%), median ratio 0.66', r.stdout)
-        page = (ROOT / 'app' / 'word-flow.js').read_text(encoding='utf-8')
-        for needed in ('20.4%', '1.07', '312/334', '19.8%', '0.12', '147/949',
-                       '723/750', '96.4%', '0.66', '没有给赫兹数字', '已由你试听并确认可用', '不是独立专家听审'):
-            self.assertIn(needed, page, needed)
-        rendered = page[page.index('render:'):]
-        self.assertNotRegex(rendered, r'\d{3,4}\s*Hz')
-        self.assertNotRegex(rendered, r'\d{3,4}\s*赫兹')
-        catalog = json.loads((ROOT / 'app' / 'audio' / 'catalog.json').read_text(encoding='utf-8'))
-        for key in ('cmn-hao3', 'cmn-shui3', 'cmn-gu3', 'cmn-hao3jiu3', 'cmn-hao3kan4',
-                    'cmn-shui3guo3', 'cmn-shui3ping2', 'cmn-gu3dian3', 'cmn-gu3dai4'):
-            asset = catalog['assets'][key]
-            path = ROOT / 'app' / 'audio' / asset['file']
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset['sha256'], key)
-
     def test_pinyin_i_page_makes_no_formant_claims(self):
         """The measurement was tried and was not trustworthy; the page must say so.
 
@@ -555,9 +416,6 @@ console.log('ok');"""
         # 0.25 s audible, under the 0.28 s floor calibrated on the withdrawn ma2. The
         # floor itself is not relaxed: every other Mandarin clip still has to pass it.
         self.assertIn('cmn-bu4', catalog['assets'])
-        page = (ROOT/'app'/'tone-sandhi.js').read_text(encoding='utf-8')
-        self.assertIn('已由使用者试听并确认可用（2026-12-14）', page)
-        self.assertNotIn('尚未单独试听', page)
         self.assertEqual(sorted(k for k,_ in short), ['cmn-bu4'], short)
         self.assertLess(dict(short)['cmn-bu4'], 0.28)
         self.assertLessEqual(len(short),1)
@@ -791,6 +649,10 @@ class GateRemovalChecks(unittest.TestCase):
     def test_foundation_gate_removed_and_about_renamed(self):
         app = (APP / 'app.js').read_text(encoding='utf-8')
         self.assertIn('锁定门已拆除', app)
+        # 2027-01-01: the gate code and the pilot pages it pointed at are gone.
+        for gone in ('function allowed(', 'pendingBranch', 'goFoundation', "'vowel-map':", "'consonants':",
+                     "'intro':", "'practice':", "'contrast':", 'function locked('):
+            self.assertNotIn(gone, app, gone)
         self.assertNotIn('关于试点', app)
         self.assertIn('关于与备份说明', app)
         css = (APP / 'style.css').read_text(encoding='utf-8')

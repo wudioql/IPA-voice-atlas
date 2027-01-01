@@ -21,8 +21,6 @@ const ReviewQueue = (() => {
       key: r => String(r.target), name: r => `英语高前元音 · ${r.target}` },
     'japanese-mora-v2': { page: 'ja-rhythm', anchor: 'jaMora',
       key: r => String(r.target), name: r => `日语拍数 · ${r.target}` },
-    'vowel-single-v1': { page: 'practice', anchor: 'listen-quiz',
-      key: r => String(r.target), name: r => `示范单音 · [${r.target}]` },
     'minpair-cmn-aspiration-v1': { page: 'mandarin', anchor: 'minpairCmnAsp',
       key: r => String(r.target), name: r => `普通话送气 · ${tokenLabel(r.target)}` },
     'minpair-yue-initials-v1': { page: 'yue', anchor: 'minpairYueInit',
@@ -97,7 +95,6 @@ const ReviewQueue = (() => {
     ['英语元音对照（MinPair）', ['minpair-en-midvowel-v1', 'minpair-en-backvowel-v1']],
     ['日语拍数', ['japanese-mora-v2']],
     ['日语高低（MinPair）', ['minpair-ja-pitch-v1']],
-    ['示范单音', ['vowel-single-v1']],
     ['符号听辨（孤立音）', ['symbol-listen-v1']],
   ];
   function countRows(rows, kinds) {

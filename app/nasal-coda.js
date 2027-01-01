@@ -1,6 +1,6 @@
 // ZH2 step 4: -n vs -ng, with real minimal pairs.
 //
-// #zh-finals already explains the idea in text. This page is the practice half:
+// The IPA core lesson (ipa-C4) explains the idea in text. This page is the practice half:
 // four pairs of recordings that differ only in the nasal coda (same syllable, same
 // tone), plus an honest account of what changes besides the consonant.
 //
