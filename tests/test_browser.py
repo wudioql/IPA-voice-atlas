@@ -1301,33 +1301,6 @@ class BrowserChecks(unittest.TestCase):
         p.wait_for_function("document.getElementById('symSearchInput').value==='w'")
         p.wait_for_function("document.querySelector('#symSearchResults') && document.querySelector('#symSearchResults').textContent.includes('未找到')")
 
-    def test_audio_relisten_rows_marks_and_autoplay(self):
-        p = self.open('audio-relisten')
-        p.locator('.rl-row').first.wait_for()
-        self.assertEqual(p.locator('.rl-row').count(), 87)
-        # individual play for one row (p) loads its own clip
-        p.locator('[data-rl-play="0"]').click()
-        p.wait_for_function("document.getElementById('rlAudio').readyState>=2 && !document.getElementById('rlAudio').paused", timeout=8000)
-        self.assertIn('ipa-u0070', p.evaluate("document.getElementById('rlAudio').currentSrc"))
-        # mark + note persist across reload
-        p.locator('[data-rl-mark="ok:p"]').click()
-        p.fill('[data-rl-note="p"]', '听起来清塞音，双唇')
-        p.locator('[data-rl-note="p"]').dispatch_event('change')
-        p.reload(wait_until='domcontentloaded')
-        p.locator('.rl-row').first.wait_for()
-        self.assertIn('通过', p.locator('[data-rl-row="p"] .rl-badge').inner_text())
-        self.assertIn('已标 1/87', p.locator('#rlSummary').inner_text())
-        # sequential autoplay advances past ended clips; pause stops it
-        p.locator('#rlAutoToggle').click()
-        p.wait_for_function("AudioRelisten.current().index>=2", timeout=12000)
-        p.locator('#rlAutoToggle').click()
-        self.assertFalse(p.evaluate("AudioRelisten.current().auto"))
-        # report reflects the mark
-        rep = p.evaluate("AudioRelisten.buildReport()")
-        item = [i for i in rep['items'] if i['symbol'] == 'p'][0]
-        self.assertEqual(item['status'], 'ok')
-        self.assertEqual(rep['summary']['total'], 87)
-        self.assertIn('p\t通过', p.evaluate("AudioRelisten.reportText()"))
 
     def test_file_mode_stores_locally_and_imports(self):
         index = Path(self.temp.name) / 'app' / 'index.html'
