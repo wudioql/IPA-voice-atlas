@@ -28,7 +28,16 @@ for (const [index, module] of window.IPA_COURSE_MODULES.entries()) {
   const route = 'ipa-' + module.id;
   const next = window.IPA_COURSE_MODULES[index + 1];
   units[route] = {
-    module: module.id, body: () => module.id === 'X1' ? ipaCourseLesson(module.id) + (window.IPA_SYMBOL_CHART ? IPA_SYMBOL_CHART.chartPageHtml() : '') : ipaCourseLesson(module.id),
+    module: module.id, body: () => {
+      // P0-3: charts live inside the lessons that teach them (was: separate pages only).
+      let extra = '';
+      if (window.IPA_SYMBOL_CHART) {
+        if (module.id === 'X1') extra = IPA_SYMBOL_CHART.chartPageHtml();
+        else if (module.id === 'V1') extra = `<section class="embedded-chart"><h2>完整元音图（可点击）</h2>${IPA_SYMBOL_CHART.vowelHtml()}</section>`;
+        else if (['C1', 'C2', 'C3', 'C4'].includes(module.id)) extra = `<section class="embedded-chart"><h2>完整辅音图表（可点击）</h2>${IPA_SYMBOL_CHART.consonantHtml()}</section>`;
+      }
+      return ipaCourseLesson(module.id) + extra;
+    },
     title: module.title, name: module.title,
     next: next ? 'ipa-' + next.id : 'directory', core: true
   };
@@ -186,18 +195,26 @@ function studyPrompt() {
   const last = Object.hasOwn(units, state.last) ? state.last : null;
   const unit = last ? units[last] : null;
   const yue = last === 'yue';
-  const title = last && !yue ? unit.title : yue ? '分清粤语的两个升调' : '从 IPA 转写层级开始';
+  // 回访首屏 (P1-9): 没有上次位置记录、但主线已有自主标记时, 直接指向下一个未标记模块。
+  const doneCount = ipaCoreMarkable.filter(id => state.completed[id]).length;
+  const nextCore = !last && doneCount && doneCount < ipaCoreMarkable.length
+    ? ipaCoreMarkable.find(id => !state.completed[id]) : null;
+  const title = last && !yue ? unit.title : yue ? '分清粤语的两个升调'
+    : nextCore ? units[nextCore].title : '从 IPA 转写层级开始';
   const subtitle = yue ? Rising.nextLabel()
     : last ? '从上次练习的位置继续，或在下方另选一个 IPA 主线模块。'
-      : '先分清拼写、音位与具体语音；四种语言例子都可以跳过。';
+      : nextCore ? `主线已自主标记 ${doneCount} / ${ipaCoreMarkable.length} 个模块（不代表掌握），从下一个继续。`
+        : '先分清拼写、音位与具体语音；四种语言例子都可以跳过。';
   const action = last
     ? `<button class="btn" id="resume" onclick="resume()">继续上次位置 <span aria-hidden="true">→</span></button>`
-    : `<button class="btn" id="recommended" onclick="go('ipa-F1')">开始 IPA 主线 <span aria-hidden="true">→</span></button>`;
+    : nextCore
+      ? `<button class="btn" id="resumeNext" onclick="go('${nextCore}')">继续主线 <span aria-hidden="true">→</span></button>`
+      : `<button class="btn" id="recommended" onclick="go('ipa-F1')">开始 IPA 主线 <span aria-hidden="true">→</span></button>`;
   const link = last && !yue
     ? `<a href="#ipa-F1" onclick="go('ipa-F1');return false">从 IPA 主线开始</a>`
     : `<a href="#directory" onclick="go('directory');return false">浏览总目录</a>`;
   return `<section class="study-prompt">
-    <div><div class="eyebrow">${last ? '上次练习' : '推荐学习 · IPA 主线'}</div>
+    <div><div class="eyebrow">${last ? '上次练习' : nextCore ? '主线回访' : '推荐学习 · IPA 主线'}</div>
       <h2>${esc(title)}</h2><p>${esc(subtitle)}</p>
       <div class="study-actions">${action}${link}</div>
     </div>${pitchArt()}
@@ -226,8 +243,7 @@ function progressSummaryHTML() {
       <div class="section-head"><h2>IPA 主线自主标记完成</h2><b id="completionCount">${done} / ${ipaCoreMarkable.length}</b></div>
       <progress aria-label="IPA 主线自主完成的模块数" value="${done}" max="${ipaCoreMarkable.length}"></progress>
       <p>只统计 14 个 IPA 核心模块的自主标记；其他模块的完成记录独立保存，不计入此主线比例。该标记不代表通过诊断或已掌握听辨。</p>
-    </section>
-    ${typeof ReviewQueue !== 'undefined' ? ReviewQueue.cardHTML(state) : ''}`;
+    </section>`;
 }
 function backupLineHTML() {
   return `<p class="backup-line"><button class="btn light small" onclick="progress.download('backup')">下载进度备份</button><span>包含笔记、听辨记录与课程位置；不做自动备份。</span><input type="file" accept="application/json,.json" onchange="progress.importFromFile(this)" aria-label="导入进度 JSON 文件"><span>导入备份将完整替换当前进度。</span></p>`;
@@ -244,6 +260,7 @@ function officialChartPage() {
 function myProgress() {
   return `${header('MY PROGRESS','我的进度','完成标记、今日复习建议与进度备份集中在这一页。完成标记是自主记录，不代表通过诊断或掌握听辨。')}
     ${progressSummaryHTML()}
+    ${typeof ReviewQueue !== 'undefined' ? ReviewQueue.cardHTML(state) : ''}
     <section class="home-section"><h2>备份与恢复</h2>
       ${backupLineHTML()}
       <p class="small">完整说明（导入替换规则、离线缓存、直接打开页面文件时的本机存储）见 <a href="#about" onclick="go('about');return false">关于与备份说明</a>。</p>
@@ -252,6 +269,8 @@ function myProgress() {
 function welcome() {
   return `<div class="home-heading"><h1>学习 IPA：从符号与声音开始</h1><a href="#directory">完整目录 ↗</a></div>
     ${studyPrompt()}
+    ${typeof ReviewQueue !== 'undefined' && ((state.listeningAttempts || []).length || Object.keys(state.answers || {}).length)
+      ? ReviewQueue.cardHTML(state) : ''}
     ${ipaCourseMap()}
     <section class="home-section language-references">
       <div class="section-head"><h2>四语言选读参照</h2><span>可跳过 · 不构成主线先修</span></div>

@@ -1205,6 +1205,34 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('IPA_charts_TI.html', frame.get_attribute('src'))
         self.assertIn('www.internationalphoneticassociation.org', p.locator('#content').inner_text())
 
+    def test_lessons_embed_charts_and_welcome_resume(self):
+        # P0-3: V1 embeds the vowel chart, C1-C4 embed the consonant chart; symbols clickable.
+        p = self.open('ipa-V1')
+        p.locator('.embedded-chart .vowel-svg').wait_for()
+        self.assertEqual(p.locator('.embedded-chart g.sym-hit').count(), 28)
+        p.locator('.embedded-chart .sym-list [data-open-symbol="y"]').click()
+        p.locator('.sym-drawer').wait_for()
+        self.assertIn('y', p.locator('#sym-drawer-title').inner_text())
+        p.keyboard.press('Escape')
+        p.wait_for_function("document.querySelector('.sym-drawer-root').hidden === true")
+        p.evaluate("go('ipa-C2')")
+        p.wait_for_function("page === 'ipa-C2'")
+        p.locator('.embedded-chart').wait_for()
+        self.assertGreaterEqual(p.locator('.embedded-chart [data-open-symbol]').count(), 59)
+        # P1-9 state A (fresh): start-the-mainline prompt, no review card without activity
+        p.evaluate("go('welcome')")
+        p.wait_for_function("page === 'welcome'")
+        self.assertIn('开始 IPA 主线', p.locator('#recommended').inner_text())
+        self.assertEqual(p.locator('#reviewSuggestions').count(), 0)
+        # P1-9 state B (progress exists, no last-position): resume points at next core module
+        p.evaluate("state.completed['ipa-F1'] = true; state.completed['ipa-F2'] = true; state.last = ''; save()")
+        p.get_by_text('已保存到项目').wait_for()
+        p.reload(wait_until='domcontentloaded')
+        p.get_by_text('进度已载入').wait_for()
+        p.locator('#resumeNext').wait_for()
+        p.locator('#resumeNext').tap()
+        p.wait_for_function("page === 'ipa-F3'")
+
     def test_file_mode_stores_locally_and_imports(self):
         index = Path(self.temp.name) / 'app' / 'index.html'
         p = self.context.new_page()

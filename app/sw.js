@@ -2,7 +2,7 @@
 // Progress traffic (/api/) is never intercepted; file:// mode never registers.
 // Bump SHELL_VERSION whenever PRECACHE or app assets change (test_project
 // enforces that every listed path exists and the list is complete).
-const SHELL_VERSION = 'ipa-shell-v7';
+const SHELL_VERSION = 'ipa-shell-v8';
 const AUDIO_CACHE = 'ipa-audio-v1';
 const PRECACHE = [
   'index.html',
