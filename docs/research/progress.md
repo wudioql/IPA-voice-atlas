@@ -575,3 +575,11 @@
 - 抓取安全核验：运行 `python -B tools/fetch_articulation.py` 输出 `0 downloaded this run`（56 张本地文件 SHA-256 全部匹配跳过，原图不会覆盖本地改绘）。注意本地改绘 `direct_url` 仍是参照原图 URL，若删除本地文件再跑抓取会因下载字节哈希不符报错中止（不会写入错误文件），恢复本地改绘应从本仓库 checkout 而非 Commons 原图。
 - 提交整理：原两笔未推送 pilot 本地提交（`4970110`、`144c987`）与本轮 5 张接入及统一文档压平为**一笔覆盖全部 8 音的本地提交**；提交前工作树与 git 暂存 blob（LF）字节一致，SHA-256 与登记表核对一致。未执行 `git push`。
 - 验证（2027-01-01 本机实跑）：`audit_symbols.py` PASS、`audit_articulation.py` PASS（56/59 逐音图，87 波形、4 总览通过，余缺仅设计内 `ʔ h ɦ`）、`build_articulator_data.py --check` PASS、`audit_graph.py --self-test` PASS、`build_curriculum.py --check` PASS、`node --check` 全部 `app/*.js` PASS；`python -B -m unittest discover -s tests -v` 84 项 **OK（skipped=51）**（缺可选 Playwright/Chromium 浏览器依赖自动跳过，实跑 33 项全过）。`PRECACHE` 共 182 项约 1.47 MiB（<10 MB 预算）。浏览器端人工抽屉目检未在本机 Playwright 环境执行，已在本工作包审阅图目检确认。
+
+## 2027-01-01 · 第一性原理重审方案落地（§7 第 1–5、7 步）与收尾文档同步
+
+- 执行依据：`docs/plan/第一性原理重审方案-2027-01-01.md` §7 顺序执行、每步独立验收；用户决议 D1/D2（Seeing Speech 动画优先＋MRI2、点击加载、原样呈现署名）与 P1-7 取消（本机 server 为主）。
+- 落地提交：第 1 步元音图显式坐标＋抽屉降噪＋探测缓存＋server 回环绑定（`46a0a5b`）；第 2 步顶部全局符号搜索＋退役 charts 枢纽与 X1 静态表（`6f5fc74`）；§9.3 外站影像映射登记（`docs/research/seeing-speech-mapping.csv`，87 行/80 覆盖、ajax 逐格核验）＋抽屉影像区＋官方图表外嵌页（`7935424`）；第 3 步课内嵌图＋首页回访二分（`0f59b95`）；第 4 步侧栏仅叶子 39 按钮＋首页进度摘要一行（`756b7a1`）；第 5 步符号听辨（87 全覆盖）＋复习队列按符号升维（`493b5f5`）；第 7 步转写阅读器 P1-10（`ba1cdd9`）。
+- P2-12 结案：使用者确认不逐个复听 87 段示范音（同维基引用批次、抽听相符，风险接受）；临时加入的复听清单页（`138e6d7`）同日撤下（`36bcca4`），登记表 verification 维持 waived 口径，决定记入 `commons-ipa抽听说明.md`。
+- 验证（2027-01-01 本机实跑）：每步 `audit_symbols`／`audit_graph --self-test`／`build_curriculum --check`／`node --check` 通过；`test_project` 40 项 OK（skipped=9，冻结声学复算）；浏览器套件由 44 增至 49 项，收尾全量 OK（约 180 秒）；既有 MinPair 普通话用例偶发失败在未改动基线同样出现，确认与本次无关，未追改。
+- 收尾整理：盘点 613 个跟踪文件——`app/*.js` 33 个全部被入口与预缓存引用、无孤儿；`tools/` 工具均有真实引用（`export_github.py` 为手动导出工具，保留）；阶段性历史文档按约定保留仅加裁决横幅（阶段 6 设计稿）。同步 `docs/STATUS.md`（新增重审落地节、刷新验证数字与第 1/3/8/9 项口径、真源索引指向本方案）、`README.md`（监听地址改回环、结构清单补符号听辨／转写阅读器／MinPair）、`docs/ARCHITECTURE.md`（新增查符工具与外站影像数据流条目），本方案文档入仓。未推送。
