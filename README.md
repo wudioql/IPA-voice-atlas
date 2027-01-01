@@ -20,7 +20,7 @@ python3 app/server.py
 
 课程以 IPA 符号、语音特征、转写阅读和查表为主；四种语言仅作可跳过的应用参照。课程范围、先修边界与历史内容处置见[现行课程准则](docs/plan/IPA主线与课程完成路线.md)。文字题只检查概念与符号认读，不代表听辨、发音或掌握认证。当前课程交付与测试状态不在此重复，统一见[状态交接](docs/STATUS.md)。
 
-既有普通话拼写、轻声、变调和语流页面仍保留原 route 与历史记录，并在应用中标为历史参考；音频来源、许可、哈希和试听范围见[音频来源与许可](app/audio/来源与许可.md)。
+2027-01-01 清理：5 个普通话历史页（`zh-finals`、`u-umlaut`、`neutral-tone`、`tone-sandhi`、`word-flow`）与 5 个旧试点页（`intro`、`vowel-map`、`practice`、`consonants`、`contrast`）及其专属音频、校验工具与测试已删除；旧深链一律回到「课程概览」，历史进度键不迁移、不删除。音频来源、许可、哈希和试听范围见[音频来源与许可](app/audio/来源与许可.md)。
 
 ## 学习进度与隐私
 
@@ -41,21 +41,23 @@ ipa-voice-atlas/
 │   ├── symbols-data.js / articulator-data.js / symbol-chart.js # 符号与总览图数据（生成，勿改）及可点击图表/详情抽屉
 │   ├── fonts/                        # IPA 符号子集字体（DejaVu 子集）
 │   ├── curriculum-data.js            # 生成数据，勿直接编辑
-│   ├── curriculum-ui.js              # 主线目录、选读入口和历史区
-│   ├── batch.js / languages.js       # 四语言选读参照与现有专题页
-│   ├── progress.js / listening.js / minpair.js # 进度双模式（服务器 API / 本地存储）与听辨控件、最小对立练习
+│   ├── curriculum-ui.js              # 课程总目录与模块大纲渲染
+│   ├── batch.js / languages.js       # 四语言选读参照与专题页
+│   ├── progress.js / listening.js / minpair.js # 进度双模式（服务器 API / 本地存储）、听辨控件与最小对立练习
 │   ├── review.js / sw.js             # 今日复习建议（只读派生排程，含按符号条目）与离线缓存（Service Worker）
 │   ├── symbol-listen.js              # 符号听辨练习（听孤立示范音选符号，87 符号全覆盖）
 │   ├── transcribe-reader.js          # 转写阅读器（整词转写逐段拆开查抽屉）
+│   ├── 其余语言/专题脚本             # mandarin / tone-values / pinyin-i / nasal-coda / coda / rising / japanese-mora / english-vowels / english-audio / module-bank / quiz-layout / evidence（按 index.html 顺序加载）
 │   ├── audio/                        # 音频、哈希、来源与许可（含 IPA 单音登记集）
 │   ├── art/                          # 公开许可发音图、登记录音波形与总览图（逐文件登记在 docs/research）
 │   ├── data/                         # 本地私有进度，不提交、不测试
 │   └── server.py                     # 同源静态文件及进度 API
 ├── docs/
+│   ├── README.md                     # 文档地图：哪件事看哪份、哪些是生成/历史
 │   ├── STATUS.md                     # 唯一当前状态与验证结果
 │   ├── ARCHITECTURE.md               # 架构、安全边界和部署限制
 │   ├── RESEARCH_WORKFLOW.md          # 来源、内容和验证流程
-│   ├── plan/                         # 课程准则、批准方案与阶段 3 基线
+│   ├── plan/                         # 课程准则、批准方案、阶段设计（含历史留档）
 │   └── research/                     # 依赖真源、来源登记、AV 映射与追加式工作记录
 ├── tools/                             # 课程图审计、目录/符号表生成、AV 清单与本地提取等工具
 └── tests/                             # 隔离数据的项目与浏览器测试
@@ -79,6 +81,7 @@ Node.js 不是运行必需；若已安装，测试会额外检查 JavaScript 语
 
 ## 交接与历史文档
 
+- [文档地图](docs/README.md)
 - [当前状态与交接](docs/STATUS.md)
 - [架构与安全边界](docs/ARCHITECTURE.md)
 - [当前 IPA 主线与制作准则](docs/plan/IPA主线与课程完成路线.md)
@@ -86,4 +89,4 @@ Node.js 不是运行必需；若已安装，测试会额外检查 JavaScript 语
 - [研究流程](docs/RESEARCH_WORKFLOW.md)
 - [音频来源、署名、许可和哈希](app/audio/来源与许可.md)
 
-`docs/plan/IPA交互式课程方案.md` 和 `docs/research/覆盖核对与诊断设计.md` 是历史方案/研究快照；它们用于追溯，不定义当前主线。
+历史方案与快照（`docs/plan/IPA交互式课程方案.md`、`docs/research/覆盖核对与诊断设计.md` 等）只用于追溯，不定义当前主线；完整清单见[文档地图](docs/README.md)。

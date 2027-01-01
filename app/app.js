@@ -164,9 +164,6 @@ function nav(){
  if(lastNavPage!==page){let current=root.querySelector('[aria-current="page"]');if(current){let a=current.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.top<b.top)root.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)root.scrollTop+=a.bottom-b.bottom+8}lastNavPage=page}
 }
 function header(eye,title,desc){return `<div class="eyebrow">${eye}</div><h1 class="page-title">${title}</h1><p class="lead">${desc}</p>`}
-function headphones() {
-  return `<svg width="17" height="17" viewBox="0 0 24 24" aria-label="含听辨" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-3a9 9 0 0118 0v3M3 14a2 2 0 012-2h2v8H5a2 2 0 01-2-2zm18 0a2 2 0 00-2-2h-2v8h2a2 2 0 002-2z"/></svg>`;
-}
 function pitchArt() {
   // Decorative contours only; these do not plot or identify the hidden example.
   return `<svg aria-hidden="true" class="pitch-art" viewBox="0 0 300 156" fill="none">
@@ -347,11 +344,6 @@ function welcomeProgressLine() {
 // tang family (汤糖躺烫) in all four tones, from the 96 kHz originals instead of
 // the 18k transcodes. The second-speaker page is kept as a record of why there is
 // no B set, not as a listening check.
-const SPEAKER_B_RETIRED = [
-  { id: 'cmn-chen-min2', word: '民', tone: 2, shape: '第二声（升）' },
-  { id: 'cmn-chen-min3', word: '敏', tone: 3, shape: '第三声（低，常带回升）' },
-  { id: 'cmn-chen-min4', word: '抿', tone: 4, shape: '第四声（降）' }
-];
 function speakerCheck() {
   return `${header('LISTENING NOTE','为什么现在没有第二位说话人','这一页记录的是决定，不是新课程，也不计分、不计入能力索引。原来的三段 Chen Wang 录音已从课程里撤下。')}
     <div class="callout"><b>结论：只用 Yue Tan 一位说话人，但把材料换成更好的原件。</b><br><br>
@@ -560,7 +552,6 @@ const diagnosticQuestions=[
  {id:'d4',q:'关于音位 /p/ 与具体发音 [pʰ] 的关系，哪句话较准确？',opts:['/p/ 总是表示送气，而 [pʰ] 不表示送气','[pʰ] 标记送气；它是否是 /p/ 的一种实现取决于语言和分析','音位不能通过 IPA 字母表示'],correct:1,exp:'上标 ʰ 可标示送气；音位与实现的对应关系由具体语言分析决定。'},
  {id:'d5',q:'关于方括号 [ ] 的说法，哪项正确？',opts:['使用方括号意味着毫无遗漏地记录所有语音细节','方括号只允许用在英语里','方括号常用于语音转写，但记录的精细程度仍可不同'],correct:2,exp:'方括号通常用于语音层面，但宽式或较粗略的方括号记录仍可能省略细节。'}
 ];
-const DIAG_SLOTS={d1:2,d2:0,d3:1,d4:0,d5:2};
 let diagDraft={},diagSubmitted=null;
 function selectDiagnostic(id,value){if(!loaded)return;diagDraft[id]=Number(value)}
 function submitDiagnostic(){if(!loaded||diagSubmitted)return;if(diagnosticQuestions.some(q=>!(q.id in diagDraft))){alert('请先回答所有题目；不确定可以选择“不确定”。');return}let correct=diagnosticQuestions.filter(q=>diagDraft[q.id]===q.correct).length,pass=correct>=4&&diagDraft.d1===diagnosticQuestions[0].correct,previous=state.foundation?.status;let attempt={version:DIAG_VERSION,choices:{...diagDraft},correct,total:diagnosticQuestions.length,passed:pass,at:new Date().toISOString()};state.diagnosticAttempts=Array.isArray(state.diagnosticAttempts)?state.diagnosticAttempts:[];state.diagnosticAttempts.push(attempt);state.foundation=pass?{status:'passed',at:attempt.at,source:DIAG_VERSION}:['passed','skipped'].includes(previous)?state.foundation:{status:'needs_review',at:attempt.at,source:DIAG_VERSION};diagSubmitted=attempt;save();render();window.scrollTo(0,0)}

@@ -163,6 +163,8 @@ console.log(JSON.stringify({modules:modules.length,questions:qids.length}));"""
         registered = set(re.findall(r'\b([A-Za-z][A-Za-z0-9]*)\s*:\s*[0-2]\b', block('QUIZ_SLOTS')))
         self.assertTrue(asked)
         self.assertFalse(asked - registered, f'未登记显示位：{sorted(asked - registered)}')
+        # 2027-01-01 tidy-up: a slot whose question is gone is dead weight, not a free pass.
+        self.assertFalse(registered - asked, f'没有题目的显示位：{sorted(registered - asked)}')
         # Each three-question module diagnostic uses all three slots once.
         modules = json.loads((APP/'module-bank.js').read_text(encoding='utf-8').split('=', 1)[1].rstrip().rstrip(';'))
         module_slots = block('MODULE_SLOTS')

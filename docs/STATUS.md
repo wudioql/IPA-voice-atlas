@@ -20,8 +20,9 @@
 - **点击深度断言**：新增浏览器用例 `test_symbol_drawer_within_three_clicks_from_any_page`（桌面：侧栏叶子 → 图表 → 符号 = 2 次点击，7 条抽样路由），锁住 12-30 §8 记下的「三步可达」。
 - **新 KPI 清单**：`docs/research/四语言词例缺口清单.md`（草稿）——59 个无词例符号里 24 个属四语言音系、35 个不出现，替代原「59 缺口」口径。
 - **测试竞态修正**：`test_review_suggestions_due_overflow_and_stats` 两处 `save()` 后未等「已保存到项目」就 `reload`，偶发 `state.listeningAttempts` 未定义（3 次全量里出现 1 次）→ 照同文件既有写法补等待与 `state.listeningAttempts &&` 守卫。
+- **仓库整理（同日）**：新增 [`docs/README.md`](README.md) 文档地图（状态：现行·真源 / 现行·参考 / 生成 / 历史）；README 补 2027-01-01 清理说明与文档地图入口、删「历史区」等旧描述；主线准则 `#vowel-map` 改 `#ipa-V1`；五入口设计、阶段 6 设计补「已删页 / 新 KPI 清单」注记；代码侧删死代码 `headphones()`、`SPEAKER_B_RETIRED`、`DIAG_SLOTS`，`QUIZ_SLOTS` 清掉 21 个已删页面的显示位（70→49）并加「无题目的显示位」反向断言；`SHELL_VERSION` → `ipa-shell-v15`。
 - **STATUS 拆分**：历史验证快照移到文末「历史验证日志」，「当前验证结果」只留最近一次实跑与长期检查项。
-- **数字**：路由 84→**73**、侧栏按钮 39→**35**、`app/*.js` 33→**29**、音频目录 356→**306**、`SHELL_VERSION=ipa-shell-v14`（PRECACHE **180** 项 ≈1.44 MiB）；`YUE4` 唯一链接指向已删的 `contrast` 页，状态转 `planned`（标「待制作」的空模块由 6 个变 **7** 个）。
+- **数字**：路由 84→**73**、侧栏按钮 39→**35**、`app/*.js` 33→**29**、音频目录 356→**306**、`SHELL_VERSION=ipa-shell-v15`（PRECACHE **180** 项 ≈1.44 MiB）；`YUE4` 唯一链接指向已删的 `contrast` 页，状态转 `planned`（标「待制作」的空模块由 6 个变 **7** 个）。
 
 > 以下 2026-12-30 阶段 1–2 的交付记录按原文保留；其中提到的 `#vowel-map`、`#consonants`、`#practice`、`#intro`、`#contrast` 与 5 个普通话历史页已于 2027-01-01 删除，见上节。
 
@@ -60,7 +61,7 @@
 
 ## 当前验证结果
 
-- **第二轮重审清理后验证（2027-01-01 本机实跑，依赖齐备；含同日后续小项）**：`python3 -B -m unittest tests.test_project` **37 项 OK（skipped=1**，该项需未入仓的上游语料）；浏览器全量 `IPA_REQUIRE_BROWSER=1 python3 -B -m unittest tests.test_browser` **46 项 OK（118–124 秒**，删 4 个历史页用例后由 185.8 秒降到约 120 秒；MinPair 普通话用例的 25% 必红已消除，连跑 8 次全过；`test_review_suggestions_due_overflow_and_stats` 的「存盘未落就 reload」竞态已修，连跑 2 次全绿）；`audit_symbols`（87 符号）、`audit_articulation`（56/59，余缺仅设计内 ʔ/h/ɦ）、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check`、`build_audio_catalog --check`（306 段）均 PASS；`node --check` 覆盖全部 `app/*.js`（29 个）PASS；73 条路由逐条浏览器巡检 0 pageerror、仅 1 次/会话的私人层探测 404。离线预缓存 `SHELL_VERSION=ipa-shell-v14`，`PRECACHE` 180 项 ≈1.44 MiB（10 MB 预算内，完整性由测试锁定）。
+- **第二轮重审清理后验证（2027-01-01 本机实跑，依赖齐备；含同日后续小项）**：`python3 -B -m unittest tests.test_project` **37 项 OK（skipped=1**，该项需未入仓的上游语料）；浏览器全量 `IPA_REQUIRE_BROWSER=1 python3 -B -m unittest tests.test_browser` **46 项 OK（118–124 秒**，删 4 个历史页用例后由 185.8 秒降到约 120 秒；MinPair 普通话用例的 25% 必红已消除，连跑 8 次全过；`test_review_suggestions_due_overflow_and_stats` 的「存盘未落就 reload」竞态已修，连跑 2 次全绿）；`audit_symbols`（87 符号）、`audit_articulation`（56/59，余缺仅设计内 ʔ/h/ɦ）、`audit_graph --self-test`、`build_curriculum --check`、`build_articulator_data --check`、`build_audio_catalog --check`（306 段）均 PASS；`node --check` 覆盖全部 `app/*.js`（29 个）PASS；73 条路由逐条浏览器巡检 0 pageerror、仅 1 次/会话的私人层探测 404。离线预缓存 `SHELL_VERSION=ipa-shell-v15`，`PRECACHE` 180 项 ≈1.44 MiB（10 MB 预算内，完整性由测试锁定）。
 - `python3 tools/audit_graph.py --self-test`：PASS（31 个模块、59 条建议先修边）。`python3 tools/build_curriculum.py --check`：PASS（生成数据与框架一致）。`node --check` 覆盖全部 `app/*.js`：PASS。
 - `python3 tools/audit_symbols.py`：PASS（87 符号；与三张 AV 映射 CSV 的编号集合和特征一致；已挂接音频文件存在）。
 - GitHub Actions 严格模式配置不变（`IPA_REQUIRE_BROWSER=1` 时浏览器缺失即失败）；最近一次托管运行通过记录为 2026-12-12 基线的 [49779317989](https://github.com/wudioql/IPA-voice-atlas/actions/runs/49779317989)，本轮本地实跑结果以本文件为准。
@@ -93,6 +94,7 @@
 
 ## 信息真源索引
 
+- **文档地图（哪件事看哪份、生成/历史标注）**：[`docs/README.md`](README.md)。
 - **项目当前状态与验证结果（唯一来源）**：本文件。现行批准方案见 [`docs/plan/第一性原理重审方案-2027-01-01.md`](plan/第一性原理重审方案-2027-01-01.md)（§7 执行结果见其 §7 末实施状态）；上一版见 [`docs/plan/第一性原理重审方案-2026-12-30.md`](plan/第一性原理重审方案-2026-12-30.md)，仅作追溯。
 - **课程教学范围和内容边界**：[`docs/plan/IPA主线与课程完成路线.md`](plan/IPA主线与课程完成路线.md)。
 - **稳定模块 ID、标题和建议先修**：[`docs/research/四语言知识结构与学习依赖.md`](research/四语言知识结构与学习依赖.md)。

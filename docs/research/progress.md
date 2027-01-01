@@ -603,3 +603,11 @@
 - **STATUS 拆分**：「当前验证结果」只留最近一次实跑与长期检查项，2026-12-30/31 与重审收尾的 5 条快照移到文末「历史验证日志（按日期，仅追溯）」。
 - 验证：`tests.test_project` 37 项 OK（skipped=1）；`node --check` 通过；浏览器全量与提交见 STATUS。
 - 验证与收尾：`tests.test_project` **37 项 OK（skipped=1）**；浏览器全量 **46 项 OK（118–124 秒，连跑 2 次全绿）**；`node --check`、`build_curriculum --check`、`audit_graph --self-test` 通过。全量首跑暴露 `test_review_suggestions_due_overflow_and_stats` 的「`save()` 未落盘就 `reload`」竞态（`state.listeningAttempts` 瞬时 undefined），按同文件既有写法补「已保存到项目」等待与守卫后连跑 5 次全过。
+
+## 2027-01-01 · 仓库整理：文档地图、死代码清理、口径同步
+
+- **文档地图**：新增 `docs/README.md`（37 条链接全部可解析），按「现行·真源 / 现行·参考 / 生成 / 历史·仅追溯」标注每份文档职责，并单列生成物与生成器对照表；`docs/STATUS.md` 信息真源索引加入口。
+- **口径同步**：根 `README.md` 补 2027-01-01 清理说明（10 页删除、旧深链回首页、历史进度键不删）、删「历史区」等旧描述、结构清单补「其余语言/专题脚本」与 `docs/README.md`；`docs/plan/IPA主线与课程完成路线.md` 的 `#vowel-map` 改 `#ipa-V1`；五入口设计补「五个旧试点页已删」注记；阶段 6 设计裁决横幅补新 KPI 清单链接并理顺语句。
+- **死代码清理**：`app/app.js` 删 `headphones()`（无引用）、`SPEAKER_B_RETIRED`（第二位说话人撤下后的残留常量）、`DIAG_SLOTS`（诊断走 `fallbackSlot`，从未被读）；`app/quiz-layout.js` 的 `QUIZ_SLOTS` 删 21 个已删页面的显示位（`zf* xc* nt* ts* wf* q1 q2 q5 q6 q7 qzh2 qzh4`，70→49），`tests/test_project.py` 加反向断言「没有题目的显示位」防再漂移；`app/sw.js` `SHELL_VERSION` → `ipa-shell-v15`。
+- **未做（判断后保留）**：不搬动历史文档目录（progress.md 只追加、历史链接多，搬迁收益低）；四语言脚本不合并（加载顺序与测试定位器按文件组织）；`docs/research/progress.md` 历史条目里的旧路径不改写。
+- 验证：`tests.test_project` 37 项 OK（skipped=1）；`node --check` 全部 `app/*.js` 通过；浏览器全量见 STATUS 当前验证结果。
