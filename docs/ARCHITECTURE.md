@@ -21,6 +21,8 @@
 
 静态 GET/HEAD 禁止直接访问 `app/data`，但进度 API **没有身份认证、CSRF 防护或用户隔离**。服务仅适用于可信的单用户环境，不应直接暴露到不可信网络。GitHub Pages 等静态托管不能运行 Python API，但前端会自动改用本地存储保存进度（不跨设备同步）；如需服务端保存/同步的公开部署，仍需另行设计认证、访问控制、备份和迁移。
 
+GitHub Pages 静态部署（`.github/workflows/pages.yml`）：push `main` 或手动触发时，检出仓库后移除 `app/private-av`、`app/data`，仅将 `app/` 作为 Pages 产物上传部署（站点地址 `https://wudioql.github.io/IPA-voice-atlas/`，子路径下相对资源与 hash 路由直接可用）。静态托管下 `/api/progress` 返回 404，前端切到 localStorage；本机 `app/server.py` 的服务端进度模式不受影响。发布物只含 git 跟踪文件，个人进度与私人 AV 层不进公开站点。
+
 ## 进度与兼容性约束
 
 - 真实个人进度文件 `app/data/progress.json`、`app/data/legacy-astro-progress.json` 等禁止读取、创建、覆盖、删除、提交或用于测试。测试仅使用临时隔离数据。

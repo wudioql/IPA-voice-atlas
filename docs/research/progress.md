@@ -611,3 +611,12 @@
 - **死代码清理**：`app/app.js` 删 `headphones()`（无引用）、`SPEAKER_B_RETIRED`（第二位说话人撤下后的残留常量）、`DIAG_SLOTS`（诊断走 `fallbackSlot`，从未被读）；`app/quiz-layout.js` 的 `QUIZ_SLOTS` 删 21 个已删页面的显示位（`zf* xc* nt* ts* wf* q1 q2 q5 q6 q7 qzh2 qzh4`，70→49），`tests/test_project.py` 加反向断言「没有题目的显示位」防再漂移；`app/sw.js` `SHELL_VERSION` → `ipa-shell-v15`。
 - **未做（判断后保留）**：不搬动历史文档目录（progress.md 只追加、历史链接多，搬迁收益低）；四语言脚本不合并（加载顺序与测试定位器按文件组织）；`docs/research/progress.md` 历史条目里的旧路径不改写。
 - 验证：`tests.test_project` 37 项 OK（skipped=1）；`node --check` 全部 `app/*.js` 通过；浏览器全量见 STATUS 当前验证结果。
+
+## 2027-01-01 · GitHub Pages 静态部署
+
+- 用户新决定：部署到 GitHub Pages，推翻同日早先 P1-7「静态部署取消（本机 server 为主）」。讨论确认：独立部署 workflow（不等待 CI 测试）、进度在静态托管下接受仅存浏览器本地存储（JSON 导入导出做备份/迁移）、本机 server 模式保持原样。
+- 盘点结论：仓库公开（`wudioql/IPA-voice-atlas`）、`has_pages=true` 但尚无已发布站点；`app/` 全部资源相对路径、hash 路由，适配子路径 `/IPA-voice-atlas/`；唯一服务端依赖 `/api/progress` 在 Pages 返回 404 后前端自动 `loadLocal()`（既有设计，无需改代码）；跟踪的 `app/` 约 5.5 MB / 491 文件。
+- 实现：新增 `.github/workflows/pages.yml`——push `main`（`app/**`、workflow 变更）或 `workflow_dispatch` 触发，`permissions: contents:read / pages:write / id-token:write`，`concurrency: pages`；步骤为 checkout → `rm -rf app/private-av app/data`（防本地私有层误入产物）→ `actions/configure-pages@v6`（`enablement: true`）→ `actions/upload-pages-artifact@v5`（`path: app`）→ `actions/deploy-pages@v5`。action 主版本经 GitHub API 核对（configure-pages v6、upload-pages-artifact v5、deploy-pages v5、checkout v7）。
+- 文档同步：README（在线地址、部署说明与隐私边界）、`docs/ARCHITECTURE.md`（静态部署段）、`docs/STATUS.md`（新条目、P1-7 翻转注记、已知噪音第 10 项补公开站说明、验证记录）。
+- 已知点：公开站无私人层，打开抽屉仍每会话发 1 条 `HEAD private-av/…` 404（既有已知噪音）；`/api/progress` 请求打到域名根落 404 后走本地存储。
+- 验证：workflow YAML 解析通过；`tests.test_project` 37 项 OK（本机 skipped=4 缺可选声学依赖）。改动在工作树未提交；首次部署待推送后验证。
