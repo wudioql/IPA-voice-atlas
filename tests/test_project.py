@@ -20,22 +20,24 @@ def request(url, method='GET', data=None, **headers):
         return e.code, e.read()
 
 class ProjectChecks(unittest.TestCase):
-    def test_about_explains_safe_manual_progress_restore(self):
+    def test_about_explains_safe_backup_and_import(self):
         source = (APP / 'app.js').read_text(encoding='utf-8')
         start = source.index('function about()')
         end = source.index('\nfunction render()', start)
         about = source[start:end]
-        for instruction in ('手动恢复', '停止项目服务', '另存到项目外', '完整替换', '不要在服务运行时替换'):
+        for instruction in ('本机存储', '下载进度备份 JSON', '完整替换', '不合并', '请先下载当前备份'):
             self.assertIn(instruction, about)
+        self.assertNotIn('data/progress.json', about)
+        self.assertNotIn('进度接口无认证', about)
 
-    def test_about_describes_private_layer_probe_and_current_scope(self):
+    def test_about_describes_public_layer_only_and_current_scope(self):
         source = (APP / 'app.js').read_text(encoding='utf-8')
         start = source.index('function about()')
         end = source.index('\nfunction render()', start)
         about = source[start:end]
-        self.assertIn('本机 AV 私人层', about)
-        self.assertIn('关掉这个标签页重新打开', about)
-        # 2027-01-01: copy must not point at pages that were deleted or at features that now exist.
+        # 2027-01-02: runtime AV private layer retired; public assets + external links only.
+        self.assertNotIn('本机 AV 私人层', about)
+        self.assertNotIn('private-av', about)
         self.assertNotIn('听辨小练习', about)
         self.assertNotIn('尚未制作大部分课程', about)
 
@@ -458,133 +460,40 @@ console.log('ok');"""
             r=subprocess.run(['git','check-ignore','-q','app/data/.gitkeep'],cwd=repo)
             self.assertEqual(r.returncode,1)
 
-class IsolatedServerChecks(unittest.TestCase):
+class StaticServerChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp=tempfile.TemporaryDirectory()
-        cls.app=Path(cls.tmp.name)/'app'
-        shutil.copytree(APP,cls.app,ignore=shutil.ignore_patterns('data','__pycache__'))
-        (cls.app/'data').mkdir()
-        cls.start_server()
-
-    @classmethod
-    def start_server(cls):
-        sock=socket.socket(); sock.bind(('127.0.0.1',0)); port=sock.getsockname()[1]; sock.close()
-        cls.url=f'http://127.0.0.1:{port}'
-        cls.proc=subprocess.Popen([sys.executable,'-u',str(cls.app/'server.py')], env={**os.environ,'PORT':str(port)},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.app = Path(cls.tmp.name) / 'app'
+        shutil.copytree(APP, cls.app, ignore=shutil.ignore_patterns('data', '__pycache__'))
+        (cls.app / 'data').mkdir()
+        sock = socket.socket(); sock.bind(('127.0.0.1', 0)); port = sock.getsockname()[1]; sock.close()
+        cls.url = f'http://127.0.0.1:{port}'
+        cls.proc = subprocess.Popen([sys.executable, '-u', str(cls.app / 'server.py')],
+                                    env={**os.environ, 'PORT': str(port)},
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(60):
             try:
-                if request(cls.url+'/')[0]==200:break
-            except URLError:time.sleep(.1)
-        else:raise RuntimeError('disposable test server did not start')
+                if request(cls.url + '/')[0] == 200: break
+            except URLError: time.sleep(.1)
+        else: raise RuntimeError('disposable test server did not start')
 
     @classmethod
     def tearDownClass(cls):
         cls.proc.terminate(); cls.proc.wait(timeout=5); cls.tmp.cleanup()
 
-    def setUp(self):
-        # Only the disposable server's copy. Each test has its own starting state.
-        self.file = self.app/'data'/'progress.json'
-        self.file.unlink(missing_ok=True)
+    def test_static_server_has_no_progress_api_and_blocks_private_data(self):
+        self.assertEqual(request(self.url + '/')[0], 200)
+        self.assertEqual(request(self.url + '/api/progress')[0], 404)
+        self.assertEqual(request(self.url + '/api/progress', 'POST', b'{}')[0], 501)
+        for path in ['/data/progress.json', '/%64ata/progress.json', '/data/legacy-astro-progress.json']:
+            self.assertEqual(request(self.url + path)[0], 403, path)
+            self.assertEqual(request(self.url + path, 'HEAD')[0], 403, path)
 
-    def read(self):
-        with urlopen(self.url+'/api/progress', timeout=5) as response:
-            self.assertIn('ETag', response.headers)
-            return json.load(response), response.headers['ETag']
-
-    def patch(self, tag, body):
-        return request(self.url+'/api/progress', 'PATCH', json.dumps(body).encode(),
-                       **{'If-Match': tag})[0]
-
-    def test_simultaneous_writes_require_the_current_revision(self):
-        data, revision = self.read()
-        updates = [{'set': {'answers': {key: {'choice': 0}}}} for key in ('q1','q2')]
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            results = list(pool.map(lambda update: self.patch(revision, update), updates))
-        self.assertEqual(sorted(results), [200, 412])
-        saved, newer = self.read()
-        self.assertNotEqual(newer, revision)
-        self.assertEqual(saved['answers'], updates[results.index(200)]['set']['answers'])
-        # An older, unconditional v1 client must not erase the newer answer either.
-        self.assertEqual(request(self.url+'/api/progress','POST', json.dumps(data).encode())[0], 428)
-        self.assertEqual(self.read(), (saved, newer))
-
-    def test_long_v1_history_and_lost_acknowledgement(self):
-        data = {'version':1, 'answers':{}, 'completed':{'intro':True}, 'custom':42,
-                'foundation':{'status':'skipped'},
-                'listeningAttempts':[{'kind':'test','target':i} for i in range(10000)]}
-        self.file.write_text(json.dumps(data),encoding='utf-8')
-        self.assertGreater(self.file.stat().st_size, 200000)
-        original, tag = self.read()
-        self.assertEqual(original, data)
-        update = {'set': {'last':'yue'},'append':{'listeningAttempts':[{'target':2}]}}
-        self.assertEqual(self.patch(tag, update), 200)
-        self.proc.terminate()
-        self.proc.wait(timeout=5)
-        self.start_server()
-        self.assertEqual(self.patch(tag, update), 200)  # timeout, then server restart
-        saved, newer = self.read()
-        data['last']='yue'
-        data['listeningAttempts'].append({'target':2})
-        self.assertEqual(len(saved.pop('_lastPatch')),64)
-        self.assertEqual(saved,data)
-        self.assertEqual(self.patch(newer, {'set':{'last':'intro'}}), 200)
-        self.assertEqual(self.patch(tag, update), 412)
-        self.assertEqual(len(self.read()[0]['listeningAttempts']),10001)
-
-    def test_language_practice_cursors_survive_server_restart(self):
-        _,tag=self.read()
-        cursor={
-            'mandarinPractice':{'version':1,'round':'m','step':'note','target':2},
-            'japanesePractice':{'version':1,'round':'j','step':'listen','index':1},
-            'englishVowelPractice':{'version':1,'round':'e','step':'summary','target':'ship'}
-        }
-        self.assertEqual(self.patch(tag,{'set':cursor}),200)
-        self.proc.terminate();self.proc.wait(timeout=5);self.start_server()
-        saved,_=self.read()
-        for key,value in cursor.items():self.assertEqual(saved[key],value)
-
-    def test_invalid_edits_do_not_replace_progress(self):
-        data, tag = self.read()
-        for invalid in [{'set':{'listeningAttempts':[]}}, {'set':{'answers':False}},
-                        {'append':{'completed':[{}]}}, {'append':{'listeningAttempts':'x'}},
-                        {'set':{'version':2}}, {'set':{'last':None}}]:
-            self.assertEqual(self.patch(tag, invalid),400)
-        body = json.dumps(data).encode().ljust(200000)
-        self.assertEqual(request(self.url+'/api/progress','POST',body+b' ')[0],413)
-        self.assertEqual(request(self.url+'/api/progress','POST',body)[0],200)
-        self.file.write_text('broken',encoding='utf-8')
-        self.assertEqual(request(self.url+'/api/progress')[0],500)
-        self.assertEqual(self.patch(tag,{'set':{'last':'intro'}}),500)
-        self.assertEqual(self.file.read_bytes(),b'broken')
-
-    def test_manual_backup_restore_after_stopping_server_uses_only_temp_files(self):
-        current = {'version': 1, 'answers': {'newer': {'choice': 1}},
-                   'completed': {'newer': True}, 'last': 'newer'}
-        backup = {'version': 1, 'answers': {'older': {'choice': 0}},
-                  'completed': {'older': True}, 'last': 'older'}
-        self.file.write_text(json.dumps(current), encoding='utf-8')
-        backup_file = Path(self.tmp.name) / 'ipa-backup-test.json'
-        backup_file.write_text(json.dumps(backup), encoding='utf-8')
-
-        self.proc.terminate(); self.proc.wait(timeout=5)
-        shutil.copyfile(backup_file, self.file)
-        self.start_server()
-        restored, _ = self.read()
-        self.assertEqual(restored, backup)
-
-    def test_read_write_and_atomic_storage(self):
-        status, raw=request(self.url+'/api/progress'); self.assertEqual(status,200)
-        data=json.loads(raw);data['completed']['test-only']=True
-        status,_=request(self.url+'/api/progress','POST',json.dumps(data).encode());self.assertEqual(status,200)
-        self.assertTrue(json.loads((self.app/'data'/'progress.json').read_text())['completed']['test-only'])
-        self.assertTrue(json.loads(request(self.url+'/api/progress')[1])['completed']['test-only'])
-
-    def test_invalid_request_and_data_not_static(self):
-        self.assertEqual(request(self.url+'/api/progress','POST',b'{}')[0],400)
-        for path in ['/data/progress.json','/%64ata/progress.json','/data/legacy-astro-progress.json']:
-            self.assertEqual(request(self.url+path)[0],403,path)
-            self.assertEqual(request(self.url+path,'HEAD')[0],403,path)
+    def test_service_worker_is_not_http_cached(self):
+        with urlopen(self.url + '/sw.js', timeout=5) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.headers.get('Cache-Control'), 'no-cache')
 
 if __name__ == '__main__': unittest.main()
 
@@ -599,13 +508,12 @@ class SymbolChartChecks(unittest.TestCase):
         self.assertIn('IPA_SYMBOL_CHART.vowelHtml()', app)
         self.assertIn('IPA_SYMBOL_CHART.chartPageHtml()', app)
         self.assertIn('IPA_SYMBOL_CHART.articulatorsHtml()', app)
-        self.assertIn('IPA_SYMBOL_CHART.mountArticulators()', app)
         self.assertLess(index.index('minpair.js'), index.index('src="app.js'))
         self.assertIn('MinPair.mountForPage(page)', app)
         chart = (APP / 'symbol-chart.js').read_text(encoding='utf-8')
-        self.assertIn('private-av/consonants/', chart)
-        self.assertIn('private-av/vowels/', chart)
-        self.assertIn('private-av/tones/grid6/', chart)
+        # 2027-01-02: no runtime private-layer probes; public diagrams + Seeing Speech links only.
+        self.assertNotIn('private-av', chart)
+        self.assertIn('seeingspeech.ac.uk', chart)
         self.assertIn('GENERIC_GLOTTIS', chart)
         self.assertIn('waveform', chart)
         self.assertIn('语言词例', chart)
@@ -627,21 +535,19 @@ class SymbolChartChecks(unittest.TestCase):
 class LocalProgressChecks(unittest.TestCase):
     def test_local_transport_and_import_wiring(self):
         progress = (APP / 'progress.js').read_text(encoding='utf-8')
-        for needle in ("ipa-voice-atlas:progress:v1", "location.protocol === 'file:'",
-                       'code === 404', '已保存到本设备', 'importFromFile', 'validateImport'):
+        for needle in ("ipa-voice-atlas:progress:v1", '已保存到本设备',
+                       'importFromFile', 'validateImport', 'localStorage.setItem'):
             self.assertIn(needle, progress)
+        for obsolete in ("'/api/progress'", 'If-Match', 'status(\'conflict\')', "location.protocol === 'file:'"):
+            self.assertNotIn(obsolete, progress)
         app = (APP / 'app.js').read_text(encoding='utf-8')
         self.assertIn('导入进度 JSON', app)
-        # manual server-file restore instructions must stay intact
-        for instruction in ('手动恢复', '停止项目服务', '另存到项目外', '完整替换', '不要在服务运行时替换'):
-            self.assertIn(instruction, app)
+        self.assertIn('下载进度备份 JSON', app)
 
-    def test_minpair_tasks_whitelisted_everywhere(self):
+    def test_minpair_tasks_whitelisted_in_import(self):
         progress = (APP / 'progress.js').read_text(encoding='utf-8')
-        # fields (patch sending) + IMPORT_OBJECTS (import validation)
+        # fields + IMPORT_OBJECTS both include minpairTasks.
         self.assertGreaterEqual(progress.count("'minpairTasks'"), 2)
-        server = (APP / 'server.py').read_text(encoding='utf-8')
-        self.assertIn("'minpairTasks'", server)
 
     def test_service_worker_precache_complete_and_within_budget(self):
         sw = (APP / 'sw.js').read_text(encoding='utf-8')
@@ -651,11 +557,18 @@ class LocalProgressChecks(unittest.TestCase):
         self.assertIn('index.html', listed)
         expected = {'index.html', 'style.css'}
         expected.update(p.name for p in APP.glob('*.js') if p.name != 'sw.js')
-        for d in ('fonts', 'art'):
-            expected.update(p.relative_to(APP).as_posix() for p in (APP / d).rglob('*') if p.is_file())
-        self.assertEqual(set(listed), expected, 'precache list drifted from app assets')
+        expected.update(p.relative_to(APP).as_posix() for p in (APP / 'fonts').rglob('*') if p.is_file())
+        # art/ SVGs are loaded on demand and cached at runtime, not at install.
+        self.assertEqual(set(listed), expected, 'precache shell drifted from app assets')
+        self.assertEqual(len(listed), len(expected), 'duplicate precache entries')
         total = sum((APP / rel).stat().st_size for rel in listed)
-        self.assertLess(total, 10_000_000)  # stage-5 core-cache budget
+        self.assertLess(total, 1_000_000)  # shell-only cache budget (~679 KB)
+        self.assertNotIn('?v=', (APP / 'index.html').read_text(encoding='utf-8'))
+
+    def test_shell_version_matches_app_content(self):
+        result = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_shell_version.py'), '--check'],
+                                cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 class GateRemovalChecks(unittest.TestCase):

@@ -32,7 +32,10 @@ class BrowserChecks(unittest.TestCase):
             cls.proc.terminate();cls.temp.cleanup();raise RuntimeError('browser test server did not start')
         cls.playwright=sync_playwright().start()
         try:
-            launch_options={'args':['--autoplay-policy=no-user-gesture-required']}
+            launch_options={'args':['--autoplay-policy=no-user-gesture-required',
+                                    '--disable-background-timer-throttling',
+                                    '--disable-backgrounding-occluded-windows',
+                                    '--disable-renderer-backgrounding']}
             executable=os.environ.get('IPA_CHROMIUM_EXECUTABLE')
             if executable:
                 launch_options['executable_path']=executable
@@ -48,9 +51,9 @@ class BrowserChecks(unittest.TestCase):
     def tearDownClass(cls):
         cls.browser.close();cls.playwright.stop();cls.proc.terminate();cls.proc.wait(timeout=5);cls.temp.cleanup()
 
+    LOCAL_KEY = 'ipa-voice-atlas:progress:v1'
+
     def setUp(self):
-        self.data = Path(self.temp.name)/'app'/'data'/'progress.json'
-        self.data.unlink(missing_ok=True)  # Only our temporary copy.
         self.errors = []
         # Service workers are covered by their own offline test; keep the
         # other tests free of precache traffic and cache-first timing.
@@ -65,115 +68,78 @@ class BrowserChecks(unittest.TestCase):
     def tearDown(self):
         self.assertFalse(self.errors, self.errors)
 
+    def seed(self, data):
+        """Seed localStorage on the test origin (temporary browser context)."""
+        p = self.context.new_page()
+        p.goto(self.url + '/', wait_until='domcontentloaded')
+        p.evaluate("([k, v]) => localStorage.setItem(k, v)", [self.LOCAL_KEY, json.dumps(data)])
+        p.close()
+
+    def clear_saved(self):
+        p = self.context.new_page()
+        p.goto(self.url + '/', wait_until='domcontentloaded')
+        p.evaluate("k => localStorage.removeItem(k)", self.LOCAL_KEY)
+        p.close()
+
+    def has_saved(self):
+        p = self.context.pages[0] if self.context.pages else self.context.new_page()
+        return bool(p.evaluate("k => localStorage.getItem(k)", self.LOCAL_KEY))
+
     def open(self, route='', intercept=None, wait=True):
         page = self.context.new_page()
-        if intercept:
-            page.route('**/api/progress', intercept)
         page.goto(self.url + '/#' + route, wait_until='domcontentloaded')
         if wait:
             page.get_by_text('进度已载入').wait_for()
         return page
 
     def saved(self, page):
-        page.get_by_text('已保存到项目').wait_for()
-        return json.loads(self.data.read_text(encoding='utf-8'))
+        page.wait_for_function("() => ['saved','ready'].includes(document.getElementById('saveStatus')?.dataset.state)")
+        return json.loads(page.evaluate("k => localStorage.getItem(k)", self.LOCAL_KEY))
 
-    def test_browsing_then_stale_edit_cannot_overwrite_another_tab(self):
+    def test_local_progress_persists_across_reload_and_tabs(self):
+        api = []
         a = self.open('mandarin')
-        writes = []
-        def observe(route):
-            if route.request.method != 'GET':
-                writes.append(route.request.method)
-            route.continue_()
-        b = self.open('', observe)
+        a.on('request', lambda r: api.append(r.url) if '/api/progress' in r.url else None)
         a.locator('#qzh1 .opt').first.tap()
         a.get_by_text('标记本节完成', exact=True).tap()
-        original = self.saved(a)
-        self.assertTrue(original['completed']['mandarin'])
-        self.assertIn('qzh1', original['answers'])
-        b.evaluate("go('directory'); go('about'); go('mandarin')")
+        first = self.saved(a)
+        self.assertTrue(first['completed']['mandarin'])
+        self.assertIn('qzh1', first['answers'])
+        b = self.open('mandarin')
         b.locator('#qzh3 .opt').first.tap()
-        self.assertEqual(len(writes), 1)
-        b.get_by_text('进度冲突 · 未保存').wait_for()
-        self.assertTrue(b.locator('#qzh3 .feedback').is_visible())
-        self.assertEqual(b.get_by_text('重试',exact=True).count(), 0)
-        with b.expect_download() as event:
-            b.get_by_text('下载草稿', exact=True).tap()
-        draft = json.loads(event.value.path().read_text(encoding='utf-8'))
-        self.assertIn('qzh3',draft['answers'])
-        self.assertEqual(self.saved(a), original)
-        b.once('dialog', lambda d: d.accept())
-        b.get_by_text('读取新版',exact=True).tap()
+        self.assertIn('qzh3', self.saved(b)['answers'])
+        b.reload(wait_until='domcontentloaded')
         b.get_by_text('进度已载入').wait_for()
-        self.assertTrue(b.locator('#qzh1 .feedback').is_visible())
-        self.assertEqual(len(writes), 1)
+        self.assertIn('qzh1', self.saved(b)['answers'])
+        self.assertIn('qzh3', self.saved(b)['answers'])
+        self.assertFalse(api, 'no /api/progress request should be made')
 
-    def test_slow_and_failed_read_allow_browsing_but_not_edits(self):
-        pending = []
-        def delay(route):
-            if not pending:
-                pending.append(route)
-            else:
-                route.continue_()
-        p = self.open('mandarin', delay, wait=False)
-        p.locator('#qzh1').wait_for()
-        self.assertTrue(p.locator('#qzh1 .opt').first.is_disabled())
-        self.assertTrue(p.get_by_text('标记本节完成', exact=True).is_disabled())
-        p.evaluate("go('directory'); go('diagnostic')")
-        # topbar symbol search stays enabled (browsing); content editors lock while unread
-        self.assertTrue(p.locator('#content input').first.is_disabled())
-        pending[0].fulfill(status=500, json={'error':'unavailable'})
-        p.get_by_text('读取失败 · 仅可查阅').wait_for()
-        p.evaluate("go('mandarin')")
-        self.assertTrue(p.locator('#qzh1 .opt').first.is_disabled())
-        self.assertFalse(self.data.exists())
-        p.get_by_text('重试', exact=True).tap()
+    def test_corrupt_local_progress_is_quarantined_and_large_progress_hints_backup(self):
+        p = self.context.new_page()
+        p.goto(self.url + '/', wait_until='domcontentloaded')
+        p.evaluate("([k, v]) => { localStorage.setItem(k, '{bad'); localStorage.setItem(k + ':corrupt', ''); }",
+                   [self.LOCAL_KEY, ''])
+        p.reload(wait_until='domcontentloaded')
         p.get_by_text('进度已载入').wait_for()
-        p.locator('#qzh1 .opt').first.tap()
-        self.assertIn('qzh1', self.saved(p)['answers'])
-
-    def test_pending_save_and_network_retry(self):
-        pending = []
-        def hold(route):
-            if route.request.method == 'GET':
-                route.continue_()
-            else:
-                pending.append(route)
-        p = self.open('ipa-F1', hold)
+        self.assertEqual(p.evaluate("state.answers"), {})
+        self.assertEqual(p.evaluate("k => localStorage.getItem(k + ':corrupt')", self.LOCAL_KEY), '{bad')
+        p.evaluate("go('ipa-F1')")
         p.locator('#ipaF1a .opt').first.tap()
-        p.locator('#ipaF1b .opt').first.tap()
-        with p.expect_request('**/api/progress'):
-            pending[0].continue_()
-        self.assertNotIn('已保存', p.locator('#saveStatus').inner_text())
-        pending[1].abort('internetdisconnected')
-        retry = p.get_by_text('重试', exact=True)
-        retry.wait_for()
-        self.assertTrue(0 <= retry.bounding_box()['y'] < 805)
-        self.assertIn('未保存', p.locator('#saveStatus').inner_text())
-        with p.expect_request('**/api/progress'):
-            retry.tap()
-        self.assertEqual(pending[1].request.post_data, pending[2].request.post_data)
-        pending[2].continue_()
-        self.assertEqual(set(self.saved(p)['answers']), {'ipaF1a','ipaF1b'})
-
-    def test_long_history_is_not_retransmitted(self):
-        rows = [{'kind':'old-example', 'target':i} for i in range(10000)]
-        initial = {'version':1, 'answers':{}, 'completed':{}, 'listeningAttempts':rows}
-        self.data.write_text(json.dumps(initial), encoding='utf-8')
-        p = self.open('ipa-F1')
-        p.get_by_text('进度较大，请备份').wait_for()
-        with p.expect_request('**/api/progress') as event:
-            p.locator('#ipaF1a .opt').first.tap()
-        self.assertLess(len(event.value.post_data_buffer), 1000)
-        self.assertEqual(self.saved(p)['listeningAttempts'], rows)
+        self.assertIn('ipaF1a', self.saved(p)['answers'])
+        rows = [{'kind': 'old-example', 'target': i} for i in range(10000)]
+        self.seed({'version': 1, 'answers': {}, 'completed': {}, 'listeningAttempts': rows})
+        p2 = self.open('ipa-F1')
+        p2.get_by_text('进度较大，请备份').wait_for()
+        p2.locator('#ipaF1a .opt').first.tap()
+        self.assertEqual(len(self.saved(p2)['listeningAttempts']), len(rows))
 
     def test_home_prioritizes_ipa_core_and_preserves_optional_history(self):
         legacy = {
             'zh-finals': True, 'u-umlaut': True, 'neutral-tone': True,
             'tone-sandhi': True, 'word-flow': True, 'mandarin': True,
         }
-        self.data.write_text(json.dumps({'version':1, 'answers':{}, 'completed':legacy,
-                                         'foundation':{'status':'skipped'}}), encoding='utf-8')
+        self.seed({'version':1, 'answers':{}, 'completed':legacy,
+                                         'foundation':{'status':'skipped'}})
         p = self.open()
         home = p.locator('#shortLessons')
         self.assertEqual(home.locator('a.lesson-link').count(), 4)
@@ -225,7 +191,7 @@ class BrowserChecks(unittest.TestCase):
 
     def test_deep_link_opens_directly_without_foundation_gate(self):
         for route in ['vowels', 'ipa-C1']:
-            self.data.unlink(missing_ok=True)
+            self.clear_saved()
             p = self.context.new_page()
             p.goto(self.url + '/')
             p.get_by_text('进度已载入').wait_for()
@@ -269,8 +235,8 @@ class BrowserChecks(unittest.TestCase):
         """Home resume must open the listening card, not the top of the page."""
         cases = [('mandarin','mandarinTone'), ('ja-rhythm','jaMora'),
                  ('vowels','enPractice'), ('yue','rising')]
-        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},
-                                         'foundation':{'status':'skipped'}}),encoding='utf-8')
+        self.seed({'version':1,'answers':{},'completed':{},
+                                         'foundation':{'status':'skipped'}})
         for route, anchor in cases:
             with self.subTest(route=route):
                 p = self.open(route)
@@ -283,7 +249,7 @@ class BrowserChecks(unittest.TestCase):
                     old = {'version':1,'answers':{},'completed':{},'last':route,
                            'foundation':{'status':'skipped'},
                            'lastSection':legacy.get('section','')}
-                    self.data.write_text(json.dumps(old),encoding='utf-8')
+                    self.seed(old)
                     p2 = self.open()
                     p2.locator('#resume').tap()
                     p2.wait_for_function('route => page === route', arg=route)
@@ -335,8 +301,8 @@ class BrowserChecks(unittest.TestCase):
         self.assertIn('已标记不确定', q.inner_text())
 
     def test_ability_index_links_to_existing_practice(self):
-        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},
-                                         'foundation':{'status':'skipped'}}),encoding='utf-8')
+        self.seed({'version':1,'answers':{},'completed':{},
+                                         'foundation':{'status':'skipped'}})
         p = self.open('abilities')
         cards = p.locator('.ability')
         # Eleven entries after the 2027-01-01 pilot-page removal: tone-value lesson,
@@ -393,6 +359,11 @@ class BrowserChecks(unittest.TestCase):
         self.assertNotIn('说话人', panel.inner_text())
         panel.locator('.play-clip').click()
         p.wait_for_function("document.querySelector('#mandarinTone audio').ended")
+        # Replaying re-locks choices until the clip ends again.
+        panel.locator('.play-clip').click()
+        p.wait_for_function("document.querySelector('#mandarinTone [data-tone]').disabled === true")
+        p.wait_for_function("document.querySelector('#mandarinTone audio').ended")
+        self.assertFalse(panel.locator('[data-tone]').first.is_disabled())
         target = p.evaluate('state.mandarinPractice.target')
         panel.locator(f'[data-tone="{target}"]').click()
         p.wait_for_function("state.mandarinPractice.step === 'feedback'")
@@ -587,7 +558,7 @@ class BrowserChecks(unittest.TestCase):
     def test_rising_tones_resume_redo_new_syllable_and_note(self):
         for w,h in [(1280,800),(390,844)]:
             with self.subTest(width=w):
-                self.data.unlink(missing_ok=True)
+                self.clear_saved()
                 p = self.open()
                 p.set_viewport_size({'width':w, 'height':h})
                 p.locator('.language[data-language="yue"] a.lesson-link').click()
@@ -600,7 +571,7 @@ class BrowserChecks(unittest.TestCase):
                 self.assertEqual(panel.locator('audio[controls]').count(), 0)
                 self.assertNotRegex(panel.inner_text(), r'fu[25]|\d+:\d\d')
                 self.assertTrue(panel.locator('[data-tone]').first.is_disabled())
-                self.assertFalse(self.data.exists())
+                self.assertFalse(self.has_saved())
                 clip = panel.locator('audio').get_attribute('src')
                 target = 2 if 'fu2' in clip else 5
                 self.assertTrue(clip.endswith(f'fu{target}.opus'))
@@ -680,7 +651,7 @@ class BrowserChecks(unittest.TestCase):
                'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
                                  'syllable':'si','target':5,'note':''},
                'listeningAttempts':rows}
-        self.data.write_text(json.dumps(old),encoding='utf-8')
+        self.seed(old)
         p = self.open('yue')
         panel = p.locator('#rising')
         panel.get_by_text('开始回访 · 同一组录音', exact=True).click()
@@ -725,7 +696,7 @@ class BrowserChecks(unittest.TestCase):
                'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
                                  'syllable':'si','target':5,'note':''},
                'listeningAttempts':rows}
-        self.data.write_text(json.dumps(old),encoding='utf-8')
+        self.seed(old)
         p = self.open('yue')
         panel = p.locator('#rising')
         panel.get_by_text('换一组没练过的录音', exact=True).click()
@@ -774,7 +745,7 @@ class BrowserChecks(unittest.TestCase):
                'risingPractice':{'version':2,'phase':'practice','round':'r1','step':'summary',
                                  'syllable':'si','target':5,'note':''},
                'listeningAttempts':rows+[fresh]}
-        self.data.write_text(json.dumps(old),encoding='utf-8')
+        self.seed(old)
         p = self.open('yue')
         panel = p.locator('#rising')
         self.assertEqual(panel.get_by_text('开始回访 · 同一组录音', exact=True).count(), 0)
@@ -814,7 +785,7 @@ class BrowserChecks(unittest.TestCase):
         p = self.open('mandarin')
         q = p.locator('#mandarinTone')
         for width in (390, 1280):
-            initial = json.loads(self.data.read_text()) if self.data.exists() else {}
+            initial = self.saved(p) if self.has_saved() else {}
             before_count = len(initial.get('listeningAttempts',[]))
             was_complete = bool(initial.get('completed',{}).get('mandarin'))
             if width == 1280:
@@ -918,7 +889,7 @@ class BrowserChecks(unittest.TestCase):
         self.assertFalse(saved.get('completed',{}).get('ja-rhythm',False))
 
     def test_english_vowel_unit_retries_and_survives_reload(self):
-        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'}}),encoding='utf-8')
+        self.seed({'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'}})
         p=self.open('vowels');q=p.locator('#enPractice')
         vowels={'sheep':'i','seat':'i','ship':'ih','sit':'ih','beat':'i','feel':'i','bit':'ih','fill':'ih'}
         for i in range(3):
@@ -951,7 +922,7 @@ class BrowserChecks(unittest.TestCase):
         self.assertEqual(len(self.saved(p)['listeningAttempts']),4)
 
     def test_english_audio_failure_skip_does_not_score(self):
-        self.data.write_text(json.dumps({'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'}}),encoding='utf-8')
+        self.seed({'version':1,'answers':{},'completed':{},'foundation':{'status':'skipped'}})
         p=self.open('vowels');q=p.locator('#enPractice')
         p.route('**/audio/collections/wikimedia-dvortygirl-en/en-*.ogg',lambda r:r.abort())
         q.locator('.play-clip').click()
@@ -965,7 +936,7 @@ class BrowserChecks(unittest.TestCase):
             with self.subTest(viewport=viewport):
                 c=self.browser.new_context(viewport=viewport)
                 state={'version':1,'answers':{},'completed':{},'last':'welcome','foundation':{'status':'skipped'}}
-                self.data.write_text(json.dumps(state), encoding='utf-8')
+                self.seed(state)
                 c.route('https://**/*',lambda r:r.abort())
                 c.set_default_timeout(4000)
                 self.addCleanup(c.close)
@@ -1151,7 +1122,7 @@ class BrowserChecks(unittest.TestCase):
         self.assertEqual(p.locator('#reviewSuggestions').count(), 0)
         # P1-9 state B (progress exists, no last-position): resume points at next core module
         p.evaluate("state.completed['ipa-F1'] = true; state.completed['ipa-F2'] = true; state.last = ''; save()")
-        p.get_by_text('已保存到项目').wait_for()
+        p.get_by_text('已保存到本设备').wait_for()
         p.reload(wait_until='domcontentloaded')
         p.get_by_text('进度已载入').wait_for()
         p.locator('#resumeNext').wait_for()
@@ -1188,7 +1159,7 @@ class BrowserChecks(unittest.TestCase):
             attempt:'first', phase:'practice', correct:false, at:{ago!r}}});
           save();
         }}""")
-        p.get_by_text('已保存到项目').wait_for()
+        p.get_by_text('已保存到本设备').wait_for()
         p.evaluate("go('welcome')")
         p.wait_for_function("page === 'welcome'")
         p.locator('#reviewSuggestions button', has_text='符号听辨').first.wait_for()
@@ -1237,7 +1208,7 @@ class BrowserChecks(unittest.TestCase):
         p.reload(wait_until='domcontentloaded')
         p.get_by_text('进度已载入').wait_for()
         self.assertTrue(p.evaluate("state.completed['ipa-V1']"))
-        self.assertFalse(self.data.exists())
+        self.assertFalse((Path(self.temp.name) / 'app' / 'data' / 'progress.json').exists())
         payload = json.dumps({'version': 1, 'answers': {'q1': 2}, 'completed': {'ipa-F1': True}, 'last': 'welcome'}).encode()
         p.goto(index.as_uri() + '#about', wait_until='domcontentloaded')
         p.get_by_text('进度已载入').wait_for()
@@ -1248,25 +1219,26 @@ class BrowserChecks(unittest.TestCase):
         self.assertEqual(stored['answers'], {'q1': 2})
 
 
-    def test_minpair_task_survives_server_reload_and_import(self):
-        """minpairTasks must persist in server mode and import cleanly (stage5 alignment)."""
+    def test_minpair_task_survives_reload_and_import(self):
+        """minpairTasks must persist in localStorage and import cleanly (stage5 alignment)."""
         p = self.open('mandarin')
         task = p.evaluate("""() => {
           const ids = MinPair.SETS.cmnAsp.tokens.slice(0, 3).map(t => t.id);
           return {version: 1, round: 'test-round-1', items: ids, index: 0, step: 'listen'};
         }""")
         p.evaluate(f"state.minpairTasks = {{minpairCmnAsp: {json.dumps(task)}}}; save()")
-        p.get_by_text('已保存到项目', exact=True).wait_for()
+        p.get_by_text('已保存到本设备', exact=True).wait_for()
         p.reload(wait_until='domcontentloaded')
         p.wait_for_function("state.minpairTasks?.minpairCmnAsp?.round === 'test-round-1'")
         payload = json.dumps({'version': 1, 'answers': {}, 'completed': {},
                               'last': 'welcome', 'minpairTasks': {'minpairCmnAsp': task}}).encode()
         p.goto(self.url + '#about', wait_until='domcontentloaded')
         p.get_by_text('进度已载入').wait_for()
+        p.once('dialog', lambda d: d.accept())
         p.locator('input[type="file"]').set_input_files(
             files={'name': 'progress.json', 'mimeType': 'application/json', 'buffer': payload})
         p.wait_for_function("state.minpairTasks?.minpairCmnAsp?.round === 'test-round-1'")
-        stored = json.loads(self.data.read_text(encoding='utf-8'))
+        stored = self.saved(p)
         self.assertEqual(stored['minpairTasks']['minpairCmnAsp']['round'], 'test-round-1')
 
 
@@ -1293,7 +1265,7 @@ class BrowserChecks(unittest.TestCase):
             {**row('minpair-en-midvowel-v1', 20, True, target='en-bet'), 'attempt': 'retry'},
         ]
         p.evaluate(f"state.listeningAttempts = {json.dumps(rows)}; save()")
-        p.get_by_text('已保存到项目', exact=True).wait_for()  # don't reload before the PATCH lands
+        p.get_by_text('已保存到本设备', exact=True).wait_for()  # don't reload before the local save lands
         p.reload(wait_until='domcontentloaded')
         p.wait_for_function("state.listeningAttempts && state.listeningAttempts.length >= 10")
         p.get_by_text('今日复习建议').wait_for()
@@ -1320,7 +1292,7 @@ class BrowserChecks(unittest.TestCase):
         extra = [row('minpair-en-midvowel-v1', 5, False, target=t) for t in
                  ('en-bet', 'en-bat', 'en-pen', 'en-pan', 'en-bed', 'en-bad', 'en-men', 'en-man')]
         p.evaluate(f"state.listeningAttempts = state.listeningAttempts.concat({json.dumps(extra)}); save()")
-        p.get_by_text('已保存到项目', exact=True).wait_for()
+        p.get_by_text('已保存到本设备', exact=True).wait_for()
         p.reload(wait_until='domcontentloaded')
         p.wait_for_function("state.listeningAttempts && state.listeningAttempts.length >= 18")
         p.get_by_text('今日复习建议').wait_for()

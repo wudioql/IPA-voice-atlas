@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>语音地图 · IPA 学习</title>
-  <link rel="stylesheet" href="style.css?v=20261230-stage3">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="shell">
@@ -39,34 +39,37 @@
       <div class="content" id="content"></div>
     </main>
   </div>
-  <script src="audio-catalog.js?v=20261213-v39"></script>
-  <script src="module-bank.js?v=20261211b"></script>
-  <script src="coda.js?v=20261212-v25"></script>
-  <script src="languages.js?v=20261215-clean-curriculum"></script>
-  <script src="batch.js?v=20261215-clean-curriculum"></script>
-  <script src="english-audio.js?v=20261212-v25"></script>
-  <script src="curriculum-data.js?v=20261215-clean-curriculum"></script>
-  <script src="curriculum-ui.js?v=20261215-clean-curriculum"></script>
-  <script src="progress.js?v=20261212-v25"></script>
-  <script src="listening.js?v=20261212-v25"></script>
-  <script src="evidence.js?v=20261212-v27"></script>
-  <script src="rising.js?v=20261212-v27"></script>
-  <script src="mandarin.js?v=20261213-v33"></script>
-  <script src="tone-values.js?v=20261212-ipa-mainline"></script>
-  <script src="pinyin-i.js?v=20261212-ipa-mainline"></script>
-  <script src="nasal-coda.js?v=20261212-ipa-mainline"></script>
-  <script src="japanese-mora.js?v=20261212-v25"></script>
-  <script src="english-vowels.js?v=20261212-v25"></script>
-  <script src="quiz-layout.js?v=20261212-ipa-mainline"></script>
-  <script src="ipa-course.js?v=20261212-ipa-mainline"></script>
-  <script src="symbols-data.js?v=20261230-symbols4"></script>
-  <script src="articulator-data.js?v=20261230-articulator1"></script>
-  <script src="symbol-chart.js?v=20261231-chart5"></script>
-  <script src="minpair.js?v=20261230-minpair1"></script>
-  <script src="symbol-listen.js?v=20270101-symbol-listen1"></script>
-  <script src="transcribe-reader.js?v=20270101-transcribe1"></script>
-  <script src="review.js?v=20261230-review1"></script>
-  <script src="app.js?v=20261215-clean-curriculum"></script>
+  <!-- Course data & shared UI utilities -->
+  <script src="audio-catalog.js"></script>
+  <script src="module-bank.js"></script>
+  <script src="coda.js"></script>
+  <script src="languages.js"></script>
+  <script src="batch.js"></script>
+  <script src="english-audio.js"></script>
+  <script src="curriculum-data.js"></script>
+  <script src="curriculum-ui.js"></script>
+  <!-- Progress & declarative listening engine -->
+  <script src="progress.js"></script>
+  <script src="listening.js"></script>
+  <script src="listen-engine.js"></script>
+  <script src="mono-listen.js"></script>
+  <!-- Listening exercises & course pages -->
+  <script src="evidence.js"></script>
+  <script src="rising.js"></script>
+  <script src="tone-values.js"></script>
+  <script src="pinyin-i.js"></script>
+  <script src="nasal-coda.js"></script>
+  <script src="quiz-layout.js"></script>
+  <script src="ipa-course.js"></script>
+  <script src="symbols-data.js"></script>
+  <script src="articulator-data.js"></script>
+  <script src="symbol-chart.js"></script>
+  <script src="minpair.js"></script>
+  <script src="symbol-listen.js"></script>
+  <script src="transcribe-reader.js"></script>
+  <script src="review.js"></script>
+  <!-- Router last: mounts the active page -->
+  <script src="app.js"></script>
   <script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>

@@ -120,15 +120,16 @@ const MinPair = (() => {
   };
 
   function makeSet(set) {
-    let task, panel, heard = false;
     const byId = Object.fromEntries(set.tokens.map(t => [t.id, t]));
     const catLabel = c => (set.choices.find(([k]) => k === c) || [])[1] || c;
-    const valid = t => t?.version === 1 && typeof t.round === 'string' &&
-      Array.isArray(t.items) && t.items.length === 3 && t.items.every(id => byId[id]) &&
-      Number.isInteger(t.index) && t.index >= 0 && t.index <= 2 &&
-      ['listen', 'feedback', 'summary'].includes(t.step);
-    const rows = tokId => (state.listeningAttempts || []).filter(a => a?.kind === set.kind && a.round === task.round && a.target === tokId);
-    function fresh() {
+    const demo = (id, title) => `<div class="audio-box"><div class="audio-title"><span>${esc(title)}</span></div><audio controls preload="none" src="${audioSrc(id)}">浏览器不支持音频</audio></div>`;
+    let liveTask;
+    const rows = tokId => (state.listeningAttempts || []).filter(a => a?.kind === set.kind && a.round === liveTask.round && a.target === tokId);
+    const valid = t => t?.version === 1 && typeof t.round === 'string'
+      && Array.isArray(t.items) && t.items.length === 3 && t.items.every(id => byId[id])
+      && Number.isInteger(t.index) && t.index >= 0 && t.index <= 2
+      && ['listen', 'feedback', 'summary'].includes(t.step);
+    const fresh = () => {
       const pool = set.tokens.map(t => t.id), items = [];
       while (items.length < 3) {
         const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -136,105 +137,51 @@ const MinPair = (() => {
         if (pool.length < 3) pool.splice(pool.indexOf(pick), 1), pool.push(pick);
       }
       return { version: 1, round: crypto.getRandomValues(new Uint32Array(2)).join('-'), items, index: 0, step: 'listen' };
-    }
-    function persist(delay = 0) {
+    };
+    const setTask = (t, delay) => {
+      liveTask = t;
       state.minpairTasks = state.minpairTasks || {};
-      state.minpairTasks[set.mountId] = task;
+      state.minpairTasks[set.mountId] = t;
       save('', delay);
-    }
-    function move(stepName) { task.step = stepName; persist(); paint(); focusArea(panel); }
-    function advance() {
-      if (task.index < 2) { task.index++; task.step = 'listen'; persist(); paint(); focusArea(panel); }
-      else move('summary');
-    }
-    function answer(choice) {
-      if (!loaded || !heard || task.step !== 'listen') return;
-      const tok = byId[task.items[task.index]];
-      heard = false;
-      const prior = rows(tok.id).length;
-      recordAttempt({
-        kind: set.kind, round: task.round, target: tok.id, choice,
-        attempt: prior ? 'retry' : 'first', phase: 'practice',
-        correct: choice === 'unsure' ? null : choice === tok.cat,
-      });
-      move('feedback');
-    }
-    function click(e) {
-      const b = e.target.closest('button');
-      if (!loaded || !b || b.disabled) return;
-      if (b.dataset.choice !== undefined) { answer(b.dataset.choice); return; }
-      switch (b.dataset.action) {
-        case 'retry': task.step = 'listen'; persist(); paint(); break;
-        case 'next': advance(); break;
-        case 'skip': task.index < 2 ? advance() : move('summary'); break;
-        case 'restart': task = fresh(); move('listen'); break;
+    };
+    const loadTask = () => (liveTask = valid((state.minpairTasks || {})[set.mountId])
+      ? { ...state.minpairTasks[set.mountId] } : fresh());
+
+    const engine = ListenEngine.create({
+      mode: 'round', multiple: true, roundSize: 3, kind: set.kind,
+      panelId: set.mountId, statusId: set.mountId + 'Status', optionSelector: '[data-choice]',
+      choiceKey: 'choice', parseChoice: v => v,
+      validChoices: [...set.choices.map(([k]) => k), 'unsure'],
+      correctOf: (id, c) => c === byId[id].cat,
+      fresh, valid, setTask, loadTask,
+      view: {
+        header: t => `<div class="rising-header"><span>${esc(set.title)}</span><span>第 ${t.step === 'summary' ? 3 : t.index + 1}/3 题</span></div>`,
+        listen: t => { const tok = byId[t.items[t.index]], prior = rows(tok.id).length;
+          return `<h3 id="${set.mountId}Title">${prior ? '原题重做：' : ''}${esc(set.prompt)}</h3>`
+            + `<p>${esc(set.hint)}先播放，听完才可作答；不要求跟读。重做另记，不覆盖首答。</p>`
+            + `<div class="play-stage"><audio data-clip hidden preload="none" src="${audioSrc(tok.id)}"></audio><span id="${set.mountId}Status" role="status">听完后即可选择。</span></div>`
+            + `<div class="tone-choices" aria-label="${esc(set.title)}">`
+            + set.choices.map(([k, label]) => `<button data-choice="${k}" disabled>${esc(label)}</button>`).join('')
+            + `<button data-choice="unsure" disabled>不确定</button></div>`
+            + `<div class="minor-actions"><button data-action="skip">跳过本题</button></div>`; },
+        feedback: t => { const tok = byId[t.items[t.index]], a = rows(tok.id), mine = a.at(-1);
+          const verdict = !mine ? '' : mine.choice === 'unsure' ? '不计对错' : mine.correct ? '✓ 选对了' : '再对照听听';
+          const first = a[0];
+          return `<h3 id="${set.mountId}Title">本题：${esc(tok.label)}（${esc(catLabel(tok.cat))}）</h3>`
+            + `<p>${verdict}。${mine && a.length > 1 ? `首答保留为「${esc(mine.choice === 'unsure' ? '不确定' : catLabel(mine.choice))}」。` : ''}</p>`
+            + demo(tok.id, tok.label)
+            + (tok.mate && byId[tok.mate] ? demo(tok.mate, byId[tok.mate].label + '（对照）') : '')
+            + `<div class="footer-actions"><button class="btn light" data-action="retry">重听本题</button><button class="btn" data-action="next">${t.index < 2 ? '下一题' : '记完看小结'}</button></div>`; },
+        summary: t => { const lines = t.items.map(id => {
+            const tok = byId[id], first = rows(id)[0];
+            return `<li><b>${esc(tok.label)}</b> · ${first ? `首答 ${esc(first.choice === 'unsure' ? '不确定' : catLabel(first.choice))} / 答案 ${esc(catLabel(tok.cat))}，重做 ${rows(id).length - 1} 次` : '跳过或未作答，不计分'}</li>`;
+          }).join('');
+          return `<h3 id="${set.mountId}Title">这一轮的记录</h3><ul class="round-results">${lines}</ul>`
+            + `<p class="small">结果只供练习：同一说话人固定录音，不代表跨说话人能力。</p>`
+            + `<div class="footer-actions"><button class="btn" data-action="restart">再练一轮</button></div>`; }
       }
-    }
-    const demo = (id, title) => `<div class="audio-box"><div class="audio-title"><span>${esc(title)}</span></div><audio controls preload="none" src="${audioSrc(id)}">浏览器不支持音频</audio></div>`;
-    function header() {
-      const cur = task.step === 'summary' ? 3 : task.index + 1;
-      return `<div class="rising-header"><span>${esc(set.title)}</span><span>第 ${cur}/3 题</span></div>`;
-    }
-    function listenView() {
-      const tok = byId[task.items[task.index]];
-      const prior = rows(tok.id).length;
-      return `<h3 id="${set.mountId}Title">${prior ? '原题重做：' : ''}${esc(set.prompt)}</h3>`
-        + `<p>${esc(set.hint)}先播放，听完才可作答；不要求跟读。重做另记，不覆盖首答。</p>`
-        + `<div class="play-stage"><audio data-clip hidden preload="none" src="${audioSrc(tok.id)}"></audio><span id="${set.mountId}Status" role="status">听完后即可选择。</span></div>`
-        + `<div class="tone-choices" aria-label="${esc(set.title)}">`
-        + set.choices.map(([k, label]) => `<button data-choice="${k}" disabled>${esc(label)}</button>`).join('')
-        + `<button data-choice="unsure" disabled>不确定</button></div>`
-        + `<div class="minor-actions"><button data-action="skip">跳过本题</button></div>`;
-    }
-    function feedbackView() {
-      const tok = byId[task.items[task.index]];
-      const mine = rows(tok.id).at(-1);
-      const verdict = !mine ? '' : mine.choice === 'unsure' ? '不计对错'
-        : mine.correct ? '✓ 选对了' : '再对照听听';
-      const first = rows(tok.id)[0];
-      return `<h3 id="${set.mountId}Title">本题：${esc(tok.label)}（${esc(catLabel(tok.cat))}）</h3>`
-        + `<p>${verdict}。${mine && rows(tok.id).length > 1 ? `首答保留为「${esc(mine.choice === 'unsure' ? '不确定' : catLabel(mine.choice))}」。` : ''}</p>`
-        + demo(tok.id, tok.label)
-        + (tok.mate && byId[tok.mate] ? demo(tok.mate, byId[tok.mate].label + '（对照）') : '')
-        + `<div class="footer-actions"><button class="btn light" data-action="retry">重听本题</button><button class="btn" data-action="next">${task.index < 2 ? '下一题' : '记完看小结'}</button></div>`;
-    }
-    function summaryView() {
-      const lines = task.items.map(id => {
-        const tok = byId[id], first = rows(id)[0];
-        return `<li><b>${esc(tok.label)}</b> · ${first ? `首答 ${esc(first.choice === 'unsure' ? '不确定' : catLabel(first.choice))} / 答案 ${esc(catLabel(tok.cat))}，重做 ${rows(id).length - 1} 次` : '跳过或未作答，不计分'}</li>`;
-      }).join('');
-      return `<h3 id="${set.mountId}Title">这一轮的记录</h3><ul class="round-results">${lines}</ul>`
-        + `<p class="small">结果只供练习：同一说话人固定录音，不代表跨说话人能力。</p>`
-        + `<div class="footer-actions"><button class="btn" data-action="restart">再练一轮</button></div>`;
-    }
-    function paint() {
-      heard = false;
-      pauseAudio(panel);
-      const view = task.step === 'listen' ? listenView() : task.step === 'feedback' ? feedbackView() : summaryView();
-      panel.innerHTML = header() + view;
-      bindClips(panel);
-      const status = panel.querySelector(`#${set.mountId}Status`);
-      for (const a of panel.querySelectorAll('audio')) {
-        a.addEventListener('play', () => { if (!a.isConnected) return; heard = false; panel.querySelectorAll('[data-choice]').forEach(b => b.disabled = true); if (status && task.step === 'listen') status.textContent = '请听完整段录音。'; });
-        a.addEventListener('ended', () => {
-          if (!a.isConnected || task.step !== 'listen') return;
-          heard = true;
-          panel.querySelectorAll('[data-choice]').forEach(b => b.disabled = false);
-          if (status) status.textContent = '可以选择，也可以重听。';
-          persist();
-        });
-        a.addEventListener('error', () => { if (!a.isConnected) return; heard = false; if (status) status.textContent = '音频无法播放；重试或跳过，不计分。'; });
-      }
-    }
-    function mount() {
-      panel = document.getElementById(set.mountId);
-      if (!panel) return;
-      const saved = (state.minpairTasks || {})[set.mountId];
-      task = valid(saved) ? { ...saved } : fresh();
-      panel.onclick = click;
-      paint();
-    }
-    return { mount };
+    });
+    return { mount: engine.mount };
   }
 
   const instances = {};

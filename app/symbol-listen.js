@@ -48,129 +48,75 @@ const SymbolListen = (() => {
     return items;
   }
 
-  let panel = null, task = null, heard = false;
-  const rows = sym => (state.listeningAttempts || []).filter(a => a?.kind === KIND && a.round === task.round && a.target === sym);
-
+  const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const demo = (sym, suffix = '') => {
+    const s = bySymbol.get(sym);
+    return s ? `<div class="audio-box"><div class="audio-title"><span>♫ [${escHtml(sym)}] ${escHtml(featureLine(s))}${suffix}</span></div><audio controls preload="none" src="audio/${escHtml(s.audio)}">浏览器不支持音频</audio></div>` : '';
+  };
+  let liveTask;
+  const rows = sym => (state.listeningAttempts || []).filter(a => a?.kind === KIND && a.round === liveTask.round && a.target === sym);
   function fresh(forced) {
     const items = forced && bySymbol.has(forced)
       ? [forced, ...freshItems().filter(s => s !== forced)].slice(0, 3)
       : freshItems();
-    return {
-      version: 1, round: crypto.getRandomValues(new Uint32Array(2)).join('-'),
-      items, choices: items.map(s => pickChoices(s)), index: 0, step: 'listen',
-    };
+    return { version: 1, round: crypto.getRandomValues(new Uint32Array(2)).join('-'),
+      items, choices: items.map(s => pickChoices(s)), index: 0, step: 'listen' };
   }
-  function valid(t) {
-    return t && Array.isArray(t.items) && t.items.length === 3
-      && t.items.every(s => bySymbol.has(s))
-      && Array.isArray(t.choices) && t.choices.length === 3
-      && t.choices.every((c, i) => Array.isArray(c) && c.includes(t.items[i]));
-  }
-  function persist(delay = 0) {
+  const valid = t => t && Array.isArray(t.items) && t.items.length === 3
+    && t.items.every(s => bySymbol.has(s))
+    && Array.isArray(t.choices) && t.choices.length === 3
+    && t.choices.every((c, i) => Array.isArray(c) && c.includes(t.items[i]));
+  const setTask = (t, delay) => {
+    liveTask = t;
     state.symbolListenTasks = state.symbolListenTasks || {};
-    state.symbolListenTasks.symbolListen = task;
+    state.symbolListenTasks.symbolListen = t;
     save('', delay);
-  }
-  function move(stepName) { task.step = stepName; persist(); paint(); focusArea(panel); }
-  function advance() {
-    if (task.index < 2) { task.index++; task.step = 'listen'; persist(); paint(); focusArea(panel); }
-    else move('summary');
-  }
-  function answer(choice) {
-    if (!loaded || !heard || task.step !== 'listen') return;
-    const sym = task.items[task.index];
-    heard = false;
-    const prior = rows(sym).length;
-    recordAttempt({
-      kind: KIND, round: task.round, target: sym, choice,
-      attempt: prior ? 'retry' : 'first', phase: 'practice',
-      correct: choice === 'unsure' ? null : choice === sym,
-    });
-    move('feedback');
-  }
-  function click(e) {
-    const b = e.target.closest('button');
-    if (!loaded || !b || b.disabled) return;
-    if (b.dataset.choice !== undefined) { answer(b.dataset.choice); return; }
-    switch (b.dataset.action) {
-      case 'retry': task.step = 'listen'; persist(); paint(); break;
-      case 'next': advance(); break;
-      case 'skip': task.index < 2 ? advance() : move('summary'); break;
-      case 'restart': task = fresh(); move('listen'); break;
-    }
-  }
-  const demo = (sym, suffix = '') => {
-    const s = bySymbol.get(sym);
-    return s ? `<div class="audio-box"><div class="audio-title"><span>♫ [${esc(sym)}] ${esc(featureLine(s))}${suffix}</span></div><audio controls preload="none" src="audio/${esc(s.audio)}">浏览器不支持音频</audio></div>` : '';
   };
-  function header() {
-    const cur = task.step === 'summary' ? 3 : task.index + 1;
-    return `<div class="rising-header"><span>符号听辨 · 孤立示范音</span><span>第 ${cur}/3 题</span></div>`;
-  }
-  function listenView() {
-    const sym = task.items[task.index];
-    const prior = rows(sym).length;
-    return `<h3 id="symbolListenTitle">${prior ? '原题重做：' : ''}听一个孤立音，选出对应的符号</h3>`
-      + `<p>先播放，听完才可作答；不要求跟读。重做另记，不覆盖首答。</p>`
-      + `<div class="play-stage"><audio data-clip hidden preload="none" src="audio/${esc(bySymbol.get(sym).audio)}"></audio><span id="symbolListenStatus" role="status">听完后即可选择。</span></div>`
-      + `<div class="tone-choices" aria-label="符号听辨选项">`
-      + task.choices[task.index].map(c => `<button type="button" class="sym-choice" data-choice="${esc(c)}" disabled>${esc(c)}</button>`).join('')
-      + `<button type="button" data-choice="unsure" disabled>不确定</button></div>`
-      + `<div class="minor-actions"><button type="button" data-action="skip">跳过本题</button></div>`;
-  }
-  function feedbackView() {
-    const sym = task.items[task.index];
-    const mine = rows(sym).at(-1);
-    const verdict = !mine ? '' : mine.choice === 'unsure' ? '不计对错'
-      : mine.correct ? '✓ 选对了' : '再对照听听';
-    const first = rows(sym)[0];
-    const s = bySymbol.get(sym);
-    return `<h3 id="symbolListenTitle">本题：[${esc(sym)}] <span class="small">${esc(featureLine(s))}</span></h3>`
-      + `<p>${verdict}。${mine && rows(sym).length > 1 ? `首答保留为「${esc(mine.choice)}」。` : ''}</p>`
-      + demo(sym)
-      + (mine && mine.choice !== 'unsure' && mine.choice !== sym ? demo(mine.choice, '（你选的，对照）') : '')
-      + `<div class="footer-actions"><button class="btn light" data-action="retry">重听本题</button><button class="btn" data-action="next">${task.index < 2 ? '下一题' : '记完看小结'}</button></div>`;
-  }
-  function summaryView() {
-    const lines = task.items.map(sym => {
-      const first = rows(sym)[0];
-      return `<li><b>[${esc(sym)}]</b> · ${first ? `首答 ${esc(first.choice)} / 答案 ${esc(sym)}，重做 ${rows(sym).length - 1} 次` : '跳过或未作答，不计分'}</li>`;
-    }).join('');
-    return `<h3 id="symbolListenTitle">这一轮的记录</h3><ul class="round-results">${lines}</ul>`
-      + `<p class="small">结果只供练习：同一说话人固定孤立音，不代表跨说话人能力或词例迁移。</p>`
-      + `<div class="footer-actions"><button class="btn" data-action="restart">再练一轮</button></div>`;
-  }
-  function paint() {
-    heard = false;
-    pauseAudio(panel);
-    const view = task.step === 'listen' ? listenView() : task.step === 'feedback' ? feedbackView() : summaryView();
-    panel.innerHTML = header() + view;
-    bindClips(panel);
-    const status = panel.querySelector('#symbolListenStatus');
-    for (const a of panel.querySelectorAll('audio')) {
-      a.addEventListener('play', () => { if (!a.isConnected) return; heard = false; panel.querySelectorAll('[data-choice]').forEach(b => b.disabled = true); if (status && task.step === 'listen') status.textContent = '请听完整段录音。'; });
-      a.addEventListener('ended', () => {
-        if (!a.isConnected || task.step !== 'listen') return;
-        heard = true;
-        panel.querySelectorAll('[data-choice]').forEach(b => b.disabled = false);
-        if (status) status.textContent = '可以选择，也可以重听。';
-        persist();
-      });
-      a.addEventListener('error', () => { if (!a.isConnected) return; heard = false; if (status) status.textContent = '音频无法播放；重试或跳过，不计分。'; });
-    }
-  }
-  function mount() {
-    panel = document.getElementById('symbolListen');
-    if (!panel) return;
+  function loadTask() {
     let forced = null;
     try { forced = sessionStorage.getItem(TARGET_KEY); sessionStorage.removeItem(TARGET_KEY); } catch (_) {}
+    if (forced && bySymbol.has(forced)) {
+      liveTask = fresh(forced);
+      setTask(liveTask);
+      return liveTask;
+    }
     const saved = (state.symbolListenTasks || {}).symbolListen;
-    task = forced && bySymbol.has(forced) ? fresh(forced) : valid(saved) ? { ...saved } : fresh();
-    if (forced && bySymbol.has(forced)) persist();
-    panel.onclick = click;
-    paint();
+    return (liveTask = valid(saved) ? { ...saved } : fresh());
   }
-  return { mount, pickChoices, freshItems, poolSize: () => POOL.length, KIND,
-    currentTarget: () => (task ? task.items[task.index] : null),
-    currentItems: () => (task ? [...task.items] : []) };
+
+  const engine = ListenEngine.create({
+    mode: 'round', multiple: true, roundSize: 3, kind: KIND,
+    panelId: 'symbolListen', statusId: 'symbolListenStatus', optionSelector: '[data-choice]',
+    choiceKey: 'choice', parseChoice: v => v,
+    correctOf: (item, c) => c === item,
+    fresh, valid, setTask, loadTask,
+    view: {
+      header: t => `<div class="rising-header"><span>符号听辨 · 孤立示范音</span><span>第 ${t.step === 'summary' ? 3 : t.index + 1}/3 题</span></div>`,
+      listen: t => { const sym = t.items[t.index], prior = rows(sym).length;
+        return `<h3 id="symbolListenTitle">${prior ? '原题重做：' : ''}听一个孤立音，选出对应的符号</h3>`
+          + `<p>先播放，听完才可作答；不要求跟读。重做另记，不覆盖首答。</p>`
+          + `<div class="play-stage"><audio data-clip hidden preload="none" src="audio/${escHtml(bySymbol.get(sym).audio)}"></audio><span id="symbolListenStatus" role="status">听完后即可选择。</span></div>`
+          + `<div class="tone-choices" aria-label="符号听辨选项">`
+          + t.choices[t.index].map(c => `<button type="button" class="sym-choice" data-choice="${escHtml(c)}" disabled>${escHtml(c)}</button>`).join('')
+          + `<button type="button" data-choice="unsure" disabled>不确定</button></div>`
+          + `<div class="minor-actions"><button type="button" data-action="skip">跳过本题</button></div>`; },
+      feedback: t => { const sym = t.items[t.index], mine = rows(sym).at(-1), s = bySymbol.get(sym);
+        const verdict = !mine ? '' : mine.choice === 'unsure' ? '不计对错' : mine.correct ? '✓ 选对了' : '再对照听听';
+        const first = rows(sym)[0];
+        return `<h3 id="symbolListenTitle">本题：[${escHtml(sym)}] <span class="small">${escHtml(featureLine(s))}</span></h3>`
+          + `<p>${verdict}。${mine && rows(sym).length > 1 ? `首答保留为「${escHtml(mine.choice)}」。` : ''}</p>`
+          + demo(sym)
+          + (mine && mine.choice !== 'unsure' && mine.choice !== sym ? demo(mine.choice, '（你选的，对照）') : '')
+          + `<div class="footer-actions"><button class="btn light" data-action="retry">重听本题</button><button class="btn" data-action="next">${t.index < 2 ? '下一题' : '记完看小结'}</button></div>`; },
+      summary: t => { const lines = t.items.map(sym => {
+          const first = rows(sym)[0];
+          return `<li><b>[${escHtml(sym)}]</b> · ${first ? `首答 ${escHtml(first.choice)} / 答案 ${escHtml(sym)}，重做 ${rows(sym).length - 1} 次` : '跳过或未作答，不计分'}</li>`;
+        }).join('');
+        return `<h3 id="symbolListenTitle">这一轮的记录</h3><ul class="round-results">${lines}</ul>`
+          + `<p class="small">结果只供练习：同一说话人固定孤立音，不代表跨说话人能力或词例迁移。</p>`
+          + `<div class="footer-actions"><button class="btn" data-action="restart">再练一轮</button></div>`; }
+    }
+  });
+  return { mount: engine.mount, pickChoices, freshItems, poolSize: () => POOL.length, KIND,
+    currentTarget: engine.currentTarget, currentItems: engine.currentItems };
 })();

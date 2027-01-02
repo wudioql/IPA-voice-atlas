@@ -84,12 +84,12 @@
 
 - 稳定模块 ID、音频 ID、问题 ID 和旧路由 ID 不因分组调整而改名；不迁移、不合并、不重置既有进度。
 - 保持“自主跳过”“自主标记完成”“诊断通过”“文字认读”“真实听辨”语义分开；跳过不是通过，完成按钮不是掌握认证，文字答题不能代替听辨。
-- 保持 `/api/progress` 无认证的安全边界说明、ETag/`If-Match` 条件写入、增量更新与历史语义不变。不得将单用户本地服务描述为安全公开服务、账号系统或跨设备同步。
-- **个人数据保护**：禁止读取、创建、覆盖、删除、提交或用于测试 `app/data/progress.json`、`app/data/legacy-astro-progress.json` 等真实进度。所有项目/浏览器测试使用临时副本、模拟 API 或内存数据；保留 `.gitignore` 保护。
+- 进度统一为浏览器 `localStorage` v1 + JSON 导入导出（A2，2027-01-02 推翻旧 ETag/条件写入约束）；保留稳定 route / 模块 ID / v1 字段与历史追加语义。不做账号、跨设备同步或公网无认证进度 API。
+- **个人数据保护**：禁止读取、创建、覆盖、删除、提交或用于测试 `app/data/progress.json`、`app/data/legacy-astro-progress.json` 等真实进度。所有项目/浏览器测试使用临时副本或内存数据；保留 `.gitignore` 保护。
 - 每一阶段验证生成一致性、图结构、脚本语法、路由可达性和手机/桌面基础布局。只报告实际运行的测试；未执行的浏览器、真机、跨浏览器或专家听审写 SKIP。
 
 ## 七、信息真源与历史记录
 
 - 项目整体当前状态、测试结果和待办只见 [`docs/STATUS.md`](../STATUS.md)；README 仅介绍项目与运行方式，AGENTS.md 只列协作规则和本真源索引。
 - 本文件只维护教学范围和制作准则；模块 ID、标题、建议先修只维护在 [`docs/research/四语言知识结构与学习依赖.md`](../research/四语言知识结构与学习依赖.md)。分组、大纲、页面关联与逐模块发布标签由 `tools/build_curriculum.py` 维护，课程框架 Markdown 与 `app/curriculum-data.js` 是生成视图。
-- `docs/research/progress.md` 是按日期追加的过程记录，不能用旧条目推断当前状态。`docs/plan/IPA交互式课程方案.md` 和 `docs/research/覆盖核对与诊断设计.md` 是历史方案/研究快照；保留原过程，不作为现行路线指令。
+- `docs/research/progress.md` 是按日期追加的过程记录，不能用旧条目推断当前状态。`docs/archive/plans/IPA交互式课程方案.md` 和 `docs/archive/research/覆盖核对与诊断设计.md` 是历史方案/研究快照；保留原过程，不作为现行路线指令。

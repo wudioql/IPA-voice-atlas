@@ -1,7 +1,6 @@
 /* 可点击符号图表（元音四边形 + 辅音网格）与符号详情抽屉。
    数据真源：window.IPA_SYMBOLS（symbols-data.js，tools/build_symbols.py 生成）。
-   私人层按确定性路径探测（docs/research/AV-Phonetics本地层放置规范.md），
-   缺失时自动降级到公开层资产，不报错。 */
+   音频、发音图、波形与 Seeing Speech 入口均来自已登记的公开层与外站链接。 */
 (function () {
   const SYMBOLS = window.IPA_SYMBOLS || [];
   const bySymbol = new Map(SYMBOLS.map(s => [s.symbol, s]));
@@ -177,52 +176,7 @@
       + `<h2>发音部位编号图</h2><p>同一原图家族的编号图适合把「从嘴唇到声门」的先后顺序看成一条线：</p>${places}`
       + `<h2>声门开闭</h2><div class="glottis-cards"><div>${closed}</div><div>${open}</div></div>`
       + `<p class="small">声门三音的公开层处理：[ʔ]、[h]、[ɦ] 在抽屉中只挂上面的通用状态图并明确标注，不是逐音姿势图；其余非声门辅音的逐音发音示意图均已配齐（含 8 张经使用者确认的 CC BY-SA 4.0 衍生改绘图）。</p>`
-      + `<h2>本机 AV 声调轮廓试听（可选）</h2><p>AV 私人层里的声调音频只作五度轮廓形状对照，不代替本站粤语真人录音。探测到文件时会在下方显示；没有提取时保持为空。</p><div id="av-tone-private"><p class="pending">探测中…</p></div>`
-      + `<p class="source">未提取时，在仓库根目录运行 <code>python3 tools/av_extract_private.py /path/to/AV_Phonetics_2.5_base.apk</code>；媒体只写入被忽略的 <code>app/private-av/</code>。</p>`
       + `</section>`;
-  }
-
-  // file:// 下浏览器禁止 fetch 读取本地文件，改用媒体元素加载事件探测文件是否存在
-  function probeMedia(item) {
-    if (location.protocol !== 'file:') {
-      return fetch(item.url, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
-    }
-    return new Promise(resolve => {
-      if (item.type === 'img') {
-        const el = new Image();
-        el.onload = () => resolve(true);
-        el.onerror = () => resolve(false);
-        el.src = item.url;
-      } else {
-        const el = document.createElement('audio');
-        el.preload = 'metadata';
-        el.onloadedmetadata = () => resolve(true);
-        el.onerror = () => resolve(false);
-        el.src = item.url;
-      }
-    });
-  }
-
-  // 探测结果按 URL 在页内缓存；且先探首个候选作哨兵：缺失即记整层不存在
-  // （sessionStorage 跨刷新保持，关标签页即失效），避免每次打开抽屉重复 404 请求。
-  // 前提：私人层由提取脚本整集写入；只单独拷了部分文件时，新开标签页后重新探测。
-  const probeCache = new Map();
-  let privateAbsent = false;
-  try { privateAbsent = sessionStorage.getItem('ipa-private-av-absent') === '1'; } catch (_) {}
-  function probeMediaCached(item) {
-    if (!probeCache.has(item.url)) probeCache.set(item.url, probeMedia(item));
-    return probeCache.get(item.url);
-  }
-  async function probeCandidates(cands) {
-    if (!cands.length || privateAbsent) return [];
-    const first = await probeMediaCached(cands[0]);
-    if (!first) {
-      privateAbsent = true;
-      try { sessionStorage.setItem('ipa-private-av-absent', '1'); } catch (_) {}
-      return [];
-    }
-    const rest = await Promise.all(cands.slice(1).map(probeMediaCached));
-    return cands.filter((_, i) => i === 0 || rest[i - 1]);
   }
 
   function cleanCreator(c) {
@@ -236,70 +190,12 @@
       .trim();
   }
 
-  async function mountArticulators() {
-    const mount = document.getElementById('av-tone-private');
-    if (!mount) return;
-    const items = [
-      { label: '[55] 平调轮廓', url: 'private-av/tones/grid1/01.wav' },
-      { label: '[35] 升调轮廓', url: 'private-av/tones/grid2/02.wav' },
-      { label: '[51] 降调轮廓', url: 'private-av/tones/grid3/01.wav' },
-      { label: '[214] 降升轮廓', url: 'private-av/tones/grid4/01.wav' },
-      { label: '[353] 升降轮廓', url: 'private-av/tones/grid5/01.wav' },
-      { label: '粤语六调 [55] 纷', url: 'private-av/tones/grid6/01.wav' },
-      { label: '粤语六调 [35] 粉', url: 'private-av/tones/grid6/02.wav' },
-      { label: '粤语六调 [33] 瞓', url: 'private-av/tones/grid6/03.wav' },
-      { label: '粤语六调 [21] 坟', url: 'private-av/tones/grid6/11.wav' },
-      { label: '粤语六调 [13] 愤', url: 'private-av/tones/grid6/12.wav' },
-      { label: '粤语六调 [22] 份', url: 'private-av/tones/grid6/13.wav' }
-    ];
-    const found = await probeCandidates(items);
-    if (!document.contains(mount)) return;
-    if (!found.length) {
-      mount.innerHTML = '<p class="pending">未检测到本机提取的 AV 声调音频。</p>';
-      return;
-    }
-    mount.innerHTML = '<p class="small">只显示本机已经提取到的 AV 音频，用作五度形状与粤语六调位置对照。</p>' + found.map(item =>
-      `<div class="audio-box"><div class="audio-title"><span>♫ ${esc(item.label)}</span></div><audio controls preload="none" src="${esc(item.url)}">浏览器不支持音频</audio></div>`
-    ).join('');
-  }
-
   function featureLine(s) {
     if (s.kind === 'consonant') {
       const v = s.voicing === 'voiceless' ? '清音' : '浊音';
       return `${s.place_zh} · ${s.manner_zh} · ${v}`;
     }
     return `${s.region_zh} · ${s.height_zh} · ${s.rounding === 'rounded' ? '圆唇' : '不圆唇'}`;
-  }
-
-  function privateCandidates(s) {
-    if (s.av_id) {
-      const base = `private-av/consonants/${s.av_id}`;
-      return [
-        { url: `${base}/gif.gif`, type: 'img', label: '发音动画（本机 AV）', cls: 'private-animation' },
-        { url: `${base}/des.gif`, type: 'img', label: '标注解剖图（本机 AV）', cls: 'private-labelled' },
-        { url: `${base}/bo.png`, type: 'img', label: '语图（波形＋频谱，本机 AV）', cls: 'private-spectrogram' },
-        { url: `${base}/sound.mp3`, type: 'audio', label: '示范音（本机 AV）' }
-      ];
-    }
-    if (s.av_number) {
-      return [
-        { url: `private-av/vowels/${s.av_number}.png`, type: 'img', label: '元音大图（本机 AV）', cls: 'private-vowel' },
-        { url: `private-av/vowels/${s.av_number}.mp3`, type: 'audio', label: '示范音（本机 AV）' }
-      ];
-    }
-    return [];
-  }
-
-  async function probePrivate(s, mount, token) {
-    const cands = privateCandidates(s);
-    if (!cands.length) { mount.innerHTML = ''; return; }
-    const found = await probeCandidates(cands);
-    if (token !== openToken) return;
-    if (!found.length) { mount.innerHTML = ''; return; }
-    mount.innerHTML = '<h3>本机 AV 私人层</h3><p class="small">本机 AV 私人层媒体（只在你的电脑上，不进入公开仓库）；公开层录音、波形与示意图在上方。</p>' + found.map(c => c.type === 'audio'
-      ? `<div class="audio-box"><div class="audio-title"><span>♫ ${esc(c.label)}</span></div><audio controls preload="none" src="${esc(c.url)}">浏览器不支持音频</audio></div>`
-      : `<figure class="sym-art ${esc(c.cls || '')}"><img src="${esc(c.url)}" alt="${esc(c.label)}：${esc(s.symbol)}"><figcaption>${esc(c.label)}</figcaption></figure>`
-    ).join('');
   }
 
   let drawer = null, lastOpener = null, openToken = 0;
@@ -386,14 +282,12 @@
       + `<h2 id="sym-drawer-title"><span class="sym-big">[${esc(s.symbol)}]</span> <span class="sym-feature">${esc(featureLine(s))}</span></h2>`
       + `<p>${esc(s.desc_zh)}</p>`
       + `<h3>听</h3>${audioHtml}${waveHtml}${lookHtml}${examplesHtml}${ssHtml}`
-      + `<div id="sym-private"></div>`
       + (s.neighbors && s.neighbors.length
         ? `<h3>易混 / 对照</h3><div class="sym-list">${s.neighbors.map(n => symButton(bySymbol.get(n), 'sym-btn neighbor')).join('')}</div>` : '')
       + `<p class="source">${esc(avRef)} · 官方核验：<a href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_TI/IPA_charts_TI.html" target="_blank" rel="noopener">IPA 协会交互式图表 ↗</a></p>`;
     root.hidden = false;
     document.body.classList.add('sym-drawer-open');
     root.querySelector('.sym-drawer-close').focus();
-    probePrivate(s, root.querySelector('#sym-private'), token);
   }
 
   function close() {
@@ -498,14 +392,15 @@
     const box = document.getElementById('symSearchResults');
     if (!input || !box || input.dataset.bound) return;
     input.dataset.bound = '1';
-    let current = [], active = -1;
-    const hide = () => { box.hidden = true; active = -1; };
+    let current = [], active = -1, blurTimer;
+    const hide = () => { clearTimeout(blurTimer); box.hidden = true; active = -1; };
     const pick = (s, opener) => {
       hide();
       input.value = '';
       open(s.symbol, opener || input);
     };
     const render = () => {
+      clearTimeout(blurTimer);
       const q = input.value.trim();
       if (!q) { hide(); return; }
       current = searchSymbols(q);
@@ -521,7 +416,7 @@
     };
     input.addEventListener('input', render);
     input.addEventListener('focus', render);
-    input.addEventListener('blur', () => setTimeout(hide, 120));
+    input.addEventListener('blur', () => { clearTimeout(blurTimer); blurTimer = setTimeout(hide, 120); });
     input.addEventListener('keydown', e => {
       if (e.key === 'Escape') { hide(); input.blur(); }
       else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -600,5 +495,5 @@
     if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t.dataset.vsym, t); }
   });
 
-  window.IPA_SYMBOL_CHART = { vowelHtml, consonantHtml, chartPageHtml, articulatorsHtml, mountArticulators, open, close, searchSymbols, mountGlobalSearch };
+  window.IPA_SYMBOL_CHART = { vowelHtml, consonantHtml, chartPageHtml, articulatorsHtml, open, close, searchSymbols, mountGlobalSearch };
 })();
